@@ -156,3 +156,22 @@
 .opcao-avatar input { position: absolute; opacity: 0; pointer-events: none; }
 .opcao-avatar:has(input:focus-visible) { outline: 3px solid var(--foco); outline-offset: 2px; }
 .opcao-avatar.selecionado { border-color: var(--caramelo); background: var(--creme-forte); box-shadow: 0 0 0 3px rgba(200, 137, 75, 0.25); }
+
+/* ---------- Login com Google ---------- */
+.botao--google {
+  gap: 0.6rem;
+  background: var(--branco);
+  color: var(--texto);
+  border: 2px solid var(--borda);
+}
+.botao--google:hover:not(:disabled) { border-color: var(--caramelo); box-shadow: var(--sombra); }
+.divisor-ou {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  margin: 0.25rem 0;
+}
+.divisor-ou::before,
+.divisor-ou::after { content: ''; flex: 1; height: 1px; background: var(--borda); }

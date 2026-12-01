@@ -25,6 +25,7 @@ function traduzirErroAuth(erro) {
   if (/password should be at least/i.test(msg)) return 'A senha precisa ter pelo menos 6 caracteres.';
   if (/rate limit|too many/i.test(msg)) return 'Muitas tentativas. Aguarde um pouco e tente de novo.';
   if (/same as the old|different from the old/i.test(msg)) return 'A nova senha precisa ser diferente da anterior.';
+  if (/provider is not enabled|unsupported provider/i.test(msg)) return 'O login com Google ainda não foi ativado na biblioteca.';
   return 'Não foi possível concluir. Tente novamente.';
 }
 
@@ -77,6 +78,20 @@ export function AuthProvider({ children }) {
     if (error) throw new Error(traduzirErroAuth(error));
   }, []);
 
+  // Login com a conta Google (OAuth do Supabase). O navegador sai do site,
+  // a pessoa escolhe a conta no Google e volta logada para /entrar.
+  // Na primeira vez, o gatilho do banco cria o perfil com o nome do Google.
+  const entrarComGoogle = useCallback(async () => {
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: {
+        redirectTo: `${window.location.origin}/entrar`,
+        queryParams: { prompt: 'select_account' },
+      },
+    });
+    if (error) throw new Error(traduzirErroAuth(error));
+  }, []);
+
   // RF01 — nome e turma vão em "data" e o gatilho do banco cria o perfil
   const cadastrar = useCallback(async ({ nome, email, senha, turma_unidade }) => {
     const { data, error } = await supabase.auth.signUp({
@@ -121,6 +136,7 @@ export function AuthProvider({ children }) {
       ehAdmin: perfil?.cargo === 'admin',
       carregando,
       entrar,
+      entrarComGoogle,
       cadastrar,
       sair,
       recuperarSenha,
@@ -128,7 +144,7 @@ export function AuthProvider({ children }) {
       setPerfil, // usado pela página de perfil depois de salvar
       recarregarPerfil: carregarPerfil,
     };
-  }, [sessao, perfil, iniciado, usuarioId, perfilCarregadoId, entrar, cadastrar, sair, recuperarSenha, definirNovaSenha, carregarPerfil]);
+  }, [sessao, perfil, iniciado, usuarioId, perfilCarregadoId, entrar, entrarComGoogle, cadastrar, sair, recuperarSenha, definirNovaSenha, carregarPerfil]);
 
   return <AuthContext.Provider value={valor}>{children}</AuthContext.Provider>;
 }

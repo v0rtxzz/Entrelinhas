@@ -118,6 +118,29 @@ Em **Authentication → Providers → Email**:
 3. **Deployments → ⋯ → Redeploy** no back-end.
 4. No Supabase, confira se a URL do front está no **Site URL / Redirect URLs** (passo 5).
 
+## 8.1 Ativar o login com Google
+
+O botão **Entrar com Google** já está no site. Para ele funcionar, faça uma vez:
+
+**A) No Google Cloud** (<https://console.cloud.google.com>, com a conta que vai "assinar" o app)
+1. Crie um projeto (ex.: `Entrelinhas`).
+2. **APIs e serviços → Tela de permissão OAuth** (ou *Google Auth Platform → Branding*): tipo **Externo**, nome `Entrelinhas`, e-mail de suporte, e salve. Em **Público-alvo**, clique em **Publicar app** (senão só os e-mails de teste conseguem entrar).
+3. **Credenciais → Criar credenciais → ID do cliente OAuth** → tipo **Aplicativo da Web**:
+   - **Origens JavaScript autorizadas:** `https://entrelinhas-site-six.vercel.app`
+   - **URIs de redirecionamento autorizados:** `https://SEU-PROJETO.supabase.co/auth/v1/callback`
+     (o endereço exato aparece no Supabase, no passo B)
+4. Copie o **ID do cliente** e a **Chave secreta do cliente**.
+
+**B) No Supabase** → **Authentication → Sign In / Providers → Google**
+1. Ligue **Enable Sign in with Google**.
+2. Cole o **Client ID** e o **Client Secret** do passo A e salve.
+3. Copie a **Callback URL** mostrada ali e confira se é a mesma do passo A.3.
+
+**C) Banco** → SQL Editor → rode [`database/migrations/05_login_google.sql`](../database/migrations/05_login_google.sql)
+(faz o perfil usar o nome da conta Google em vez do começo do e-mail).
+
+Quem entra com Google pela primeira vez ganha o perfil **Usuário** automaticamente, igual ao cadastro normal.
+
 ## 9. Criar o primeiro admin
 
 1. Abra o site, clique em **Criar conta** e cadastre-se.

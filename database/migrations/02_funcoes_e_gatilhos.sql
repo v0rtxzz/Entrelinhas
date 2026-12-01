@@ -101,7 +101,12 @@ begin
   insert into public.perfis (id, nome, email, turma_unidade)
   values (
     new.id,
-    coalesce(nullif(trim(new.raw_user_meta_data ->> 'nome'), ''), split_part(new.email, '@', 1)),
+    left(coalesce(
+      nullif(trim(new.raw_user_meta_data ->> 'nome'), ''),
+      nullif(trim(new.raw_user_meta_data ->> 'full_name'), ''),  -- login com Google
+      nullif(trim(new.raw_user_meta_data ->> 'name'), ''),
+      split_part(new.email, '@', 1)
+    ), 120),
     new.email,
     nullif(trim(new.raw_user_meta_data ->> 'turma_unidade'), '')
   )

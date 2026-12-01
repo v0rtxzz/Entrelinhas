@@ -4,6 +4,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext.jsx';
 import { useToast } from '../../contexts/ToastContext.jsx';
 import Campo from '../../components/ui/Campo.jsx';
+import BotaoGoogle from '../../components/ui/BotaoGoogle.jsx';
 import CartaoAuth from './CartaoAuth.jsx';
 
 export default function Entrar() {
@@ -17,6 +18,12 @@ export default function Entrar() {
   const [senha, setSenha] = useState('');
   const [erro, setErro] = useState('');
   const [enviando, setEnviando] = useState(false);
+
+  // Se o login com Google falhar/for cancelado, o Supabase volta com o erro na URL
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search + '&' + window.location.hash.replace(/^#/, ''));
+    if (params.get('error')) setErro('Não foi possível entrar com o Google. Tente novamente.');
+  }, []);
 
   // Quando o login termina (perfil carregado), vai para onde estava
   useEffect(() => {
@@ -38,7 +45,8 @@ export default function Entrar() {
   }
 
   return (
-    <CartaoAuth titulo="Entrar" subtitulo="Use o e-mail cadastrado na biblioteca.">
+    <CartaoAuth titulo="Entrar" subtitulo="Use sua conta Google ou o e-mail cadastrado na biblioteca.">
+      <BotaoGoogle texto="Entrar com Google" aoErro={setErro} />
       <form onSubmit={enviar} className="formulario" noValidate>
         {erro && (
           <p className="alerta alerta--erro" role="alert">

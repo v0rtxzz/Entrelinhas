@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext.jsx';
 import { useToast } from '../../contexts/ToastContext.jsx';
 import Campo from '../../components/ui/Campo.jsx';
+import BotaoGoogle from '../../components/ui/BotaoGoogle.jsx';
 import CartaoAuth from './CartaoAuth.jsx';
 
 function validar({ nome, email, senha, confirmarSenha }) {
@@ -72,6 +73,7 @@ export default function Cadastrar() {
 
   return (
     <CartaoAuth titulo="Criar conta" subtitulo="Para estudantes do SESI e do SENAI." variante="formatura">
+      <BotaoGoogle texto="Criar conta com Google" aoErro={setErroGeral} />
       <form onSubmit={enviar} className="formulario" noValidate>
         {erroGeral && (
           <p className="alerta alerta--erro" role="alert">
