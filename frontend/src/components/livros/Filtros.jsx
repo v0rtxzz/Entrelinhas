@@ -108,6 +108,15 @@ export default function Filtros({ filtros, opcoes, aoMudar, aoLimpar, temFiltroA
           </select>
         </label>
 
+        <label className="filtros__leitura">
+          <input
+            type="checkbox"
+            checked={filtros.leitura === '1'}
+            onChange={(e) => aoMudar('leitura', e.target.checked ? '1' : '')}
+          />
+          <span>📖 Só livros para ler grátis</span>
+        </label>
+
         <fieldset className="filtros__idades">
           <legend>Classificação etária</legend>
           <div>

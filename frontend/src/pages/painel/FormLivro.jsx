@@ -24,6 +24,7 @@ const LIVRO_VAZIO = {
   descricao: '',
   sinopse: '',
   capa_url: '',
+  link_leitura: '',
 };
 
 // Validação rápida no navegador (o back-end valida de novo — RNF09)
@@ -180,6 +181,13 @@ export default function FormLivro() {
           </Campo>
           <Campo rotulo="Sinopse completa" erro={erros.sinopse}>
             <textarea rows={6} value={livro.sinopse} onChange={mudar('sinopse')} maxLength={5000} />
+          </Campo>
+          <Campo
+            rotulo="Link para ler grátis"
+            erro={erros.link_leitura}
+            dica="Só para obras em domínio público (ex.: página do livro na Wikisource). Começa com https://"
+          >
+            <input type="url" value={livro.link_leitura} onChange={mudar('link_leitura')} placeholder="https://pt.wikisource.org/wiki/..." />
           </Campo>
         </div>
 

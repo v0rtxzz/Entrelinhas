@@ -364,3 +364,34 @@
 .interruptor.ligado { color: var(--verde-escuro); }
 .interruptor.ligado .interruptor__bolinha { background: var(--verde); }
 .interruptor.ligado .interruptor__bolinha::after { transform: translateX(18px); }
+
+/* ---------- Leitura gratuita (domínio público) ---------- */
+.card-livro__gratis {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: var(--verde-claro);
+  color: var(--verde-escuro);
+  font-size: 0.75rem;
+  font-weight: 800;
+  box-shadow: var(--sombra);
+}
+.filtros__leitura {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  cursor: pointer;
+  align-self: end;
+}
+.filtros__leitura input { width: 18px; height: 18px; accent-color: var(--verde); }
+.filtros__avancados .filtros__leitura > span {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.95rem;
+  color: var(--texto);
+  margin: 0;
+}

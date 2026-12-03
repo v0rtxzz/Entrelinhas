@@ -12,6 +12,7 @@ export default function CardLivro({ livro, posicao }) {
           <CapaLivro livro={livro} />
           <SeloClassificacao valor={livro.classificacao_etaria} />
           {posicao && <span className="card-livro__posicao">#{posicao}</span>}
+          {livro.link_leitura && <span className="card-livro__gratis">📖 Ler grátis</span>}
         </div>
         <div className="card-livro__info">
           <h3 className="card-livro__titulo">{livro.titulo}</h3>

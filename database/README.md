@@ -12,8 +12,10 @@ Cole **`setup_completo.sql`** no **SQL Editor** do Supabase → **Run**. Pronto.
 | `migrations/03_seguranca_rls.sql` | Políticas RLS (a matriz de permissões do documento) |
 | `migrations/04_storage_capas.sql` | Bucket público `capas` (só equipe envia; até 2 MB) |
 | `migrations/05_login_google.sql` | Perfil criado com o nome da conta Google |
+| `migrations/06_link_leitura.sql` | Coluna `link_leitura` (botão "Ler grátis") |
 | `setup_completo.sql` | Os arquivos acima juntos, na ordem |
 | `seeds/livros_exemplo.sql` | 12 livros de exemplo (opcional) |
+| `seeds/classicos_dominio_publico.sql` | 87 clássicos em domínio público com link de leitura na Wikisource (já inclui a migration 06) |
 | `scripts/definir_primeiro_admin.sql` | Promove sua conta a admin (rodar uma vez) |
 
 > Se mudar algo em `migrations/`, gere o `setup_completo.sql` de novo (ou rode só o arquivo alterado).

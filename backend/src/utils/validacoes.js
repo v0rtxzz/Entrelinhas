@@ -68,6 +68,15 @@ export function validarLivro(corpo = {}, { parcial = false } = {}) {
     dados.capa_url = url || null;
   }
 
+  // Link de leitura gratuita (obras em domínio público)
+  if (!parcial || corpo.link_leitura !== undefined) {
+    const url = limparTexto(corpo.link_leitura, { maximo: 1000 });
+    if (url && !/^https:\/\/\S+$/i.test(url)) {
+      erros.link_leitura = 'O link de leitura precisa começar com https://';
+    }
+    dados.link_leitura = url || null;
+  }
+
   if (Object.keys(erros).length) throw dadosInvalidos(erros);
   return dados;
 }

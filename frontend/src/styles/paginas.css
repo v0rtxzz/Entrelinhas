@@ -175,3 +175,4 @@
 }
 .divisor-ou::before,
 .divisor-ou::after { content: ''; flex: 1; height: 1px; background: var(--borda); }
+.detalhe__fonte-leitura { margin: -0.5rem 0 0; font-size: 0.82rem; color: var(--texto-suave); text-align: center; }

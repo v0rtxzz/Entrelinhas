@@ -121,6 +121,22 @@ export default function DetalheLivro() {
           >
             {favorito ? '♥ Na lista Quero Ler' : '♡ Quero Ler'}
           </button>
+          {livro.link_leitura && (
+            <>
+              <a
+                href={livro.link_leitura}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="botao botao--primario botao--bloco"
+              >
+                📖 Ler grátis
+              </a>
+              <p className="detalhe__fonte-leitura">
+                Obra em domínio público · texto completo
+                {livro.link_leitura.includes('wikisource.org') ? ' na Wikisource' : ''}
+              </p>
+            </>
+          )}
         </div>
 
         <div className="detalhe__info">

@@ -17,13 +17,13 @@ import {
 // Colunas que aparecem nos cards da vitrine (RF12)
 const COLUNAS_CARD =
   'id, codigo_acervo, titulo, autor, descricao, genero, tematica, ano_publicacao, ' +
-  'classificacao_etaria, status_disponibilidade, capa_url, media_estrelas, total_avaliacoes, created_at';
+  'classificacao_etaria, status_disponibilidade, capa_url, link_leitura, media_estrelas, total_avaliacoes, created_at';
 
 // ---------------------------------------------------------------------
 // GET /api/livros
 // Filtros combináveis (RF14–RF21):
 //   ?busca=texto  &autor=  &genero=  &tematica=  &classificacao=L,10,12
-//   &ano=1899  &status=disponivel  &ordem=az|za|nota|recentes
+//   &ano=1899  &status=disponivel  &leitura=1  &ordem=az|za|nota|recentes
 //   &pagina=1  &porPagina=12
 // ---------------------------------------------------------------------
 export async function listar(req, res) {
@@ -65,6 +65,9 @@ export async function listar(req, res) {
   if (STATUS_DISPONIBILIDADE.includes(q.status)) {
     consulta = consulta.eq('status_disponibilidade', q.status);
   }
+
+  // Só livros com leitura gratuita (domínio público)
+  if (q.leitura === '1') consulta = consulta.not('link_leitura', 'is', null);
 
   // RF15 — ordenação
   const ordem = ORDENACOES[q.ordem] || ORDENACOES.az;

@@ -31,8 +31,8 @@ export const ORDENACOES = [
 
 // Sugestões para o formulário de livro (a bibliotecária pode digitar outros)
 export const GENEROS_SUGERIDOS = [
-  'Aventura', 'Biografia', 'Didático', 'Fantasia', 'Ficção', 'Ficção Científica',
-  'HQ / Mangá', 'Poesia', 'Romance', 'Suspense', 'Técnico', 'Terror',
+  'Aventura', 'Biografia', 'Conto', 'Crônica', 'Didático', 'Fantasia', 'Ficção', 'Ficção Científica',
+  'HQ / Mangá', 'Não Ficção', 'Poesia', 'Romance', 'Suspense', 'Teatro', 'Técnico', 'Terror',
 ];
 
 export const TEMATICAS_SUGERIDAS = [

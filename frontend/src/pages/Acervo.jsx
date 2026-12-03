@@ -17,7 +17,7 @@ import Filtros from '../components/livros/Filtros.jsx';
 import Paginacao from '../components/ui/Paginacao.jsx';
 
 // Filtros que ficam guardados na URL
-const CAMPOS_FILTRO = ['busca', 'autor', 'genero', 'tematica', 'classificacao', 'ano', 'status', 'ordem', 'pagina'];
+const CAMPOS_FILTRO = ['busca', 'autor', 'genero', 'tematica', 'classificacao', 'ano', 'status', 'leitura', 'ordem', 'pagina'];
 
 export default function Acervo() {
   const { perfil } = useAuth();
