@@ -5,7 +5,7 @@
 #   export SUPABASE_URL=https://xxxx.supabase.co SUPABASE_ANON_KEY=...
 #   python3 baixar_textos.py saida            # todos os livros com link da Wikisource
 #   python3 baixar_textos.py saida ENT-0003   # só alguns códigos
-# Usa a API REST da Wikimedia (HTML já pronto em cache), 4 pedidos por vez.
+# Usa a API REST da Wikimedia (HTML já pronto em cache), 2 pedidos por vez.
 # Formato: { titulo, capitulos: [{ titulo, blocos: [[tipo, texto]] }] }
 # =====================================================================
 import json, os, re, sys, time, urllib.parse, urllib.request
@@ -24,6 +24,8 @@ def html_de(titulo):
                 html = r.read().decode('utf-8')
                 # links do Parsoid: "./Titulo" -> "/wiki/Titulo" (formato que o extrair.py entende)
                 html = html.replace('href="./', 'href="/wiki/')
+                # links para páginas que ainda não existem (vermelhos) não são capítulos
+                html = re.sub(r'href="/wiki/[^"]*redlink=1[^"]*"', 'href="#"', html)
                 return final.replace('_', ' '), html
         except urllib.error.HTTPError as e:
             if e.code == 404: return None, None
@@ -34,11 +36,32 @@ def html_de(titulo):
             time.sleep(3 * (tentativa + 1))
     raise RuntimeError('falhou: ' + titulo)
 
-def baixar(livro):
-    titulo = urllib.parse.unquote(livro['link_leitura'].split('/wiki/', 1)[1]).replace('_', ' ')
+def edicoes(titulo, html):
+    """Página que só lista as edições: links para "Título (1860)" etc."""
+    from bs4 import BeautifulSoup
+    vistos, lista = {titulo}, []
+    # ex.: "Os Sertões" -> "Os Sertões (1902)"; "Eu (Augusto dos Anjos)" -> "Eu (Augusto dos Anjos, 1912)"
+    raiz = titulo.split(' (')[0]
+    for a in BeautifulSoup(html, 'html.parser').find_all('a', href=True):
+        h = urllib.parse.unquote(a['href'].split('#')[0])
+        if not h.startswith('/wiki/') or '?' in h: continue
+        alvo = h[len('/wiki/'):].replace('_', ' ')
+        if ':' in alvo or '/' in alvo or alvo in vistos: continue
+        if not alvo.startswith(raiz + ' (') and not alvo.startswith(raiz + ','): continue
+        vistos.add(alvo); lista.append(alvo)
+    return lista
+
+def baixar(livro, titulo=None, profundidade=0):
+    titulo = titulo or urllib.parse.unquote(livro['link_leitura'].split('/wiki/', 1)[1]).replace('_', ' ')
     titulo, html = html_de(titulo)
     if html is None: return {'erro': 'página não encontrada'}
     subs = base.subpaginas(titulo, html)
+    if not subs and profundidade == 0:
+        # página de edições: usa a primeira edição que tiver o texto completo
+        for ed in edicoes(titulo, html)[::-1]:
+            d = baixar(livro, ed, 1)
+            if d.get('capitulos') and sum(len(b[1]) for c in d['capitulos'] for b in c['blocos']) > 20000:
+                return d
     capitulos = []
     if subs:
         def um(par):
@@ -48,7 +71,7 @@ def baixar(livro):
             blocos = base.extrair_blocos(h)
             if not blocos: return None
             return {'titulo': rotulo or alvo.split('/', 1)[1], 'blocos': blocos}
-        with ThreadPoolExecutor(4) as ex:
+        with ThreadPoolExecutor(2) as ex:
             capitulos = [c for c in ex.map(um, subs) if c]
     else:
         blocos = base.extrair_blocos(html)
