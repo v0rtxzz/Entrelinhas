@@ -7,7 +7,7 @@ export default function Rodape() {
       <div className="container rodape__conteudo">
         <Logo claro />
         <p>
-          Biblioteca digital do SESI/SENAI · Feito com carinho (e algumas folhas de planta 🌿) pela equipe Entrelinhas.
+          Biblioteca digital Entrelinhas · Feito com carinho (e algumas folhas de planta 🌿) pela equipe Entrelinhas.
         </p>
         <p>
           <Link to="/privacidade" style={{ color: 'inherit' }}>Privacidade e termos de uso</Link>

@@ -72,7 +72,7 @@ export default function Cadastrar() {
   }
 
   return (
-    <CartaoAuth titulo="Criar conta" subtitulo="Para estudantes do SESI e do SENAI." variante="formatura">
+    <CartaoAuth titulo="Criar conta" subtitulo="Para quem ama ler." variante="formatura">
       <BotaoGoogle texto="Criar conta com Google" aoErro={setErroGeral} />
       <form onSubmit={enviar} className="formulario" noValidate>
         {erroGeral && (
@@ -86,7 +86,7 @@ export default function Cadastrar() {
         <Campo rotulo="E-mail" erro={erros.email} obrigatorio>
           <input type="email" autoComplete="email" value={form.email} onChange={mudar('email')} />
         </Campo>
-        <Campo rotulo="Unidade / Turma" dica="Ex.: SESI 2º A, SENAI Técnico em Informática" erro={erros.turma_unidade}>
+        <Campo rotulo="Unidade / Turma" dica="Opcional. Ex.: 2º A, Técnico em Informática" erro={erros.turma_unidade}>
           <input value={form.turma_unidade} onChange={mudar('turma_unidade')} maxLength={120} />
         </Campo>
         <Campo rotulo="Senha" dica="Mínimo de 6 caracteres" erro={erros.senha} obrigatorio>

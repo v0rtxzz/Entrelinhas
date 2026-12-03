@@ -108,7 +108,7 @@ export default function Acervo() {
               Descubra o que ler <em>nas entrelinhas</em> da nossa biblioteca
             </h1>
             <p className="hero__texto">
-              Explore o acervo do SESI/SENAI, veja as notas dos colegas e guarde seus próximos livros na lista{' '}
+              Explore o acervo, veja as notas dos outros leitores e guarde seus próximos livros na lista{' '}
               <strong>Quero Ler</strong>.
             </p>
             {!perfil && (
