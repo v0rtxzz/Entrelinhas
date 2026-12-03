@@ -27,10 +27,10 @@ Telas: 01 Início/Acervo · 02 Detalhe do livro · 03 Entrar · 04 Cadastrar · 
 Use o plugin gratuito **html.to.design** no Figma:
 *Plugins → html.to.design → cole a URL → Import*. URLs do site:
 
-- https://entrelinhas-avela.vercel.app/
-- https://entrelinhas-avela.vercel.app/livros/5
-- https://entrelinhas-avela.vercel.app/entrar
-- https://entrelinhas-avela.vercel.app/cadastrar
+- https://leia-entrelinhas.vercel.app/
+- https://leia-entrelinhas.vercel.app/livros/5
+- https://leia-entrelinhas.vercel.app/entrar
+- https://leia-entrelinhas.vercel.app/cadastrar
 
 Ele recria cada página como camadas editáveis do Figma (o plano grátis tem limite de importações por mês).
 

@@ -12,7 +12,7 @@
 
 | O quê | Endereço |
 |---|---|
-| **Site** | <https://entrelinhas-avela.vercel.app> |
+| **Site** | <https://leia-entrelinhas.vercel.app> |
 | **API** | <https://entrelinhas-lovat.vercel.app> (teste: [`/api/saude`](https://entrelinhas-lovat.vercel.app/api/saude)) |
 
 Hospedagem na conta Vercel do SENAI (projetos `entrelinhas-site` = front e `entrelinhas` = API) e banco no projeto **Entrelinhas** do Supabase do SENAI.
