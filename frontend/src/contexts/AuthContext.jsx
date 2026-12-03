@@ -92,6 +92,14 @@ export function AuthProvider({ children }) {
     if (error) throw new Error(traduzirErroAuth(error));
   }, []);
 
+  // Login com o botão do próprio Google (janela pop-up no site).
+  // O Google devolve um "ID token" e o Supabase troca por uma sessão.
+  // Assim a tela do Google mostra o endereço do site, e não o do Supabase.
+  const entrarComTokenGoogle = useCallback(async (token, nonce) => {
+    const { error } = await supabase.auth.signInWithIdToken({ provider: 'google', token, nonce });
+    if (error) throw new Error(traduzirErroAuth(error));
+  }, []);
+
   // RF01 — nome e turma vão em "data" e o gatilho do banco cria o perfil
   const cadastrar = useCallback(async ({ nome, email, senha, turma_unidade }) => {
     const { data, error } = await supabase.auth.signUp({
@@ -137,6 +145,7 @@ export function AuthProvider({ children }) {
       carregando,
       entrar,
       entrarComGoogle,
+      entrarComTokenGoogle,
       cadastrar,
       sair,
       recuperarSenha,
@@ -144,7 +153,7 @@ export function AuthProvider({ children }) {
       setPerfil, // usado pela página de perfil depois de salvar
       recarregarPerfil: carregarPerfil,
     };
-  }, [sessao, perfil, iniciado, usuarioId, perfilCarregadoId, entrar, entrarComGoogle, cadastrar, sair, recuperarSenha, definirNovaSenha, carregarPerfil]);
+  }, [sessao, perfil, iniciado, usuarioId, perfilCarregadoId, entrar, entrarComGoogle, entrarComTokenGoogle, cadastrar, sair, recuperarSenha, definirNovaSenha, carregarPerfil]);
 
   return <AuthContext.Provider value={valor}>{children}</AuthContext.Provider>;
 }

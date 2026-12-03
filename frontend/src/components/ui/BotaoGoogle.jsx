@@ -1,7 +1,44 @@
-// Botão "Continuar com Google" usado nas telas de Entrar e Criar conta.
+// Botão "Entrar com Google" usado nas telas de Entrar e Criar conta.
+// Usa o botão oficial do Google (Google Identity Services): a conta é
+// escolhida numa janela pop-up e a tela do Google mostra o endereço do
+// site. Se o script do Google não carregar, cai no login por
+// redirecionamento do Supabase (botão próprio).
 // Mostra também a linha "ou" que separa do formulário de e-mail e senha.
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useAuth } from '../../contexts/AuthContext.jsx';
+
+// O ID do cliente OAuth é público (vai para o navegador de qualquer jeito).
+const CLIENT_ID =
+  import.meta.env.VITE_GOOGLE_CLIENT_ID ||
+  '352590508985-6r23n34n9mme6ed4bipmv9qb9i6re9u9.apps.googleusercontent.com';
+
+let scriptGoogle; // carrega o script uma vez só
+function carregarScriptGoogle() {
+  if (window.google?.accounts?.id) return Promise.resolve();
+  if (!scriptGoogle) {
+    scriptGoogle = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = 'https://accounts.google.com/gsi/client';
+      s.async = true;
+      s.onload = resolve;
+      s.onerror = () => {
+        scriptGoogle = undefined;
+        reject(new Error('script do Google não carregou'));
+      };
+      document.head.appendChild(s);
+    });
+  }
+  return scriptGoogle;
+}
+
+// Nonce: o Google recebe o hash e o Supabase confere com o valor original.
+async function gerarNonce() {
+  const bytes = crypto.getRandomValues(new Uint8Array(32));
+  const original = btoa(String.fromCharCode(...bytes));
+  const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(original));
+  const hashHex = Array.from(new Uint8Array(hash), (b) => b.toString(16).padStart(2, '0')).join('');
+  return { original, hashHex };
+}
 
 function LogoGoogle() {
   return (
@@ -15,10 +52,53 @@ function LogoGoogle() {
 }
 
 export default function BotaoGoogle({ texto = 'Continuar com Google', aoErro }) {
-  const { entrarComGoogle } = useAuth();
+  const { entrarComGoogle, entrarComTokenGoogle } = useAuth();
+  const caixa = useRef(null);
+  const [modo, setModo] = useState('carregando'); // carregando | oficial | reserva
   const [indo, setIndo] = useState(false);
+  const cadastro = texto.toLowerCase().includes('criar');
 
-  async function clicar() {
+  useEffect(() => {
+    let ativo = true;
+    (async () => {
+      try {
+        await carregarScriptGoogle();
+        const { original, hashHex } = await gerarNonce();
+        if (!ativo || !caixa.current) return;
+        window.google.accounts.id.initialize({
+          client_id: CLIENT_ID,
+          nonce: hashHex,
+          use_fedcm_for_button: true,
+          callback: async ({ credential }) => {
+            try {
+              await entrarComTokenGoogle(credential, original);
+            } catch (e) {
+              aoErro?.(e.message);
+            }
+          },
+        });
+        const largura = Math.min(400, Math.max(200, caixa.current.offsetWidth || 320));
+        window.google.accounts.id.renderButton(caixa.current, {
+          type: 'standard',
+          theme: 'outline',
+          size: 'large',
+          shape: 'pill',
+          text: cadastro ? 'signup_with' : 'signin_with',
+          logo_alignment: 'center',
+          locale: 'pt-BR',
+          width: largura,
+        });
+        setModo('oficial');
+      } catch {
+        if (ativo) setModo('reserva');
+      }
+    })();
+    return () => {
+      ativo = false;
+    };
+  }, [entrarComTokenGoogle, aoErro, cadastro]);
+
+  async function clicarReserva() {
     setIndo(true);
     try {
       await entrarComGoogle(); // o navegador vai para o Google
@@ -30,10 +110,18 @@ export default function BotaoGoogle({ texto = 'Continuar com Google', aoErro }) 
 
   return (
     <>
-      <button type="button" className="botao botao--google botao--bloco" onClick={clicar} disabled={indo}>
-        <LogoGoogle />
-        {indo ? 'Abrindo o Google…' : texto}
-      </button>
+      <div
+        ref={caixa}
+        className="botao-google-oficial"
+        style={{ display: modo === 'reserva' ? 'none' : 'flex' }}
+        aria-busy={modo === 'carregando'}
+      />
+      {modo === 'reserva' && (
+        <button type="button" className="botao botao--google botao--bloco" onClick={clicarReserva} disabled={indo}>
+          <LogoGoogle />
+          {indo ? 'Abrindo o Google…' : texto}
+        </button>
+      )}
       <div className="divisor-ou" role="separator">
         <span>ou</span>
       </div>
