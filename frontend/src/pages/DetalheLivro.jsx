@@ -1,31 +1,49 @@
 // =====================================================================
 // FICHA COMPLETA DO LIVRO — RF13, RF23, RF29 (+ RF08 atalho da equipe)
+// Estilo Letterboxd: média grande + histograma, barra de ações
+// (Li · Curti · Quero Ler · estrelas · Registrar leitura) — RF31–RF36
 // =====================================================================
 import { useCallback, useEffect, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext.jsx';
 import { useToast } from '../contexts/ToastContext.jsx';
-import { avaliacoesApi, favoritosApi, livrosApi } from '../services/api.js';
+import { useMarcas } from '../contexts/MarcasContext.jsx';
+import { avaliacoesApi, livrosApi } from '../services/api.js';
 import { CLASSIFICACOES, STATUS, rotuloDe } from '../utils/constantes.js';
 import { formatarMedia, plural } from '../utils/formatar.js';
 import EstadoVazio from '../components/avela/EstadoVazio.jsx';
 import TelaCarregamento from '../components/avela/TelaCarregamento.jsx';
 import CapaLivro from '../components/livros/CapaLivro.jsx';
-import { Estrelas, SeletorEstrelas } from '../components/livros/Estrelas.jsx';
+import { Estrelas } from '../components/livros/Estrelas.jsx';
+import BarraAcoesLivro from '../components/livros/BarraAcoesLivro.jsx';
+import HistogramaNotas from '../components/livros/HistogramaNotas.jsx';
+import ModalRegistrarLeitura from '../components/diario/ModalRegistrarLeitura.jsx';
 import { SeloClassificacao, SeloStatus } from '../components/livros/Selos.jsx';
 import SecaoResenhas from '../components/resenhas/SecaoResenhas.jsx';
 
 export default function DetalheLivro() {
   const { id } = useParams();
-  const navigate = useNavigate();
   const { logado, ehEquipe, carregando: carregandoAuth } = useAuth();
   const { avisar } = useToast();
+  const { definirNota, alternarCurtida, alternarQueroLer, alternarLi, aplicarRegistro, exigirLogin } = useMarcas();
 
   const [livro, setLivro] = useState(null);
   const [minhaNota, setMinhaNota] = useState(null);
   const [favorito, setFavorito] = useState(false);
+  const [curti, setCurti] = useState(false);
+  const [li, setLi] = useState(false);
+  const [stats, setStats] = useState(null);
   const [estado, setEstado] = useState('carregando'); // carregando | pronto | nao-encontrado
   const [salvandoNota, setSalvandoNota] = useState(false);
+  const [registrando, setRegistrando] = useState(false);
+  const [versaoResenhas, setVersaoResenhas] = useState(0);
+
+  const carregarStats = useCallback(() => {
+    avaliacoesApi
+      .estatisticas(id)
+      .then(setStats)
+      .catch(() => setStats(null));
+  }, [id]);
 
   const carregar = useCallback(async () => {
     try {
@@ -33,50 +51,69 @@ export default function DetalheLivro() {
       setLivro(dados.livro);
       setMinhaNota(dados.minhaNota);
       setFavorito(dados.favorito);
+      setCurti(Boolean(dados.curti));
+      setLi(Boolean(dados.li));
       setEstado('pronto');
+      carregarStats();
     } catch (erro) {
       setEstado(erro.status === 404 ? 'nao-encontrado' : 'pronto');
       if (erro.status !== 404) avisar(erro.message, 'erro');
     }
-  }, [id, avisar]);
+  }, [id, avisar, carregarStats]);
 
-  // Espera saber se está logado (para trazer a nota e o favorito do usuário)
+  // Espera saber se está logado (para trazer a nota e as marcas do usuário)
   useEffect(() => {
     if (!carregandoAuth) carregar();
   }, [carregar, carregandoAuth, logado]);
 
-  // RF23 + RF24 — o servidor devolve a média já recalculada
+  // RF23 + RF24 + RF31 — meia estrela; o servidor devolve a média já recalculada
   async function avaliar(nota) {
-    if (!logado) {
-      navigate('/entrar', { state: { voltarPara: `/livros/${id}` } });
-      return;
-    }
     setSalvandoNota(true);
-    try {
-      const r = await avaliacoesApi.avaliar(id, nota);
-      setMinhaNota(r.minhaNota);
-      setLivro((l) => ({ ...l, media_estrelas: r.media_estrelas, total_avaliacoes: r.total_avaliacoes }));
-      avisar(r.mensagem);
-    } catch (erro) {
-      avisar(erro.message, 'erro');
-    } finally {
-      setSalvandoNota(false);
+    const r = await definirNota(livro.id, nota);
+    setSalvandoNota(false);
+    if (!r) return;
+    setMinhaNota(r.minhaNota);
+    setCurti(r.curti);
+    setLivro((l) => ({ ...l, media_estrelas: r.media_estrelas, total_avaliacoes: r.total_avaliacoes }));
+    avisar(r.mensagem);
+    carregarStats();
+  }
+
+  async function curtir() {
+    const r = await alternarCurtida(livro.id);
+    if (r) {
+      setCurti(r.curti);
+      carregarStats();
     }
   }
 
   // RF29 — lista "Quero Ler"
   async function alternarFavorito() {
-    if (!logado) {
-      navigate('/entrar', { state: { voltarPara: `/livros/${id}` } });
-      return;
+    const r = await alternarQueroLer(livro.id);
+    if (r) setFavorito(r.favorito);
+  }
+
+  async function marcarLi() {
+    const r = await alternarLi(livro.id);
+    if (r) {
+      setLi(!li);
+      carregarStats();
     }
-    try {
-      const r = favorito ? await favoritosApi.remover(id) : await favoritosApi.adicionar(id);
-      setFavorito(r.favorito);
-      avisar(r.mensagem);
-    } catch (erro) {
-      avisar(erro.message, 'erro');
-    }
+  }
+
+  function abrirRegistro() {
+    if (exigirLogin()) setRegistrando(true);
+  }
+
+  function aoRegistrar(r, { nota, curtiu, comResenha }) {
+    setRegistrando(false);
+    aplicarRegistro(livro.id, { nota, curtiu });
+    setLi(true);
+    if (curtiu) setCurti(true);
+    avisar(r.mensagem);
+    if (nota || comResenha) carregar();
+    else carregarStats();
+    if (comResenha) setVersaoResenhas((v) => v + 1);
   }
 
   // RF08 — atalho da equipe para mudar a disponibilidade
@@ -113,14 +150,6 @@ export default function DetalheLivro() {
       <article className="detalhe__ficha">
         <div className="detalhe__capa">
           <CapaLivro livro={livro} tamanho="grande" />
-          <button
-            type="button"
-            className={`botao ${favorito ? 'botao--verde' : 'botao--fantasma'} botao--bloco`}
-            onClick={alternarFavorito}
-            aria-pressed={favorito}
-          >
-            {favorito ? '♥ Na lista Quero Ler' : '♡ Quero Ler'}
-          </button>
           {livro.link_leitura && (
             <>
               <a
@@ -151,16 +180,22 @@ export default function DetalheLivro() {
           <p className="detalhe__autor">por {livro.autor}</p>
 
           <div className="detalhe__nota">
-            <span className="detalhe__media">{formatarMedia(livro.media_estrelas)}</span>
-            <div>
-              <Estrelas valor={livro.media_estrelas} tamanho={22} />
-              <small>{plural(livro.total_avaliacoes, 'avaliação', 'avaliações')}</small>
+            <div className="detalhe__nota-media">
+              <span className="detalhe__media">{formatarMedia(livro.media_estrelas)}</span>
+              <div>
+                <Estrelas valor={livro.media_estrelas} tamanho={22} />
+                <small>{plural(livro.total_avaliacoes, 'avaliação', 'avaliações')}</small>
+              </div>
             </div>
-          </div>
-
-          <div className="cartao detalhe__minha-nota">
-            <span>{minhaNota ? 'Sua avaliação' : 'Avalie este livro'}</span>
-            <SeletorEstrelas valor={minhaNota} aoMudar={avaliar} desabilitado={salvandoNota} />
+            {stats && (
+              <div className="detalhe__nota-grafico">
+                <HistogramaNotas histograma={stats.histograma} minhaNota={minhaNota} />
+                <p className="detalhe__contagens">
+                  <span title="Pessoas que registraram leitura">📖 {plural(stats.leitores, 'leitor', 'leitores')}</span>
+                  <span title="Pessoas que curtiram">♥ {plural(stats.curtidas, 'curtida', 'curtidas')}</span>
+                </p>
+              </div>
+            )}
           </div>
 
           {livro.descricao && <p className="detalhe__descricao">{livro.descricao}</p>}
@@ -218,9 +253,37 @@ export default function DetalheLivro() {
             </div>
           )}
         </div>
+
+        <BarraAcoesLivro
+          li={li}
+          curti={curti}
+          queroLer={favorito}
+          minhaNota={minhaNota}
+          salvandoNota={salvandoNota}
+          aoLi={marcarLi}
+          aoCurtir={curtir}
+          aoQueroLer={alternarFavorito}
+          aoAvaliar={avaliar}
+          aoRegistrar={abrirRegistro}
+        />
       </article>
 
-      <SecaoResenhas livroId={livro.id} minhaNota={minhaNota} aoAvaliar={avaliar} />
+      <SecaoResenhas
+        key={versaoResenhas}
+        livroId={livro.id}
+        minhaNota={minhaNota}
+        aoEscrever={abrirRegistro}
+      />
+
+      <ModalRegistrarLeitura
+        aberto={registrando}
+        livro={livro}
+        notaAtual={minhaNota}
+        curtiuAtual={curti}
+        jaLeu={li}
+        aoFechar={() => setRegistrando(false)}
+        aoRegistrar={aoRegistrar}
+      />
     </div>
   );
 }

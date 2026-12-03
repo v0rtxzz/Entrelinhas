@@ -9,3 +9,4 @@
 @import './componentes.css'; /* cards, estrelas, selos, filtros, modal, toasts */
 @import './paginas.css';     /* acervo, detalhe, auth, perfil */
 @import './painel.css';      /* painéis da biblioteca e admin, tabelas */
+@import './letterboxd.css';  /* meia estrela, diário, curtidas, perfil de leitor */

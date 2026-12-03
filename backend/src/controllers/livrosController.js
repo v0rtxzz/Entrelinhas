@@ -5,7 +5,7 @@
 import { supabasePublico } from '../config/supabase.js';
 import { naoEncontrado, verificar } from '../utils/ErroApi.js';
 import { inteiroOuNulo, limparBusca, limparTexto } from '../utils/sanitizar.js';
-import { validarLivro, validarStatus } from '../utils/validacoes.js';
+import { notaEmEstrelas, validarLivro, validarStatus } from '../utils/validacoes.js';
 import {
   CLASSIFICACOES,
   ORDENACOES,
@@ -141,17 +141,24 @@ export async function buscarPorId(req, res) {
 
   let minhaNota = null;
   let favorito = false;
+  let curti = false;
+  let li = false;
 
   if (req.usuario) {
-    const [avaliacao, fav] = await Promise.all([
-      req.db.from('avaliacoes').select('nota').eq('livro_id', id).eq('usuario_id', req.usuario.id).maybeSingle(),
-      req.db.from('favoritos').select('id').eq('livro_id', id).eq('usuario_id', req.usuario.id).maybeSingle(),
+    const uid = req.usuario.id;
+    const [avaliacao, fav, curtida, leitura] = await Promise.all([
+      req.db.from('avaliacoes').select('nota').eq('livro_id', id).eq('usuario_id', uid).maybeSingle(),
+      req.db.from('favoritos').select('id').eq('livro_id', id).eq('usuario_id', uid).maybeSingle(),
+      req.db.from('curtidas_livro').select('livro_id').eq('livro_id', id).eq('usuario_id', uid).maybeSingle(),
+      req.db.from('leituras').select('id').eq('livro_id', id).eq('usuario_id', uid).limit(1),
     ]);
-    minhaNota = verificar(avaliacao)?.nota ?? null;
+    minhaNota = notaEmEstrelas(verificar(avaliacao)?.nota);
     favorito = Boolean(verificar(fav));
+    curti = Boolean(verificar(curtida));
+    li = verificar(leitura).length > 0;
   }
 
-  res.json({ livro, minhaNota, favorito });
+  res.json({ livro, minhaNota, favorito, curti, li });
 }
 
 // ---------------------------------------------------------------------

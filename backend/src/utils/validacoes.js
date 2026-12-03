@@ -92,25 +92,121 @@ export function validarStatus(corpo = {}) {
 }
 
 // ---------------------------------------------------------------------
-// NOTA (RF23 / RNF09): só inteiros de 1 a 5
+// NOTA (RF23 / RF31 / RNF09): de 0,5 a 5 estrelas, de meia em meia.
+// No banco a nota vai de 1 a 10 (cada unidade = meia estrela).
 // ---------------------------------------------------------------------
 export function validarNota(valor) {
-  const nota = Number(valor);
-  if (!Number.isInteger(nota) || nota < 1 || nota > 5) {
-    throw dadosInvalidos({ nota: 'A nota deve ser um número inteiro de 1 a 5.' });
+  const estrelas = Number(typeof valor === 'string' ? valor.replace(',', '.') : valor);
+  const nota = estrelas * 2;
+  if (!Number.isFinite(estrelas) || !Number.isInteger(nota) || nota < 1 || nota > 10) {
+    throw dadosInvalidos({ nota: 'A nota deve ir de 0,5 a 5 estrelas, de meia em meia.' });
   }
   return nota;
 }
 
+/** Converte a nota do banco (1 a 10) para estrelas (0,5 a 5). */
+export function notaEmEstrelas(nota) {
+  return nota === null || nota === undefined ? null : nota / 2;
+}
+
+function booleanoOpcional(valor, campo, erros) {
+  if (valor === undefined) return undefined;
+  if (typeof valor !== 'boolean') {
+    erros[campo] = 'Valor inválido.';
+    return undefined;
+  }
+  return valor;
+}
+
 // ---------------------------------------------------------------------
-// RESENHA (RF25)
+// RESENHA (RF25 / RF34) — texto + aviso de spoiler
 // ---------------------------------------------------------------------
 export function validarResenha(corpo = {}) {
   const texto = limparTexto(corpo.texto, { maximo: 2000, multilinha: true });
-  if (texto.length < 3) {
-    throw dadosInvalidos({ texto: 'Escreva pelo menos 3 caracteres.' });
+  const erros = {};
+  if (texto.length < 3) erros.texto = 'Escreva pelo menos 3 caracteres.';
+  const contemSpoiler = booleanoOpcional(corpo.contem_spoiler, 'contem_spoiler', erros);
+  if (Object.keys(erros).length) throw dadosInvalidos(erros);
+
+  const dados = { texto };
+  if (contemSpoiler !== undefined) dados.contem_spoiler = contemSpoiler;
+  return dados;
+}
+
+// ---------------------------------------------------------------------
+// LEITURA DO DIÁRIO (RF32)
+// { lido_em?: "2026-12-03" | null, releitura?, nota?: 0.5–5 | null,
+//   curtiu?, texto?, contem_spoiler? }
+// parcial = true -> edição (só os campos enviados)
+// ---------------------------------------------------------------------
+export function validarLeitura(corpo = {}, { parcial = false } = {}) {
+  const erros = {};
+  const dados = {};
+
+  if (corpo.lido_em !== undefined || !parcial) {
+    const valor = corpo.lido_em;
+    if (valor === undefined || valor === null || valor === '') {
+      dados.lido_em = null;
+    } else if (!/^\d{4}-\d{2}-\d{2}$/.test(String(valor)) || Number.isNaN(Date.parse(`${valor}T00:00:00Z`))) {
+      erros.lido_em = 'Data inválida.';
+    } else {
+      const amanha = new Date(Date.now() + 36 * 3600 * 1000).toISOString().slice(0, 10);
+      if (String(valor) > amanha) erros.lido_em = 'A data não pode estar no futuro.';
+      else if (String(valor) < '1900-01-01') erros.lido_em = 'Data muito antiga.';
+      else dados.lido_em = String(valor);
+    }
   }
-  return { texto };
+
+  const releitura = booleanoOpcional(corpo.releitura, 'releitura', erros);
+  if (releitura !== undefined) dados.releitura = releitura;
+  else if (!parcial) dados.releitura = false;
+
+  const curtiu = booleanoOpcional(corpo.curtiu, 'curtiu', erros);
+  if (curtiu !== undefined) dados.curtiu = curtiu;
+  else if (!parcial) dados.curtiu = false;
+
+  if (corpo.nota !== undefined) {
+    if (corpo.nota === null || corpo.nota === '' || Number(corpo.nota) === 0) dados.nota = null;
+    else {
+      try {
+        dados.nota = validarNota(corpo.nota);
+      } catch (e) {
+        Object.assign(erros, e.detalhes || { nota: e.message });
+      }
+    }
+  } else if (!parcial) dados.nota = null;
+
+  // Resenha opcional junto com o registro
+  let resenha = null;
+  const texto = limparTexto(corpo.texto, { maximo: 2000, multilinha: true });
+  if (texto) {
+    if (texto.length < 3) erros.texto = 'Escreva pelo menos 3 caracteres.';
+    resenha = { texto, contem_spoiler: corpo.contem_spoiler === true };
+  }
+
+  if (Object.keys(erros).length) throw dadosInvalidos(erros);
+  return { leitura: dados, resenha };
+}
+
+// ---------------------------------------------------------------------
+// TOP 4 DO PERFIL (RF35) — { livros: [id, id, null, id] }
+// ---------------------------------------------------------------------
+export function validarTop4(corpo = {}) {
+  const lista = corpo.livros;
+  if (!Array.isArray(lista) || lista.length > 4) {
+    throw dadosInvalidos({ livros: 'Envie uma lista com até 4 livros.' });
+  }
+  const ids = lista.map((v) => (v === null || v === '' ? null : Number.parseInt(v, 10)));
+  if (ids.some((v) => v !== null && (!Number.isInteger(v) || v <= 0))) {
+    throw dadosInvalidos({ livros: 'Livro inválido na lista.' });
+  }
+  const preenchidos = ids.filter(Boolean);
+  if (new Set(preenchidos).size !== preenchidos.length) {
+    throw dadosInvalidos({ livros: 'O mesmo livro não pode aparecer duas vezes.' });
+  }
+  return ids
+    .map((livro_id, i) => (livro_id ? { livro_id, posicao: i + 1 } : null))
+    .filter(Boolean);
 }
 
 // ---------------------------------------------------------------------

@@ -1,48 +1,52 @@
 // =====================================================================
-// ÁREA DE PERFIL DO USUÁRIO — RF04
-// Editar dados, escolher avatar do Avelã, ver "Quero Ler" e resenhas.
+// ÁREA DE PERFIL DO USUÁRIO — RF04, RF29, RF32, RF35
+// Perfil estilo Letterboxd (números, 4 favoritos, Diário, Resenhas,
+// Notas) + abas privadas: Quero Ler e Meus dados (avatar do Avelã).
 // =====================================================================
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext.jsx';
+import { useMarcas } from '../contexts/MarcasContext.jsx';
 import { useToast } from '../contexts/ToastContext.jsx';
-import { favoritosApi, perfilApi, resenhasApi } from '../services/api.js';
-import { AVATARES, CARGOS, rotuloDe } from '../utils/constantes.js';
-import { formatarData } from '../utils/formatar.js';
+import { favoritosApi, leiturasApi, perfilApi, usuariosApi } from '../services/api.js';
+import { AVATARES } from '../utils/constantes.js';
 import Avela from '../components/avela/Avela.jsx';
 import EstadoVazio from '../components/avela/EstadoVazio.jsx';
+import TelaCarregamento from '../components/avela/TelaCarregamento.jsx';
 import CardLivro from '../components/livros/CardLivro.jsx';
+import PerfilLeitor from '../components/perfil/PerfilLeitor.jsx';
 import Campo from '../components/ui/Campo.jsx';
-import ModalConfirmar from '../components/ui/ModalConfirmar.jsx';
-
-const ABAS = [
-  { id: 'quero-ler', rotulo: 'Quero Ler' },
-  { id: 'resenhas', rotulo: 'Minhas resenhas' },
-  { id: 'dados', rotulo: 'Meus dados' },
-];
 
 export default function Perfil() {
   const { perfil, setPerfil } = useAuth();
+  const { recarregar: recarregarMarcas } = useMarcas();
   const { avisar } = useToast();
 
-  const [aba, setAba] = useState('quero-ler');
+  const [dados, setDados] = useState(null);
+  const [leituras, setLeituras] = useState(null);
   const [favoritos, setFavoritos] = useState(null);
-  const [resenhas, setResenhas] = useState(null);
   const [form, setForm] = useState({ nome: perfil.nome, turma_unidade: perfil.turma_unidade || '', avatar_avela: perfil.avatar_avela });
   const [erros, setErros] = useState({});
   const [salvando, setSalvando] = useState(false);
-  const [resenhaParaExcluir, setResenhaParaExcluir] = useState(null);
 
-  useEffect(() => {
+  const carregar = useCallback(() => {
+    usuariosApi
+      .perfilPublico(perfil.id)
+      .then(setDados)
+      .catch((e) => avisar(e.message, 'erro'));
+    leiturasApi
+      .minhas()
+      .then((r) => setLeituras(r.leituras))
+      .catch((e) => avisar(e.message, 'erro'));
     favoritosApi
       .listar()
       .then((r) => setFavoritos(r.livros))
       .catch((e) => avisar(e.message, 'erro'));
-    perfilApi
-      .meu()
-      .then((r) => setResenhas(r.resenhas))
-      .catch((e) => avisar(e.message, 'erro'));
-  }, [avisar]);
+  }, [perfil.id, avisar]);
+
+  useEffect(() => {
+    carregar();
+  }, [carregar]);
 
   async function salvar(evento) {
     evento.preventDefault();
@@ -51,6 +55,7 @@ export default function Perfil() {
     try {
       const r = await perfilApi.atualizar(form);
       setPerfil(r.perfil);
+      setDados((d) => d && { ...d, leitor: { ...d.leitor, nome: r.perfil.nome, avatar_avela: r.perfil.avatar_avela } });
       avisar(r.mensagem);
     } catch (e) {
       setErros(e.detalhes);
@@ -64,117 +69,51 @@ export default function Perfil() {
     try {
       const r = await favoritosApi.remover(livroId);
       setFavoritos((lista) => lista.filter((l) => l.id !== livroId));
+      recarregarMarcas();
       avisar(r.mensagem);
     } catch (e) {
       avisar(e.message, 'erro');
     }
   }
 
-  async function excluirResenha() {
+  async function excluirLeitura(leitura) {
     try {
-      const r = await resenhasApi.excluir(resenhaParaExcluir.id);
-      setResenhas((lista) => lista.filter((x) => x.id !== resenhaParaExcluir.id));
+      const r = await leiturasApi.excluir(leitura.id);
+      setLeituras((lista) => lista.filter((l) => l.id !== leitura.id));
+      recarregarMarcas();
+      usuariosApi.perfilPublico(perfil.id).then(setDados);
       avisar(r.mensagem);
     } catch (e) {
       avisar(e.message, 'erro');
-    } finally {
-      setResenhaParaExcluir(null);
     }
   }
 
-  return (
-    <div className="container perfil">
-      <header className="perfil__cabeca cartao">
-        <span className="avatar-redondo avatar-redondo--g">
-          <Avela tamanho={96} variante={perfil.avatar_avela} somenteRosto decorativo />
-        </span>
-        <div>
-          <h1>{perfil.nome}</h1>
-          <p className="texto-suave">
-            {perfil.email}
-            {perfil.turma_unidade && ` · ${perfil.turma_unidade}`}
-          </p>
-          <span className="etiqueta">{rotuloDe(CARGOS, perfil.cargo)}</span>
-        </div>
-      </header>
+  if (!dados) return <TelaCarregamento telaCheia={false} />;
 
-      <div className="abas" role="tablist" aria-label="Seções do perfil">
-        {ABAS.map((a) => (
-          <button
-            key={a.id}
-            type="button"
-            role="tab"
-            aria-selected={aba === a.id}
-            className={`aba ${aba === a.id ? 'ativa' : ''}`}
-            onClick={() => setAba(a.id)}
-          >
-            {a.rotulo}
-            {a.id === 'quero-ler' && favoritos && <span className="aba__contador">{favoritos.length}</span>}
-            {a.id === 'resenhas' && resenhas && <span className="aba__contador">{resenhas.length}</span>}
-          </button>
-        ))}
-      </div>
-
-      {/* ---------- RF29: Quero Ler ---------- */}
-      {aba === 'quero-ler' &&
-        (favoritos === null ? (
-          <p className="texto-suave">Carregando…</p>
-        ) : favoritos.length === 0 ? (
-          <EstadoVazio titulo="Sua lista está vazia" mensagem="Toque em “Quero Ler” na página de um livro para guardar aqui.">
-            <Link to="/" className="botao botao--primario">
-              Explorar o acervo
-            </Link>
-          </EstadoVazio>
-        ) : (
-          <div className="grade-livros">
-            {favoritos.map((livro) => (
-              <div key={livro.id} className="favorito">
-                <CardLivro livro={livro} />
-                <button type="button" className="botao-link botao-link--perigo" onClick={() => removerFavorito(livro.id)}>
-                  Remover da lista
-                </button>
-              </div>
-            ))}
+  const queroLer =
+    favoritos === null ? (
+      <p className="texto-suave">Carregando…</p>
+    ) : favoritos.length === 0 ? (
+      <EstadoVazio titulo="Sua lista está vazia" mensagem="Toque em “Quero Ler” na página de um livro para guardar aqui.">
+        <Link to="/" className="botao botao--primario">
+          Explorar o acervo
+        </Link>
+      </EstadoVazio>
+    ) : (
+      <div className="grade-livros">
+        {favoritos.map((livro) => (
+          <div key={livro.id} className="favorito">
+            <CardLivro livro={livro} />
+            <button type="button" className="botao-link botao-link--perigo" onClick={() => removerFavorito(livro.id)}>
+              Remover da lista
+            </button>
           </div>
         ))}
+      </div>
+    );
 
-      {/* ---------- Minhas resenhas ---------- */}
-      {aba === 'resenhas' &&
-        (resenhas === null ? (
-          <p className="texto-suave">Carregando…</p>
-        ) : resenhas.length === 0 ? (
-          <EstadoVazio titulo="Você ainda não escreveu resenhas" mensagem="Que tal contar o que achou do último livro que leu?" variante="cachecol" expressao="feliz" />
-        ) : (
-          <ul className="lista-resenhas">
-            {resenhas.map((r) => (
-              <li key={r.id} className="resenha">
-                <div className="resenha__cabeca">
-                  <div>
-                    <Link to={`/livros/${r.livros?.id}`}>
-                      <strong>{r.livros?.titulo}</strong>
-                    </Link>
-                    <div className="resenha__meta">
-                      {r.livros?.autor} · {formatarData(r.created_at)}
-                    </div>
-                  </div>
-                </div>
-                <p className="resenha__texto">{r.texto}</p>
-                <div className="resenha__acoes">
-                  <Link to={`/livros/${r.livros?.id}`} className="botao-link">
-                    Ver / editar no livro
-                  </Link>
-                  <button type="button" className="botao-link botao-link--perigo" onClick={() => setResenhaParaExcluir(r)}>
-                    Excluir
-                  </button>
-                </div>
-              </li>
-            ))}
-          </ul>
-        ))}
-
-      {/* ---------- Meus dados + avatar ---------- */}
-      {aba === 'dados' && (
-        <form className="cartao formulario perfil__form" onSubmit={salvar} noValidate>
+  const meusDados = (
+              <form className="cartao formulario perfil__form" onSubmit={salvar} noValidate>
           <fieldset className="seletor-avatar">
             <legend>Escolha seu Avelã</legend>
             <div className="seletor-avatar__opcoes">
@@ -212,17 +151,25 @@ export default function Perfil() {
             {salvando ? 'Salvando…' : 'Salvar alterações'}
           </button>
         </form>
-      )}
 
-      <ModalConfirmar
-        aberto={Boolean(resenhaParaExcluir)}
-        titulo="Excluir sua resenha?"
-        mensagem="Essa ação não pode ser desfeita."
-        textoConfirmar="Excluir"
-        perigo
-        aoConfirmar={excluirResenha}
-        aoCancelar={() => setResenhaParaExcluir(null)}
-      />
-    </div>
+  );
+
+  return (
+    <PerfilLeitor
+      dados={dados}
+      leituras={leituras}
+      editavel
+      usuarioAtualId={perfil.id}
+      aoExcluirLeitura={excluirLeitura}
+      acoesCabecalho={
+        <Link to={`/leitores/${perfil.id}`} className="botao-link">
+          Ver como os outros veem
+        </Link>
+      }
+      abasExtras={[
+        { id: 'quero-ler', rotulo: 'Quero Ler', contador: favoritos?.length, conteudo: queroLer },
+        { id: 'dados', rotulo: 'Meus dados', conteudo: meusDados },
+      ]}
+    />
   );
 }

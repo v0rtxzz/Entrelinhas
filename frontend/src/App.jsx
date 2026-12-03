@@ -4,6 +4,7 @@
 //  /                          Acervo (vitrine + filtros + destaques)
 //  /livros/:id                Ficha do livro + resenhas
 //  /privacidade              Política de privacidade e termos
+//  /leitores/:id             Perfil público de um leitor
 //  /entrar  /cadastrar        Login e cadastro
 //  /esqueci-senha /nova-senha Recuperação de senha
 //  /perfil                    🔑 Área do usuário
@@ -24,6 +25,7 @@ import DetalheLivro from './pages/DetalheLivro.jsx';
 import Perfil from './pages/Perfil.jsx';
 import NaoEncontrado from './pages/NaoEncontrado.jsx';
 import Privacidade from './pages/Privacidade.jsx';
+import Leitor from './pages/Leitor.jsx';
 import Entrar from './pages/auth/Entrar.jsx';
 import Cadastrar from './pages/auth/Cadastrar.jsx';
 import EsqueciSenha from './pages/auth/EsqueciSenha.jsx';
@@ -50,6 +52,7 @@ export default function App() {
         <Route path="livros/:id" element={<DetalheLivro />} />
 
         <Route path="privacidade" element={<Privacidade />} />
+        <Route path="leitores/:id" element={<Leitor />} />
         <Route path="entrar" element={<Entrar />} />
         <Route path="cadastrar" element={<Cadastrar />} />
         <Route path="esqueci-senha" element={<EsqueciSenha />} />

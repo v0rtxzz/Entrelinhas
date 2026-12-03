@@ -19,6 +19,8 @@ import * as resenhas from '../controllers/resenhasController.js';
 import * as favoritos from '../controllers/favoritosController.js';
 import * as perfil from '../controllers/perfilController.js';
 import * as admin from '../controllers/adminController.js';
+import * as leituras from '../controllers/leiturasController.js';
+import * as usuarios from '../controllers/usuariosController.js';
 
 const rotas = Router();
 
@@ -35,16 +37,30 @@ rotas.put('/livros/:id', autenticar, somenteEquipe, livros.atualizar); //       
 rotas.patch('/livros/:id/status', autenticar, somenteEquipe, livros.alterarStatus); // 📚 RF08
 rotas.delete('/livros/:id', autenticar, somenteEquipe, livros.excluir); //        📚 RF11
 
-// ---------- Avaliações (estrelas) ----------
-rotas.put('/livros/:id/avaliacao', autenticar, avaliacoes.avaliar); //            🔑 RF23
+// ---------- Avaliações (estrelas com meia estrela + coração) ----------
+rotas.get('/livros/:id/estatisticas', avaliacoes.estatisticas); //               🌐 RF36
+rotas.put('/livros/:id/avaliacao', autenticar, avaliacoes.avaliar); //            🔑 RF23, RF31, RF33
 rotas.delete('/livros/:id/avaliacao', autenticar, avaliacoes.removerAvaliacao); // 🔑
 
 // ---------- Resenhas ----------
-rotas.get('/livros/:id/resenhas', resenhas.listarDoLivro); //                 🌐 RF27
+rotas.get('/livros/:id/resenhas', autenticarOpcional, resenhas.listarDoLivro); // 🌐 RF27
 rotas.post('/livros/:id/resenhas', autenticar, resenhas.criar); //            🔑 RF25
 rotas.get('/resenhas', autenticar, somenteEquipe, resenhas.listarParaModeracao); // 📚 RF28
 rotas.put('/resenhas/:id', autenticar, resenhas.editar); //                   🔑 RF26
 rotas.delete('/resenhas/:id', autenticar, resenhas.excluir); //               🔑 RF26 / 📚 RF28
+rotas.post('/resenhas/:id/curtida', autenticar, resenhas.curtir); //          🔑 RF34
+rotas.delete('/resenhas/:id/curtida', autenticar, resenhas.descurtir); //     🔑 RF34
+
+// ---------- Diário de leitura ----------
+rotas.post('/livros/:id/leituras', autenticar, leituras.registrar); //        🔑 RF32
+rotas.delete('/livros/:id/leituras', autenticar, leituras.desmarcar); //      🔑 RF32 (desmarcar "Li")
+rotas.get('/leituras/minhas', autenticar, leituras.minhas); //                🔑 RF32
+rotas.put('/leituras/:id', autenticar, leituras.editar); //                   🔑 RF32
+rotas.delete('/leituras/:id', autenticar, leituras.excluir); //               🔑 RF32
+
+// ---------- Perfil público de leitor ----------
+rotas.get('/usuarios/:id/perfil-publico', autenticarOpcional, usuarios.perfilPublico); // 🌐 RF37
+rotas.get('/usuarios/:id/leituras', leituras.doUsuario); //                   🌐 RF37
 
 // ---------- Favoritos ("Quero Ler") ----------
 rotas.get('/favoritos', autenticar, favoritos.listar); //                 🔑 RF29
@@ -54,6 +70,8 @@ rotas.delete('/favoritos/:livroId', autenticar, favoritos.remover); //    🔑
 // ---------- Perfil do usuário logado ----------
 rotas.get('/perfil', autenticar, perfil.meuPerfil); //    🔑 RF04
 rotas.patch('/perfil', autenticar, perfil.atualizar); //  🔑 RF04
+rotas.put('/perfil/favoritos', autenticar, perfil.salvarTop4); //  🔑 RF35 (top 4)
+rotas.get('/perfil/marcas', autenticar, perfil.marcas); //         🔑 selinhos dos cards
 
 // ---------- Painel Admin ----------
 rotas.get('/admin/usuarios', autenticar, somenteAdmin, admin.listarUsuarios); //        🛡️ RF06

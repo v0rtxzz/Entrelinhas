@@ -69,18 +69,40 @@ export const livrosApi = {
 // ---------------------------------------------------------------------
 // AVALIAÇÕES E RESENHAS
 // ---------------------------------------------------------------------
+// nota em estrelas: 0.5 a 5 (de meia em meia)
 export const avaliacoesApi = {
   avaliar: (livroId, nota) => requisicao(`/livros/${livroId}/avaliacao`, { metodo: 'PUT', corpo: { nota } }),
+  curtir: (livroId, curtiu) => requisicao(`/livros/${livroId}/avaliacao`, { metodo: 'PUT', corpo: { curtiu } }),
   remover: (livroId) => requisicao(`/livros/${livroId}/avaliacao`, { metodo: 'DELETE' }),
+  estatisticas: (livroId) => requisicao(`/livros/${livroId}/estatisticas`),
 };
 
 export const resenhasApi = {
   doLivro: (livroId, ordem) => requisicao(`/livros/${livroId}/resenhas`, { parametros: { ordem } }),
-  criar: (livroId, texto, nota) =>
-    requisicao(`/livros/${livroId}/resenhas`, { metodo: 'POST', corpo: { texto, nota } }),
-  editar: (id, texto) => requisicao(`/resenhas/${id}`, { metodo: 'PUT', corpo: { texto } }),
+  criar: (livroId, { texto, nota, contem_spoiler }) =>
+    requisicao(`/livros/${livroId}/resenhas`, { metodo: 'POST', corpo: { texto, nota, contem_spoiler } }),
+  editar: (id, { texto, contem_spoiler }) =>
+    requisicao(`/resenhas/${id}`, { metodo: 'PUT', corpo: { texto, contem_spoiler } }),
   excluir: (id) => requisicao(`/resenhas/${id}`, { metodo: 'DELETE' }),
+  curtir: (id) => requisicao(`/resenhas/${id}/curtida`, { metodo: 'POST' }),
+  descurtir: (id) => requisicao(`/resenhas/${id}/curtida`, { metodo: 'DELETE' }),
   moderacao: (pagina) => requisicao('/resenhas', { parametros: { pagina } }),
+};
+
+// ---------------------------------------------------------------------
+// DIÁRIO DE LEITURA
+// ---------------------------------------------------------------------
+export const leiturasApi = {
+  registrar: (livroId, dados = {}) => requisicao(`/livros/${livroId}/leituras`, { metodo: 'POST', corpo: dados }),
+  desmarcar: (livroId) => requisicao(`/livros/${livroId}/leituras`, { metodo: 'DELETE' }),
+  minhas: (ano) => requisicao('/leituras/minhas', { parametros: { ano } }),
+  doUsuario: (usuarioId, ano) => requisicao(`/usuarios/${usuarioId}/leituras`, { parametros: { ano } }),
+  editar: (id, dados) => requisicao(`/leituras/${id}`, { metodo: 'PUT', corpo: dados }),
+  excluir: (id) => requisicao(`/leituras/${id}`, { metodo: 'DELETE' }),
+};
+
+export const usuariosApi = {
+  perfilPublico: (id) => requisicao(`/usuarios/${id}/perfil-publico`),
 };
 
 // ---------------------------------------------------------------------
@@ -98,6 +120,8 @@ export const favoritosApi = {
 export const perfilApi = {
   meu: () => requisicao('/perfil'),
   atualizar: (dados) => requisicao('/perfil', { metodo: 'PATCH', corpo: dados }),
+  salvarTop4: (livros) => requisicao('/perfil/favoritos', { metodo: 'PUT', corpo: { livros } }),
+  marcas: () => requisicao('/perfil/marcas'),
 };
 
 export const adminApi = {
