@@ -58,7 +58,7 @@ export async function montarPerfilPublico(usuarioId, visitante = null) {
   }));
   const media = notas.length ? Math.round((notas.reduce((s, n) => s + n.nota, 0) / notas.length / 2) * 10) / 10 : 0;
 
-  const resenhasCru = verificar(resenhasResp);
+  const { data: resenhasCru, count: totalResenhas } = verificar(resenhasResp);
   const resenhas = await anexarEuCurti(
     resenhasCru.map((r) => ({
       ...r,
@@ -76,7 +76,7 @@ export async function montarPerfilPublico(usuarioId, visitante = null) {
       livrosLidos: lidos.size,
       lidosNoAno: lidosNoAno.size,
       ano: Number(anoAtual),
-      totalResenhas: resenhasResp.count ?? resenhasCru.length,
+      totalResenhas: totalResenhas ?? resenhasCru.length,
       totalNotas: notas.length,
       media,
       histograma,
