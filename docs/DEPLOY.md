@@ -4,7 +4,7 @@
 >
 > | Peça | Onde | Detalhes |
 > |---|---|---|
-> | Front-end | Vercel (conta SENAI) → projeto `entrelinhas-site` | <https://entrelinhas-site-six.vercel.app> · Root Directory `frontend` |
+> | Front-end | Vercel (conta SENAI) → projeto `entrelinhas-site` | <https://entrelinhas-avela.vercel.app> · Root Directory `frontend` |
 > | Back-end | Vercel (conta SENAI) → projeto `entrelinhas` | <https://entrelinhas-lovat.vercel.app> · Root Directory `backend` |
 > | Banco | Supabase (conta SENAI) → projeto `Entrelinhas` | Região `us-west-2` · Site URL e Redirect URLs apontando para o front |
 >
@@ -126,7 +126,7 @@ O botão **Entrar com Google** já está no site. Para ele funcionar, faça uma 
 1. Crie um projeto (ex.: `Entrelinhas`).
 2. **APIs e serviços → Tela de permissão OAuth** (ou *Google Auth Platform → Branding*): tipo **Externo**, nome `Entrelinhas`, e-mail de suporte, e salve. Em **Público-alvo**, clique em **Publicar app** (senão só os e-mails de teste conseguem entrar).
 3. **Credenciais → Criar credenciais → ID do cliente OAuth** → tipo **Aplicativo da Web**:
-   - **Origens JavaScript autorizadas:** `https://entrelinhas-site-six.vercel.app`
+   - **Origens JavaScript autorizadas:** `https://entrelinhas-avela.vercel.app`
    - **URIs de redirecionamento autorizados:** `https://SEU-PROJETO.supabase.co/auth/v1/callback`
      (o endereço exato aparece no Supabase, no passo B)
 4. Copie o **ID do cliente** e a **Chave secreta do cliente**.
