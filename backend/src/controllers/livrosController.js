@@ -17,7 +17,7 @@ import {
 // Colunas que aparecem nos cards da vitrine (RF12)
 const COLUNAS_CARD =
   'id, codigo_acervo, titulo, autor, descricao, genero, tematica, ano_publicacao, ' +
-  'classificacao_etaria, status_disponibilidade, capa_url, link_leitura, media_estrelas, total_avaliacoes, created_at';
+  'classificacao_etaria, status_disponibilidade, capa_url, link_leitura, arquivo_texto, media_estrelas, total_avaliacoes, created_at';
 
 // ---------------------------------------------------------------------
 // GET /api/livros
@@ -67,7 +67,7 @@ export async function listar(req, res) {
   }
 
   // Só livros com leitura gratuita (domínio público)
-  if (q.leitura === '1') consulta = consulta.not('link_leitura', 'is', null);
+  if (q.leitura === '1') consulta = consulta.not('arquivo_texto', 'is', null);
 
   // RF15 — ordenação
   const ordem = ORDENACOES[q.ordem] || ORDENACOES.az;

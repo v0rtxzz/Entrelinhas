@@ -161,6 +161,25 @@ Só dados públicos — **nunca** e-mail, turma ou cargo.
 
 Avatares: `classico`, `leitor`, `cachecol`, `laco`, `noturno`, `formatura`.
 
+## Leitor dentro do site — RF38, RF39, RF40
+O texto completo de cada obra fica no Storage (bucket público `textos`,
+um JSON por livro: `{ titulo, capitulos: [{ titulo, blocos: [[tipo, texto]] }] }`,
+tipos `p` parágrafo · `h` título · `v` verso · `c` centralizado).
+A posição é guardada como **capítulo + bloco** (parágrafo), não como número
+de página: continua certa se a pessoa mudar a letra ou trocar de aparelho.
+
+### 🌐 `GET /livros/:id/leitura`
+`{ livro: { id, titulo, autor, arquivo_texto, … }, progresso: { capitulo, bloco, percentual } | null, grifos: [...] }`
+Sem login, `progresso` vem `null` e `grifos` vazio. 404 se o livro não tiver texto.
+
+### 🔑 `PUT /livros/:id/progresso` — `{ "capitulo": 2, "bloco": 14, "percentual": 23.5 }`
+### 🔑 `GET /leituras/em-andamento` — até 12 livros começados (menos de 99,5%)
+### 🔑 `POST /livros/:id/grifos` — `{ capitulo, bloco_inicio, offset_inicio, bloco_fim, offset_fim, texto, cor?, nota? }`
+`cor`: `amarelo` (padrão) · `verde` · `rosa` · `azul`. `nota` até 1000 caracteres.
+### 🔑 `PUT /grifos/:id` — `{ cor?, nota? }` · 🔑 `DELETE /grifos/:id`
+
+Progresso e grifos são **privados** (RLS: só a própria pessoa vê).
+
 ## Admin — RF06
 | | |
 |---|---|

@@ -3,6 +3,7 @@
 // ---------------------------------------------------------------------
 //  /                          Acervo (vitrine + filtros + destaques)
 //  /livros/:id                Ficha do livro + resenhas
+//  /ler/:id                   Leitura do livro dentro do site (tela cheia)
 //  /privacidade              Política de privacidade e termos
 //  /leitores/:id             Perfil público de um leitor
 //  /entrar  /cadastrar        Login e cadastro
@@ -26,6 +27,7 @@ import Perfil from './pages/Perfil.jsx';
 import NaoEncontrado from './pages/NaoEncontrado.jsx';
 import Privacidade from './pages/Privacidade.jsx';
 import Leitor from './pages/Leitor.jsx';
+import LeituraLivro from './pages/LeituraLivro.jsx';
 import Entrar from './pages/auth/Entrar.jsx';
 import Cadastrar from './pages/auth/Cadastrar.jsx';
 import EsqueciSenha from './pages/auth/EsqueciSenha.jsx';
@@ -47,6 +49,7 @@ export default function App() {
 
   return (
     <Routes>
+      <Route path="ler/:id" element={<LeituraLivro />} />
       <Route element={<Layout />}>
         <Route index element={<Acervo />} />
         <Route path="livros/:id" element={<DetalheLivro />} />

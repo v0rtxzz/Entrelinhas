@@ -5,6 +5,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext.jsx';
+import ContinuarLendo from '../components/leitor/ContinuarLendo.jsx';
 import { useToast } from '../contexts/ToastContext.jsx';
 import { useDebounce } from '../hooks/useDebounce.js';
 import { livrosApi } from '../services/api.js';
@@ -126,6 +127,9 @@ export default function Acervo() {
       </section>
 
       <div className="container">
+        {/* --------- RF39: livros começados no leitor --------- */}
+        {perfil && !temFiltroAtivo && !filtros.pagina && <ContinuarLendo />}
+
         {/* --------- RF30: Ranking de destaques --------- */}
         {mostrarDestaques && (
           <section className="destaques" aria-labelledby="titulo-destaques">

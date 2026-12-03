@@ -4,7 +4,7 @@
 // (Li · Curti · Quero Ler · estrelas · Registrar leitura) — RF31–RF36
 // =====================================================================
 import { useCallback, useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext.jsx';
 import { useToast } from '../contexts/ToastContext.jsx';
 import { useMarcas } from '../contexts/MarcasContext.jsx';
@@ -23,6 +23,8 @@ import SecaoResenhas from '../components/resenhas/SecaoResenhas.jsx';
 
 export default function DetalheLivro() {
   const { id } = useParams();
+  const local = useLocation();
+  const navegar = useNavigate();
   const { logado, ehEquipe, carregando: carregandoAuth } = useAuth();
   const { avisar } = useToast();
   const { definirNota, alternarCurtida, alternarQueroLer, alternarLi, aplicarRegistro, exigirLogin } = useMarcas();
@@ -105,6 +107,14 @@ export default function DetalheLivro() {
     if (exigirLogin()) setRegistrando(true);
   }
 
+  // Voltando do leitor depois de terminar o livro: abre o "Registrar leitura"
+  const pediuRegistro = Boolean(local.state?.registrar);
+  useEffect(() => {
+    if (!pediuRegistro || estado !== 'pronto' || carregandoAuth) return;
+    navegar('.', { replace: true, state: null });
+    if (logado) setRegistrando(true);
+  }, [pediuRegistro, estado, carregandoAuth, logado, navegar]);
+
   function aoRegistrar(r, { nota, curtiu, comResenha }) {
     setRegistrando(false);
     aplicarRegistro(livro.id, { nota, curtiu });
@@ -150,21 +160,30 @@ export default function DetalheLivro() {
       <article className="detalhe__ficha">
         <div className="detalhe__capa">
           <CapaLivro livro={livro} tamanho="grande" />
-          {livro.link_leitura && (
+          {livro.arquivo_texto ? (
             <>
-              <a
-                href={livro.link_leitura}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="botao botao--primario botao--bloco"
-              >
-                📖 Ler grátis
-              </a>
-              <p className="detalhe__fonte-leitura">
-                Obra em domínio público · texto completo
-                {livro.link_leitura.includes('wikisource.org') ? ' na Wikisource' : ''}
-              </p>
+              <Link to={`/ler/${livro.id}`} className="botao botao--primario botao--bloco">
+                📖 Ler agora
+              </Link>
+              <p className="detalhe__fonte-leitura">Obra em domínio público · leia aqui mesmo, no site</p>
             </>
+          ) : (
+            livro.link_leitura && (
+              <>
+                <a
+                  href={livro.link_leitura}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="botao botao--primario botao--bloco"
+                >
+                  📖 Ler grátis
+                </a>
+                <p className="detalhe__fonte-leitura">
+                  Obra em domínio público · texto completo
+                  {livro.link_leitura.includes('wikisource.org') ? ' na Wikisource' : ''}
+                </p>
+              </>
+            )
           )}
         </div>
 

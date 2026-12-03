@@ -21,6 +21,7 @@ import * as perfil from '../controllers/perfilController.js';
 import * as admin from '../controllers/adminController.js';
 import * as leituras from '../controllers/leiturasController.js';
 import * as usuarios from '../controllers/usuariosController.js';
+import * as leitor from '../controllers/leitorController.js';
 
 const rotas = Router();
 
@@ -57,6 +58,14 @@ rotas.delete('/livros/:id/leituras', autenticar, leituras.desmarcar); //      �
 rotas.get('/leituras/minhas', autenticar, leituras.minhas); //                🔑 RF32
 rotas.put('/leituras/:id', autenticar, leituras.editar); //                   🔑 RF32
 rotas.delete('/leituras/:id', autenticar, leituras.excluir); //               🔑 RF32
+
+// ---------- Leitor dentro do site ----------
+rotas.get('/livros/:id/leitura', autenticarOpcional, leitor.abrir); //        🌐 RF38 (+ progresso/grifos se logado)
+rotas.put('/livros/:id/progresso', autenticar, leitor.salvarProgresso); //    🔑 RF39
+rotas.get('/leituras/em-andamento', autenticar, leitor.emAndamento); //       🔑 RF39 "Continuar lendo"
+rotas.post('/livros/:id/grifos', autenticar, leitor.criarGrifo); //           🔑 RF40
+rotas.put('/grifos/:id', autenticar, leitor.editarGrifo); //                  🔑 RF40
+rotas.delete('/grifos/:id', autenticar, leitor.excluirGrifo); //              🔑 RF40
 
 // ---------- Perfil público de leitor ----------
 rotas.get('/usuarios/:id/perfil-publico', autenticarOpcional, usuarios.perfilPublico); // 🌐 RF37

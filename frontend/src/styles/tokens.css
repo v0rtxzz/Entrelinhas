@@ -40,8 +40,21 @@
   --cor-estrela-vazia: #eadfce;
   --cor-estrela-borda: #c9882a;
 
+  /* ---- Leitor de livros (tema "papel", o padrão) ---- */
+  --leitor-fundo: #efe3cf;
+  --leitor-papel: #fffaf0;
+  --leitor-texto: #2f2118;
+  --leitor-suave: #8a7363;
+  --leitor-borda: #e6d6c0;
+  --leitor-sombra-folha: rgba(74, 46, 28, 0.22);
+  --grifo-amarelo: rgba(240, 196, 60, 0.45);
+  --grifo-verde: rgba(120, 170, 95, 0.38);
+  --grifo-rosa: rgba(226, 120, 140, 0.35);
+  --grifo-azul: rgba(90, 150, 220, 0.33);
+
   /* ---- Tipografia ---- */
   --fonte-titulo: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --fonte-leitura: 'Literata', Georgia, 'Times New Roman', serif;
   --fonte-texto: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* ---- Formas e espaços ---- */
@@ -52,4 +65,49 @@
   --sombra-forte: 0 12px 32px rgba(74, 46, 28, 0.18);
   --largura-maxima: 1180px;
   --transicao: 180ms ease;
+}
+
+/* ---- Temas do leitor (escolhidos em "Aa" dentro do livro) ---- */
+[data-tema-leitor='sepia'] {
+  --leitor-fundo: #e2d3b5;
+  --leitor-papel: #f4ecd8;
+  --leitor-texto: #4b3826;
+  --leitor-suave: #8b7356;
+  --leitor-borda: #d9c7a3;
+}
+[data-tema-leitor='cinza'] {
+  --leitor-fundo: #4a4744;
+  --leitor-papel: #5c5955;
+  --leitor-texto: #ece6dd;
+  --leitor-suave: #c2b9ac;
+  --leitor-borda: #6e6a65;
+  --leitor-sombra-folha: rgba(0, 0, 0, 0.4);
+  --grifo-amarelo: rgba(240, 196, 60, 0.4);
+  --grifo-verde: rgba(120, 170, 95, 0.42);
+  --grifo-rosa: rgba(226, 120, 140, 0.4);
+  --grifo-azul: rgba(90, 150, 220, 0.42);
+}
+[data-tema-leitor='preto'] {
+  --leitor-fundo: #000000;
+  --leitor-papel: #000000;
+  --leitor-texto: #cfc6ba;
+  --leitor-suave: #8a8178;
+  --leitor-borda: #2a2622;
+  --leitor-sombra-folha: rgba(0, 0, 0, 0);
+  --grifo-amarelo: rgba(240, 196, 60, 0.3);
+  --grifo-verde: rgba(120, 170, 95, 0.32);
+  --grifo-rosa: rgba(226, 120, 140, 0.3);
+  --grifo-azul: rgba(90, 150, 220, 0.32);
+}
+[data-tema-leitor='noite'] {
+  --leitor-fundo: #141110;
+  --leitor-papel: #221d1a;
+  --leitor-texto: #e9dccb;
+  --leitor-suave: #a8957f;
+  --leitor-borda: #3a312b;
+  --leitor-sombra-folha: rgba(0, 0, 0, 0.5);
+  --grifo-amarelo: rgba(240, 196, 60, 0.32);
+  --grifo-verde: rgba(120, 170, 95, 0.32);
+  --grifo-rosa: rgba(226, 120, 140, 0.3);
+  --grifo-azul: rgba(90, 150, 220, 0.32);
 }

@@ -178,3 +178,24 @@
 .detalhe__fonte-leitura { margin: -0.5rem 0 0; font-size: 0.82rem; color: var(--texto-suave); text-align: center; }
 /* Botão oficial do Google (renderizado pelo script do Google) */
 .botao-google-oficial { justify-content: center; min-height: 44px; width: 100%; }
+
+/* ---------- Continuar lendo (acervo) ---------- */
+.continuar { margin-top: 2rem; }
+.continuar__trilho { display: flex; gap: 1rem; overflow-x: auto; padding: 0.25rem 0 0.75rem; scroll-snap-type: x proximity; }
+.continuar__item {
+  flex: none; width: 300px; display: flex; gap: 0.85rem; align-items: center;
+  padding: 0.75rem; border-radius: var(--raio); border: 1px solid var(--borda);
+  background: var(--superficie); color: var(--texto); text-decoration: none;
+  box-shadow: var(--sombra); scroll-snap-align: start;
+  transition: transform var(--transicao), box-shadow var(--transicao);
+}
+.continuar__item:hover { transform: translateY(-2px); box-shadow: var(--sombra-forte); }
+.continuar__item .capa { width: 64px; flex: none; }
+.continuar__info { display: grid; gap: 0.2rem; min-width: 0; }
+.continuar__info strong { font-family: var(--fonte-titulo); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.continuar__info small { color: var(--texto-suave); font-size: 0.8rem; }
+.continuar__barra { display: block; height: 5px; border-radius: 3px; background: var(--bege); overflow: hidden; margin-top: 0.3rem; }
+.continuar__barra span { display: block; height: 100%; background: var(--caramelo); border-radius: inherit; }
+@media (max-width: 640px) { .continuar__item { width: 260px; } }
+.continuar__item .capa__titulo { font-size: 0.55rem; }
+.continuar__item .capa__autor { display: none; }

@@ -40,6 +40,9 @@ Caminhos abreviados: `FE` = `frontend/src`, `BE` = `backend/src`, `DB` = `databa
 | RF35 | Top 4 livros favoritos no perfil | ✅ | `components/perfil/PerfilLeitor.jsx` · `PUT /perfil/favoritos` · `perfil_favoritos` |
 | RF36 | Estatísticas do livro: histograma de 10 barras, leitores e curtidas | ✅ | `HistogramaNotas.jsx` · `GET /livros/:id/estatisticas` · `distribuicao_notas()` |
 | RF37 | Perfil público de leitor (`/leitores/:id`) | ✅ | `pages/Leitor.jsx` · `GET /usuarios/:id/perfil-publico` (só nome e avatar) |
+| RF38 | Ler as obras em domínio público dentro do site (páginas, folha virando, sumário, ajustes de letra/tema/fonte) | ✅ | `pages/LeituraLivro.jsx` (`/ler/:id`) · `components/leitor/*` · textos no bucket `textos` · `GET /livros/:id/leitura` |
+| RF39 | Lembrar onde a pessoa parou (conta + navegador) e "Continuar lendo" no acervo | ✅ | `progresso_leitura` · `PUT /livros/:id/progresso` · `GET /leituras/em-andamento` · `ContinuarLendo.jsx` |
+| RF40 | Grifar trechos em 4 cores e escrever notas (privados) | ✅ | `BalaoGrifo.jsx` · tabela `grifos` · `POST /livros/:id/grifos` · `PUT/DELETE /grifos/:id` |
 
 ## Requisitos Não Funcionais
 

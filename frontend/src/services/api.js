@@ -101,6 +101,26 @@ export const leiturasApi = {
   excluir: (id) => requisicao(`/leituras/${id}`, { metodo: 'DELETE' }),
 };
 
+// ---------------------------------------------------------------------
+// LEITOR DENTRO DO SITE (texto completo, progresso e grifos)
+// ---------------------------------------------------------------------
+const URL_TEXTOS = `${(import.meta.env.VITE_SUPABASE_URL || '').replace(/\/$/, '')}/storage/v1/object/public/textos`;
+
+export const leitorApi = {
+  abrir: (livroId) => requisicao(`/livros/${livroId}/leitura`),
+  /** Baixa o JSON com o texto completo (fica no Storage do Supabase). */
+  texto: async (arquivo) => {
+    const r = await fetch(`${URL_TEXTOS}/${encodeURIComponent(arquivo)}`);
+    if (!r.ok) throw new ErroRequisicao('Não foi possível abrir o texto deste livro.', r.status);
+    return r.json();
+  },
+  salvarProgresso: (livroId, posicao) => requisicao(`/livros/${livroId}/progresso`, { metodo: 'PUT', corpo: posicao }),
+  emAndamento: () => requisicao('/leituras/em-andamento'),
+  criarGrifo: (livroId, grifo) => requisicao(`/livros/${livroId}/grifos`, { metodo: 'POST', corpo: grifo }),
+  editarGrifo: (id, dados) => requisicao(`/grifos/${id}`, { metodo: 'PUT', corpo: dados }),
+  excluirGrifo: (id) => requisicao(`/grifos/${id}`, { metodo: 'DELETE' }),
+};
+
 export const usuariosApi = {
   perfilPublico: (id) => requisicao(`/usuarios/${id}/perfil-publico`),
 };
