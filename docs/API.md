@@ -44,7 +44,7 @@ Resposta: `{ livros: [...], total, pagina, porPagina, totalPaginas }`
 ### 🌐 `GET /livros/destaques?limite=6` — ranking (RF30)
 
 ### 🌐 `GET /livros/:id` — ficha completa (RF13)
-`{ livro, minhaNota, favorito }` (os dois últimos só preenchidos se logado)
+`{ livro, minhaNota, favorito, curti, li }` — `minhaNota` em estrelas (0,5 a 5); os 4 últimos só são preenchidos se logado.
 
 ### 📚 `POST /livros` — cadastrar (RF07)
 ```json
@@ -62,26 +62,74 @@ Obrigatórios: `codigo_acervo`, `titulo`, `autor`, `genero`, `classificacao_etar
 
 ---
 
-## Avaliações (estrelas)
+## Avaliações (estrelas com meia estrela + coração) — RF23, RF24, RF31, RF33, RF36
 
-### 🔑 `PUT /livros/:id/avaliacao` — `{ "nota": 4 }` (RF23)
-Cria ou troca a nota do usuário. Resposta já traz a média nova: `{ minhaNota, media_estrelas, total_avaliacoes }` (RF24).
+> **Escala:** a API recebe e devolve a nota em **estrelas, de 0,5 a 5, de meia em meia**
+> (`0.5, 1, 1.5 … 5`). No banco ela é guardada de **1 a 10** (cada unidade = meia estrela).
+> `media_estrelas` continua de 0 a 5.
 
-### 🔑 `DELETE /livros/:id/avaliacao` — remove a própria nota
+### 🔑 `PUT /livros/:id/avaliacao` — `{ "nota": 3.5, "curtiu": true }`
+Os dois campos são opcionais (dá para só curtir, sem nota). Nota inválida (ex.: `3.3`) → 400.
+Resposta: `{ minhaNota, curti, media_estrelas, total_avaliacoes, mensagem }`.
+
+### 🔑 `DELETE /livros/:id/avaliacao` — tira só a nota (o coração continua)
+
+### 🌐 `GET /livros/:id/estatisticas` — para a média grande e o histograma
+```json
+{ "media": 4.3, "total": 12,
+  "histograma": [{ "estrelas": 0.5, "total": 0 }, … { "estrelas": 5, "total": 4 }],
+  "leitores": 9, "curtidas": 7 }
+```
+`histograma` sempre tem 10 barras (função SQL `distribuicao_notas`). `leitores` = pessoas com
+pelo menos uma leitura no diário; `curtidas` = corações no livro.
 
 ---
 
-## Resenhas
+## Diário de leitura — RF32
 
-### 🌐 `GET /livros/:id/resenhas?ordem=recentes|notas` (RF27)
-Cada item: `{ id, texto, created_at, updated_at, usuario_id, nota, autor: { nome, avatar_avela, cargo } }`
+| | |
+|---|---|
+| 🔑 `POST /livros/:id/leituras` | registra uma leitura (corpo abaixo). Corpo vazio = só marcar **Li** |
+| 🔑 `DELETE /livros/:id/leituras` | desmarca **Li** (apaga as leituras daquele livro) |
+| 🔑 `GET /leituras/minhas?ano=2026` | o próprio diário (com `livros { id, titulo, autor, capa_url… }`) |
+| 🌐 `GET /usuarios/:id/leituras?ano=2026` | diário público de um leitor |
+| 🔑 `PUT /leituras/:id` | `{ lido_em?, releitura?, nota?, curtiu? }` · só a própria |
+| 🔑/📚 `DELETE /leituras/:id` | a própria, ou qualquer uma se for equipe |
 
-### 🔑 `POST /livros/:id/resenhas` — `{ "texto": "…", "nota": 5 }` (RF25)
+Corpo do `POST`:
+```json
+{ "lido_em": "2026-12-03", "releitura": false, "nota": 4.5, "curtiu": true,
+  "texto": "Resenha opcional…", "contem_spoiler": false }
+```
+- `lido_em` pode ser `null` ("não lembro a data"); não aceita data no futuro.
+- Se vier `nota`, a avaliação do livro é atualizada; `curtiu: true` liga o coração;
+  se vier `texto`, cria a resenha e liga ela à leitura (`resenha_id`).
+
+---
+
+## Resenhas — RF25–RF28, RF34
+
+### 🌐 `GET /livros/:id/resenhas?ordem=recentes|notas|populares` (RF27)
+`populares` = mais curtidas. Cada item:
+```json
+{ "id": "…", "texto": "…", "contem_spoiler": true, "total_curtidas": 3, "eu_curti": false,
+  "nota": 3.5, "curtiu": true, "releitura": false, "created_at": "…", "updated_at": "…",
+  "usuario_id": "…", "autor": { "nome": "…", "avatar_avela": "leitor", "cargo": "usuario" } }
+```
+`eu_curti` só vem `true` se quem pede estiver logado. `curtiu` = o autor curtiu o livro;
+`releitura` vem do diário.
+
+### 🔑 `POST /livros/:id/resenhas` — `{ "texto": "…", "nota": 4.5, "contem_spoiler": false }` (RF25)
 `nota` é opcional; se vier, também salva a avaliação.
 
-### 🔑 `PUT /resenhas/:id` — `{ "texto": "…" }` · só a própria (RF26)
+### 🔑 `PUT /resenhas/:id` — `{ "texto": "…", "contem_spoiler": true }` · só a própria (RF26)
 ### 🔑/📚 `DELETE /resenhas/:id` — a própria, ou qualquer uma se for equipe (RF26, RF28)
+### 🔑 `POST /resenhas/:id/curtida` · `DELETE /resenhas/:id/curtida` (RF34)
+Resposta: `{ eu_curti, total_curtidas }`. Curtir duas vezes não dá erro. O contador é mantido
+por gatilho no banco — ninguém consegue alterá-lo direto.
 ### 📚 `GET /resenhas?pagina=1` — lista geral para moderação (RF28)
+
+Todos os textos passam por `utils/sanitizar.js` (sem HTML/script) antes de ir para o banco.
 
 ---
 
@@ -97,6 +145,19 @@ Cada item: `{ id, texto, created_at, updated_at, usuario_id, nota, autor: { nome
 |---|---|
 | 🔑 `GET /perfil` | `{ perfil, resenhas }` |
 | 🔑 `PATCH /perfil` | `{ nome?, turma_unidade?, avatar_avela? }` |
+| 🔑 `PUT /perfil/favoritos` | Top 4 do perfil: `{ "livros": [12, null, 7, null] }` (posição 1 a 4; `null` = vaga vazia; sem repetir) → `{ top4 }` |
+| 🔑 `GET /perfil/marcas` | o que o usuário já fez em cada livro: `{ notas: { "12": 3.5 }, curtidos: [12], lidos: [12, 7], queroLer: [3] }` (selinhos e ações rápidas dos cards) |
+
+## Perfil público de leitor — RF35, RF37
+### 🌐 `GET /usuarios/:id/perfil-publico`
+```json
+{ "leitor": { "id": "…", "nome": "Ana", "avatar_avela": "laco" },
+  "top4": [{ "id": 12, "titulo": "…", "capa_url": null }, null, null, null],
+  "estatisticas": { "livrosLidos": 18, "lidosNoAno": 7, "ano": 2026, "totalResenhas": 5,
+                    "totalNotas": 15, "media": 3.9, "histograma": [ …10 barras… ] },
+  "resenhas": [ …últimas 30, com o livro… ] }
+```
+Só dados públicos — **nunca** e-mail, turma ou cargo.
 
 Avatares: `classico`, `leitor`, `cachecol`, `laco`, `noturno`, `formatura`.
 

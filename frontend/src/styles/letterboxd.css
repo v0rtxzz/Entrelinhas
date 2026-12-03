@@ -416,8 +416,9 @@
     border-bottom: none;
     box-shadow: var(--sombra-forte);
   }
-  .barra-acoes__botoes { grid-template-columns: repeat(3, 52px); }
-  .barra-acoes__botao { padding: 0.35rem 0.15rem; font-size: 0.68rem; }
+  .barra-acoes__botoes { grid-template-columns: repeat(3, 58px); gap: 0.3rem; }
+  .barra-acoes__botao { padding: 0.3rem 0.1rem; font-size: 0.64rem; white-space: nowrap; }
+  .barra-acoes__botao svg { width: 22px; height: 22px; }
   .barra-acoes__nota { border-top: none; padding-top: 0; align-content: center; }
   .barra-acoes__rotulo,
   .barra-acoes__nota .seletor-estrelas__texto { display: none; }

@@ -13,8 +13,9 @@ Cole **`setup_completo.sql`** no **SQL Editor** do Supabase → **Run**. Pronto.
 | `migrations/04_storage_capas.sql` | Bucket público `capas` (só equipe envia; até 2 MB) |
 | `migrations/05_login_google.sql` | Perfil criado com o nome da conta Google |
 | `migrations/06_link_leitura.sql` | Coluna `link_leitura` (botão "Ler grátis") |
+| `migrations/07_avaliacao_letterboxd.sql` | Meia estrela (nota 1–10), diário `leituras`, `curtidas_livro`, `curtidas_resenha` (+ contador por gatilho), spoiler nas resenhas, `distribuicao_notas()`, top 4 `perfil_favoritos` e RLS de tudo |
 | `setup_completo.sql` | Os arquivos acima juntos, na ordem |
-| `seeds/livros_exemplo.sql` | 12 livros de exemplo (opcional) |
+| `seeds/livros_exemplo.sql` | 12 livros de exemplo + leituras, notas e resenhas de exemplo (uma com spoiler) usando as contas que já existem (opcional) |
 | `seeds/classicos_dominio_publico.sql` | 87 clássicos em domínio público com link de leitura na Wikisource (já inclui a migration 06) |
 | `scripts/definir_primeiro_admin.sql` | Promove sua conta a admin (rodar uma vez) |
 
@@ -23,15 +24,34 @@ Cole **`setup_completo.sql`** no **SQL Editor** do Supabase → **Run**. Pronto.
 ## Diagrama (resumo)
 
 ```
-auth.users ──1:1── perfis ──1:N── avaliacoes ──N:1── livros
-                     │                                 │
-                     ├──1:N── resenhas ────────N:1─────┤
-                     └──1:N── favoritos ───────N:1─────┘
+auth.users ──1:1── perfis ──1:N── avaliacoes ────────N:1── livros
+                     │                                       │
+                     ├──1:N── resenhas ──────────────N:1─────┤
+                     │          └──1:N── curtidas_resenha    │
+                     ├──1:N── leituras (diário) ─────N:1─────┤
+                     ├──1:N── curtidas_livro ────────N:1─────┤
+                     ├──1:N── perfil_favoritos (top 4) N:1───┤
+                     └──1:N── favoritos ("Quero Ler") N:1────┘
 ```
+
+### Escala das notas (migration 07)
+`avaliacoes.nota` e `leituras.nota` vão de **1 a 10**: cada unidade é meia estrela
+(`7` = 3,5★). A API converte para 0,5–5. `livros.media_estrelas` continua de 0 a 5.
+
+### Por que "curtir o livro" é uma tabela e não uma coluna em `avaliacoes`?
+Porque dá para curtir sem dar nota (como no Letterboxd). Assim `avaliacoes.nota`
+continua obrigatória e a média não muda de lógica.
+
+### Ordem para rodar num banco que já existe
+1. `migrations/07_avaliacao_letterboxd.sql` (as 01–06 já estão aplicadas).
+2. (Opcional) `seeds/livros_exemplo.sql` para ter exemplos.
+
+Banco novo: `setup_completo.sql` (já inclui 01–07) → seeds (opcional).
 
 ## O que acontece sozinho (gatilhos)
 - **Alguém se cadastra** → cria a linha em `perfis` com cargo `usuario`.
-- **Alguém avalia/muda/apaga nota** → recalcula `livros.media_estrelas` e `total_avaliacoes`.
+- **Alguém avalia/muda/apaga nota** → recalcula `livros.media_estrelas` (média ÷ 2, de 0 a 5) e `total_avaliacoes`.
+- **Alguém curte/descurte uma resenha** → recalcula `resenhas.total_curtidas` (ninguém altera o contador na mão).
 - **Alguém tenta mudar o próprio cargo** → erro (só admin pode).
 - **Livro excluído** → apaga junto as avaliações, resenhas e favoritos dele.
 

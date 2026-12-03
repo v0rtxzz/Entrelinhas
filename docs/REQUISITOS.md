@@ -32,7 +32,14 @@ Caminhos abreviados: `FE` = `frontend/src`, `BE` = `backend/src`, `DB` = `databa
 | RF27 | Ordenar resenhas | ✅ | select "Ordenar por" em `SecaoResenhas.jsx` |
 | RF28 | Moderação | ✅ | aba "Moderação" do painel · botão "Moderar" na ficha |
 | RF29 | Lista "Quero Ler" | ✅ | botão na ficha · aba no Perfil · `favoritosController.js` |
-| RF30 | Ranking de destaques | ✅ | "Os queridinhos da turma" em `Acervo.jsx` · `destaques` |
+| RF30 | Ranking de destaques | ✅ | "Os queridinhos da turma" em `Acervo.jsx` · `destaques` (média em meia estrela) |
+| RF31 | Nota com meia estrela (0,5 a 5) | ✅ | `FE/components/livros/Estrelas.jsx` (`SeletorEstrelas`, slider acessível) · `validarNota` · nota 1–10 em `DB/07` |
+| RF32 | Diário de leitura (data, releitura, nota, coração, resenha) | ✅ | `ModalRegistrarLeitura.jsx` · aba Diário do perfil · `leiturasController.js` · tabela `leituras` |
+| RF33 | Curtir o livro (coração) | ✅ | `BarraAcoesLivro.jsx` · ações rápidas do `CardLivro.jsx` · tabela `curtidas_livro` |
+| RF34 | Curtir resenhas, ordenar por "Mais curtidas" e aviso de spoiler | ✅ | `CardResenha.jsx` · `SecaoResenhas.jsx` · `curtidas_resenha` + gatilho do contador |
+| RF35 | Top 4 livros favoritos no perfil | ✅ | `components/perfil/PerfilLeitor.jsx` · `PUT /perfil/favoritos` · `perfil_favoritos` |
+| RF36 | Estatísticas do livro: histograma de 10 barras, leitores e curtidas | ✅ | `HistogramaNotas.jsx` · `GET /livros/:id/estatisticas` · `distribuicao_notas()` |
+| RF37 | Perfil público de leitor (`/leitores/:id`) | ✅ | `pages/Leitor.jsx` · `GET /usuarios/:id/perfil-publico` (só nome e avatar) |
 
 ## Requisitos Não Funcionais
 
@@ -73,9 +80,10 @@ Caminhos abreviados: `FE` = `frontend/src`, `BE` = `backend/src`, `DB` = `databa
 - [ ] Relatórios: livros mais lidos, mais favoritados, alunos mais ativos
 
 **Para os estudantes**
-- [ ] "Já li" e "Lendo agora", além do "Quero Ler"
+- [x] "Já li" (botão **Li** + diário de leitura) — feito no RF32
+- [ ] "Lendo agora", além do "Li" e do "Quero Ler"
 - [ ] Recomendações: "quem gostou deste também gostou de…"
-- [ ] Curtir resenhas úteis e ordenar por "mais úteis"
+- [x] Curtir resenhas e ordenar por "Mais curtidas" — feito no RF34
 - [ ] Denunciar resenha (cai na fila de moderação)
 - [ ] Filtro automático pela idade do aluno (guardar data de nascimento/nível de ensino)
 
