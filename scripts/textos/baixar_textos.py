@@ -46,20 +46,69 @@ def edicoes(titulo, html):
         h = urllib.parse.unquote(a['href'].split('#')[0])
         if not h.startswith('/wiki/') or '?' in h: continue
         alvo = h[len('/wiki/'):].replace('_', ' ')
-        if ':' in alvo or '/' in alvo or alvo in vistos: continue
-        if not alvo.startswith(raiz + ' (') and not alvo.startswith(raiz + ','): continue
+        if ':' in alvo or alvo in vistos: continue
+        if '/' in alvo:
+            # "Macunaíma/1928": edição como subpágina (o ano depois da barra)
+            if alvo.lower().startswith(titulo.lower() + '/') and alvo.split('/', 1)[1].strip().isdigit():
+                vistos.add(alvo); lista.append(alvo)
+            continue
+        a_min, r_min = alvo.lower(), raiz.lower()
+        if not (a_min.startswith(r_min + ' (') or a_min.startswith(r_min + ',')): continue
         vistos.add(alvo); lista.append(alvo)
     return lista
 
-def baixar(livro, titulo=None, profundidade=0):
+def obras_linkadas(titulo, html):
+    """Coletâneas (contos, poemas): cada obra é uma página própria ligada no índice."""
+    from bs4 import BeautifulSoup
+    sopa = BeautifulSoup(html, 'html.parser')
+    for sel in ['#navigationHeader', '.ws-noexport', '#ws-data', '.ws-header', 'table.ws-ficha', '.mw-references-wrap']:
+        for el in sopa.select(sel): el.decompose()
+    vistos, lista = {titulo.lower()}, []
+    for a in sopa.find_all('a', href=True):
+        h = urllib.parse.unquote(a['href'].split('#')[0])
+        if not h.startswith('/wiki/') or '?' in h: continue
+        alvo = h[len('/wiki/'):].replace('_', ' ')
+        if ':' in alvo or alvo.lower() in vistos or alvo.lower().startswith(titulo.lower() + '/'): continue
+        vistos.add(alvo.lower()); lista.append((alvo, base.limpar(a.get_text(' ')) or alvo))
+    return lista[:120]
+
+def caracteres(d):
+    return sum(len(b[1]) for c in d.get('capitulos', []) for b in c['blocos'])
+
+def baixar(livro, titulo=None, profundidade=0, colecao=True):
+    d = baixar_simples(livro, titulo, profundidade)
+    if not colecao or caracteres(d) >= 40000 or 'erro' in d: return d
+    # pouco texto: talvez seja uma coletânea com uma página por obra
+    titulo_real, html = html_de(titulo or urllib.parse.unquote(livro['link_leitura'].split('/wiki/', 1)[1]).replace('_', ' '))
+    obras = obras_linkadas(titulo_real, html) if html else []
+    if len(obras) < 3: return d
+    def uma(par):
+        alvo, rotulo = par
+        try:
+            o = baixar(livro, alvo, 0, colecao=False)
+        except Exception:
+            return []
+        caps = [c for c in o.get('capitulos', []) if c['blocos']]
+        if not caps: return []
+        if len(caps) == 1: caps[0]['titulo'] = rotulo
+        else:
+            for c in caps: c['titulo'] = f"{rotulo} — {c['titulo']}"
+        return caps
+    with ThreadPoolExecutor(2) as ex:
+        partes = list(ex.map(uma, obras))
+    novo = dict(d, capitulos=[c for c in d.get('capitulos', []) if caracteres({'capitulos': [c]}) > 400] + [c for p in partes for c in p])
+    return novo if caracteres(novo) > caracteres(d) * 1.5 else d
+
+def baixar_simples(livro, titulo=None, profundidade=0):
     titulo = titulo or urllib.parse.unquote(livro['link_leitura'].split('/wiki/', 1)[1]).replace('_', ' ')
     titulo, html = html_de(titulo)
     if html is None: return {'erro': 'página não encontrada'}
     subs = base.subpaginas(titulo, html)
-    if not subs and profundidade == 0:
+    so_edicoes = subs and all(a.split('/', 1)[1].strip().isdigit() for a, _ in subs)
+    if (not subs or so_edicoes) and profundidade == 0:
         # página de edições: usa a primeira edição que tiver o texto completo
         for ed in edicoes(titulo, html)[::-1]:
-            d = baixar(livro, ed, 1)
+            d = baixar_simples(livro, ed, 1)
             if d.get('capitulos') and sum(len(b[1]) for c in d['capitulos'] for b in c['blocos']) > 20000:
                 return d
     capitulos = []
