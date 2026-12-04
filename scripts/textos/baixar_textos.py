@@ -99,11 +99,27 @@ def baixar(livro, titulo=None, profundidade=0, colecao=True):
     novo = dict(d, capitulos=[c for c in d.get('capitulos', []) if caracteres({'capitulos': [c]}) > 400] + [c for p in partes for c in p])
     return novo if caracteres(novo) > caracteres(d) * 1.5 else d
 
+def subpaginas_flex(titulo, html):
+    """Edições que apontam capítulos com outro nome: "Os Sertões (1902)" -> "Os Sertões/A Terra/I"."""
+    from bs4 import BeautifulSoup
+    raiz = titulo.split(' (')[0].lower()
+    vistos, lista = set(), []
+    for a in BeautifulSoup(html, 'html.parser').find_all('a', href=True):
+        h = urllib.parse.unquote(a['href'].split('#')[0])
+        if not h.startswith('/wiki/') or '?' in h: continue
+        alvo = h[len('/wiki/'):].replace('_', ' ')
+        if '/' not in alvo or ':' in alvo.split('/')[0] or alvo in vistos: continue
+        if alvo.split('/')[0].split(' (')[0].lower() != raiz: continue
+        vistos.add(alvo); lista.append((alvo, base.limpar(a.get_text(' '))))
+    return lista
+
 def baixar_simples(livro, titulo=None, profundidade=0):
     titulo = titulo or urllib.parse.unquote(livro['link_leitura'].split('/wiki/', 1)[1]).replace('_', ' ')
     titulo, html = html_de(titulo)
     if html is None: return {'erro': 'página não encontrada'}
     subs = base.subpaginas(titulo, html)
+    if profundidade > 0 and len(subs) < 3:
+        subs = subpaginas_flex(titulo, html) or subs
     so_edicoes = subs and all(a.split('/', 1)[1].strip().isdigit() for a, _ in subs)
     if (not subs or so_edicoes) and profundidade == 0:
         # página de edições: usa a primeira edição que tiver o texto completo
