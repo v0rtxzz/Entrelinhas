@@ -131,7 +131,10 @@ def baixar_simples(livro, titulo=None, profundidade=0):
     if subs:
         def um(par):
             alvo, rotulo = par
-            _, h = html_de(alvo)
+            try:
+                _, h = html_de(alvo)
+            except Exception:
+                return None  # um capítulo que não abre não derruba o livro todo
             if not h: return None
             blocos = base.extrair_blocos(h)
             if not blocos: return None
