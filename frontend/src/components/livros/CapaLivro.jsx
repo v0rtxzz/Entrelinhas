@@ -47,7 +47,7 @@ export default function CapaLivro({ livro, tamanho = 'media' }) {
         <path d="M30 18 C24 16 21 11 21 6 C27 6 30 11 30 18 Z" fill="currentColor" />
       </svg>
       <span className="capa__titulo">{livro.titulo}</span>
-      <span className="capa__autor">{livro.autor}</span>
+      {livro.autor && <span className="capa__autor">{livro.autor}</span>}
     </div>
   );
 }

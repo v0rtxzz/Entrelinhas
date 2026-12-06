@@ -47,7 +47,7 @@ export default function Colecoes() {
     const filtradas = (colecoes || []).filter((c) => {
       if (categoria && c.categoria !== categoria) return false;
       if (!termo) return true;
-      const alvo = `${c.titulo} ${c.descricao || ''} ${c.capas.map((l) => `${l.titulo} ${l.autor}`).join(' ')}`
+      const alvo = `${c.titulo} ${c.descricao || ''} ${c.capas.map((l) => `${l.titulo} ${l.autor || ''}`).join(' ')}`
         .normalize('NFD')
         .replace(/[̀-ͯ]/g, '')
         .toLowerCase();

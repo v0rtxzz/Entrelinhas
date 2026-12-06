@@ -17,6 +17,7 @@ Cole **`setup_completo.sql`** no **SQL Editor** do Supabase → **Run**. Pronto.
 | `migrations/08_leitor.sql` | Leitor no site: `livros.arquivo_texto`, bucket público `textos`, `progresso_leitura` e `grifos` (privados, RLS) |
 | `migrations/09_arquivos_pessoais.sql` | Bucket PRIVADO `pessoais`: o PDF/EPUB que cada pessoa envia, já convertido para o texto do leitor (cada conta só acessa a própria pasta) |
 | `migrations/10_colecoes_e_meus_livros.sql` | Tabelas `colecoes` e `colecao_livros` (coleções oficiais e da pessoa) e `livros.dono_id` para livros particulares da "Minha estante" |
+| `migrations/11_autor_opcional_na_estante.sql` | Autor passa a ser opcional nos livros da "Minha estante" (os do acervo continuam exigindo autor) |
 | `setup_completo.sql` | Os arquivos acima juntos, na ordem |
 | `seeds/livros_exemplo.sql` | 12 livros de exemplo + leituras, notas e resenhas de exemplo (uma com spoiler) usando as contas que já existem (opcional) |
 | `seeds/classicos_dominio_publico.sql` | 87 clássicos em domínio público com link de leitura na Wikisource (já inclui a migration 06) |
@@ -48,7 +49,7 @@ Porque dá para curtir sem dar nota (como no Letterboxd). Assim `avaliacoes.nota
 continua obrigatória e a média não muda de lógica.
 
 ### Ordem para rodar num banco que já existe
-1. `migrations/08_leitor.sql`, `09_arquivos_pessoais.sql` e `10_colecoes_e_meus_livros.sql` (as 01–07 já estão aplicadas), depois `seeds/colecoes.sql`.
+1. `migrations/08_leitor.sql`, `09_arquivos_pessoais.sql` e `10_colecoes_e_meus_livros.sql` e `11_autor_opcional_na_estante.sql` (as 01–07 já estão aplicadas), depois `seeds/colecoes.sql`.
 2. (Opcional) `seeds/livros_exemplo.sql` para ter exemplos.
 
 Banco novo: `setup_completo.sql` (já inclui 01–08) → seeds (opcional).

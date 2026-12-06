@@ -84,7 +84,7 @@ export default function ModalRegistrarLeitura({ aberto, livro, notaAtual, curtiu
             <div>
               <p className="modal-leitura__sobre">Registrar leitura</p>
               <h2 id="titulo-registrar">{livro.titulo}</h2>
-              <p className="texto-suave">{livro.autor}</p>
+              {livro.autor && <p className="texto-suave">{livro.autor}</p>}
             </div>
           </div>
 

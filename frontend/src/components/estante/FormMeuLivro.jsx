@@ -4,7 +4,13 @@
 import { useState } from 'react';
 import Campo from '../ui/Campo.jsx';
 
-export default function FormMeuLivro({ inicial = {}, comArquivo = false, aoSalvar, aoCancelar, textoBotao = 'Adicionar à estante' }) {
+export default function FormMeuLivro({
+  inicial = {},
+  comArquivo = false,
+  aoSalvar,
+  aoCancelar,
+  textoBotao = 'Adicionar à estante',
+}) {
   const [dados, setDados] = useState({
     titulo: inicial.titulo || '',
     autor: inicial.autor || '',
@@ -23,7 +29,6 @@ export default function FormMeuLivro({ inicial = {}, comArquivo = false, aoSalva
     e.preventDefault();
     const novos = {};
     if (!dados.titulo.trim()) novos.titulo = 'Título é obrigatório.';
-    if (!dados.autor.trim()) novos.autor = 'Autor é obrigatório.';
     setErros(novos);
     if (Object.keys(novos).length) return;
     setEtapa('Salvando…');
@@ -41,19 +46,32 @@ export default function FormMeuLivro({ inicial = {}, comArquivo = false, aoSalva
         <Campo rotulo="Título" erro={erros.titulo} obrigatorio>
           <input value={dados.titulo} onChange={mudar('titulo')} maxLength={200} autoFocus />
         </Campo>
-        <Campo rotulo="Autor(a)" erro={erros.autor} obrigatorio>
+        <Campo rotulo="Autor(a)" erro={erros.autor} dica="Opcional">
           <input value={dados.autor} onChange={mudar('autor')} maxLength={150} />
         </Campo>
       </div>
       <div className="form-meu-livro__linha form-meu-livro__linha--3">
         <Campo rotulo="Ano" dica="Opcional" erro={erros.ano_publicacao}>
-          <input type="number" inputMode="numeric" value={dados.ano_publicacao} onChange={mudar('ano_publicacao')} min={1000} max={2100} />
+          <input
+            type="number"
+            inputMode="numeric"
+            value={dados.ano_publicacao}
+            onChange={mudar('ano_publicacao')}
+            min={1000}
+            max={2100}
+          />
         </Campo>
         <Campo rotulo="Gênero" dica="Opcional" erro={erros.genero}>
           <input value={dados.genero} onChange={mudar('genero')} maxLength={60} placeholder="Ex.: Romance, Estudo…" />
         </Campo>
         <Campo rotulo="Link da capa" dica="Opcional · endereço https de uma imagem" erro={erros.capa_url}>
-          <input type="url" value={dados.capa_url} onChange={mudar('capa_url')} maxLength={600} placeholder="https://…" />
+          <input
+            type="url"
+            value={dados.capa_url}
+            onChange={mudar('capa_url')}
+            maxLength={600}
+            placeholder="https://…"
+          />
         </Campo>
       </div>
       <Campo rotulo="Sinopse ou anotações" dica="Opcional" erro={erros.sinopse}>

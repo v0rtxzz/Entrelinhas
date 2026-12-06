@@ -98,7 +98,7 @@ function ModalEscolherLivro({ aberto, aoEscolher, aoFechar }) {
               </span>
               <span>
                 <strong>{l.titulo}</strong>
-                <small>{l.autor}</small>
+                {l.autor && <small>{l.autor}</small>}
               </span>
             </button>
           </li>
@@ -236,7 +236,7 @@ function Diario({ leituras, editavel, aoExcluir }) {
                     <Link to={`/livros/${l.livros?.id}`} className="diario__livro">
                       {l.livros?.titulo}
                     </Link>
-                    <small>{l.livros?.autor}</small>
+                    {l.livros?.autor && <small>{l.livros.autor}</small>}
                   </div>
                   <span className="diario__nota">{l.nota ? <Estrelas valor={l.nota} tamanho={14} /> : null}</span>
                   <span className="diario__icones">

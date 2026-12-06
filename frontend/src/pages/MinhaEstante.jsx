@@ -35,7 +35,14 @@ export default function MinhaEstante() {
       setColecoes(todas.filter((c) => c.minha));
       const meusIds = new Set(livros.map((l) => l.id));
       const outros = [...arquivos].filter((id) => !meusIds.has(id)).slice(0, 60);
-      const fichas = await Promise.all(outros.map((id) => livrosApi.buscar(id).then((r) => r.livro).catch(() => null)));
+      const fichas = await Promise.all(
+        outros.map((id) =>
+          livrosApi
+            .buscar(id)
+            .then((r) => r.livro)
+            .catch(() => null),
+        ),
+      );
       setDoAcervo(fichas.filter(Boolean));
     } catch (e) {
       setMeus([]);
@@ -75,7 +82,12 @@ export default function MinhaEstante() {
   }
 
   async function apagar(livro) {
-    if (!window.confirm(`Tirar "${livro.titulo}" da sua estante? O arquivo, o progresso e os grifos dele também serão apagados.`)) return;
+    if (
+      !window.confirm(
+        `Tirar "${livro.titulo}" da sua estante? O arquivo, o progresso e os grifos dele também serão apagados.`,
+      )
+    )
+      return;
     try {
       if (comArquivo.has(livro.id)) await pessoaisApi.remover(livro.id).catch(() => {});
       await meusLivrosApi.excluir(livro.id);
@@ -108,8 +120,8 @@ export default function MinhaEstante() {
       {adicionando && (
         <>
           <p className="estante__dica">
-            O livro já está no acervo? Então não precisa cadastrar: abra a página dele e use <strong>“Enviar meu PDF ou
-            EPUB”</strong>.
+            O livro já está no acervo? Então não precisa cadastrar: abra a página dele e use{' '}
+            <strong>“Enviar meu PDF ou EPUB”</strong>.
           </p>
           <FormMeuLivro comArquivo aoSalvar={criar} aoCancelar={() => setAdicionando(false)} />
         </>
@@ -129,7 +141,12 @@ export default function MinhaEstante() {
           {meus.map((l) =>
             editando?.id === l.id ? (
               <li key={l.id} className="estante__editar">
-                <FormMeuLivro inicial={l} textoBotao="Salvar" aoSalvar={salvarEdicao} aoCancelar={() => setEditando(null)} />
+                <FormMeuLivro
+                  inicial={l}
+                  textoBotao="Salvar"
+                  aoSalvar={salvarEdicao}
+                  aoCancelar={() => setEditando(null)}
+                />
               </li>
             ) : (
               <li key={l.id} className="estante__item">
@@ -140,10 +157,9 @@ export default function MinhaEstante() {
                   <Link to={`/livros/${l.id}`}>
                     <strong>{l.titulo}</strong>
                   </Link>
-                  <small>
-                    {l.autor}
-                    {l.ano_publicacao ? ` · ${l.ano_publicacao}` : ''}
-                  </small>
+                  {(l.autor || l.ano_publicacao) && (
+                    <small>{[l.autor, l.ano_publicacao].filter(Boolean).join(' · ')}</small>
+                  )}
                   <div className="estante__acoes">
                     {comArquivo.has(l.id) ? (
                       <Link to={`/ler/${l.id}`} className="botao botao--primario botao--p">
@@ -183,7 +199,7 @@ export default function MinhaEstante() {
                   <Link to={`/livros/${l.id}`}>
                     <strong>{l.titulo}</strong>
                   </Link>
-                  <small>{l.autor}</small>
+                  {l.autor && <small>{l.autor}</small>}
                   <div className="estante__acoes">
                     <Link to={`/ler/${l.id}`} className="botao botao--primario botao--p">
                       📖 Ler

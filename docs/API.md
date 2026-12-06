@@ -200,7 +200,7 @@ Só o dono mexe nas próprias coleções; as oficiais respondem 404 para ediçã
 
 ## Minha estante (livros particulares) — RF44
 Livro com `dono_id` = a pessoa: não aparece no acervo, na busca nem para outras contas (RLS). O texto vem do PDF/EPUB que ela envia (bucket `pessoais`).
-### 🔑 `GET /meus-livros` · 🔑 `POST /meus-livros` — `{ titulo, autor, genero?, ano_publicacao?, sinopse?, capa_url? }`
+### 🔑 `GET /meus-livros` · 🔑 `POST /meus-livros` — `{ titulo, autor?, genero?, ano_publicacao?, sinopse?, capa_url? }` (só o título é obrigatório)
 ### 🔑 `PUT /meus-livros/:id` · 🔑 `DELETE /meus-livros/:id`
 
 ## Admin — RF06

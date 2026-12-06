@@ -1,5 +1,5 @@
 -- =====================================================================
--- ENTRELINHAS · SETUP COMPLETO (gerado juntando migrations/01..10)
+-- ENTRELINHAS · SETUP COMPLETO (gerado juntando migrations/01..11)
 -- Cole TUDO no SQL Editor do Supabase e clique em Run.
 -- Pode rodar de novo sem problema (é idempotente).
 -- Os arquivos separados em migrations/ são a versão "para ler".
@@ -1227,4 +1227,19 @@ drop trigger if exists antes_atualizar_colecao on public.colecoes;
 create trigger antes_atualizar_colecao
   before update on public.colecoes
   for each row execute function public.atualizar_updated_at();
+
+
+-- >>>>>>>>>>>>>>>>>>>> migrations/11_autor_opcional_na_estante.sql <<<<<<<<<<<<<<<<<<<<
+-- =====================================================================
+-- ENTRELINHAS · 11 · AUTOR OPCIONAL NOS LIVROS DA "MINHA ESTANTE"
+-- ---------------------------------------------------------------------
+-- Quem cadastra um livro particular só precisa dar o título. Os livros
+-- do acervo (dono_id nulo) continuam exigindo autor.
+-- =====================================================================
+alter table public.livros alter column autor drop not null;
+
+alter table public.livros drop constraint if exists livros_autor_no_acervo;
+alter table public.livros
+  add constraint livros_autor_no_acervo
+  check (dono_id is not null or nullif(btrim(autor), '') is not null);
 

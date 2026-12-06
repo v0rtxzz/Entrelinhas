@@ -60,7 +60,7 @@ export default function Colecao() {
     return livros.filter(
       (l) =>
         (!soNaoLidos || !l.lido) &&
-        (!termo || normalizar(`${l.titulo} ${l.autor} ${l.secao || ''}`).includes(termo)),
+        (!termo || normalizar(`${l.titulo} ${l.autor || ''} ${l.secao || ''}`).includes(termo)),
     );
   }, [livros, busca, soNaoLidos]);
   const grupos = useMemo(() => agruparPorSecao(visiveis), [visiveis]);

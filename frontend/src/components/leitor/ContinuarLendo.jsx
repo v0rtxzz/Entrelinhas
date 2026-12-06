@@ -34,7 +34,7 @@ export default function ContinuarLendo() {
             <CapaLivro livro={p.livros} />
             <span className="continuar__info">
               <strong>{p.livros.titulo}</strong>
-              <small>{p.livros.autor}</small>
+              {p.livros.autor && <small>{p.livros.autor}</small>}
               <span className="continuar__barra" aria-hidden="true">
                 <span style={{ width: `${Math.max(2, Number(p.percentual))}%` }} />
               </span>

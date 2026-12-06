@@ -53,7 +53,7 @@ export default function CardLivro({ livro, posicao }) {
         </div>
         <div className="card-livro__info">
           <h3 className="card-livro__titulo">{livro.titulo}</h3>
-          <p className="card-livro__autor">{livro.autor}</p>
+          {livro.autor && <p className="card-livro__autor">{livro.autor}</p>}
           <div className="card-livro__rodape">
             {Number(livro.total_avaliacoes) > 0 ? (
               <Estrelas valor={livro.media_estrelas} tamanho={15} mostrarNumero total={livro.total_avaliacoes} />

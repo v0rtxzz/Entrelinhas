@@ -24,7 +24,7 @@ function validar(corpo = {}, { parcial = false } = {}) {
     dados[campo] = valor || null;
   };
   texto('titulo', { obrigatorio: true, maximo: 200, rotulo: 'Título' });
-  texto('autor', { obrigatorio: true, maximo: 150, rotulo: 'Autor' });
+  texto('autor', { maximo: 150, rotulo: 'Autor' }); // opcional: só o título é obrigatório
   texto('genero', { maximo: 60, rotulo: 'Gênero' });
   texto('sinopse', { maximo: 5000, multilinha: true, rotulo: 'Sinopse' });
 
@@ -60,7 +60,7 @@ export async function listar(req, res) {
   res.json({ livros });
 }
 
-// POST /api/meus-livros  { titulo, autor, genero?, ano_publicacao?, sinopse?, capa_url? }
+// POST /api/meus-livros  { titulo, autor?, genero?, ano_publicacao?, sinopse?, capa_url? }
 export async function criar(req, res) {
   const dados = validar(req.body);
   const livro = verificar(
