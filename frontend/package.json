@@ -2,7 +2,7 @@
   "name": "entrelinhas-frontend",
   "private": true,
   "version": "1.0.0",
-  "description": "Front-end do Entrelinhas — sistema de biblioteca SESI/SENAI",
+  "description": "Front-end do Entrelinhas — biblioteca digital",
   "type": "module",
   "scripts": {
     "dev": "vite",

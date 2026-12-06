@@ -1,7 +1,7 @@
 {
   "name": "entrelinhas-backend",
   "version": "1.0.0",
-  "description": "API REST do Entrelinhas — sistema de biblioteca SESI/SENAI",
+  "description": "API REST do Entrelinhas — biblioteca digital",
   "type": "module",
   "main": "src/server.js",
   "scripts": {

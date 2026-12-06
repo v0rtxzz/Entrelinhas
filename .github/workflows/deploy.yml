@@ -1,4 +1,4 @@
-# Publica o site e a API na Vercel (conta do SENAI) a cada push no main.
+# Publica o site e a API na Vercel a cada push no main.
 # Precisa de UM secret no GitHub: VERCEL_TOKEN
 # (Settings → Secrets and variables → Actions → New repository secret).
 name: Deploy na Vercel

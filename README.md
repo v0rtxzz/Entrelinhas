@@ -1,4 +1,4 @@
-# 📚 Entrelinhas — Sistema de Biblioteca SESI/SENAI
+# 📚 Entrelinhas — Biblioteca digital
 
 > Biblioteca digital acolhedora e intuitiva, guiada pelo gatinho **Avelã** 😺, que conecta a gestão do acervo pela bibliotecária à descoberta colaborativa de livros pelos estudantes — com filtros inteligentes, classificação etária, notas de 1 a 5 estrelas e resenhas da comunidade escolar.
 
@@ -15,7 +15,7 @@
 | **Site** | <https://leia-entrelinhas.vercel.app> |
 | **API** | <https://entrelinhas-lovat.vercel.app> (teste: [`/api/saude`](https://entrelinhas-lovat.vercel.app/api/saude)) |
 
-Hospedagem na conta Vercel do SENAI (projetos `entrelinhas-site` = front e `entrelinhas` = API) e banco no projeto **Entrelinhas** do Supabase do SENAI.
+Hospedagem na Vercel (projetos `entrelinhas-site` = front e `entrelinhas` = API) e banco no projeto **Entrelinhas** do Supabase.
 Variáveis de ambiente e URLs de login já configuradas — veja [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ---
