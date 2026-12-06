@@ -18,7 +18,7 @@ function carregarScriptGoogle() {
   if (!scriptGoogle) {
     scriptGoogle = new Promise((resolve, reject) => {
       const s = document.createElement('script');
-      s.src = 'https://accounts.google.com/gsi/client';
+      s.src = 'https://accounts.google.com/gsi/client?hl=pt-BR';
       s.async = true;
       s.onload = resolve;
       s.onerror = () => {

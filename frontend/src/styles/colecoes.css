@@ -158,3 +158,45 @@
 .form-colecao__publica input[type='checkbox'],
 .menu-colecoes input[type='checkbox'] { width: auto; flex: none; margin: 0; accent-color: var(--verde-escuro); }
 .colecao__filtros label { white-space: nowrap; }
+
+/* =====================================================================
+   FÁCIL DE ENTENDER — topo da página inicial, cards e página do livro
+   ===================================================================== */
+.hero__busca { display: flex; gap: 0.5rem; max-width: 520px; margin: 1.1rem 0 0.8rem; }
+.hero__busca input { flex: 1; min-width: 0; font-size: 1rem; }
+.hero__atalhos { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.hero__conta { margin: 0.9rem 0 0; font-size: 0.92rem; color: var(--texto-suave); }
+.hero__conta a { font-weight: 700; }
+.prateleiras__dica { margin: -0.6rem 0 0.4rem; color: var(--texto-suave); font-size: 0.92rem; }
+
+.card-livro__sem-nota { font-size: 0.78rem; color: var(--texto-suave); }
+
+.detalhe__acesso {
+  margin: 0.6rem 0 0.9rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 12px;
+  background: var(--creme-forte);
+  font-size: 0.92rem;
+  max-width: 60ch;
+}
+.detalhe__acesso--sim { background: var(--verde-claro); color: var(--verde-escuro); font-weight: 700; }
+.detalhe__sem-nota { margin: 0.4rem 0 1rem; color: var(--texto-suave); font-size: 0.92rem; }
+
+@media (max-width: 760px) {
+  .hero__conteudo { padding-top: 1rem; }
+  .hero__ilustracao .avela { width: 84px; height: 84px; }
+  .hero__planta { display: none; }
+  .hero__busca, .hero__atalhos { margin-inline: auto; justify-content: center; }
+  .hero__atalhos .botao { flex: 1 1 100%; }
+
+  /* Página do livro no celular: primeiro o nome do livro e como ler,
+     depois a sinopse e, por último, onde comprar. */
+  .detalhe__ficha { display: flex; flex-direction: column; gap: 0; }
+  .detalhe__capa, .detalhe__info { display: contents; }
+  .detalhe__ficha > *, .detalhe__capa > *, .detalhe__info > * { order: 4; }
+  .detalhe__selos, .detalhe__titulo, .detalhe__autor, .detalhe__particular, .detalhe__acesso { order: 1; }
+  .detalhe__capa > .capa { order: 2; width: 170px; align-self: center; margin: 0.4rem 0 1rem; }
+  .detalhe__capa > .botao, .detalhe__capa > .detalhe__fonte-leitura, .detalhe__capa > .arquivo-pessoal { order: 3; margin-bottom: 1rem; }
+  .detalhe__capa > .onde-comprar { order: 5; margin-top: 1rem; }
+  .detalhe__titulo { text-align: left; }
+}

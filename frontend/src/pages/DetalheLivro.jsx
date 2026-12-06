@@ -155,6 +155,8 @@ export default function DetalheLivro() {
   }
 
   const particular = Boolean(livro.dono_id);
+  const podeLer = Boolean(livro.arquivo_texto || livro.link_leitura);
+  const semNotas = !Number(livro.total_avaliacoes);
 
   return (
     <div className="container detalhe">
@@ -200,13 +202,22 @@ export default function DetalheLivro() {
         <div className="detalhe__info">
           <div className="detalhe__selos">
             <SeloClassificacao valor={livro.classificacao_etaria} grande />
-            <SeloStatus valor={livro.status_disponibilidade} />
+            {livro.status_disponibilidade !== 'disponivel' && <SeloStatus valor={livro.status_disponibilidade} />}
             <span className="etiqueta">{livro.genero}</span>
             {livro.tematica && <span className="etiqueta etiqueta--verde">{livro.tematica}</span>}
           </div>
 
           <h1 className="detalhe__titulo">{livro.titulo}</h1>
           <p className="detalhe__autor">por {livro.autor}</p>
+          {!particular && (
+            <p className={`detalhe__acesso ${podeLer ? 'detalhe__acesso--sim' : ''}`}>
+              {livro.arquivo_texto
+                ? '📖 Você pode ler este livro aqui, de graça.'
+                : livro.link_leitura
+                  ? '📖 Grátis: o texto completo abre em outra aba.'
+                  : '📕 O texto deste livro não está no site (ele ainda tem direitos autorais). Leia com o seu próprio PDF/EPUB ou veja onde comprar.'}
+            </p>
+          )}
           {particular && (
             <p className="detalhe__particular">
               🔒 Livro da sua estante · só você vê ·{' '}
@@ -216,6 +227,13 @@ export default function DetalheLivro() {
 
           <ColecoesDoLivro livroId={livro.id} />
 
+          {semNotas ? (
+            !particular && (
+              <p className="detalhe__sem-nota">
+                ⭐ Ninguém deu nota ainda. Já leu? Toque nas estrelas para avaliar{stats?.leitores ? ` · 📖 ${plural(stats.leitores, 'leitor', 'leitores')}` : ''}
+              </p>
+            )
+          ) : (
           <div className="detalhe__nota">
             <div className="detalhe__nota-media">
               <span className="detalhe__media">{formatarMedia(livro.media_estrelas)}</span>
@@ -234,6 +252,7 @@ export default function DetalheLivro() {
               </div>
             )}
           </div>
+          )}
 
           {livro.descricao && <p className="detalhe__descricao">{livro.descricao}</p>}
 

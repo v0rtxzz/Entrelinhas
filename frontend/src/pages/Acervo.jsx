@@ -97,6 +97,20 @@ export default function Acervo() {
       });
   }, [chaveFiltros, avisar]);
 
+  // Busca e atalhos do topo: levam direto para a lista do acervo
+  const [buscaTopo, setBuscaTopo] = useState('');
+  const irParaAcervo = () =>
+    requestAnimationFrame(() => document.getElementById('titulo-acervo')?.scrollIntoView({ behavior: 'smooth' }));
+  function buscarDoTopo(e) {
+    e.preventDefault();
+    setBuscaDigitada(buscaTopo);
+    irParaAcervo();
+  }
+  function verGratis() {
+    atualizarParametro('leitura', '1');
+    irParaAcervo();
+  }
+
   const mostrarDestaques = destaques.length > 0 && !temFiltroAtivo && !filtros.pagina;
 
   return (
@@ -107,16 +121,40 @@ export default function Acervo() {
           <div>
             <p className="hero__saudacao">{perfil ? `Olá, ${primeiroNome(perfil.nome)}!` : 'Bem-vindo(a)!'}</p>
             <h1>
-              Descubra o que ler <em>nas entrelinhas</em> da nossa biblioteca
+              Leia clássicos <em>de graça</em> e organize suas leituras
             </h1>
             <p className="hero__texto">
-              Explore o acervo, veja as notas dos outros leitores e guarde seus próximos livros na lista{' '}
-              <strong>Quero Ler</strong>.
+              Muitos livros dá para ler aqui mesmo, no site. Use as coleções prontas para o vestibular e para estudar, e
+              marque o que você já leu.
             </p>
-            {!perfil && (
-              <Link to="/cadastrar" className="botao botao--caramelo">
-                Criar minha conta
+            <form className="hero__busca" role="search" onSubmit={buscarDoTopo}>
+              <label htmlFor="busca-topo" className="sr-only">
+                Buscar livro ou autor
+              </label>
+              <input
+                id="busca-topo"
+                type="search"
+                placeholder="Buscar livro ou autor"
+                value={buscaTopo}
+                onChange={(e) => setBuscaTopo(e.target.value)}
+              />
+              <button type="submit" className="botao botao--primario">
+                Buscar
+              </button>
+            </form>
+            <div className="hero__atalhos">
+              <button type="button" className="botao botao--caramelo" onClick={verGratis}>
+                📖 Ver livros para ler grátis
+              </button>
+              <Link to="/colecoes" className="botao botao--fantasma">
+                📚 Coleções prontas
               </Link>
+            </div>
+            {!perfil && (
+              <p className="hero__conta">
+                <Link to="/cadastrar">Crie uma conta grátis</Link> para salvar onde parou, dar notas e montar suas
+                listas.
+              </p>
             )}
           </div>
           <div className="hero__ilustracao" aria-hidden="true">
@@ -151,7 +189,7 @@ export default function Acervo() {
         {/* --------- Acervo com filtros --------- */}
         <section aria-labelledby="titulo-acervo">
           <h2 id="titulo-acervo" className="titulo-secao">
-            Acervo
+            Todos os livros
           </h2>
 
           <Filtros

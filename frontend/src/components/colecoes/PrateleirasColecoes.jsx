@@ -9,7 +9,8 @@ import { colecoesApi } from '../../services/api.js';
 import { agruparPorCategoria } from '../../utils/colecoes.js';
 import CardColecao from './CardColecao.jsx';
 
-const NA_INICIAL = ['vestibular', 'estudo', 'escolas', 'momento'];
+// Na página inicial só as mais procuradas; o resto fica em /colecoes
+const NA_INICIAL = ['vestibular', 'estudo', 'momento'];
 
 export default function PrateleirasColecoes() {
   const [grupos, setGrupos] = useState([]);
@@ -32,19 +33,20 @@ export default function PrateleirasColecoes() {
     <section className="prateleiras" aria-labelledby="titulo-colecoes">
       <div className="prateleiras__topo">
         <h2 id="titulo-colecoes" className="titulo-secao">
-          📚 Coleções
+          📚 Coleções prontas
         </h2>
         <Link to="/colecoes" className="prateleiras__ver-todas">
-          Ver todas →
+          Ver todas as coleções →
         </Link>
       </div>
+      <p className="prateleiras__dica">Listas de livros já separadas para você: é só escolher uma e começar.</p>
       {mostrar.map((g) => (
         <div key={g.id} className="prateleira">
           <div className="prateleira__cabeca">
             <h3>
               <span aria-hidden="true">{g.icone}</span> {g.nome}
             </h3>
-            <Link to={`/colecoes?categoria=${g.id}`}>ver {g.colecoes.length}</Link>
+            <Link to={`/colecoes?categoria=${g.id}`}>Ver as {g.colecoes.length} →</Link>
           </div>
           <div className="prateleira__trilho">
             {g.colecoes.map((c) => (

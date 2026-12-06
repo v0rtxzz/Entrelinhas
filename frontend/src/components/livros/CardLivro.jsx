@@ -55,8 +55,13 @@ export default function CardLivro({ livro, posicao }) {
           <h3 className="card-livro__titulo">{livro.titulo}</h3>
           <p className="card-livro__autor">{livro.autor}</p>
           <div className="card-livro__rodape">
-            <Estrelas valor={livro.media_estrelas} tamanho={15} mostrarNumero total={livro.total_avaliacoes} />
-            <SeloStatus valor={livro.status_disponibilidade} />
+            {Number(livro.total_avaliacoes) > 0 ? (
+              <Estrelas valor={livro.media_estrelas} tamanho={15} mostrarNumero total={livro.total_avaliacoes} />
+            ) : (
+              <span className="card-livro__sem-nota">Sem notas ainda</span>
+            )}
+            {/* "Disponível" é o normal: só mostra quando foge disso (emprestado, consulta local) */}
+            {livro.status_disponibilidade !== 'disponivel' && <SeloStatus valor={livro.status_disponibilidade} />}
           </div>
         </div>
       </Link>
