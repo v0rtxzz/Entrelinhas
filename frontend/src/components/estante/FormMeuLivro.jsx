@@ -82,6 +82,11 @@ export default function FormMeuLivro({ inicial = {}, comArquivo = false, aoSalva
         <button type="submit" className="botao botao--primario" disabled={Boolean(etapa)}>
           {etapa || textoBotao}
         </button>
+        {etapa?.startsWith('Reconhecendo') && (
+          <p className="form-meu-livro__aviso" aria-live="polite">
+            Este PDF não traz o texto pronto, então o site está lendo as páginas como imagem. Deixe esta aba aberta.
+          </p>
+        )}
       </div>
     </form>
   );

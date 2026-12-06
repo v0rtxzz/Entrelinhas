@@ -17,6 +17,7 @@ export default function ArquivoPessoal({ livroId }) {
   const [tem, setTem] = useState(null); // null = verificando
   const [progresso, setProgresso] = useState(null); // null | 0..1
   const [erro, setErro] = useState('');
+  const [mensagem, setMensagem] = useState('');
 
   useEffect(() => {
     if (!logado) return undefined;
@@ -49,8 +50,12 @@ export default function ArquivoPessoal({ livroId }) {
     setProgresso(0);
     try {
       const { converterArquivo } = await import('../../utils/converterArquivo.js');
-      const texto = await converterArquivo(arquivo, (p) => setProgresso(p * 0.9));
+      const texto = await converterArquivo(arquivo, (p, m) => {
+        setProgresso(p * 0.9);
+        if (m) setMensagem(m);
+      });
       setProgresso(0.95);
+      setMensagem('Guardando na sua conta…');
       await pessoaisApi.enviar(livroId, { ...texto, livro_id: Number(livroId) });
       setTem(true);
       avisar(`Pronto! ${texto.capitulos.length} ${texto.capitulos.length === 1 ? 'parte' : 'partes'} prontas para ler 📖`);
@@ -58,6 +63,7 @@ export default function ArquivoPessoal({ livroId }) {
       setErro(falha.message || 'Não foi possível preparar este arquivo.');
     } finally {
       setProgresso(null);
+      setMensagem('');
     }
   }
 
@@ -103,6 +109,11 @@ export default function ArquivoPessoal({ livroId }) {
         <div className="arquivo-pessoal__barra" role="progressbar" aria-valuenow={Math.round(progresso * 100)} aria-valuemin={0} aria-valuemax={100}>
           <span style={{ width: `${Math.round(progresso * 100)}%` }} />
         </div>
+      )}
+      {ocupado && mensagem && (
+        <p className="arquivo-pessoal__mensagem" aria-live="polite">
+          {mensagem}
+        </p>
       )}
 
       {erro && (

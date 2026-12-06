@@ -53,7 +53,9 @@ export default function MinhaEstante() {
       // converte ANTES de criar o livro: se o arquivo não servir, nada é criado
       etapa('Preparando o arquivo…');
       const { converterArquivo } = await import('../utils/converterArquivo.js');
-      texto = await converterArquivo(arquivo, (p) => etapa(`Preparando o arquivo… ${Math.round(p * 100)}%`));
+      texto = await converterArquivo(arquivo, (p, m) =>
+        etapa(m ? `${m.replace(/….*/, '…')} ${Math.round(p * 100)}%` : `Preparando o arquivo… ${Math.round(p * 100)}%`),
+      );
     }
     etapa('Salvando…');
     const { livro } = await meusLivrosApi.criar(dados);

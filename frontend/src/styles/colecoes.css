@@ -200,3 +200,5 @@
   .detalhe__capa > .onde-comprar { order: 5; margin-top: 1rem; }
   .detalhe__titulo { text-align: left; }
 }
+.arquivo-pessoal__mensagem, .form-meu-livro__aviso { margin: 0; font-size: 0.82rem; color: var(--texto-suave); text-align: center; }
+.form-meu-livro__aviso { flex-basis: 100%; text-align: right; }

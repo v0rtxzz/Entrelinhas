@@ -6,13 +6,43 @@
 // Aqui o arquivo que a pessoa enviou vira esse formato, no próprio
 // navegador — assim páginas, grifos, progresso e ajustes funcionam igual.
 // As bibliotecas (pdf.js e JSZip) só são baixadas quando alguém usa.
+//
+// PDF "difícil": muitos PDFs têm fontes sem a tabela que diz qual letra
+// é qual (o texto sai como "!#$ % & )*"), e PDFs escaneados não têm texto
+// nenhum. Por isso cada página é conferida: se o texto não parece
+// português/inglês de verdade, a página é desenhada como imagem e lida
+// por OCR (tesseract.js), também aqui no navegador. Os arquivos do OCR
+// ficam em /ocr no próprio site (copiados no build por scripts/copiar-ocr.mjs).
 // =====================================================================
 
 const TAMANHO_MAXIMO = 80 * 1024 * 1024; // 80 MB
 
 const espacos = (t) => t.replace(/­/g, '').replace(/\s+/g, ' ').trim();
 
-/** Recebe um File e devolve { titulo, capitulos }. aoProgredir(0..1) é opcional. */
+/**
+ * Quanto do texto parece palavra de verdade (0 a 1). Texto bom fica acima
+ * de 0,8; texto com codificação quebrada fica bem abaixo de 0,5.
+ */
+export function legibilidade(texto) {
+  const semEspaco = texto.replace(/\s/g, '').length;
+  if (!semEspaco) return 0;
+  let bom = 0;
+  for (const pedaco of texto.split(/\s+/)) {
+    const palavra = pedaco.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
+    if (/^\d+([.,]\d+)*$/.test(palavra)) bom += pedaco.length;
+    else if (
+      palavra.length >= 2 &&
+      /^[\p{L}'’-]+$/u.test(palavra) &&
+      /[aeiouyáéíóúâêôãõàü]/i.test(palavra) &&
+      !/[^aeiouyáéíóúâêôãõàü'’-]{6}/i.test(palavra) // 6 consoantes seguidas não é palavra
+    )
+      bom += pedaco.length;
+    else if (/^\p{L}[.,;:!?»"”)]*$/u.test(pedaco) && /^[aeoéàyAEOÉÀY]/.test(pedaco)) bom += pedaco.length; // "a", "e", "o"…
+  }
+  return bom / semEspaco;
+}
+
+/** Recebe um File e devolve { titulo, capitulos }. aoProgredir(0..1, mensagem?) é opcional. */
 export async function converterArquivo(arquivo, aoProgredir = () => {}) {
   if (arquivo.size > TAMANHO_MAXIMO) throw new Error('O arquivo é grande demais (máximo de 80 MB).');
   const nome = arquivo.name.toLowerCase();
@@ -28,7 +58,7 @@ export async function converterArquivo(arquivo, aoProgredir = () => {}) {
   const total = capitulos.reduce((s, c) => s + c.blocos.reduce((t, b) => t + b[1].length, 0), 0);
   if (!capitulos.length || total < 500) {
     throw new Error(
-      'Não encontramos texto neste arquivo. Se for um PDF escaneado (só imagens), ele não pode ser lido aqui.',
+      'Não conseguimos tirar texto deste arquivo. Confira se o PDF abre normalmente no seu computador e tente de novo.',
     );
   }
   return { versao: 1, fonte: 'arquivo-pessoal', origem: arquivo.name, titulo: resultado.titulo, capitulos };
@@ -160,8 +190,9 @@ async function converterPdf(arquivo, aoProgredir) {
 
   // 1) Linhas de cada página (agrupando pedaços pela altura)
   const paginas = [];
+  const precisaOcr = [];
   for (let n = 1; n <= pdf.numPages; n++) {
-    aoProgredir((n - 1) / pdf.numPages);
+    aoProgredir(((n - 1) / pdf.numPages) * 0.15, 'Lendo o PDF…');
     const pagina = await pdf.getPage(n);
     const conteudo = await pagina.getTextContent();
     const linhas = [];
@@ -179,12 +210,24 @@ async function converterPdf(arquivo, aoProgredir) {
       linha.partes.push({ x, s: item.str });
     }
     linhas.sort((a, b) => b.y - a.y);
-    paginas.push(
-      linhas
-        .map((l) => ({ ...l, texto: espacos(l.partes.sort((a, b) => a.x - b.x).map((p) => p.s).join(' ')) }))
-        .filter((l) => l.texto),
-    );
+    const prontas = linhas
+      .map((l) => ({ ...l, texto: espacos(l.partes.sort((a, b) => a.x - b.x).map((p) => p.s).join(' ')) }))
+      .filter((l) => l.texto);
+    paginas.push(prontas);
+    // texto embaralhado (fonte sem mapa de letras) ou página só com imagem
+    const texto = prontas.map((l) => l.texto).join(' ');
+    if (texto.replace(/\s/g, '').length < 40 || legibilidade(texto) < 0.6) precisaOcr.push(n - 1);
     pagina.cleanup();
+  }
+
+  // 1b) OCR nas páginas que precisam (desenha a página e reconhece as letras)
+  if (precisaOcr.length) {
+    await lerComOcr(pdf, precisaOcr, paginas, (feitas) =>
+      aoProgredir(
+        0.15 + (feitas / precisaOcr.length) * 0.83,
+        `Reconhecendo o texto das páginas… ${feitas} de ${precisaOcr.length} (pode levar alguns minutos)`,
+      ),
+    );
   }
 
   // 2) Cabeçalhos e rodapés que se repetem (título do livro, nº de página)
@@ -200,7 +243,9 @@ async function converterPdf(arquivo, aoProgredir) {
       .map(([k]) => k),
   );
   const ehLixo = (l, i, ls) =>
-    /^[\divxlc\s.\-–—|]+$/i.test(l.texto) || ((i < 2 || i >= ls.length - 2) && repetidas.has(chave(l.texto)));
+    /^[\divxlc\s.\-–—|]+$/i.test(l.texto) ||
+    ((i < 2 || i >= ls.length - 2) && repetidas.has(chave(l.texto))) ||
+    (l.texto.length > 3 && legibilidade(l.texto) < 0.3); // restos ilegíveis
 
   // 3) Parágrafos: quebra quando há espaço maior entre linhas ou recuo
   const textoPorPagina = paginas.map((ls) => {
@@ -211,19 +256,27 @@ async function converterPdf(arquivo, aoProgredir) {
     const margem = xs[Math.floor(xs.length * 0.2)] ?? 0;
     const pars = [];
     let atual = '';
+    let nLinhas = 0;
+    const fechar = (proxima) => {
+      if (!atual) return;
+      // uma linha sozinha com cara de título vira divisão de capítulo
+      pars.push({ t: atual, titulo: nLinhas === 1 && pareceTitulo(atual) && (!proxima || !/^[a-zà-ú]/.test(proxima)) });
+      atual = '';
+      nLinhas = 0;
+    };
     limpas.forEach((l, i) => {
       const anterior = limpas[i - 1];
       const novo =
         !anterior ||
         anterior.y - l.y > passoNormal * 1.45 ||
-        (l.x - margem > l.altura * 0.8 && /[.!?:»"”…]$/.test(anterior.texto));
-      if (novo && atual) {
-        pars.push(atual);
-        atual = '';
-      }
+        (l.x - margem > l.altura * 0.8 && /[.!?:»"”…]$/.test(anterior.texto)) ||
+        (nLinhas === 1 && pareceTitulo(atual)) ||
+        pareceTitulo(l.texto, true);
+      if (novo) fechar(l.texto);
       atual = !atual ? l.texto : /-$/.test(atual) ? atual.slice(0, -1) + l.texto : `${atual} ${l.texto}`;
+      nLinhas++;
     });
-    if (atual) pars.push(atual);
+    fechar();
     return pars;
   });
 
@@ -242,35 +295,194 @@ async function converterPdf(arquivo, aoProgredir) {
     marcos = [];
   }
   marcos = marcos.filter((m, i, arr) => m.titulo && (i === 0 || m.pagina > arr[i - 1].pagina));
-  if (marcos.length < 2) {
-    marcos = [];
-    for (let p = 0; p < paginas.length; p += 12) {
-      marcos.push({ titulo: `Páginas ${p + 1}–${Math.min(p + 12, paginas.length)}`, pagina: p });
-    }
-  } else if (marcos[0].pagina > 0) {
-    marcos.unshift({ titulo: 'Início', pagina: 0 });
-  }
 
-  const capitulos = marcos.map((m, i) => {
-    const fim = marcos[i + 1]?.pagina ?? paginas.length;
+  // Junta os parágrafos de um trecho de páginas, emendando os que continuam na página seguinte
+  const juntar = (de, ate) => {
     const pars = [];
-    for (let p = m.pagina; p < fim; p++) {
-      textoPorPagina[p].forEach((t, j) => {
-        // parágrafo que continua na página seguinte (sem ponto final)
-        if (j === 0 && pars.length && !/[.!?:»"”…)]$/.test(pars[pars.length - 1]) && /^[a-zà-ú]/.test(t)) {
-          pars[pars.length - 1] = pars[pars.length - 1].replace(/-$/, '') + (/-$/.test(pars[pars.length - 1]) ? '' : ' ') + t;
+    for (let p = de; p < ate; p++) {
+      textoPorPagina[p].forEach((par, j) => {
+        const ultimo = pars[pars.length - 1];
+        if (j === 0 && ultimo && !ultimo.titulo && !par.titulo && !/[.!?:»"”…)]$/.test(ultimo.t) && /^[a-zà-ú]/.test(par.t)) {
+          ultimo.t = /-$/.test(ultimo.t) ? ultimo.t.slice(0, -1) + par.t : `${ultimo.t} ${par.t}`;
         } else {
-          pars.push(t);
+          pars.push({ ...par });
         }
       });
     }
-    // o título do capítulo costuma aparecer de novo como primeira linha
-    const norm = (t) => t.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
-    if (pars.length && norm(pars[0]) === norm(m.titulo)) pars.shift();
-    return { titulo: m.titulo, blocos: pars.map((t) => ['p', t]) };
-  });
+    return pars;
+  };
+  const norm = (t) => t.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+
+  let capitulos;
+  if (marcos.length >= 2) {
+    // a) o PDF tem sumário: usa ele
+    if (marcos[0].pagina > 0) marcos.unshift({ titulo: 'Início', pagina: 0 });
+    capitulos = marcos.map((m, i) => {
+      const pars = juntar(m.pagina, marcos[i + 1]?.pagina ?? paginas.length);
+      if (pars.length && norm(pars[0].t) === norm(m.titulo)) pars.shift();
+      return { titulo: m.titulo, blocos: pars.map((x) => [x.titulo ? 'h' : 'p', x.t]) };
+    });
+  } else {
+    // b) sem sumário: divide nos títulos encontrados no texto
+    const todos = juntar(0, paginas.length);
+    const partes = [];
+    let atual = { titulo: 'Início', blocos: [] };
+    todos.forEach((x, i) => {
+      if (x.titulo) {
+        if (todos[i - 1]?.titulo && !atual.blocos.length) {
+          // título repetido ("Capítulo I" + "Capitulo I.") ou em duas linhas
+          const palavra = (t) => semAcento(t.split(/\s+/)[0] || '');
+          if (palavra(atual.titulo) === palavra(x.t)) {
+            // as duas linhas dizem "Capítulo …": fica a mais limpa
+            const limpo = /^\p{L}+\s+([IVXLC]+|\d+)\.?$/u;
+            atual.titulo = [atual.titulo, x.t].find((t) => limpo.test(t)) || x.t;
+          } else if (semAcento(atual.titulo) !== semAcento(x.t)) atual.titulo = `${atual.titulo} · ${x.t}`;
+          return;
+        }
+        if (atual.blocos.length || atual.titulo !== 'Início') partes.push(atual);
+        atual = { titulo: x.t, blocos: [] };
+      } else {
+        atual.blocos.push(['p', x.t]);
+      }
+    });
+    partes.push(atual);
+    // capítulos muito curtos (folha de rosto, epígrafe) entram no próximo
+    const letras = (c) => c.blocos.reduce((t, b) => t + b[1].length, 0);
+    const finais = [];
+    partes.forEach((c) => {
+      const anterior = finais[finais.length - 1];
+      if (anterior && letras(anterior) < 400) {
+        anterior.blocos.push(['h', c.titulo], ...c.blocos);
+        if (anterior.titulo === 'Início') anterior.titulo = c.titulo;
+      } else finais.push(c);
+    });
+    const bons = finais.filter((c) => c.blocos.length);
+    if (bons.length >= 2 && bons.length <= Math.max(3, paginas.length)) {
+      capitulos = bons.map((c) => ({ ...c, titulo: capitalizar(c.titulo).replace(/\.$/, '') }));
+    } else {
+      // c) nada parecido com capítulo: de 12 em 12 páginas
+      capitulos = [];
+      for (let p = 0; p < paginas.length; p += 12) {
+        const fim = Math.min(p + 12, paginas.length);
+        capitulos.push({ titulo: `Páginas ${p + 1}–${fim}`, blocos: juntar(p, fim).map((x) => ['p', x.t]) });
+      }
+    }
+  }
 
   aoProgredir(1);
   const info = await pdf.getMetadata().catch(() => null);
   return { titulo: espacos(info?.info?.Title || ''), capitulos };
 }
+
+// Linha que parece título de capítulo
+const PALAVRAS_TITULO =
+  /^(cap[íi]tulo|parte|livro|pref[áa]cio|introdu[çc][ãa]o|pr[óo]logo|ep[íi]logo|conclus[ãa]o|ap[êe]ndice|nota|notas|posf[áa]cio|sum[áa]rio|chapter|part|preface|introduction|prologue|epilogue)\b/i;
+function pareceTitulo(texto, forte = false) {
+  const t = texto.trim();
+  if (t.length < 3 || t.length > 80 || /[,;]$/.test(t) || legibilidade(t) < 0.7) return false;
+  if (PALAVRAS_TITULO.test(t) && t.split(/\s+/).length <= 10) return true;
+  if (/^[IVXLC]+\s*[.—–-]\s*\S/.test(t) || /^[IVXLC]+$/.test(t)) return true;
+  if (forte) return false;
+  const letras = t.replace(/[^\p{L}]/gu, '');
+  const maiusculas = t.replace(/[^\p{Lu}]/gu, '');
+  return letras.length >= 4 && maiusculas.length / letras.length > 0.85 && t.split(/\s+/).length <= 9;
+}
+const capitalizar = (t) =>
+  t
+    .replace(/\p{Lu}{2,}/gu, (p) => (/^[IVXLC]+$/.test(p) ? p : p.charAt(0) + p.slice(1).toLowerCase()))
+    .replace(/^\p{Ll}/u, (c) => c.toUpperCase());
+const semAcento = (t) => t.normalize('NFD').replace(/[^\p{L}\p{N}]/gu, '').toLowerCase();
+
+// ---------------------------------------------------------------------
+// OCR: desenha cada página num canvas e reconhece o texto (português).
+// Devolve as linhas no mesmo formato do pdf.js ({ y, x, altura, texto }),
+// com y negativo porque na imagem o y cresce para baixo.
+// ---------------------------------------------------------------------
+async function lerComOcr(pdf, indices, paginas, aoAvancar) {
+  const { createWorker } = await import('tesseract.js');
+  const base = `${window.location.origin}/ocr`;
+  // dois "leitores" em paralelo quando o aparelho aguenta
+  const quantos = Math.min(indices.length, (navigator.hardwareConcurrency || 2) >= 4 ? 2 : 1);
+  let workers;
+  try {
+    workers = await Promise.all(
+      Array.from({ length: quantos }, () =>
+        createWorker('por', 1, { workerPath: `${base}/worker.min.js`, corePath: base, langPath: base, gzip: true }),
+      ),
+    );
+  } catch {
+    throw new Error('Não foi possível carregar o leitor de imagens (OCR). Confira a internet e tente de novo.');
+  }
+  let feitas = 0;
+  aoAvancar(0);
+  const fila = [...indices];
+  try {
+    await Promise.all(
+      workers.map(async (worker) => {
+        while (fila.length) {
+          const i = fila.shift();
+          paginas[i] = await ocrDaPagina(pdf, i, worker);
+          aoAvancar(++feitas);
+        }
+      }),
+    );
+  } finally {
+    await Promise.all(workers.map((w) => w.terminate().catch(() => {})));
+  }
+}
+
+async function ocrDaPagina(pdf, i, worker) {
+  const pagina = await pdf.getPage(i + 1);
+  const base1 = pagina.getViewport({ scale: 1 });
+  const escala = Math.min(3, Math.max(1.5, 1700 / base1.width));
+  const viewport = pagina.getViewport({ scale: escala });
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.ceil(viewport.width);
+  canvas.height = Math.ceil(viewport.height);
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  await pagina.render({ canvasContext: ctx, viewport }).promise;
+  const { data } = await worker.recognize(canvas, {}, { blocks: true, text: false });
+  canvas.width = canvas.height = 0; // libera a memória
+  pagina.cleanup();
+
+  const brutas = [];
+  for (const bloco of data.blocks || []) {
+    for (const paragrafo of bloco.paragraphs || []) {
+      for (const linha of paragrafo.lines || []) {
+        const texto = corrigirOcr(espacos(linha.text || ''));
+        if (!texto || linha.confidence < 35) continue;
+        const { x0, x1, y0, y1 } = linha.bbox;
+        brutas.push({ y0: y0 / escala, x: x0 / escala, x1: x1 / escala, altura: (y1 - y0) / escala, texto });
+      }
+    }
+  }
+  brutas.sort((a, b) => a.y0 - b.y0 || a.x - b.x);
+  // pedaços na mesma altura são uma linha só (o OCR às vezes parte títulos grandes)
+  const linhas = [];
+  for (const l of brutas) {
+    const igual = linhas.find((o) => Math.abs(o.y0 - l.y0) < Math.min(o.altura, l.altura) * 0.5);
+    if (!igual) {
+      linhas.push({ ...l });
+      continue;
+    }
+    const [esq, dir] = igual.x <= l.x ? [igual, l] : [l, igual];
+    let texto = `${esq.texto} ${dir.texto}`;
+    if (dir.x < esq.x1) {
+      // sobrepostos: "Capítulo" + "pítulo I" -> "Capítulo I"
+      for (let k = Math.min(esq.texto.length, dir.texto.length); k >= 3; k--) {
+        if (esq.texto.endsWith(dir.texto.slice(0, k))) {
+          texto = esq.texto + dir.texto.slice(k);
+          break;
+        }
+      }
+    }
+    Object.assign(igual, { texto, x: esq.x, x1: Math.max(esq.x1, dir.x1), altura: Math.max(esq.altura, dir.altura) });
+  }
+  return linhas.map((l) => ({ y: -l.y0, x: l.x, altura: l.altura, texto: l.texto })).sort((a, b) => b.y - a.y);
+}
+
+// Trocas comuns do OCR em títulos: "Capítulo [." / "Capítulo l" -> "Capítulo I."
+const corrigirOcr = (t) =>
+  t.replace(/^((?:cap[íi]tulo|parte|livro|chapter|part)\s+)[[|l1](?=[\s.:—–-]|$)/i, '$1I').replace(/^((?:cap[íi]tulo|parte|livro)\s+[IVXLC]*)[[|]/i, '$1I');
