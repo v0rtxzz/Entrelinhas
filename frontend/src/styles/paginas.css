@@ -199,3 +199,12 @@
 @media (max-width: 640px) { .continuar__item { width: 260px; } }
 .continuar__item .capa__titulo { font-size: 0.55rem; }
 .continuar__item .capa__autor { display: none; }
+
+/* ---------- Meu arquivo (PDF/EPUB pessoal) ---------- */
+.arquivo-pessoal { display: grid; gap: 0.75rem; }
+.arquivo-pessoal .detalhe__fonte-leitura { margin: 0; }
+.arquivo-pessoal__barra { height: 6px; border-radius: 999px; background: var(--borda); overflow: hidden; }
+.arquivo-pessoal__barra span { display: block; height: 100%; background: var(--destaque); transition: width 0.2s ease; }
+.arquivo-pessoal__erro { margin: 0; font-size: 0.85rem; color: var(--vermelho); text-align: center; }
+.link-botao { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
+.link-botao:disabled { opacity: 0.6; cursor: default; }

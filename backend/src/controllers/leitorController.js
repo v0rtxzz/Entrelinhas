@@ -20,7 +20,7 @@ function inteiroNaoNegativo(valor) {
 
 // ---------------------------------------------------------------------
 // GET /api/livros/:id/leitura
-// { livro: { id, titulo, autor, arquivo_texto, capa_url, link_leitura },
+// { livro: { id, titulo, autor, arquivo_texto, capa_url, link_leitura }, pessoal,
 //   progresso: { capitulo, bloco, percentual } | null, grifos: [...] }
 // ---------------------------------------------------------------------
 export async function abrir(req, res) {
@@ -35,7 +35,12 @@ export async function abrir(req, res) {
       .maybeSingle(),
   );
   if (!livro) throw naoEncontrado('Livro não encontrado.');
-  if (!livro.arquivo_texto) throw naoEncontrado('Este livro ainda não pode ser lido aqui no site.');
+  // Sem texto no acervo: só dá para ler o arquivo que a própria pessoa
+  // enviou (fica no bucket privado "pessoais" e é baixado pelo navegador).
+  const pessoal = !livro.arquivo_texto;
+  if (pessoal && !req.usuario) {
+    throw naoEncontrado('Entre na sua conta para ler o seu arquivo deste livro.');
+  }
 
   let progresso = null;
   let grifos = [];
@@ -61,7 +66,7 @@ export async function abrir(req, res) {
     grifos = verificar(g);
   }
 
-  res.json({ livro, progresso, grifos });
+  res.json({ livro, progresso, grifos, pessoal });
 }
 
 // ---------------------------------------------------------------------

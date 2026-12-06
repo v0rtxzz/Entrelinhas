@@ -121,6 +121,54 @@ export const leitorApi = {
   excluirGrifo: (id) => requisicao(`/grifos/${id}`, { metodo: 'DELETE' }),
 };
 
+// ---------------------------------------------------------------------
+// ARQUIVO PESSOAL (PDF/EPUB que a própria pessoa enviou)
+// Fica no bucket PRIVADO "pessoais", em <usuario>/<livro>.json.
+// Só a dona ou o dono da conta consegue ler, trocar ou apagar.
+// ---------------------------------------------------------------------
+async function caminhoPessoal(livroId) {
+  const { data } = await supabase.auth.getSession();
+  const uid = data.session?.user?.id;
+  if (!uid) throw new ErroRequisicao('Entre na sua conta para usar seus arquivos.', 401);
+  return `${uid}/${Number(livroId)}.json`;
+}
+
+export const pessoaisApi = {
+  /** true/false: a pessoa já enviou um arquivo para este livro? */
+  existe: async (livroId) => {
+    const caminho = await caminhoPessoal(livroId);
+    const [pasta, nome] = caminho.split('/');
+    const { data, error } = await supabase.storage.from('pessoais').list(pasta, { search: nome, limit: 5 });
+    if (error) return false;
+    return (data || []).some((f) => f.name === nome);
+  },
+  /** Envia (ou troca) o texto convertido. */
+  enviar: async (livroId, texto) => {
+    const caminho = await caminhoPessoal(livroId);
+    const corpo = new Blob([JSON.stringify(texto)], { type: 'application/json' });
+    const { error } = await supabase.storage.from('pessoais').upload(caminho, corpo, {
+      upsert: true,
+      contentType: 'application/json',
+      cacheControl: '0',
+    });
+    if (error) throw new ErroRequisicao('Não foi possível guardar o seu arquivo. Tente novamente.', 500);
+  },
+  /** Baixa o texto convertido para abrir no leitor. */
+  baixar: async (livroId) => {
+    const caminho = await caminhoPessoal(livroId);
+    const { data, error } = await supabase.storage.from('pessoais').download(caminho);
+    if (error || !data) {
+      throw new ErroRequisicao('Você ainda não enviou um arquivo deste livro. Envie o seu PDF ou EPUB na página do livro.', 404);
+    }
+    return JSON.parse(await data.text());
+  },
+  remover: async (livroId) => {
+    const caminho = await caminhoPessoal(livroId);
+    const { error } = await supabase.storage.from('pessoais').remove([caminho]);
+    if (error) throw new ErroRequisicao('Não foi possível apagar o arquivo.', 500);
+  },
+};
+
 export const usuariosApi = {
   perfilPublico: (id) => requisicao(`/usuarios/${id}/perfil-publico`),
 };

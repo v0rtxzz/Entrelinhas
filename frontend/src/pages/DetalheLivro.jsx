@@ -20,6 +20,7 @@ import HistogramaNotas from '../components/livros/HistogramaNotas.jsx';
 import ModalRegistrarLeitura from '../components/diario/ModalRegistrarLeitura.jsx';
 import { SeloClassificacao, SeloStatus } from '../components/livros/Selos.jsx';
 import SecaoResenhas from '../components/resenhas/SecaoResenhas.jsx';
+import ArquivoPessoal from '../components/leitor/ArquivoPessoal.jsx';
 
 export default function DetalheLivro() {
   const { id } = useParams();
@@ -167,6 +168,8 @@ export default function DetalheLivro() {
               </Link>
               <p className="detalhe__fonte-leitura">Obra em domínio público · leia aqui mesmo, no site</p>
             </>
+          ) : !livro.link_leitura ? (
+            <ArquivoPessoal livroId={livro.id} />
           ) : (
             livro.link_leitura && (
               <>

@@ -180,6 +180,15 @@ Sem login, `progresso` vem `null` e `grifos` vazio. 404 se o livro não tiver te
 
 Progresso e grifos são **privados** (RLS: só a própria pessoa vê).
 
+
+### Arquivo pessoal (PDF/EPUB) — RF41
+Livros sem texto no acervo podem ser lidos com o arquivo que a própria pessoa
+envia. O navegador converte o PDF/EPUB para o mesmo JSON do leitor e grava em
+`pessoais/<usuario>/<livro>.json` (bucket **privado**; RLS: cada conta só lê,
+grava e apaga a própria pasta). Para esses livros, `GET /livros/:id/leitura`
+exige login e responde `pessoal: true` — o front então baixa o texto do bucket
+privado com a sessão da pessoa. Progresso e grifos funcionam igual.
+
 ## Admin — RF06
 | | |
 |---|---|

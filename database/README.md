@@ -15,9 +15,11 @@ Cole **`setup_completo.sql`** no **SQL Editor** do Supabase → **Run**. Pronto.
 | `migrations/06_link_leitura.sql` | Coluna `link_leitura` (botão "Ler grátis") |
 | `migrations/07_avaliacao_letterboxd.sql` | Meia estrela (nota 1–10), diário `leituras`, `curtidas_livro`, `curtidas_resenha` (+ contador por gatilho), spoiler nas resenhas, `distribuicao_notas()`, top 4 `perfil_favoritos` e RLS de tudo |
 | `migrations/08_leitor.sql` | Leitor no site: `livros.arquivo_texto`, bucket público `textos`, `progresso_leitura` e `grifos` (privados, RLS) |
+| `migrations/09_arquivos_pessoais.sql` | Bucket PRIVADO `pessoais`: o PDF/EPUB que cada pessoa envia, já convertido para o texto do leitor (cada conta só acessa a própria pasta) |
 | `setup_completo.sql` | Os arquivos acima juntos, na ordem |
 | `seeds/livros_exemplo.sql` | 12 livros de exemplo + leituras, notas e resenhas de exemplo (uma com spoiler) usando as contas que já existem (opcional) |
 | `seeds/classicos_dominio_publico.sql` | 87 clássicos em domínio público com link de leitura na Wikisource (já inclui a migration 06) |
+| `seeds/projeto_107.sql` | As 107 fichas do Projeto 107 (101 da trilha principal + 6 técnicos), sem texto — o leitor envia o próprio PDF/EPUB |
 | `scripts/definir_primeiro_admin.sql` | Promove sua conta a admin (rodar uma vez) |
 
 > Se mudar algo em `migrations/`, gere o `setup_completo.sql` de novo (ou rode só o arquivo alterado).
@@ -44,7 +46,7 @@ Porque dá para curtir sem dar nota (como no Letterboxd). Assim `avaliacoes.nota
 continua obrigatória e a média não muda de lógica.
 
 ### Ordem para rodar num banco que já existe
-1. `migrations/08_leitor.sql` (as 01–07 já estão aplicadas).
+1. `migrations/08_leitor.sql` e `migrations/09_arquivos_pessoais.sql` (as 01–07 já estão aplicadas).
 2. (Opcional) `seeds/livros_exemplo.sql` para ter exemplos.
 
 Banco novo: `setup_completo.sql` (já inclui 01–08) → seeds (opcional).

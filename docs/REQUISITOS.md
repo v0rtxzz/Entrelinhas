@@ -43,6 +43,7 @@ Caminhos abreviados: `FE` = `frontend/src`, `BE` = `backend/src`, `DB` = `databa
 | RF38 | Ler as obras em domínio público dentro do site (páginas, folha virando, sumário, ajustes de letra/tema/fonte) | ✅ | `pages/LeituraLivro.jsx` (`/ler/:id`) · `components/leitor/*` · textos no bucket `textos` · `GET /livros/:id/leitura` |
 | RF39 | Lembrar onde a pessoa parou (conta + navegador) e "Continuar lendo" no acervo | ✅ | `progresso_leitura` · `PUT /livros/:id/progresso` · `GET /leituras/em-andamento` · `ContinuarLendo.jsx` |
 | RF40 | Grifar trechos em 4 cores e escrever notas (privados) | ✅ | `BalaoGrifo.jsx` · tabela `grifos` · `POST /livros/:id/grifos` · `PUT/DELETE /grifos/:id` |
+| RF41 | Enviar o próprio PDF/EPUB de um livro do acervo e lê-lo no leitor do site (arquivo privado) | ✅ | `ArquivoPessoal.jsx` · `utils/converterArquivo.js` · bucket privado `pessoais` (`09_arquivos_pessoais.sql`) |
 
 ## Requisitos Não Funcionais
 

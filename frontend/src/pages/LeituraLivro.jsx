@@ -15,7 +15,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext.jsx';
 import { useToast } from '../contexts/ToastContext.jsx';
-import { leitorApi } from '../services/api.js';
+import { leitorApi, pessoaisApi } from '../services/api.js';
 import PaginasDoLivro from '../components/leitor/PaginasDoLivro.jsx';
 import BalaoGrifo, { CORES_GRIFO } from '../components/leitor/BalaoGrifo.jsx';
 import PainelAjustes from '../components/leitor/PainelAjustes.jsx';
@@ -97,7 +97,7 @@ export default function LeituraLivro() {
       setEstado('carregando');
       try {
         const dados = await leitorApi.abrir(id);
-        const texto = await leitorApi.texto(dados.livro.arquivo_texto);
+        const texto = dados.pessoal ? await pessoaisApi.baixar(id) : await leitorApi.texto(dados.livro.arquivo_texto);
         if (!vivo) return;
         const caps = (texto.capitulos || []).filter((c) => c.blocos?.length);
         if (!caps.length) throw new Error('O texto deste livro está vazio.');
