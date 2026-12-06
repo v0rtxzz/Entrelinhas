@@ -1,4 +1,6 @@
 # Publica o site e a API na Vercel a cada push no main.
+# Antes de publicar roda os testes da API e o build do site: se algo
+# falhar, nada é publicado (o job "deploy" depende do "verificar").
 # Precisa de UM secret no GitHub: VERCEL_TOKEN
 # (Settings → Secrets and variables → Actions → New repository secret).
 name: Deploy na Vercel
@@ -16,7 +18,38 @@ env:
   VERCEL_ORG_ID: team_Gyyfs5OB3RrYspj734uQVAHH
 
 jobs:
+  verificar:
+    name: Testes e build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            backend/package-lock.json
+            frontend/package-lock.json
+
+      - name: API — instalar dependências
+        working-directory: backend
+        run: npm ci
+
+      - name: API — testes (Supabase simulado, sem banco real)
+        working-directory: backend
+        run: npm test
+
+      - name: Site — instalar dependências
+        working-directory: frontend
+        run: npm ci
+
+      - name: Site — build
+        working-directory: frontend
+        run: npm run build
+
   deploy:
+    needs: verificar
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
