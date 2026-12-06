@@ -208,3 +208,13 @@
 .arquivo-pessoal__erro { margin: 0; font-size: 0.85rem; color: var(--vermelho); text-align: center; }
 .link-botao { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
 .link-botao:disabled { opacity: 0.6; cursor: default; }
+
+/* ---------- Onde comprar ---------- */
+.onde-comprar { margin-top: 0.5rem; padding-top: 1rem; border-top: 1px solid var(--borda); }
+.onde-comprar__titulo { margin: 0 0 0.6rem; font-size: 0.95rem; }
+.onde-comprar__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
+.onde-comprar__loja { display: grid; gap: 0.1rem; padding: 0.55rem 0.8rem; border: 1px solid var(--borda); border-radius: 12px; text-decoration: none; color: inherit; transition: border-color 0.15s ease, background-color 0.15s ease; }
+.onde-comprar__loja:hover, .onde-comprar__loja:focus-visible { border-color: var(--destaque); background: color-mix(in srgb, var(--destaque) 8%, transparent); }
+.onde-comprar__loja strong { font-size: 0.9rem; }
+.onde-comprar__loja span { font-size: 0.78rem; color: var(--texto-suave); }
+.onde-comprar__nota { margin: 0.6rem 0 0; font-size: 0.75rem; color: var(--texto-suave); text-align: center; }
