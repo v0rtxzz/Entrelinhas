@@ -54,21 +54,41 @@ export default function MinhaEstante() {
     carregar();
   }, [carregar]);
 
-  async function criar(dados, arquivo, etapa) {
+  async function criar(dados, arquivo, { etapa, detalhe, podeParar, signal }) {
     let texto = null;
     if (arquivo) {
-      // converte ANTES de criar o livro: se o arquivo não servir, nada é criado
+      // converte ANTES de criar o livro: se o arquivo não servir (ou a pessoa
+      // clicar em "Parar"), nada é criado
       etapa('Preparando o arquivo…');
-      const { converterArquivo } = await import('../utils/converterArquivo.js');
-      texto = await converterArquivo(arquivo, (p, m) =>
-        etapa(m ? `${m.replace(/….*/, '…')} ${Math.round(p * 100)}%` : `Preparando o arquivo… ${Math.round(p * 100)}%`),
-      );
+      podeParar(true);
+      try {
+        const { converterArquivo } = await import('../utils/converterArquivo.js');
+        texto = await converterArquivo(
+          arquivo,
+          (p, m) => {
+            const fase = m?.startsWith('Reconhecendo') ? 'Reconhecendo o texto…' : 'Preparando o arquivo…';
+            etapa(`${fase} ${Math.round(p * 100)}%`);
+            if (m) detalhe(m);
+          },
+          { signal },
+        );
+      } finally {
+        podeParar(false);
+        detalhe('');
+      }
     }
+    if (signal?.aborted) throw new DOMException('Parado', 'AbortError');
     etapa('Salvando…');
     const { livro } = await meusLivrosApi.criar(dados);
     if (texto) {
       etapa('Guardando o arquivo…');
-      await pessoaisApi.enviar(livro.id, { ...texto, livro_id: livro.id });
+      try {
+        await pessoaisApi.enviar(livro.id, { ...texto, livro_id: livro.id });
+      } catch {
+        // não deixa um livro "pela metade" (criado sem o arquivo que a pessoa escolheu)
+        await meusLivrosApi.excluir(livro.id).catch(() => {});
+        throw new Error('Não foi possível guardar o arquivo, então o livro não foi criado. Tente de novo.');
+      }
     }
     avisar(texto ? 'Livro na estante e pronto para ler! 📖' : 'Livro na estante! Envie o arquivo quando quiser.');
     navegar(texto ? `/ler/${livro.id}` : `/livros/${livro.id}`);

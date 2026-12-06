@@ -18,6 +18,11 @@ export default function ArquivoPessoal({ livroId }) {
   const [progresso, setProgresso] = useState(null); // null | 0..1
   const [erro, setErro] = useState('');
   const [mensagem, setMensagem] = useState('');
+  const [convertendo, setConvertendo] = useState(false); // só nessa fase dá para "Parar"
+  const controle = useRef(null);
+
+  // saiu da página no meio da leitura: para o OCR e não salva nada
+  useEffect(() => () => controle.current?.abort(), []);
 
   useEffect(() => {
     if (!logado) return undefined;
@@ -45,23 +50,40 @@ export default function ArquivoPessoal({ livroId }) {
     const arquivo = e.target.files?.[0];
     e.target.value = '';
     if (!arquivo) return;
-    if (tem && !window.confirm('Trocar o arquivo deste livro? Seus grifos podem ficar fora do lugar se o texto mudar.')) return;
+    if (tem && !window.confirm('Trocar o arquivo deste livro? Seus grifos podem ficar fora do lugar se o texto mudar.'))
+      return;
     setErro('');
     setProgresso(0);
+    const parada = new AbortController();
+    controle.current = parada;
+    setConvertendo(true);
     try {
       const { converterArquivo } = await import('../../utils/converterArquivo.js');
-      const texto = await converterArquivo(arquivo, (p, m) => {
-        setProgresso(p * 0.9);
-        if (m) setMensagem(m);
-      });
+      const texto = await converterArquivo(
+        arquivo,
+        (p, m) => {
+          setProgresso(p * 0.9);
+          if (m) setMensagem(m);
+        },
+        { signal: parada.signal },
+      );
+      // só envia se a pessoa não parou: o arquivo anterior (se houver) continua intacto
+      if (parada.signal.aborted) throw new DOMException('Parado', 'AbortError');
+      setConvertendo(false);
       setProgresso(0.95);
       setMensagem('Guardando na sua conta…');
       await pessoaisApi.enviar(livroId, { ...texto, livro_id: Number(livroId) });
       setTem(true);
-      avisar(`Pronto! ${texto.capitulos.length} ${texto.capitulos.length === 1 ? 'parte' : 'partes'} prontas para ler 📖`);
+      avisar(
+        `Pronto! ${texto.capitulos.length} ${texto.capitulos.length === 1 ? 'parte' : 'partes'} prontas para ler 📖`,
+      );
     } catch (falha) {
-      setErro(falha.message || 'Não foi possível preparar este arquivo.');
+      if (falha?.name === 'AbortError')
+        avisar(tem ? 'Leitura parada. Seu arquivo anterior continua igual.' : 'Leitura parada. Nada foi salvo.');
+      else setErro(falha.message || 'Não foi possível preparar este arquivo.');
     } finally {
+      controle.current = null;
+      setConvertendo(false);
       setProgresso(null);
       setMensagem('');
     }
@@ -106,7 +128,13 @@ export default function ArquivoPessoal({ livroId }) {
       )}
 
       {ocupado && (
-        <div className="arquivo-pessoal__barra" role="progressbar" aria-valuenow={Math.round(progresso * 100)} aria-valuemin={0} aria-valuemax={100}>
+        <div
+          className="arquivo-pessoal__barra"
+          role="progressbar"
+          aria-valuenow={Math.round(progresso * 100)}
+          aria-valuemin={0}
+          aria-valuemax={100}
+        >
           <span style={{ width: `${Math.round(progresso * 100)}%` }} />
         </div>
       )}
@@ -114,6 +142,11 @@ export default function ArquivoPessoal({ livroId }) {
         <p className="arquivo-pessoal__mensagem" aria-live="polite">
           {mensagem}
         </p>
+      )}
+      {convertendo && (
+        <button type="button" className="botao botao--perigo-suave botao--p" onClick={() => controle.current?.abort()}>
+          ■ Parar
+        </button>
       )}
 
       {erro && (

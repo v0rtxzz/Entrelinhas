@@ -202,3 +202,5 @@
 }
 .arquivo-pessoal__mensagem, .form-meu-livro__aviso { margin: 0; font-size: 0.82rem; color: var(--texto-suave); text-align: center; }
 .form-meu-livro__aviso { flex-basis: 100%; text-align: right; }
+.form-meu-livro__parado { margin: 0; padding: 0.5rem 0.8rem; border-radius: 10px; background: var(--creme-forte); font-size: 0.9rem; }
+.arquivo-pessoal > .botao--perigo-suave { align-self: center; }

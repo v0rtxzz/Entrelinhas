@@ -16,6 +16,32 @@
 // =====================================================================
 
 const TAMANHO_MAXIMO = 80 * 1024 * 1024; // 80 MB
+// OCR é lento (alguns segundos por página): acima disto pedimos outro formato
+export const LIMITE_PAGINAS_OCR = 150;
+// Tempo medido no teste: ~3,2 s por página com um "leitor"; dois em paralelo ≈ metade
+const SEGUNDOS_POR_PAGINA = 3.2;
+const SEGUNDOS_PARA_COMECAR = 5; // baixar o motor e o idioma na primeira vez
+
+/** Erro de "a pessoa clicou em Parar". */
+export const foiInterrompido = (erro) => erro?.name === 'AbortError';
+function checarParada(signal) {
+  if (signal?.aborted) throw new DOMException('Leitura do arquivo interrompida.', 'AbortError');
+}
+
+/** "menos de 1 minuto", "cerca de 1 minuto", "cerca de 4 minutos" */
+export function formatarTempo(segundos) {
+  if (segundos < 60) return 'menos de 1 minuto';
+  const min = Math.round(segundos / 60);
+  return `cerca de ${min} ${min === 1 ? 'minuto' : 'minutos'}`;
+}
+
+/** Quantos "leitores" de OCR rodam juntos neste aparelho. */
+const leitoresOcr = (paginas) => Math.min(paginas, (navigator.hardwareConcurrency || 2) >= 4 ? 2 : 1);
+
+/** Estimativa (em segundos) para ler N páginas por OCR neste aparelho. */
+export function estimarOcr(paginas) {
+  return SEGUNDOS_PARA_COMECAR + (paginas * SEGUNDOS_POR_PAGINA) / Math.max(1, leitoresOcr(paginas));
+}
 
 const espacos = (t) => t.replace(/­/g, '').replace(/\s+/g, ' ').trim();
 
@@ -42,18 +68,25 @@ export function legibilidade(texto) {
   return bom / semEspaco;
 }
 
-/** Recebe um File e devolve { titulo, capitulos }. aoProgredir(0..1, mensagem?) é opcional. */
-export async function converterArquivo(arquivo, aoProgredir = () => {}) {
+/**
+ * Recebe um File e devolve { titulo, capitulos }.
+ * aoProgredir(0..1, mensagem?) é opcional.
+ * opcoes.signal (AbortSignal): ao abortar, para tudo (inclusive o OCR) e
+ * rejeita com um erro de nome "AbortError" — veja foiInterrompido().
+ */
+export async function converterArquivo(arquivo, aoProgredir = () => {}, { signal } = {}) {
+  checarParada(signal);
   if (arquivo.size > TAMANHO_MAXIMO) throw new Error('O arquivo é grande demais (máximo de 80 MB).');
   const nome = arquivo.name.toLowerCase();
   let resultado;
   if (nome.endsWith('.epub') || arquivo.type === 'application/epub+zip') {
-    resultado = await converterEpub(arquivo, aoProgredir);
+    resultado = await converterEpub(arquivo, aoProgredir, signal);
   } else if (nome.endsWith('.pdf') || arquivo.type === 'application/pdf') {
-    resultado = await converterPdf(arquivo, aoProgredir);
+    resultado = await converterPdf(arquivo, aoProgredir, signal);
   } else {
     throw new Error('Envie um arquivo PDF ou EPUB.');
   }
+  checarParada(signal);
   const capitulos = resultado.capitulos.filter((c) => c.blocos.length);
   const total = capitulos.reduce((s, c) => s + c.blocos.reduce((t, b) => t + b[1].length, 0), 0);
   if (!capitulos.length || total < 500) {
@@ -67,7 +100,23 @@ export async function converterArquivo(arquivo, aoProgredir = () => {}) {
 // ---------------------------------------------------------------------
 // EPUB: um .zip com páginas XHTML na ordem do "spine"
 // ---------------------------------------------------------------------
-const BLOCOS = new Set(['P', 'DIV', 'LI', 'BLOCKQUOTE', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'PRE', 'DD', 'DT', 'FIGCAPTION', 'TD']);
+const BLOCOS = new Set([
+  'P',
+  'DIV',
+  'LI',
+  'BLOCKQUOTE',
+  'H1',
+  'H2',
+  'H3',
+  'H4',
+  'H5',
+  'H6',
+  'PRE',
+  'DD',
+  'DT',
+  'FIGCAPTION',
+  'TD',
+]);
 const IGNORAR = new Set(['SCRIPT', 'STYLE', 'NAV', 'svg', 'SVG', 'HEAD', 'TITLE']);
 
 function blocosDoHtml(raiz) {
@@ -99,7 +148,7 @@ function resolver(base, relativo) {
   return saida.join('/');
 }
 
-async function converterEpub(arquivo, aoProgredir) {
+async function converterEpub(arquivo, aoProgredir, signal) {
   const { default: JSZip } = await import('jszip');
   const zip = await JSZip.loadAsync(arquivo).catch(() => {
     throw new Error('Não foi possível abrir este EPUB.');
@@ -124,7 +173,10 @@ async function converterEpub(arquivo, aoProgredir) {
   const titulo = espacos(opf.querySelector('metadata > title, title')?.textContent || '');
   const itens = {};
   opf.querySelectorAll('manifest > item').forEach((i) => {
-    itens[i.getAttribute('id')] = { href: resolver(caminhoOpf, i.getAttribute('href')), tipo: i.getAttribute('media-type') };
+    itens[i.getAttribute('id')] = {
+      href: resolver(caminhoOpf, i.getAttribute('href')),
+      tipo: i.getAttribute('media-type'),
+    };
   });
 
   // Títulos do sumário (nav do EPUB 3 ou toc.ncx do EPUB 2)
@@ -133,12 +185,14 @@ async function converterEpub(arquivo, aoProgredir) {
   const ncx = Object.values(itens).find((i) => i.tipo === 'application/x-dtbncx+xml');
   try {
     if (ncx) {
-      xml((await ler(ncx.href)) || '').querySelectorAll('navPoint').forEach((p) => {
-        const src = p.querySelector('content')?.getAttribute('src');
-        const t = espacos(p.querySelector('navLabel')?.textContent || '');
-        const alvo = src && resolver(ncx.href, src);
-        if (alvo && t && !titulos[alvo]) titulos[alvo] = t;
-      });
+      xml((await ler(ncx.href)) || '')
+        .querySelectorAll('navPoint')
+        .forEach((p) => {
+          const src = p.querySelector('content')?.getAttribute('src');
+          const t = espacos(p.querySelector('navLabel')?.textContent || '');
+          const alvo = src && resolver(ncx.href, src);
+          if (alvo && t && !titulos[alvo]) titulos[alvo] = t;
+        });
     } else if (nav) {
       const doc = new DOMParser().parseFromString((await ler(nav.href)) || '', 'text/html');
       doc.querySelectorAll('nav a[href]').forEach((a) => {
@@ -154,6 +208,7 @@ async function converterEpub(arquivo, aoProgredir) {
   const spine = [...opf.querySelectorAll('spine > itemref')].map((r) => itens[r.getAttribute('idref')]).filter(Boolean);
   const capitulos = [];
   for (let n = 0; n < spine.length; n++) {
+    checarParada(signal);
     aoProgredir(n / spine.length);
     const html = await ler(spine[n].href);
     if (!html) continue;
@@ -177,7 +232,7 @@ async function converterEpub(arquivo, aoProgredir) {
 // ---------------------------------------------------------------------
 // PDF: extrai o texto de cada página e remonta os parágrafos
 // ---------------------------------------------------------------------
-async function converterPdf(arquivo, aoProgredir) {
+async function converterPdf(arquivo, aoProgredir, signal) {
   const pdfjs = await import('pdfjs-dist');
   pdfjs.GlobalWorkerOptions.workerSrc = new URL('pdfjs-dist/build/pdf.worker.min.mjs', import.meta.url).toString();
   let pdf;
@@ -187,11 +242,19 @@ async function converterPdf(arquivo, aoProgredir) {
     if (e?.name === 'PasswordException') throw new Error('Este PDF tem senha e não pode ser aberto aqui.');
     throw new Error('Não foi possível abrir este PDF.');
   }
+  try {
+    return await extrairDoPdf(pdf, aoProgredir, signal);
+  } finally {
+    pdf.destroy().catch(() => {}); // libera a memória mesmo se a pessoa parar
+  }
+}
 
+async function extrairDoPdf(pdf, aoProgredir, signal) {
   // 1) Linhas de cada página (agrupando pedaços pela altura)
   const paginas = [];
   const precisaOcr = [];
   for (let n = 1; n <= pdf.numPages; n++) {
+    checarParada(signal);
     aoProgredir(((n - 1) / pdf.numPages) * 0.15, 'Lendo o PDF…');
     const pagina = await pdf.getPage(n);
     const conteudo = await pagina.getTextContent();
@@ -211,7 +274,15 @@ async function converterPdf(arquivo, aoProgredir) {
     }
     linhas.sort((a, b) => b.y - a.y);
     const prontas = linhas
-      .map((l) => ({ ...l, texto: espacos(l.partes.sort((a, b) => a.x - b.x).map((p) => p.s).join(' ')) }))
+      .map((l) => ({
+        ...l,
+        texto: espacos(
+          l.partes
+            .sort((a, b) => a.x - b.x)
+            .map((p) => p.s)
+            .join(' '),
+        ),
+      }))
       .filter((l) => l.texto);
     paginas.push(prontas);
     // texto embaralhado (fonte sem mapa de letras) ou página só com imagem
@@ -222,19 +293,39 @@ async function converterPdf(arquivo, aoProgredir) {
 
   // 1b) OCR nas páginas que precisam (desenha a página e reconhece as letras)
   if (precisaOcr.length) {
-    await lerComOcr(pdf, precisaOcr, paginas, (feitas) =>
-      aoProgredir(
-        0.15 + (feitas / precisaOcr.length) * 0.83,
-        `Reconhecendo o texto das páginas… ${feitas} de ${precisaOcr.length} (pode levar alguns minutos)`,
-      ),
+    const total = precisaOcr.length;
+    if (total > LIMITE_PAGINAS_OCR) {
+      throw new Error(
+        `Este PDF tem ${total} páginas sem texto pronto (escaneadas ou com as letras embaralhadas). ` +
+          `O site lê no máximo ${LIMITE_PAGINAS_OCR} páginas desse tipo por arquivo. ` +
+          'Envie o livro em EPUB ou um PDF com texto (em que dá para selecionar e copiar as palavras).',
+      );
+    }
+    // antes de começar: quantas páginas e quanto tempo deve levar
+    aoProgredir(
+      0.15,
+      `Reconhecendo o texto: ${total} ${total === 1 ? 'página' : 'páginas'} para ler como imagem · ${formatarTempo(estimarOcr(total))}`,
     );
+    const inicio = Date.now();
+    await lerComOcr(pdf, precisaOcr, paginas, signal, (feitas) => {
+      // com as primeiras páginas prontas, a estimativa passa a usar a velocidade real
+      const restante = feitas > 0 ? ((Date.now() - inicio) / 1000 / feitas) * (total - feitas) : estimarOcr(total);
+      aoProgredir(
+        0.15 + (feitas / total) * 0.83,
+        feitas < total
+          ? `Reconhecendo o texto: página ${feitas + 1} de ${total} · falta ${formatarTempo(restante)}`
+          : 'Montando os capítulos…',
+      );
+    });
   }
 
   // 2) Cabeçalhos e rodapés que se repetem (título do livro, nº de página)
   const chave = (t) => t.replace(/\d+/g, '#').toLowerCase();
   const contagem = {};
   paginas.forEach((ls) => {
-    const pontas = new Set([ls[0], ls[1], ls[ls.length - 1], ls[ls.length - 2]].filter(Boolean).map((l) => chave(l.texto)));
+    const pontas = new Set(
+      [ls[0], ls[1], ls[ls.length - 1], ls[ls.length - 2]].filter(Boolean).map((l) => chave(l.texto)),
+    );
     pontas.forEach((k) => (contagem[k] = (contagem[k] || 0) + 1));
   });
   const repetidas = new Set(
@@ -250,7 +341,11 @@ async function converterPdf(arquivo, aoProgredir) {
   // 3) Parágrafos: quebra quando há espaço maior entre linhas ou recuo
   const textoPorPagina = paginas.map((ls) => {
     const limpas = ls.filter((l, i) => !ehLixo(l, i, ls));
-    const passos = limpas.slice(1).map((l, i) => limpas[i].y - l.y).filter((d) => d > 0).sort((a, b) => a - b);
+    const passos = limpas
+      .slice(1)
+      .map((l, i) => limpas[i].y - l.y)
+      .filter((d) => d > 0)
+      .sort((a, b) => a - b);
     const passoNormal = passos[Math.floor(passos.length / 2)] || 14;
     const xs = limpas.map((l) => l.x).sort((a, b) => a - b);
     const margem = xs[Math.floor(xs.length * 0.2)] ?? 0;
@@ -302,7 +397,14 @@ async function converterPdf(arquivo, aoProgredir) {
     for (let p = de; p < ate; p++) {
       textoPorPagina[p].forEach((par, j) => {
         const ultimo = pars[pars.length - 1];
-        if (j === 0 && ultimo && !ultimo.titulo && !par.titulo && !/[.!?:»"”…)]$/.test(ultimo.t) && /^[a-zà-ú]/.test(par.t)) {
+        if (
+          j === 0 &&
+          ultimo &&
+          !ultimo.titulo &&
+          !par.titulo &&
+          !/[.!?:»"”…)]$/.test(ultimo.t) &&
+          /^[a-zà-ú]/.test(par.t)
+        ) {
           ultimo.t = /-$/.test(ultimo.t) ? ultimo.t.slice(0, -1) + par.t : `${ultimo.t} ${par.t}`;
         } else {
           pars.push({ ...par });
@@ -391,42 +493,69 @@ const capitalizar = (t) =>
   t
     .replace(/\p{Lu}{2,}/gu, (p) => (/^[IVXLC]+$/.test(p) ? p : p.charAt(0) + p.slice(1).toLowerCase()))
     .replace(/^\p{Ll}/u, (c) => c.toUpperCase());
-const semAcento = (t) => t.normalize('NFD').replace(/[^\p{L}\p{N}]/gu, '').toLowerCase();
+const semAcento = (t) =>
+  t
+    .normalize('NFD')
+    .replace(/[^\p{L}\p{N}]/gu, '')
+    .toLowerCase();
 
 // ---------------------------------------------------------------------
 // OCR: desenha cada página num canvas e reconhece o texto (português).
 // Devolve as linhas no mesmo formato do pdf.js ({ y, x, altura, texto }),
 // com y negativo porque na imagem o y cresce para baixo.
 // ---------------------------------------------------------------------
-async function lerComOcr(pdf, indices, paginas, aoAvancar) {
+async function lerComOcr(pdf, indices, paginas, signal, aoAvancar) {
   const { createWorker } = await import('tesseract.js');
+  checarParada(signal);
   const base = `${window.location.origin}/ocr`;
-  // dois "leitores" em paralelo quando o aparelho aguenta
-  const quantos = Math.min(indices.length, (navigator.hardwareConcurrency || 2) >= 4 ? 2 : 1);
-  let workers;
+  const workers = [];
+  // "Parar": encerra os leitores na hora (a página em andamento é descartada)
+  let pararAgora;
+  const parado = new Promise((_, rejeitar) => {
+    pararAgora = () => rejeitar(new DOMException('Leitura do arquivo interrompida.', 'AbortError'));
+  });
+  parado.catch(() => {}); // evita aviso de promessa sem tratamento
+  const aoParar = () => {
+    workers.forEach((w) => w.terminate().catch(() => {}));
+    pararAgora();
+  };
+  signal?.addEventListener('abort', aoParar, { once: true });
+  const ouParar = (promessa) => Promise.race([promessa, parado]);
+
   try {
-    workers = await Promise.all(
-      Array.from({ length: quantos }, () =>
-        createWorker('por', 1, { workerPath: `${base}/worker.min.js`, corePath: base, langPath: base, gzip: true }),
+    // dois "leitores" em paralelo quando o aparelho aguenta
+    for (let i = 0; i < leitoresOcr(indices.length); i++) {
+      try {
+        const w = await ouParar(
+          createWorker('por', 1, { workerPath: `${base}/worker.min.js`, corePath: base, langPath: base, gzip: true }),
+        );
+        workers.push(w);
+        if (signal?.aborted) w.terminate().catch(() => {});
+      } catch (e) {
+        if (foiInterrompido(e)) throw e;
+        throw new Error('Não foi possível carregar o leitor de imagens (OCR). Confira a internet e tente de novo.');
+      }
+      checarParada(signal);
+    }
+    let feitas = 0;
+    aoAvancar(0);
+    const fila = [...indices];
+    await ouParar(
+      Promise.all(
+        workers.map(async (worker) => {
+          while (fila.length && !signal?.aborted) {
+            const i = fila.shift();
+            const linhas = await ocrDaPagina(pdf, i, worker);
+            checarParada(signal);
+            paginas[i] = linhas;
+            aoAvancar(++feitas);
+          }
+        }),
       ),
     );
-  } catch {
-    throw new Error('Não foi possível carregar o leitor de imagens (OCR). Confira a internet e tente de novo.');
-  }
-  let feitas = 0;
-  aoAvancar(0);
-  const fila = [...indices];
-  try {
-    await Promise.all(
-      workers.map(async (worker) => {
-        while (fila.length) {
-          const i = fila.shift();
-          paginas[i] = await ocrDaPagina(pdf, i, worker);
-          aoAvancar(++feitas);
-        }
-      }),
-    );
+    checarParada(signal);
   } finally {
+    signal?.removeEventListener('abort', aoParar);
     await Promise.all(workers.map((w) => w.terminate().catch(() => {})));
   }
 }
@@ -485,4 +614,6 @@ async function ocrDaPagina(pdf, i, worker) {
 
 // Trocas comuns do OCR em títulos: "Capítulo [." / "Capítulo l" -> "Capítulo I."
 const corrigirOcr = (t) =>
-  t.replace(/^((?:cap[íi]tulo|parte|livro|chapter|part)\s+)[[|l1](?=[\s.:—–-]|$)/i, '$1I').replace(/^((?:cap[íi]tulo|parte|livro)\s+[IVXLC]*)[[|]/i, '$1I');
+  t
+    .replace(/^((?:cap[íi]tulo|parte|livro|chapter|part)\s+)[[|l1](?=[\s.:—–-]|$)/i, '$1I')
+    .replace(/^((?:cap[íi]tulo|parte|livro)\s+[IVXLC]*)[[|]/i, '$1I');

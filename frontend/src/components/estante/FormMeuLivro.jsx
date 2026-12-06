@@ -1,7 +1,7 @@
 // Formulário para cadastrar/editar um livro da estante particular (RF44).
 // Ao criar, dá para já escolher o PDF/EPUB — ele é convertido no
 // navegador e guardado na pasta privada da pessoa.
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Campo from '../ui/Campo.jsx';
 
 export default function FormMeuLivro({
@@ -22,6 +22,13 @@ export default function FormMeuLivro({
   const [arquivo, setArquivo] = useState(null);
   const [erros, setErros] = useState({});
   const [etapa, setEtapa] = useState(null); // texto do que está acontecendo
+  const [detalhe, setDetalhe] = useState(''); // ex.: "página 12 de 68 · falta cerca de 2 minutos"
+  const [podeParar, setPodeParar] = useState(false); // enquanto o arquivo é lido
+  const [aviso, setAviso] = useState('');
+  const controle = useRef(null);
+
+  // fechou o formulário ou saiu da página: para a leitura do arquivo
+  useEffect(() => () => controle.current?.abort(), []);
 
   const mudar = (campo) => (e) => setDados((d) => ({ ...d, [campo]: e.target.value }));
 
@@ -32,12 +39,34 @@ export default function FormMeuLivro({
     setErros(novos);
     if (Object.keys(novos).length) return;
     setEtapa('Salvando…');
+    setAviso('');
+    const parada = new AbortController();
+    controle.current = parada;
     try {
-      await aoSalvar(dados, arquivo, setEtapa);
+      await aoSalvar(dados, arquivo, {
+        etapa: setEtapa,
+        detalhe: setDetalhe,
+        podeParar: setPodeParar,
+        signal: parada.signal,
+      });
     } catch (falha) {
-      setErros(falha.detalhes && Object.keys(falha.detalhes).length ? falha.detalhes : { geral: falha.message });
+      if (falha?.name === 'AbortError') setAviso('Você parou a leitura do arquivo. Nada foi salvo.');
+      else setErros(falha.detalhes && Object.keys(falha.detalhes).length ? falha.detalhes : { geral: falha.message });
       setEtapa(null);
+    } finally {
+      controle.current = null;
+      setDetalhe('');
+      setPodeParar(false);
     }
+  }
+
+  function parar() {
+    controle.current?.abort();
+  }
+
+  function cancelar() {
+    parar(); // se estiver lendo o arquivo, para antes de fechar
+    aoCancelar();
   }
 
   return (
@@ -91,18 +120,37 @@ export default function FormMeuLivro({
           {erros.geral}
         </p>
       )}
+      {aviso && (
+        <p className="form-meu-livro__parado" role="status">
+          {aviso}
+        </p>
+      )}
       <div className="form-colecao__acoes">
         {aoCancelar && (
-          <button type="button" className="botao botao--fantasma" onClick={aoCancelar} disabled={Boolean(etapa)}>
+          // durante a leitura do arquivo o Cancelar continua liberado (para e fecha);
+          // só fica bloqueado nos poucos segundos em que o livro está sendo salvo
+          <button
+            type="button"
+            className="botao botao--fantasma"
+            onClick={cancelar}
+            disabled={Boolean(etapa) && !podeParar}
+          >
             Cancelar
+          </button>
+        )}
+        {podeParar && (
+          <button type="button" className="botao botao--perigo-suave" onClick={parar}>
+            ■ Parar
           </button>
         )}
         <button type="submit" className="botao botao--primario" disabled={Boolean(etapa)}>
           {etapa || textoBotao}
         </button>
-        {etapa?.startsWith('Reconhecendo') && (
+        {detalhe && (
           <p className="form-meu-livro__aviso" aria-live="polite">
-            Este PDF não traz o texto pronto, então o site está lendo as páginas como imagem. Deixe esta aba aberta.
+            {detalhe}
+            {detalhe.startsWith('Reconhecendo') &&
+              '. Este PDF não traz o texto pronto, então o site lê as páginas como imagem — deixe esta aba aberta.'}
           </p>
         )}
       </div>
