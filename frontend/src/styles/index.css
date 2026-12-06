@@ -10,3 +10,4 @@
 @import './paginas.css';     /* acervo, detalhe, auth, perfil */
 @import './painel.css';      /* painéis da biblioteca e admin, tabelas */
 @import './letterboxd.css';  /* meia estrela, diário, curtidas, perfil de leitor */
+@import './colecoes.css';    /* coleções, prateleiras e minha estante */

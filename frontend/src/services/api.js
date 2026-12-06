@@ -162,11 +162,41 @@ export const pessoaisApi = {
     }
     return JSON.parse(await data.text());
   },
+  /** Ids de todos os livros para os quais a pessoa já enviou arquivo. */
+  listar: async () => {
+    const { data: sessao } = await supabase.auth.getSession();
+    const uid = sessao.session?.user?.id;
+    if (!uid) return new Set();
+    const { data, error } = await supabase.storage.from('pessoais').list(uid, { limit: 1000 });
+    if (error) return new Set();
+    return new Set((data || []).map((f) => Number(f.name.replace(/\.json$/, ''))).filter(Boolean));
+  },
   remover: async (livroId) => {
     const caminho = await caminhoPessoal(livroId);
     const { error } = await supabase.storage.from('pessoais').remove([caminho]);
     if (error) throw new ErroRequisicao('Não foi possível apagar o arquivo.', 500);
   },
+};
+
+// ---------------------------------------------------------------------
+// COLEÇÕES (oficiais + minhas) e MEUS LIVROS (só o dono vê)
+// ---------------------------------------------------------------------
+export const colecoesApi = {
+  listar: (categoria) => requisicao('/colecoes', { parametros: { categoria } }),
+  buscar: (slug) => requisicao(`/colecoes/${encodeURIComponent(slug)}`),
+  doLivro: (livroId) => requisicao(`/livros/${livroId}/colecoes`),
+  criar: (dados) => requisicao('/colecoes', { metodo: 'POST', corpo: dados }),
+  atualizar: (id, dados) => requisicao(`/colecoes/${id}`, { metodo: 'PUT', corpo: dados }),
+  excluir: (id) => requisicao(`/colecoes/${id}`, { metodo: 'DELETE' }),
+  adicionarLivro: (id, livroId) => requisicao(`/colecoes/${id}/livros`, { metodo: 'POST', corpo: { livroId } }),
+  removerLivro: (id, livroId) => requisicao(`/colecoes/${id}/livros/${livroId}`, { metodo: 'DELETE' }),
+};
+
+export const meusLivrosApi = {
+  listar: () => requisicao('/meus-livros'),
+  criar: (dados) => requisicao('/meus-livros', { metodo: 'POST', corpo: dados }),
+  atualizar: (id, dados) => requisicao(`/meus-livros/${id}`, { metodo: 'PUT', corpo: dados }),
+  excluir: (id) => requisicao(`/meus-livros/${id}`, { metodo: 'DELETE' }),
 };
 
 export const usuariosApi = {

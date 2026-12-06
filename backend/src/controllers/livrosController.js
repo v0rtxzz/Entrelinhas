@@ -15,7 +15,7 @@ import {
 } from '../utils/constantes.js';
 
 // Colunas que aparecem nos cards da vitrine (RF12)
-const COLUNAS_CARD =
+export const COLUNAS_CARD =
   'id, codigo_acervo, titulo, autor, descricao, genero, tematica, ano_publicacao, ' +
   'classificacao_etaria, status_disponibilidade, capa_url, link_leitura, arquivo_texto, media_estrelas, total_avaliacoes, created_at';
 
@@ -136,7 +136,8 @@ export async function buscarPorId(req, res) {
   const id = inteiroOuNulo(req.params.id);
   if (!id) throw naoEncontrado('Livro não encontrado.');
 
-  const livro = verificar(await supabasePublico.from('livros').select('*').eq('id', id).maybeSingle());
+  // req.db: visitante vê só o acervo; logado vê também os livros dele (RLS)
+  const livro = verificar(await req.db.from('livros').select('*').eq('id', id).maybeSingle());
   if (!livro) throw naoEncontrado('Livro não encontrado.');
 
   let minhaNota = null;

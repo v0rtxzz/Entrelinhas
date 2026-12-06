@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext.jsx';
 import ContinuarLendo from '../components/leitor/ContinuarLendo.jsx';
+import PrateleirasColecoes from '../components/colecoes/PrateleirasColecoes.jsx';
 import { useToast } from '../contexts/ToastContext.jsx';
 import { useDebounce } from '../hooks/useDebounce.js';
 import { livrosApi } from '../services/api.js';
@@ -129,6 +130,9 @@ export default function Acervo() {
       <div className="container">
         {/* --------- RF39: livros começados no leitor --------- */}
         {perfil && !temFiltroAtivo && !filtros.pagina && <ContinuarLendo />}
+
+        {/* --------- RF42: coleções prontas (ENEM, FUVEST, trilhas...) --------- */}
+        {!temFiltroAtivo && !filtros.pagina && <PrateleirasColecoes />}
 
         {/* --------- RF30: Ranking de destaques --------- */}
         {mostrarDestaques && (

@@ -22,6 +22,7 @@ import { SeloClassificacao, SeloStatus } from '../components/livros/Selos.jsx';
 import SecaoResenhas from '../components/resenhas/SecaoResenhas.jsx';
 import ArquivoPessoal from '../components/leitor/ArquivoPessoal.jsx';
 import OndeComprar from '../components/livros/OndeComprar.jsx';
+import ColecoesDoLivro from '../components/colecoes/ColecoesDoLivro.jsx';
 
 export default function DetalheLivro() {
   const { id } = useParams();
@@ -153,6 +154,8 @@ export default function DetalheLivro() {
     );
   }
 
+  const particular = Boolean(livro.dono_id);
+
   return (
     <div className="container detalhe">
       <Link to="/" className="voltar">
@@ -204,6 +207,14 @@ export default function DetalheLivro() {
 
           <h1 className="detalhe__titulo">{livro.titulo}</h1>
           <p className="detalhe__autor">por {livro.autor}</p>
+          {particular && (
+            <p className="detalhe__particular">
+              🔒 Livro da sua estante · só você vê ·{' '}
+              <Link to="/estante">editar na Minha estante</Link>
+            </p>
+          )}
+
+          <ColecoesDoLivro livroId={livro.id} />
 
           <div className="detalhe__nota">
             <div className="detalhe__nota-media">
@@ -260,7 +271,7 @@ export default function DetalheLivro() {
             </div>
           </dl>
 
-          {ehEquipe && (
+          {ehEquipe && !particular && (
             <div className="cartao cartao--equipe">
               <strong>Área da equipe</strong>
               <label className="campo-inline">
@@ -294,12 +305,14 @@ export default function DetalheLivro() {
         />
       </article>
 
-      <SecaoResenhas
-        key={versaoResenhas}
-        livroId={livro.id}
-        minhaNota={minhaNota}
-        aoEscrever={abrirRegistro}
-      />
+      {!particular && (
+        <SecaoResenhas
+          key={versaoResenhas}
+          livroId={livro.id}
+          minhaNota={minhaNota}
+          aoEscrever={abrirRegistro}
+        />
+      )}
 
       <ModalRegistrarLeitura
         aberto={registrando}

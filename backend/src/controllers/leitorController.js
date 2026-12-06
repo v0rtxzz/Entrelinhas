@@ -4,7 +4,6 @@
 //   qual é o arquivo e devolve o progresso e os grifos da pessoa.
 // * Progresso e grifos são privados (RLS: só a própria pessoa).
 // =====================================================================
-import { supabasePublico } from '../config/supabase.js';
 import { dadosInvalidos, naoEncontrado, verificar } from '../utils/ErroApi.js';
 import { inteiroOuNulo, limparTexto } from '../utils/sanitizar.js';
 
@@ -28,9 +27,9 @@ export async function abrir(req, res) {
   if (!livroId) throw naoEncontrado('Livro não encontrado.');
 
   const livro = verificar(
-    await supabasePublico
+    await req.db
       .from('livros')
-      .select('id, titulo, autor, genero, capa_url, link_leitura, arquivo_texto')
+      .select('id, titulo, autor, genero, capa_url, link_leitura, arquivo_texto, dono_id')
       .eq('id', livroId)
       .maybeSingle(),
   );

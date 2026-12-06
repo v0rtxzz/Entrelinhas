@@ -22,6 +22,8 @@ import * as admin from '../controllers/adminController.js';
 import * as leituras from '../controllers/leiturasController.js';
 import * as usuarios from '../controllers/usuariosController.js';
 import * as leitor from '../controllers/leitorController.js';
+import * as colecoes from '../controllers/colecoesController.js';
+import * as meusLivros from '../controllers/meusLivrosController.js';
 
 const rotas = Router();
 
@@ -66,6 +68,22 @@ rotas.get('/leituras/em-andamento', autenticar, leitor.emAndamento); //       �
 rotas.post('/livros/:id/grifos', autenticar, leitor.criarGrifo); //           🔑 RF40
 rotas.put('/grifos/:id', autenticar, leitor.editarGrifo); //                  🔑 RF40
 rotas.delete('/grifos/:id', autenticar, leitor.excluirGrifo); //              🔑 RF40
+
+// ---------- Coleções (ENEM, FUVEST, escolas, trilhas... e as minhas) ----------
+rotas.get('/colecoes', autenticarOpcional, colecoes.listar); //               🌐 RF42
+rotas.get('/colecoes/:slug', autenticarOpcional, colecoes.buscar); //         🌐 RF42 (+ progresso se logado)
+rotas.get('/livros/:id/colecoes', autenticarOpcional, colecoes.doLivro); //   🌐 RF42
+rotas.post('/colecoes', autenticar, colecoes.criar); //                       🔑 RF43
+rotas.put('/colecoes/:id', autenticar, colecoes.atualizar); //                🔑 RF43
+rotas.delete('/colecoes/:id', autenticar, colecoes.excluir); //               🔑 RF43
+rotas.post('/colecoes/:id/livros', autenticar, colecoes.adicionarLivro); //   🔑 RF43
+rotas.delete('/colecoes/:id/livros/:livroId', autenticar, colecoes.removerLivro); // 🔑 RF43
+
+// ---------- Meus livros (só o dono vê) ----------
+rotas.get('/meus-livros', autenticar, meusLivros.listar); //             🔑 RF44
+rotas.post('/meus-livros', autenticar, meusLivros.criar); //             🔑 RF44
+rotas.put('/meus-livros/:id', autenticar, meusLivros.atualizar); //      🔑 RF44
+rotas.delete('/meus-livros/:id', autenticar, meusLivros.excluir); //     🔑 RF44
 
 // ---------- Perfil público de leitor ----------
 rotas.get('/usuarios/:id/perfil-publico', autenticarOpcional, usuarios.perfilPublico); // 🌐 RF37

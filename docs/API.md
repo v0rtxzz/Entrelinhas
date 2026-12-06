@@ -189,6 +189,20 @@ grava e apaga a própria pasta). Para esses livros, `GET /livros/:id/leitura`
 exige login e responde `pessoal: true` — o front então baixa o texto do bucket
 privado com a sessão da pessoa. Progresso e grifos funcionam igual.
 
+## Coleções — RF42, RF43
+Coleções oficiais têm `dono_id` nulo; as da pessoa podem ser privadas (padrão) ou públicas (qualquer um com o link vê).
+### 🌐 `GET /colecoes?categoria=vestibular` — oficiais + as minhas, com `total`, `lidos` e até 4 capas
+### 🌐 `GET /colecoes/:slug` — `{ colecao, livros: [...card, secao, posicao, lido], lidos, proximo }`
+### 🌐 `GET /livros/:id/colecoes` — `{ colecoes (oficiais que têm o livro), minhas: [{..., contem}] }`
+### 🔑 `POST /colecoes` — `{ titulo, descricao?, publica?, livroId? }` · 🔑 `PUT /colecoes/:id` · 🔑 `DELETE /colecoes/:id`
+### 🔑 `POST /colecoes/:id/livros` — `{ livroId }` · 🔑 `DELETE /colecoes/:id/livros/:livroId`
+Só o dono mexe nas próprias coleções; as oficiais respondem 404 para edição.
+
+## Minha estante (livros particulares) — RF44
+Livro com `dono_id` = a pessoa: não aparece no acervo, na busca nem para outras contas (RLS). O texto vem do PDF/EPUB que ela envia (bucket `pessoais`).
+### 🔑 `GET /meus-livros` · 🔑 `POST /meus-livros` — `{ titulo, autor, genero?, ano_publicacao?, sinopse?, capa_url? }`
+### 🔑 `PUT /meus-livros/:id` · 🔑 `DELETE /meus-livros/:id`
+
 ## Admin — RF06
 | | |
 |---|---|

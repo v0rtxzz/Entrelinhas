@@ -36,6 +36,8 @@ export default function Cabecalho() {
           <NavLink to="/" end>
             Acervo
           </NavLink>
+          <NavLink to="/colecoes">Coleções</NavLink>
+          {logado && <NavLink to="/estante">Minha estante</NavLink>}
 
           {ehEquipe && <NavLink to="/painel">Painel da Biblioteca</NavLink>}
           {ehAdmin && <NavLink to="/admin">Painel Admin</NavLink>}

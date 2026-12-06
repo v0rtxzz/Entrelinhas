@@ -32,7 +32,8 @@ export async function diarioDe(usuarioId, anoTexto) {
   if (ano && ano >= 1900 && ano <= 3000) {
     consulta = consulta.gte('lido_em', `${ano}-01-01`).lte('lido_em', `${ano}-12-31`);
   }
-  return verificar(await consulta).map(formatar);
+  // livros particulares (dono_id) vêm sem dados aqui: ficam fora do diário público
+  return verificar(await consulta).filter((l) => l.livros).map(formatar);
 }
 
 // ---------------------------------------------------------------------

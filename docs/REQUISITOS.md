@@ -44,6 +44,9 @@ Caminhos abreviados: `FE` = `frontend/src`, `BE` = `backend/src`, `DB` = `databa
 | RF39 | Lembrar onde a pessoa parou (conta + navegador) e "Continuar lendo" no acervo | ✅ | `progresso_leitura` · `PUT /livros/:id/progresso` · `GET /leituras/em-andamento` · `ContinuarLendo.jsx` |
 | RF40 | Grifar trechos em 4 cores e escrever notas (privados) | ✅ | `BalaoGrifo.jsx` · tabela `grifos` · `POST /livros/:id/grifos` · `PUT/DELETE /grifos/:id` |
 | RF41 | Enviar o próprio PDF/EPUB de um livro do acervo e lê-lo no leitor do site (arquivo privado) | ✅ | `ArquivoPessoal.jsx` · `utils/converterArquivo.js` · bucket privado `pessoais` (`09_arquivos_pessoais.sql`) |
+| RF42 | Coleções oficiais (vestibular, estudo, escolas literárias, autores, temas, momento) com progresso de leitura e "próximo livro" | ✅ | `pages/Colecoes.jsx` · `pages/Colecao.jsx` · `PrateleirasColecoes.jsx` · `10_colecoes_e_meus_livros.sql` · `seeds/colecoes.sql` |
+| RF43 | Minhas coleções: criar, editar, apagar, deixar pública ou privada, e incluir/tirar livros pela página do livro | ✅ | `ColecoesDoLivro.jsx` · `FormColecao.jsx` · `colecoesController.js` |
+| RF44 | Minha estante: cadastrar um livro que não está no acervo (só o dono vê) e ler o próprio PDF/EPUB dele | ✅ | `pages/MinhaEstante.jsx` · `FormMeuLivro.jsx` · `meusLivrosController.js` · `livros.dono_id` |
 
 ## Requisitos Não Funcionais
 

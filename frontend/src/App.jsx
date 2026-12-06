@@ -28,6 +28,9 @@ import NaoEncontrado from './pages/NaoEncontrado.jsx';
 import Privacidade from './pages/Privacidade.jsx';
 import Leitor from './pages/Leitor.jsx';
 import LeituraLivro from './pages/LeituraLivro.jsx';
+import Colecoes from './pages/Colecoes.jsx';
+import Colecao from './pages/Colecao.jsx';
+import MinhaEstante from './pages/MinhaEstante.jsx';
 import Entrar from './pages/auth/Entrar.jsx';
 import Cadastrar from './pages/auth/Cadastrar.jsx';
 import EsqueciSenha from './pages/auth/EsqueciSenha.jsx';
@@ -53,6 +56,16 @@ export default function App() {
       <Route element={<Layout />}>
         <Route index element={<Acervo />} />
         <Route path="livros/:id" element={<DetalheLivro />} />
+        <Route path="colecoes" element={<Colecoes />} />
+        <Route path="colecoes/:slug" element={<Colecao />} />
+        <Route
+          path="estante"
+          element={
+            <RotaProtegida>
+              <MinhaEstante />
+            </RotaProtegida>
+          }
+        />
 
         <Route path="privacidade" element={<Privacidade />} />
         <Route path="leitores/:id" element={<Leitor />} />

@@ -1,0 +1,160 @@
+/* =====================================================================
+   COLEÇÕES (RF42, RF43) e MINHA ESTANTE (RF44)
+   ===================================================================== */
+
+/* ---------- Card de coleção (mosaico de capas) ---------- */
+.card-colecao {
+  display: grid;
+  gap: 0.7rem;
+  padding: 0.75rem;
+  border-radius: 16px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.card-colecao:hover,
+.card-colecao:focus-visible { transform: translateY(-2px); box-shadow: var(--sombra); border-color: var(--bege-escuro); }
+.card-colecao__mosaico {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  aspect-ratio: 16 / 7.5;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bege);
+  padding: 6px;
+}
+.card-colecao__mosaico .capa { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 3px 6px 6px 3px; box-shadow: inset 3px 0 0 rgba(0, 0, 0, 0.12); }
+.card-colecao__mosaico .capa--gerada { padding: 0.35rem 0.3rem 0.35rem 0.45rem; }
+.card-colecao__mosaico .capa--gerada * { font-size: 0.5rem !important; line-height: 1.15; }
+.card-colecao__mosaico .capa__folhas { display: none; }
+.card-colecao__mosaico--1 { grid-template-columns: 1fr; }
+.card-colecao__mosaico--1 .capa { width: calc(25% - 3px); justify-self: center; }
+.card-colecao__mosaico--2 { grid-template-columns: repeat(2, 1fr); }
+.card-colecao__mosaico--3 { grid-template-columns: repeat(3, 1fr); }
+.card-colecao__vazio { grid-column: 1 / -1; display: grid; place-items: center; font-size: 2.2rem; }
+.card-colecao__info { display: grid; gap: 0.2rem; min-width: 0; }
+.card-colecao__titulo { font-family: var(--fonte-titulo); font-size: 1.02rem; line-height: 1.25; }
+.card-colecao__meta { color: var(--texto-suave); font-size: 0.8rem; }
+.card-colecao__progresso { display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; color: var(--verde-escuro); }
+.card-colecao__barra, .colecao__barra { flex: 1; height: 5px; border-radius: 999px; background: var(--bege); overflow: hidden; }
+.card-colecao__barra span, .colecao__barra span { display: block; height: 100%; background: var(--verde); border-radius: inherit; }
+.card-colecao--compacto { width: 250px; flex: none; scroll-snap-align: start; }
+
+.grade-colecoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+
+/* ---------- Prateleiras na página inicial ---------- */
+.prateleiras { margin-top: 0.5rem; }
+.prateleiras__topo { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.prateleiras__ver-todas { font-weight: 700; white-space: nowrap; }
+.prateleira { margin-top: 1.1rem; }
+.prateleira__cabeca { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 0.6rem; }
+.prateleira__cabeca h3 { margin: 0; font-size: 1.05rem; }
+.prateleira__cabeca a { font-size: 0.85rem; white-space: nowrap; }
+.prateleira__trilho { display: flex; gap: 0.9rem; overflow-x: auto; padding: 0.2rem 0.1rem 0.8rem; scroll-snap-type: x proximity; overscroll-behavior-x: contain; }
+
+/* ---------- Página de coleções ---------- */
+.colecoes__topo { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+.colecoes__topo h1 { margin: 0 0 0.3rem; }
+.colecoes__subtitulo { margin: 0; color: var(--texto-suave); max-width: 60ch; }
+.colecoes__barra { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; justify-content: space-between; }
+.colecoes__barra .abas { flex: 1 1 520px; min-width: 0; margin-bottom: 0.5rem; }
+.colecoes__busca { flex: 0 1 280px; }
+.colecoes__grupo + .colecoes__grupo { margin-top: 0.5rem; }
+.colecoes__resumo { margin: -0.4rem 0 1rem; color: var(--texto-suave); font-size: 0.9rem; }
+.abas--rolagem { scrollbar-width: thin; }
+.abas--rolagem .aba { white-space: nowrap; }
+
+/* ---------- Uma coleção ---------- */
+.colecao__topo { display: flex; gap: 1.25rem; align-items: flex-start; margin: 1rem 0 1.5rem; }
+.colecao__emoji { font-size: 3rem; line-height: 1; padding: 0.9rem; background: var(--bege); border-radius: 20px; }
+.colecao__texto { min-width: 0; flex: 1; }
+.colecao__categoria { margin: 0; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--verde-escuro); }
+.colecao__texto h1 { margin: 0.2rem 0 0.4rem; }
+.colecao__descricao { margin: 0 0 0.8rem; max-width: 70ch; color: var(--texto-suave); }
+.colecao__resumo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.5rem; font-size: 0.92rem; }
+.colecao__progresso { display: flex; align-items: center; gap: 0.6rem; flex: 1 1 260px; max-width: 460px; }
+.colecao__acoes { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+.colecao__filtros { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin: 0 0 0.5rem; }
+.colecao__filtros input[type='search'] { flex: 0 1 320px; }
+.colecao__filtros label { display: flex; align-items: center; gap: 0.4rem; font-size: 0.9rem; }
+.colecao__secao-titulo { display: flex; align-items: baseline; gap: 0.6rem; margin: 2rem 0 0.9rem; font-size: 1.15rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--borda); }
+.colecao__secao-titulo small { font-family: var(--fonte-texto); font-size: 0.8rem; color: var(--texto-suave); font-weight: 600; }
+.colecao__item { display: grid; gap: 0.3rem; }
+.colecao__tirar { justify-self: center; font-size: 0.8rem; color: var(--texto-suave); }
+.colecao__nada { color: var(--texto-suave); }
+
+.form-colecao { display: grid; gap: 0.9rem; margin: 1rem 0 1.5rem; max-width: 640px; }
+.form-colecao__publica { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.9rem; }
+.form-colecao__publica input { margin-top: 0.25rem; }
+.form-colecao__acoes { display: flex; justify-content: flex-end; gap: 0.6rem; flex-wrap: wrap; }
+
+/* ---------- Na página do livro ---------- */
+.colecoes-livro { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.8rem; margin: 0.25rem 0 1rem; }
+.colecoes-livro__lista { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+.colecoes-livro__rotulo { font-size: 0.8rem; font-weight: 700; color: var(--texto-suave); }
+.chip-colecao { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.25rem 0.7rem; border-radius: 999px; background: var(--bege); color: var(--marrom-escuro); font-size: 0.8rem; font-weight: 700; text-decoration: none; transition: background-color 0.15s ease; }
+.chip-colecao:hover, .chip-colecao:focus-visible { background: var(--bege-escuro); }
+.chip-colecao--minha { background: var(--verde-claro); color: var(--verde-escuro); }
+.colecoes-livro__adicionar { position: relative; }
+.menu-colecoes {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 6px);
+  left: 0;
+  width: min(320px, calc(100vw - 32px));
+  padding: 0.6rem;
+  border-radius: 14px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  box-shadow: var(--sombra);
+  transform-origin: top left;
+  animation: menu-colecoes-entrar 0.14s ease-out;
+}
+@keyframes menu-colecoes-entrar { from { opacity: 0; transform: scale(0.97) translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .menu-colecoes { animation: none; } }
+.menu-colecoes ul { list-style: none; margin: 0 0 0.5rem; padding: 0; max-height: 240px; overflow-y: auto; }
+.menu-colecoes label { display: flex; align-items: center; gap: 0.55rem; padding: 0.45rem 0.4rem; border-radius: 8px; cursor: pointer; font-size: 0.92rem; }
+.menu-colecoes label:hover { background: var(--bege); }
+.menu-colecoes label span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.menu-colecoes label small { color: var(--texto-suave); font-size: 0.72rem; }
+.menu-colecoes__vazio { margin: 0.2rem 0.3rem 0.6rem; font-size: 0.88rem; color: var(--texto-suave); }
+.menu-colecoes__nova { display: flex; gap: 0.4rem; border-top: 1px solid var(--borda); padding-top: 0.55rem; }
+.menu-colecoes__nova input { flex: 1; min-width: 0; }
+.detalhe__particular { margin: -0.2rem 0 0.6rem; font-size: 0.88rem; color: var(--verde-escuro); font-weight: 600; }
+
+/* ---------- Minha estante ---------- */
+.estante__dica { margin: 1rem 0 0; padding: 0.7rem 0.9rem; border-radius: 12px; background: var(--verde-claro); color: var(--verde-escuro); font-size: 0.9rem; max-width: 760px; }
+.form-meu-livro { display: grid; gap: 0.8rem; margin: 1rem 0 1.5rem; max-width: 760px; }
+.form-meu-livro__linha { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
+.form-meu-livro__linha--3 { grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1.4fr); }
+.estante__conta { font-family: var(--fonte-texto); font-size: 0.85rem; color: var(--texto-suave); font-weight: 600; margin-left: 0.3rem; }
+.estante__vazio { color: var(--texto-suave); max-width: 65ch; }
+.estante__lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0.9rem; }
+.estante__item { display: flex; gap: 0.9rem; padding: 0.75rem; border-radius: 14px; background: var(--superficie); border: 1px solid var(--borda); }
+.estante__capa { width: 70px; flex: none; }
+.estante__info { display: grid; align-content: start; gap: 0.2rem; min-width: 0; }
+.estante__info a:not(.botao) { color: inherit; text-decoration: none; }
+.estante__capa .capa--gerada { padding: 0.4rem 0.3rem 0.4rem 0.5rem; }
+.estante__capa .capa--gerada * { font-size: 0.55rem !important; line-height: 1.15; }
+.estante__capa .capa__folhas { display: none; }
+.estante__info strong { font-family: var(--fonte-titulo); line-height: 1.25; }
+.estante__info small { color: var(--texto-suave); }
+.estante__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 0.45rem; font-size: 0.85rem; }
+.estante__editar { grid-column: 1 / -1; }
+
+@media (max-width: 640px) {
+  .colecao__topo { flex-direction: column; gap: 0.8rem; }
+  .colecao__emoji { font-size: 2.2rem; padding: 0.6rem; }
+  .form-meu-livro__linha, .form-meu-livro__linha--3 { grid-template-columns: 1fr; }
+  .colecoes__busca { flex: 1 1 100%; }
+  .card-colecao--compacto { width: 220px; }
+}
+
+/* caixas de seleção não herdam a largura cheia dos campos de texto */
+.colecao__filtros input[type='checkbox'],
+.form-colecao__publica input[type='checkbox'],
+.menu-colecoes input[type='checkbox'] { width: auto; flex: none; margin: 0; accent-color: var(--verde-escuro); }
+.colecao__filtros label { white-space: nowrap; }
