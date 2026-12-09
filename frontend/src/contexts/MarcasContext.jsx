@@ -107,7 +107,7 @@ export function MarcasProvider({ children }) {
         () => (ligar ? leiturasApi.registrar(livroId, {}) : leiturasApi.desmarcar(livroId)),
         (r) => {
           setMarcas((m) => ({ ...m, lidos: comItem(m.lidos, livroId, ligar) }));
-          avisar(ligar ? 'Marcado como lido 📖' : r.mensagem);
+          avisar(ligar ? 'Marcado como lido.' : r.mensagem);
         },
       );
     },

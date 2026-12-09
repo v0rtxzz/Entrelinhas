@@ -49,7 +49,7 @@ export default function Cadastrar() {
         turma_unidade: form.turma_unidade.trim(),
       });
       if (precisaConfirmarEmail) setAguardandoEmail(true);
-      else avisar('Conta criada! Boas leituras 🐾');
+      else avisar('Conta criada! Boas leituras!');
     } catch (e) {
       setErroGeral(e.message);
     } finally {

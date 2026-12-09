@@ -181,7 +181,7 @@ export default function DetalheLivro() {
           {livro.arquivo_texto ? (
             <>
               <Link to={`/ler/${livro.id}`} className="botao botao--primario botao--bloco">
-                📖 Ler agora
+                Ler agora
               </Link>
               <p className="detalhe__fonte-leitura">Obra em domínio público · leia aqui mesmo, no site</p>
             </>
@@ -199,7 +199,7 @@ export default function DetalheLivro() {
                   rel="noopener noreferrer"
                   className="botao botao--primario botao--bloco"
                 >
-                  📖 Ler grátis
+                  Ler grátis
                 </a>
                 <p className="detalhe__fonte-leitura">
                   Obra em domínio público · texto completo
@@ -223,15 +223,15 @@ export default function DetalheLivro() {
           {!particular && (
             <p className={`detalhe__acesso ${podeLer ? 'detalhe__acesso--sim' : ''}`}>
               {livro.arquivo_texto
-                ? '📖 Você pode ler este livro aqui, de graça.'
+                ? 'Você pode ler este livro aqui, de graça.'
                 : livro.link_leitura
-                  ? '📖 Grátis: o texto completo abre em outra aba.'
-                  : '📕 O texto deste livro não está no site (ele ainda tem direitos autorais). Leia com o seu próprio PDF/EPUB ou veja onde comprar.'}
+                  ? 'Grátis: o texto completo abre em outra aba.'
+                  : 'O texto deste livro não está no site (ele ainda tem direitos autorais). Leia com o seu próprio PDF/EPUB ou veja onde comprar.'}
             </p>
           )}
           {particular && (
             <p className="detalhe__particular">
-              🔒 Livro da sua estante · só você vê · <Link to="/estante">editar na Minha estante</Link>
+              Livro da sua estante · só você vê · <Link to="/estante">editar na Minha estante</Link>
             </p>
           )}
 
@@ -240,8 +240,8 @@ export default function DetalheLivro() {
           {semNotas ? (
             !particular && (
               <p className="detalhe__sem-nota">
-                ⭐ Ninguém deu nota ainda. Já leu? Toque nas estrelas para avaliar
-                {stats?.leitores ? ` · 📖 ${plural(stats.leitores, 'leitor', 'leitores')}` : ''}
+                Ninguém deu nota ainda. Já leu? Toque nas estrelas para avaliar
+                {stats?.leitores ? ` · ${plural(stats.leitores, 'leitor', 'leitores')}` : ''}
               </p>
             )
           ) : (
@@ -258,7 +258,7 @@ export default function DetalheLivro() {
                   <HistogramaNotas histograma={stats.histograma} minhaNota={minhaNota} />
                   <p className="detalhe__contagens">
                     <span title="Pessoas que registraram leitura">
-                      📖 {plural(stats.leitores, 'leitor', 'leitores')}
+                      {plural(stats.leitores, 'leitor', 'leitores')}
                     </span>
                     <span title="Pessoas que curtiram">♥ {plural(stats.curtidas, 'curtida', 'curtidas')}</span>
                   </p>

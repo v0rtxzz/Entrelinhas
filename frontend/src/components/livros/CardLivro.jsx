@@ -44,7 +44,7 @@ export default function CardLivro({ livro, posicao }) {
           <CapaLivro livro={livro} />
           <SeloClassificacao valor={livro.classificacao_etaria} />
           {posicao && <span className="card-livro__posicao">#{posicao}</span>}
-          {(livro.arquivo_texto || livro.link_leitura) && <span className="card-livro__gratis">📖 Ler grátis</span>}
+          {(livro.arquivo_texto || livro.link_leitura) && <span className="card-livro__gratis">Ler grátis</span>}
           {minhaNota && (
             <span className="card-livro__minha-nota" title={`Sua nota: ${formatarEstrelas(minhaNota)}`}>
               <span className="sr-only">Sua nota: </span>★ {formatarEstrelas(minhaNota)}

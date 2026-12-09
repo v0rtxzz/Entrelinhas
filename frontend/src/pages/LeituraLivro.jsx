@@ -133,7 +133,7 @@ export default function LeituraLivro() {
         setBlocoAtual(blocoInicial);
         destino.current = { bloco: blocoInicial };
         setEstado('pronto');
-        if (inicio && (capInicial > 0 || blocoInicial > 0)) avisar('Continuando de onde você parou 📖');
+        if (inicio && (capInicial > 0 || blocoInicial > 0)) avisar('Continuando de onde você parou.');
       } catch (e) {
         if (!vivo) return;
         setErro(e.message || 'Não foi possível abrir este livro.');
@@ -480,7 +480,7 @@ export default function LeituraLivro() {
     try {
       const { grifo: salvo } = await leitorApi.editarGrifo(grifo.id, dados);
       setGrifos((lista) => lista.map((g) => (g.id === salvo.id ? salvo : g)));
-      if (dados.nota !== undefined) avisar(dados.nota ? 'Nota salva ✎' : 'Nota removida.');
+      if (dados.nota !== undefined) avisar(dados.nota ? 'Nota salva.' : 'Nota removida.');
     } catch (e) {
       setGrifos(anterior);
       avisar(e.message || 'Não foi possível salvar.', 'erro');
@@ -675,7 +675,7 @@ export default function LeituraLivro() {
       <footer className="ler__rodape">
         {naUltimaPagina ? (
           <div className="ler__fim">
-            <span>Fim · você terminou {livro.titulo} 🎉</span>
+            <span>Fim · você terminou {livro.titulo}</span>
             <Link to={`/livros/${id}`} state={{ registrar: true }} className="botao botao--primario botao--p">
               Avaliar e registrar no diário
             </Link>

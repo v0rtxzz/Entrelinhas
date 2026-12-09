@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { leitorApi } from '../../services/api.js';
 import CapaLivro from '../livros/CapaLivro.jsx';
+import IconeAvela from '../avela/IconeAvela.jsx';
 
 export default function ContinuarLendo() {
   const [lista, setLista] = useState([]);
@@ -26,7 +27,7 @@ export default function ContinuarLendo() {
   return (
     <section className="continuar" aria-labelledby="titulo-continuar">
       <h2 id="titulo-continuar" className="titulo-secao">
-        📖 Continuar lendo
+        <IconeAvela variante="leitor" /> Continuar lendo
       </h2>
       <div className="continuar__trilho">
         {lista.map((p) => (

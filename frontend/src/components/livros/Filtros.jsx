@@ -5,6 +5,7 @@
 // =====================================================================
 import { useState } from 'react';
 import { CLASSIFICACOES, ORDENACOES, STATUS } from '../../utils/constantes.js';
+import { AvelaSentado } from '../avela/IconeAvela.jsx';
 
 export default function Filtros({ filtros, opcoes, aoMudar, aoLimpar, temFiltroAtivo }) {
   const [abertoNoCelular, setAbertoNoCelular] = useState(false);
@@ -20,7 +21,8 @@ export default function Filtros({ filtros, opcoes, aoMudar, aoLimpar, temFiltroA
   return (
     <section className="filtros" aria-label="Busca e filtros do acervo">
       <div className="filtros__linha-principal">
-        <label className="filtros__busca">
+        <label className="filtros__busca tem-avela">
+          <AvelaSentado />
           <span className="sr-only">Buscar por título, autor ou descrição</span>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2" />
@@ -114,7 +116,7 @@ export default function Filtros({ filtros, opcoes, aoMudar, aoLimpar, temFiltroA
             checked={filtros.leitura === '1'}
             onChange={(e) => aoMudar('leitura', e.target.checked ? '1' : '')}
           />
-          <span>📖 Só livros para ler grátis</span>
+          <span>Só livros para ler grátis</span>
         </label>
 
         <fieldset className="filtros__idades">

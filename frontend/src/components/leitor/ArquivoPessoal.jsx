@@ -75,7 +75,7 @@ export default function ArquivoPessoal({ livroId }) {
       await pessoaisApi.enviar(livroId, { ...texto, livro_id: Number(livroId) });
       setTem(true);
       avisar(
-        `Pronto! ${texto.capitulos.length} ${texto.capitulos.length === 1 ? 'parte' : 'partes'} prontas para ler 📖`,
+        `Pronto! ${texto.capitulos.length} ${texto.capitulos.length === 1 ? 'parte' : 'partes'} prontas para ler.`,
       );
     } catch (falha) {
       if (falha?.name === 'AbortError')
@@ -114,7 +114,7 @@ export default function ArquivoPessoal({ livroId }) {
 
       {tem ? (
         <Link to={`/ler/${livroId}`} className="botao botao--primario botao--bloco">
-          📖 Ler meu arquivo
+          Ler meu arquivo
         </Link>
       ) : (
         <button
@@ -123,7 +123,7 @@ export default function ArquivoPessoal({ livroId }) {
           onClick={() => entrada.current?.click()}
           disabled={ocupado || tem === null}
         >
-          {ocupado ? `Preparando… ${Math.round(progresso * 100)}%` : '⬆ Enviar meu PDF ou EPUB'}
+          {ocupado ? `Preparando… ${Math.round(progresso * 100)}%` : 'Enviar meu PDF ou EPUB'}
         </button>
       )}
 

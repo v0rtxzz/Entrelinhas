@@ -36,7 +36,7 @@ export default function Entrar() {
     setEnviando(true);
     try {
       await entrar(email.trim(), senha);
-      avisar('Que bom te ver por aqui! 📚');
+      avisar('Que bom te ver por aqui!');
     } catch (e) {
       setErro(e.message);
     } finally {

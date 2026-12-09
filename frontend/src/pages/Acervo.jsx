@@ -17,6 +17,7 @@ import TelaCarregamento from '../components/avela/TelaCarregamento.jsx';
 import CardLivro from '../components/livros/CardLivro.jsx';
 import Filtros from '../components/livros/Filtros.jsx';
 import Paginacao from '../components/ui/Paginacao.jsx';
+import IconeAvela from '../components/avela/IconeAvela.jsx';
 
 // Filtros que ficam guardados na URL
 const CAMPOS_FILTRO = ['busca', 'autor', 'genero', 'tematica', 'classificacao', 'ano', 'status', 'leitura', 'ordem', 'pagina'];
@@ -144,10 +145,10 @@ export default function Acervo() {
             </form>
             <div className="hero__atalhos">
               <button type="button" className="botao botao--caramelo" onClick={verGratis}>
-                📖 Ver livros para ler grátis
+                Ver livros para ler grátis
               </button>
               <Link to="/colecoes" className="botao botao--fantasma">
-                📚 Coleções prontas
+                Coleções prontas
               </Link>
             </div>
             {!perfil && (
@@ -176,7 +177,7 @@ export default function Acervo() {
         {mostrarDestaques && (
           <section className="destaques" aria-labelledby="titulo-destaques">
             <h2 id="titulo-destaques" className="titulo-secao">
-              ⭐ Os queridinhos da turma
+              <IconeAvela variante="laco" /> Os queridinhos da turma
             </h2>
             <div className="trilho-livros">
               {destaques.map((livro, i) => (

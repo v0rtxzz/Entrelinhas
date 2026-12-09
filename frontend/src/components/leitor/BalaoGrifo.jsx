@@ -81,7 +81,7 @@ export default function BalaoGrifo({ posicao, grifo, logado, voltarPara, aoEscol
         </button>
         {grifo && (
           <button type="button" className="balao-grifo__botao balao-grifo__botao--perigo" onClick={aoApagar} aria-label="Apagar grifo">
-            🗑
+            Apagar
           </button>
         )}
       </div>

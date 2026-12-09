@@ -8,6 +8,7 @@ import { Link } from 'react-router-dom';
 import { colecoesApi } from '../../services/api.js';
 import { agruparPorCategoria } from '../../utils/colecoes.js';
 import CardColecao from './CardColecao.jsx';
+import IconeAvela from '../avela/IconeAvela.jsx';
 
 // Na página inicial só as mais procuradas; o resto fica em /colecoes
 const NA_INICIAL = ['vestibular', 'estudo', 'momento'];
@@ -33,7 +34,7 @@ export default function PrateleirasColecoes() {
     <section className="prateleiras" aria-labelledby="titulo-colecoes">
       <div className="prateleiras__topo">
         <h2 id="titulo-colecoes" className="titulo-secao">
-          📚 Coleções prontas
+          <IconeAvela variante="leitor" /> Coleções prontas
         </h2>
         <Link to="/colecoes" className="prateleiras__ver-todas">
           Ver todas as coleções →
@@ -44,7 +45,7 @@ export default function PrateleirasColecoes() {
         <div key={g.id} className="prateleira">
           <div className="prateleira__cabeca">
             <h3>
-              <span aria-hidden="true">{g.icone}</span> {g.nome}
+              <IconeAvela variante={g.variante} tamanho={22} /> {g.nome}
             </h3>
             <Link to={`/colecoes?categoria=${g.id}`}>Ver as {g.colecoes.length} →</Link>
           </div>

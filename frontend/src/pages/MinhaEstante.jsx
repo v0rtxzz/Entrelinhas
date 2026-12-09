@@ -12,6 +12,7 @@ import CapaLivro from '../components/livros/CapaLivro.jsx';
 import CardColecao from '../components/colecoes/CardColecao.jsx';
 import FormMeuLivro from '../components/estante/FormMeuLivro.jsx';
 import TelaCarregamento from '../components/avela/TelaCarregamento.jsx';
+import IconeAvela from '../components/avela/IconeAvela.jsx';
 
 export default function MinhaEstante() {
   const navegar = useNavigate();
@@ -90,7 +91,7 @@ export default function MinhaEstante() {
         throw new Error('Não foi possível guardar o arquivo, então o livro não foi criado. Tente de novo.');
       }
     }
-    avisar(texto ? 'Livro na estante e pronto para ler! 📖' : 'Livro na estante! Envie o arquivo quando quiser.');
+    avisar(texto ? 'Livro na estante e pronto para ler!' : 'Livro na estante! Envie o arquivo quando quiser.');
     navegar(texto ? `/ler/${livro.id}` : `/livros/${livro.id}`);
   }
 
@@ -126,7 +127,7 @@ export default function MinhaEstante() {
         <div>
           <h1>Minha estante</h1>
           <p className="colecoes__subtitulo">
-            Seus livros particulares e os arquivos que você enviou. 🔒 Tudo aqui é só seu — não aparece no acervo nem
+            Seus livros particulares e os arquivos que você enviou. Tudo aqui é só seu — não aparece no acervo nem
             para outras pessoas.
           </p>
         </div>
@@ -149,7 +150,7 @@ export default function MinhaEstante() {
 
       <section aria-labelledby="titulo-meus">
         <h2 id="titulo-meus" className="titulo-secao">
-          📕 Meus livros <small className="estante__conta">{meus.length}</small>
+          <IconeAvela variante="leitor" /> Meus livros <small className="estante__conta">{meus.length}</small>
         </h2>
         {!meus.length && !adicionando && (
           <p className="estante__vazio">
@@ -187,7 +188,7 @@ export default function MinhaEstante() {
                       </Link>
                     ) : (
                       <Link to={`/livros/${l.id}`} className="botao botao--caramelo botao--p">
-                        ⬆ Enviar arquivo
+                        Enviar arquivo
                       </Link>
                     )}
                     <button type="button" className="link-botao" onClick={() => setEditando(l)}>
@@ -207,7 +208,7 @@ export default function MinhaEstante() {
       {doAcervo.length > 0 && (
         <section aria-labelledby="titulo-arquivos">
           <h2 id="titulo-arquivos" className="titulo-secao">
-            📎 Livros do acervo com o meu arquivo <small className="estante__conta">{doAcervo.length}</small>
+            <IconeAvela variante="cachecol" /> Livros do acervo com o meu arquivo <small className="estante__conta">{doAcervo.length}</small>
           </h2>
           <ul className="estante__lista">
             {doAcervo.map((l) => (
@@ -235,7 +236,7 @@ export default function MinhaEstante() {
       <section aria-labelledby="titulo-minhas-colecoes">
         <div className="prateleiras__topo">
           <h2 id="titulo-minhas-colecoes" className="titulo-secao">
-            ⭐ Minhas coleções
+            <IconeAvela variante="laco" /> Minhas coleções
           </h2>
           <Link to="/colecoes?categoria=pessoal" className="prateleiras__ver-todas">
             {colecoes.length ? 'Ver todas →' : 'Criar a primeira →'}

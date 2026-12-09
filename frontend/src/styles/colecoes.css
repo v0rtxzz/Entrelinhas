@@ -204,3 +204,28 @@
 .form-meu-livro__aviso { flex-basis: 100%; text-align: right; }
 .form-meu-livro__parado { margin: 0; padding: 0.5rem 0.8rem; border-radius: 10px; background: var(--creme-forte); font-size: 0.9rem; }
 .arquivo-pessoal > .botao--perigo-suave { align-self: center; }
+
+/* ---------- Avelã no lugar dos emojis ---------- */
+.icone-avela { display: inline-block; vertical-align: -0.28em; margin-right: 0.15em; flex-shrink: 0; }
+.titulo-secao .icone-avela, .prateleira__cabeca h3 .icone-avela { vertical-align: -0.22em; }
+.colecao__emoji { display: grid; place-items: center; font-size: 0; padding: 0.6rem; }
+.colecao__emoji .icone-avela { margin: 0; }
+.card-colecao__vazio .icone-avela { margin: 0; }
+
+/* Avelã sentado em cima da caixa de busca */
+.tem-avela { position: relative; display: block; }
+.colecoes__busca.tem-avela input { width: 100%; }
+.avela-sentado {
+  position: absolute;
+  right: 1.4rem;
+  bottom: calc(100% - 12px);
+  line-height: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.avela-sentado .avela { display: block; }
+.filtros { margin-top: 2.2rem; }
+.colecoes__barra { padding-top: 1.6rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .tem-avela:focus-within .avela-sentado { transform: translateY(-3px); transition: transform 0.2s ease; }
+}
