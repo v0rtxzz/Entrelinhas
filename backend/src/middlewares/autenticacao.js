@@ -26,7 +26,7 @@ async function carregarUsuario(token) {
   const db = clienteDoUsuario(token);
   const { data: perfil, error: erroPerfil } = await db
     .from('perfis')
-    .select('id, nome, email, cargo, avatar_avela, foto, fundo, fundo_imagem, fundo_quadro, fundo_altura, ativo, created_at')
+    .select('id, nome, email, cargo, avatar_avela, foto, fundo, fundo_imagem, fundo_quadro, fundo_altura, fundo_luz, ativo, created_at')
     .eq('id', data.user.id)
     .single();
 

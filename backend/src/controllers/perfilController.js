@@ -29,7 +29,7 @@ async function limparImagens(db, perfil) {
   if (sobras.length) await pasta.remove(sobras);
 }
 
-// PATCH /api/perfil   { nome?, avatar_avela?, foto?, fundo?, fundo_imagem?, fundo_quadro?, fundo_altura? }
+// PATCH /api/perfil   { nome?, avatar_avela?, foto?, fundo?, fundo_imagem?, fundo_quadro?, fundo_altura?, fundo_luz? }
 export async function atualizar(req, res) {
   const dados = validarPerfil(req.body, req.usuario.id);
 
@@ -38,7 +38,7 @@ export async function atualizar(req, res) {
       .from('perfis')
       .update(dados)
       .eq('id', req.usuario.id)
-      .select('id, nome, email, cargo, avatar_avela, foto, fundo, fundo_imagem, fundo_quadro, fundo_altura, ativo, created_at')
+      .select('id, nome, email, cargo, avatar_avela, foto, fundo, fundo_imagem, fundo_quadro, fundo_altura, fundo_luz, ativo, created_at')
       .single(),
   );
 

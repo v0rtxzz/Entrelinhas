@@ -281,6 +281,16 @@ describe('Foto e fundo do perfil', () => {
     expect(consultas('storage:perfis').find((c) => c.usou('remove')).usou('remove')).toEqual([[`${LEITORA.id}/foto-velha.jpg`]]);
   });
 
+  it('guarda o quanto o fundo foi escurecido ou clareado, dentro do limite', async () => {
+    for (const [enviado, gravado] of [[-40, -40], [35, 35], [-999, -80], [999, 80], ['abc', 0]]) {
+      responder('perfis', { data: { ...LEITORA, fundo_luz: gravado }, error: null });
+      const r = await logada('patch', '/api/perfil').send({ fundo_luz: enviado });
+      expect(r.status).toBe(200);
+      const gravou = consultas('perfis').filter((c) => c.usou('update')).at(-1).usou('update')[0];
+      expect(gravou).toEqual({ fundo_luz: gravado });
+    }
+  });
+
   it('recusa imagem da pasta de outra pessoa, caminho estranho e fundo que não existe', async () => {
     for (const corpo of [
       { foto: `${OUTRA}/foto-abc.jpg` },

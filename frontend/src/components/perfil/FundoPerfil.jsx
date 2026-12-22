@@ -7,7 +7,10 @@ const INICIO = 30; // ponto do desenho em que tudo já apareceu
 
 export const temMovimento = ({ fundo, urlQuadro }) => (fundo === 'imagem' ? Boolean(urlQuadro) : Boolean(CENAS[fundo]?.move));
 
-export default function FundoPerfil({ fundo, url, urlQuadro, altura = 50, parado = false }) {
+// Véu por cima do fundo: luz negativa escurece, positiva clareia, 0 não muda nada
+const veu = (luz) => (luz ? <span className={`fundo-perfil__veu fundo-perfil__veu--${luz < 0 ? 'escuro' : 'claro'}`} style={{ opacity: Math.abs(luz) / 100 }} /> : null);
+
+export default function FundoPerfil({ fundo, url, urlQuadro, altura = 50, luz = 0, parado = false }) {
   const canvas = useRef(null);
   const tempo = useRef(INICIO);
   const imagem = fundo === 'imagem' && url;
@@ -40,7 +43,17 @@ export default function FundoPerfil({ fundo, url, urlQuadro, altura = 50, parado
   }, [fundo, imagem, parado]);
 
   if (imagem) {
-    return <img className="fundo-perfil" src={parado && urlQuadro ? urlQuadro : url} alt="" style={{ objectPosition: `50% ${altura}%` }} />;
+    return (
+      <>
+        <img className="fundo-perfil" src={parado && urlQuadro ? urlQuadro : url} alt="" style={{ objectPosition: `50% ${altura}%` }} />
+        {veu(luz)}
+      </>
+    );
   }
-  return <canvas ref={canvas} className="fundo-perfil" aria-hidden="true" />;
+  return (
+    <>
+      <canvas ref={canvas} className="fundo-perfil" aria-hidden="true" />
+      {veu(luz)}
+    </>
+  );
 }

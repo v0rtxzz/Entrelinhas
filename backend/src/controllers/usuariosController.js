@@ -79,6 +79,7 @@ export async function montarPerfilPublico(usuarioId, visitante = null) {
       fundo_imagem: perfil.fundo_imagem,
       fundo_quadro: perfil.fundo_quadro,
       fundo_altura: perfil.fundo_altura,
+      fundo_luz: perfil.fundo_luz,
       desde: perfil.desde,
     },
     top4,

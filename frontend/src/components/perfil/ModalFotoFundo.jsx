@@ -17,6 +17,8 @@ const GRUPOS = [
   { titulo: 'Parados', cenas: Object.entries(CENAS).filter(([, c]) => !c.move) },
 ];
 
+const descreverLuz = (luz) => (luz === 0 ? 'Original' : `${Math.abs(luz)}% mais ${luz < 0 ? 'escuro' : 'claro'}`);
+
 function OpcaoFundo({ id, nome, escolhido, aoEscolher, children }) {
   return (
     <label className="opcao-fundo">
@@ -32,12 +34,14 @@ export default function ModalFotoFundo({ perfil, aoFechar, aoSalvar }) {
   const campoFoto = useRef(null);
   const campoFundo = useRef(null);
   const botaoFoto = useRef(null);
+  const regua = useRef(null);
   const enderecos = useRef([]);
 
   const [fotoNova, setFotoNova] = useState(null); // { imagem, url, corte }
   const [semFoto, setSemFoto] = useState(!perfil.foto);
   const [fundo, setFundo] = useState(perfil.fundo || 'estante');
   const [altura, setAltura] = useState(perfil.fundo_altura ?? 50);
+  const [luz, setLuz] = useState(perfil.fundo_luz ?? 0);
   // imagem de fundo: a que já está salva ou a recém-escolhida (com "arquivo")
   const [imagem, setImagem] = useState(
     perfil.fundo_imagem ? { url: urlImagem(perfil.fundo_imagem), urlQuadro: urlImagem(perfil.fundo_quadro) } : null,
@@ -80,6 +84,7 @@ export default function ModalFotoFundo({ perfil, aoFechar, aoSalvar }) {
       enderecos.current.push(pronta.url, pronta.urlQuadro);
       setImagem(pronta);
       setAltura(50);
+      setLuz(0);
       setFundo('imagem');
     } catch (e) {
       errar('fundo', e.message);
@@ -97,7 +102,7 @@ export default function ModalFotoFundo({ perfil, aoFechar, aoSalvar }) {
       return caminho;
     };
     try {
-      const dados = { fundo, fundo_altura: altura };
+      const dados = { fundo, fundo_altura: altura, fundo_luz: luz };
       if (fotoNova) {
         const { imagem: foto, corte } = fotoNova;
         const k = 400 / LADO;
@@ -199,7 +204,37 @@ export default function ModalFotoFundo({ perfil, aoFechar, aoSalvar }) {
 
           <h3>Seu fundo</h3>
           <div className="editar-perfil__previa">
-            <FundoPerfil fundo={fundo} url={imagem?.url} urlQuadro={imagem?.urlQuadro} altura={altura} parado={parado} />
+            <FundoPerfil fundo={fundo} url={imagem?.url} urlQuadro={imagem?.urlQuadro} altura={altura} luz={luz} parado={parado} />
+          </div>
+          <div className="editar-perfil__luz">
+            <label className="editar-perfil__regua">
+              Escurecer ou clarear
+              <input
+                ref={regua}
+                type="range"
+                min="-80"
+                max="80"
+                step="5"
+                value={luz}
+                aria-valuetext={descreverLuz(luz)}
+                onChange={(e) => setLuz(Number(e.target.value))}
+              />
+              <span className="editar-perfil__pontas" aria-hidden="true">
+                <span>Mais escuro</span>
+                <span>Mais claro</span>
+              </span>
+            </label>
+            <button
+              type="button"
+              className="botao-link"
+              aria-disabled={luz === 0}
+              onClick={() => {
+                setLuz(0);
+                regua.current.focus(); // o botão some; o foco volta para a régua
+              }}
+            >
+              Voltar ao original
+            </button>
           </div>
           {GRUPOS.map(({ titulo, cenas }) => (
             <fieldset key={titulo} className="editar-perfil__grupo">

@@ -66,9 +66,9 @@ export default function Perfil() {
   }
 
   function imagensSalvas({ perfil: novo, mensagem }) {
-    const { foto, fundo, fundo_imagem, fundo_quadro, fundo_altura } = novo;
+    const { foto, fundo, fundo_imagem, fundo_quadro, fundo_altura, fundo_luz } = novo;
     setPerfil(novo);
-    setDados((d) => d && { ...d, leitor: { ...d.leitor, foto, fundo, fundo_imagem, fundo_quadro, fundo_altura } });
+    setDados((d) => d && { ...d, leitor: { ...d.leitor, foto, fundo, fundo_imagem, fundo_quadro, fundo_altura, fundo_luz } });
     setEditandoImagens(false);
     avisar(mensagem);
   }

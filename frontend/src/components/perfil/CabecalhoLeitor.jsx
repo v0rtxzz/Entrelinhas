@@ -20,6 +20,7 @@ export default function CabecalhoLeitor({ leitor, estatisticas, children }) {
     url: urlImagem(leitor.fundo_imagem),
     urlQuadro: urlImagem(leitor.fundo_quadro),
     altura: leitor.fundo_altura,
+    luz: leitor.fundo_luz,
   };
   const numeros = [
     { valor: estatisticas.livrosLidos, rotulo: 'Livros lidos' },

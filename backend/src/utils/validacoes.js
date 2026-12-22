@@ -261,6 +261,10 @@ export function validarPerfil(corpo = {}, usuarioId = '') {
     const altura = Number(corpo.fundo_altura ?? 50);
     dados.fundo_altura = Number.isFinite(altura) ? Math.min(100, Math.max(0, Math.round(altura))) : 50;
   }
+  if (corpo.fundo_luz !== undefined) {
+    const luz = Number(corpo.fundo_luz);
+    dados.fundo_luz = Number.isFinite(luz) ? Math.min(80, Math.max(-80, Math.round(luz))) : 0;
+  }
 
   if (Object.keys(erros).length) throw dadosInvalidos(erros);
   if (!Object.keys(dados).length) throw dadosInvalidos({ geral: 'Nada para atualizar.' });
