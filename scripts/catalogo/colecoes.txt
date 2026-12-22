@@ -57,10 +57,11 @@ Homem-Aranha: A Última Caçada de Kraven
 == Anos 90
 Desafio Infinito
 Homem-Aranha: Carnificina Total
+Venom: Protetor Letal
 X-Men: A Era do Apocalipse
 Vingadores para Sempre
 Inumanos
-== De 2001 à Invasão Secreta
+== De 2001 a O Cerco
 Homem-Aranha: De Volta ao Lar
 Novos X-Men
 Alias
@@ -68,6 +69,7 @@ Surpreendentes X-Men
 Vingadores: A Queda
 Capitão América: O Soldado Invernal
 Dinastia M
+Homem de Ferro: Extremis
 Planeta Hulk
 Aniquilação (HQ)
 Guerra Civil
@@ -75,9 +77,11 @@ Eternos
 Doutor Estranho: O Juramento
 Hulk Contra o Mundo
 Invasão Secreta
+O Cerco
 == De 2012 em diante
 Vingadores vs. X-Men
 Gavião Arqueiro
+Guardiões da Galáxia
 Thor: O Deus do Trovão
 Homem-Aranha Superior
 A Era de Ultron
@@ -86,6 +90,7 @@ Ms. Marvel
 Thor: A Deusa do Trovão
 Visão
 Pantera Negra: Uma Nação sob Nossos Pés
+Guerra Civil II
 Cavaleiro da Lua: Lunático
 Império Secreto
 O Imortal Hulk
@@ -129,6 +134,7 @@ Zero Hora
 Liga da Justiça: Torre de Babel
 == De 2002 a 2011
 Batman: Silêncio
+Superman/Batman: Inimigos Públicos
 Crise de Identidade
 Lanterna Verde: Renascimento
 Batman: Sob o Capuz
@@ -201,6 +207,11 @@ Marvels
 1602
 Terra X
 Zumbis Marvel
+Venom: Protetor Letal
+Homem de Ferro: Extremis
+O Cerco
+Guardiões da Galáxia
+Guerra Civil II
 
 [dc] DC | herois
 Batman, Superman, Mulher-Maravilha, Liga da Justiça e as crises que mudaram o universo DC, separados por herói.
@@ -228,6 +239,7 @@ Lanterna Verde: A Guerra dos Anéis
 == Clássicos para adultos
 Watchmen
 V de Vingança
+Superman/Batman: Inimigos Públicos
 
 [homem-aranha] Homem-Aranha | herois
 Peter Parker e Miles Morales: os recomeços, os amores e as caçadas do herói de Nova York.
@@ -239,6 +251,7 @@ Homem-Aranha Superior
 Homem-Aranha: De Volta ao Lar
 Homem-Aranha: A Morte de Gwen Stacy
 Homem-Aranha: Carnificina Total
+Venom: Protetor Letal
 
 [batman] Batman e Gotham | herois
 Da origem à velhice: as histórias essenciais do Cavaleiro das Trevas e da cidade que ele protege.
@@ -266,6 +279,7 @@ Batgirl: Ano Um
 Batman: Sob o Capuz
 Batman: A Morte da Família
 Batman: Ano Zero
+Superman/Batman: Inimigos Públicos
 
 [superman] Superman | herois
 O último filho de Krypton em suas melhores fases, da fazenda no Kansas à morte nas mãos de Apocalypse.
@@ -279,6 +293,7 @@ Superman: Brainiac
 Superman Esmaga a Klan
 Superman: O Que Aconteceu ao Homem de Aço?
 Superman: O Homem de Aço
+Superman/Batman: Inimigos Públicos
 
 [x-men] X-Men e Wolverine | herois
 Mutantes odiados pelo mundo que defendem: da Fênix Negra à era de Krakoa, com as histórias solo do Wolverine.
@@ -330,6 +345,10 @@ O Imortal Hulk
 == Gavião Arqueiro e Visão
 Gavião Arqueiro
 Visão
+Homem de Ferro: Extremis
+O Cerco
+Guardiões da Galáxia
+Guerra Civil II
 
 [liga-da-justica] Liga da Justiça e as grandes crises | herois
 Os maiores heróis da DC juntos, e as crises que destruíram e refizeram o universo deles.
@@ -538,8 +557,9 @@ autor: Jeff Lemire
 
 [star-wars] Star Wars em ordem cronológica | ordem-livros
 Da Alta República à queda do Império e além, na ordem em que a história acontece.
-== Séculos antes dos filmes
+== Antes dos filmes
 Star Wars: Luz dos Jedi
+Star Wars: Mestre e Aprendiz
 == A queda da República e o Império
 Star Wars: Catalisador
 Star Wars: Ahsoka
@@ -553,6 +573,7 @@ Star Wars: Estrelas Perdidas
 Star Wars: Battlefront: Companhia do Crepúsculo
 Darth Vader
 == Depois da vitória
+Star Wars: Marcas da Guerra
 Star Wars: Legado de Sangue
 Star Wars: Phasma
 == Legends: a outra linha do tempo
@@ -712,6 +733,8 @@ Aquele Verão
 Scott Pilgrim
 Giant Days
 On a Sunbeam
+Avatar: A Lenda de Aang: A Promessa
+As Tartarugas Ninja
 
 [graphic-novels] Graphic novels autorais | quadrinhos
 Livros em quadrinhos sobre gente comum, memória, cidades e solidão, de autores com voz própria.
@@ -798,6 +821,7 @@ We Never Learn
 Boruto
 Food Wars! Shokugeki no Soma
 World Trigger
+Kuroko no Basket
 
 [mangas-de-acao] Ação e batalhas | mangas
 Lutas, poderes e equipes improváveis, de séries que saíram em outras revistas.
@@ -898,6 +922,9 @@ Oh My Goddess!
 Ceres: Celestial Legend
 Mushishi
 Pandora Hearts
+A Noiva do Mago
+Solo Leveling
+KonoSuba
 
 [mangas-de-ficcao-cientifica] Ficção científica e robôs | mangas
 Do primeiro robô de Tezuka à Neo-Tóquio de Akira: máquinas, espaço e futuro.
@@ -929,6 +956,7 @@ Biomega
 Psycho-Pass
 Heavenly Delusion
 World Trigger
+Inuyashiki
 
 [junji-ito-e-terror] Junji Ito e o terror japonês | mangas
 Espirais, fantasmas e pesadelos: mangás para ler com a luz acesa.
@@ -1049,6 +1077,7 @@ Hajime no Ippo
 Blue Lock
 The Prince of Tennis
 Initial D
+Kuroko no Basket
 
 [mangas-do-cotidiano] Cotidiano e comédia | mangas
 Histórias leves sobre escola, comida, trabalho, arte e família.
@@ -1074,6 +1103,8 @@ Our Dreams at Dusk
 Barakamon
 Blue Period
 Food Wars! Shokugeki no Soma
+Beastars
+Toradora!
 
 [mangas-historicos] Samurais e história | mangas
 Do Japão feudal à Segunda Guerra, com passagens pela China, pela Ásia Central e pela Inglaterra.
@@ -1375,6 +1406,16 @@ Império de tempestades
 Corte de Espinhos e Rosas
 Corte de Névoa e Fúria
 Corte de Gelo e Estrelas
+== Os Instrumentos Mortais
+Os Instrumentos Mortais: Cidade dos Ossos
+Os Instrumentos Mortais: Cidade das Cinzas
+Os Instrumentos Mortais: Cidade de Vidro
+== The Witcher
+The Witcher: O Último Desejo
+The Witcher: O Sangue dos Elfos
+== Outros mundos
+A Luneta Âmbar
+Caraval
 
 [series-infantis] Séries para rir e dar susto | sagas
 Diário de um Banana, Goosebumps, Capitão Cueca e outras séries que fazem criança pedir o próximo.
@@ -1403,6 +1444,8 @@ Livro de Receitas de Verade
 Animorphs
 Animorphs: O Alienígena
 Animorphs: O Esquecido
+Desventuras em Série: Mau Começo
+Desventuras em Série: A Sala dos Répteis
 
 [jogos-e-telas] Livros de jogos, filmes e séries | sagas
 Histórias que nasceram no videogame, no cinema, na TV ou na mesa de RPG.
@@ -1794,6 +1837,7 @@ fora: O Túnel
 fora: A maçã no escuro
 fora: Os virgens suicidas
 fora: A nuvem
+O Vale do Medo
 
 [terror] Terror | generos
 Casas assombradas, vampiros, possessões e medo de verdade.
@@ -2040,6 +2084,9 @@ Feitiço de Carnaval
 Além do Sonho
 Além do Horizonte
 Tempestade de Paixões
+Outlander: A Viajante do Tempo
+Os Bridgertons: O Duque e Eu
+Os Bridgertons: O Visconde que Me Amava
 
 [jovens-leitores] Para jovens leitores | generos
 Escola, primeira vez, luto e identidade, em histórias de quem tem a sua idade.
@@ -2094,6 +2141,12 @@ Fearless
 Corrente de Ouro
 Sombra e Ossos
 Alex Rider: Stormbreaker
+Maze Runner: Correr ou Morrer
+Maze Runner: Prova de Fogo
+Maze Runner: A Cura Mortal
+Insurgente
+Convergente
+Os Instrumentos Mortais: Cidade dos Ossos
 
 [infantil] Para crianças | generos
 Livros ilustrados, contos de fadas e clássicos para ler junto ou começar a ler sozinho.
@@ -2250,6 +2303,15 @@ O Auto da Compadecida
 Morte e Vida Severina
 usar: clarice-lispector
 usar: jorge-amado
+O Homem que Calculava
+A Batalha do Apocalipse
+Sargento Getúlio
+Os Espiões
+Os Malaquias
+O Filho Eterno
+A Rainha do Ignoto
+Não Fossem as Sílabas do Sábado
+Barba Ensopada de Sangue
 
 [literatura-latino-americana] Literatura latino-americana | generos
 Da Macondo de García Márquez às vozes novas da Argentina, do Chile e do México.
@@ -2340,6 +2402,10 @@ Pachinko
 Kim Jiyoung, Nascida em 1982
 Bem-vindos à Livraria Hyunam-dong
 O Problema dos Três Corpos
+As Irmãs Makioka
+O Conto de Genji
+Jornada ao Oeste
+Romance dos Três Reinos
 
 [literatura-portuguesa] Literatura portuguesa | generos
 De Camões e Eça a Saramago e Valter Hugo Mãe.
@@ -2368,6 +2434,13 @@ As Pupilas do Senhor Reitor
 Viagens na Minha Terra
 Cartas portuguesas
 autor: Eça de Queirós
+Novas Cartas Portuguesas
+Eurico, o Presbítero
+A Queda dum Anjo
+A Confissão de Lúcio
+Fúria Divina
+Felizmente Há Luar!
+A Lua de Joana
 
 [classicos-do-mundo] Clássicos do mundo | generos
 Romances que atravessaram séculos e fronteiras.
@@ -2466,6 +2539,43 @@ Ulysses
 O Barão nas Árvores
 O Quarto de Giovanni
 usar: virginia-woolf
+O Pai Goriot
+O Vermelho e o Negro
+O Amante de Lady Chatterley
+A Letra Escarlate
+Germinal
+As Aventuras do Sr. Pickwick
+As Ligações Perigosas
+Ter e Não Ter
+Eugénie Grandet
+Filhos e Amantes
+Tempos Difíceis
+A Loja de Antiguidades
+Villette
+O Moinho à Beira do Rio
+No Caminho de Swann
+A Obra em Negro
+A Lua se Pôs
+A um Deus Desconhecido
+A Porta Estreita
+Diário de um Pároco de Aldeia
+A Cabana do Pai Tomás
+Nada de Novo no Front
+O Coração das Trevas
+O Bom Soldado Švejk
+Ardil-22
+Os Buddenbrook
+A Montanha Mágica
+Morte em Veneza
+Os Noivos
+Fome
+Tess dos d'Urbervilles
+A Educação Sentimental
+A Redoma de Vidro
+Bel-Ami
+Um Estranho no Ninho
+Suave é a Noite
+A Cartuxa de Parma
 
 [ficcao-historica] Ficção histórica | generos
 Guerras, reis, catedrais e gente comum no meio da História.
@@ -2501,6 +2611,7 @@ Um Conto de Duas Cidades
 Os Três Mosqueteiros
 O Perfume
 Um Defeito de Cor
+O Egípcio
 
 [contos-do-mundo] Contos do mundo | generos
 Histórias curtas de várias línguas, para ler uma por noite.
@@ -2556,6 +2667,12 @@ Antígona
 Édipo Rei
 O Auto da Compadecida
 Morte e Vida Severina
+A Morte de um Caixeiro-Viajante
+Salomé
+Felizmente Há Luar!
+A Vida É Sonho
+O Inspetor Geral
+Cyrano de Bergerac
 
 [romances-contemporaneos] Romances contemporâneos | generos
 Família, casamento, perda e recomeço em romances das últimas décadas.
@@ -2589,6 +2706,12 @@ A Insustentável Leveza do Ser
 Se um Viajante numa Noite de Inverno
 Americanah
 sobra: Romance
+Os Versos Satânicos
+Ruído Branco
+Ele Está de Volta
+Pequenas Coisas Como Estas
+O Lápis do Carpinteiro
+O Leitor
 
 # ======================================================= NÃO FICÇÃO
 [ciencia] Ciência para curiosos | conhecimento
@@ -2684,6 +2807,7 @@ O Imperador
 Manias, pânicos e crises
 A história secreta da mulher maravilha
 Factfulness
+O Grande Massacre de Gatos
 
 [brasil-e-america-latina] Entender o Brasil e a América Latina | conhecimento
 Formação, escravidão, ditadura, cultura e cotidiano do nosso canto do mundo.
@@ -2707,6 +2831,8 @@ A Aventura de Miguel Littín Clandestino no Chile
 Os Sertões
 Ideias para Adiar o Fim do Mundo
 A Queda do Céu
+O Povo Brasileiro
+Futuro Ancestral
 
 [sociedade-e-politica] Sociedade e política | conhecimento
 Trabalho, poder, mídia, prisão e desigualdade, da direita à esquerda.
@@ -2751,6 +2877,7 @@ O estado atual do biodireito
 Pedagogia do oprimido
 Ideias para Adiar o Fim do Mundo
 Sejamos Todos Feministas
+A Conquista do Pão
 
 [antirracismo] Racismo, colonialismo e resistência | conhecimento
 Ensaios e memórias sobre raça, colônia e liberdade.
@@ -2804,6 +2931,7 @@ Sejamos Todos Feministas
 O Segundo Sexo
 Mulheres que Correm com os Lobos
 Kim Jiyoung, Nascida em 1982
+Novas Cartas Portuguesas
 
 [filosofia] Filosofia | conhecimento
 Dos diálogos de Platão ao existencialismo, com portas de entrada para quem está começando.
@@ -2835,6 +2963,7 @@ fora: O estado atual do biodireito
 fora: I ching
 fora: Cristianismo Puro e Simples
 fora: Pedagogia do oprimido
+Walden
 
 [mente-e-comportamento] Mente e comportamento | conhecimento
 Hábitos, emoções, relações e saúde mental.
@@ -2958,6 +3087,8 @@ Eram os Deuses Astronautas?
 Tao Te Ching
 Os Quatro Compromissos
 O Poder do Agora
+Bhagavad-Gita
+Teogonia
 
 [artes-e-escrita] Artes, escrita e literatura | conhecimento
 Para escrever melhor, olhar um quadro e entender como as histórias funcionam.
@@ -3130,6 +3261,16 @@ O País das Neves
 Não Me Abandone Jamais
 Os Vestígios do Dia
 O Gigante Enterrado
+Ter e Não Ter
+A Lua se Pôs
+A um Deus Desconhecido
+A Porta Estreita
+Doutor Jivago
+Os Buddenbrook
+A Montanha Mágica
+Morte em Veneza
+Um Dia na Vida de Ivan Deníssovitch
+Fome
 
 [virou-filme-ou-serie] Virou filme ou série | temas
 Leia antes de assistir, ou depois, para brigar com a adaptação.
@@ -3210,7 +3351,22 @@ Mushishi
 Overlord
 Initial D
 Bungo Stray Dogs
-
+As Ligações Perigosas
+A Marca do Zorro
+O Júri
+Cabo do Medo
+Nada de Novo no Front
+Doutor Jivago
+As Aventuras de Pi
+Casino Royale
+Ben-Hur
+Rebecca
+O Leitor
+Um Estranho no Ninho
+Outlander: A Viajante do Tempo
+Os Bridgertons: O Duque e Eu
+Maze Runner: Correr ou Morrer
+Desventuras em Série: Mau Começo
 
 [literatura-russa] Literatura russa | generos
 Dostoiévski, Tolstói e os russos que vieram depois: culpa, fé, guerra e muito humor escondido.
@@ -3227,6 +3383,15 @@ autor: Liev Tolstói
 O Mestre e Margarida
 Nós
 Piquenique na Estrada
+Os Demônios
+O Nariz
+Khadji-Murát
+Eugênio Oneguin
+Doutor Jivago
+O Jogador
+O Inspetor Geral
+Um Dia na Vida de Ivan Deníssovitch
+Oblómov
 
 [haruki-murakami] Haruki Murakami | autores
 Gatos que falam, discos antigos e portas para outro mundo no meio de Tóquio.

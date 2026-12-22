@@ -29,7 +29,7 @@ Cole **`setup_completo.sql`** no **SQL Editor** do Supabase → **Run**. Pronto.
 | `seeds/projeto_107.sql` | As 107 fichas do Projeto 107 (101 da trilha principal + 6 técnicos), sem texto — o leitor envia o próprio PDF/EPUB |
 | `seeds/colecoes.sql` | 43 coleções oficiais (vestibular, estudo, escolas literárias, autores, temas, momento) ligadas aos livros pelo `codigo_acervo` |
 | `seeds/catalogo_aberto.sql` | O catálogo grande: livros, mangás e HQs com capa da Open Library |
-| `seeds/obras_novas.sql` | 270 obras escolhidas à mão, com capa e sinopse. Gerado por `scripts/catalogo/gerar_obras_novas.py`; rode antes de `colecoes_grandes.sql` |
+| `seeds/obras_novas.sql` | 448 obras escolhidas à mão, com capa e sinopse. Gerado por `scripts/catalogo/gerar_obras_novas.py`; rode antes de `colecoes_grandes.sql` |
 | `seeds/colecoes_grandes.sql` | 131 coleções por ordem cronológica, universo, saga, autor, gênero e assunto (Marvel, DC, mangás...). Gerado por `scripts/catalogo/gerar_colecoes.py` a partir de `colecoes.txt`; rode de novo sempre que entrar obra nova |
 | `seeds/sinopses.sql` | Sinopses escritas para o site; só preenche obra que está sem. |
 | `seeds/volumes_series.sql` | Quantos volumes cada série tem |

@@ -37,6 +37,9 @@ def achar(item):
     genero, titulo, autor, _, _, busca, _, capa = item
     if capa == '-':
         return None
+    if ':' in capa:  # obra e capa já escolhidas: "OL123W:456"
+        obra, numero = capa.split(':')
+        return obra, int(numero)
     nome = re.sub(r'[^\w\s]', ' ', autor.split(' e ')[0]).split()[-1]
     limpo = re.sub(r'[^\w\s]', ' ', busca)
     # "The Trial Kafka" é busca com o autor junto: o título é o que sobra
@@ -86,7 +89,7 @@ def main():
             sem_capa.append(titulo)
             continue
         codigo = {'HQ': 'OL-H-', 'Mangá': 'OL-M-'}.get(genero, 'OL-') + a[0]
-        if codigo in ja_usados and capa:  # mesma ficha na base, capa escolhida à mão
+        if codigo in ja_usados and capa.isdigit():  # mesma ficha na base, capa escolhida à mão
             codigo = f"{codigo.rsplit('-', 1)[0]}-C{capa}"
         if codigo in ja_usados:
             print('  código já usado por outra obra:', titulo, codigo)
