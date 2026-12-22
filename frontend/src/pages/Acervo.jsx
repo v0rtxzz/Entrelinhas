@@ -22,7 +22,7 @@ import Paginacao from '../components/ui/Paginacao.jsx';
 const CAMPOS_FILTRO = ['busca', 'autor', 'genero', 'tematica', 'classificacao', 'ano', 'leitura', 'ordem', 'pagina'];
 
 // Nas abas de mangás e de HQs, as coleções daquele tipo vêm antes da lista completa
-const COLECOES_DA_ABA = { manga: ['mangas'], hq: ['herois', 'quadrinhos'] };
+const COLECOES_DA_ABA = { manga: ['mangas'], hq: ['ordem-hqs', 'herois', 'quadrinhos'] };
 
 export default function Acervo({ tipo = 'livro' }) {
   const aba = TIPOS[tipo];

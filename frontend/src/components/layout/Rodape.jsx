@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import Logo from '../avela/Logo.jsx';
+import { abrirTutorial } from './Tutorial.jsx';
 
 export default function Rodape() {
   return (
@@ -11,6 +12,10 @@ export default function Rodape() {
           <a href="https://openlibrary.org" target="_blank" rel="noopener noreferrer">Open Library</a>.
         </p>
         <p>
+          <button type="button" className="link-botao" onClick={abrirTutorial}>
+            Como funciona e como instalar
+          </button>
+          {' · '}
           <Link to="/privacidade">Privacidade e termos de uso</Link>
         </p>
       </div>

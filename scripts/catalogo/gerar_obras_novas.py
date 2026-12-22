@@ -81,11 +81,13 @@ def main():
     with ThreadPoolExecutor(3) as ex:
         achados = list(ex.map(achar, obras))
     linhas, sem_capa = [], []
-    for (genero, titulo, autor, ano, idade, _, sinopse, _), a in zip(obras, achados):
+    for (genero, titulo, autor, ano, idade, _, sinopse, capa), a in zip(obras, achados):
         if not a:
             sem_capa.append(titulo)
             continue
         codigo = {'HQ': 'OL-H-', 'Mangá': 'OL-M-'}.get(genero, 'OL-') + a[0]
+        if codigo in ja_usados and capa:  # mesma ficha na base, capa escolhida à mão
+            codigo = f"{codigo.rsplit('-', 1)[0]}-C{capa}"
         if codigo in ja_usados:
             print('  código já usado por outra obra:', titulo, codigo)
             continue

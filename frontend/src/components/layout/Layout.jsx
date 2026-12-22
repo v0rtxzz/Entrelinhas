@@ -3,6 +3,7 @@ import { Suspense } from 'react';
 import { Outlet } from 'react-router-dom';
 import Cabecalho from './Cabecalho.jsx';
 import Rodape from './Rodape.jsx';
+import Tutorial from './Tutorial.jsx';
 import TelaCarregamento from '../avela/TelaCarregamento.jsx';
 
 export default function Layout() {
@@ -18,6 +19,7 @@ export default function Layout() {
         </Suspense>
       </main>
       <Rodape />
+      <Tutorial />
     </div>
   );
 }

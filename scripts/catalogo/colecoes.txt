@@ -29,6 +29,144 @@ ficha: ENT-0019 | Balada de Amor ao Vento | Paulina Chiziane | 1990 | Romance
 ficha: ENT-0016 | Caminho de Pedras | Rachel de Queiroz | 1937 | Romance
 ficha: ENT-0018 | Geografia | Sophia de Mello Breyner Andresen | 1967 | Poesia
 
+# ======================================================= EM ORDEM CRONOLÓGICA
+# Aqui a ordem das linhas é a ordem da história. Não use "capa:" nestas.
+[marvel-em-ordem] Marvel em ordem cronológica | ordem-hqs
+Da origem dos heróis até hoje: por onde começar e o que ler depois, separado por época.
+== As origens
+Wolverine: Origem
+Marvels
+Wolverine: Arma X
+Demolidor: O Homem Sem Medo
+Demolidor: Amarelo
+Hulk: Cinza
+Homem-Aranha: Azul
+== Anos 70 e 80
+Vingadores: A Guerra Kree-Skrull
+Homem-Aranha: A Morte de Gwen Stacy
+Homem de Ferro: O Demônio na Garrafa
+X-Men: A Saga da Fênix Negra
+X-Men: Dias de um Futuro Esquecido
+Eu, Wolverine
+X-Men: Deus Ama, o Homem Mata
+Guerras Secretas
+Demolidor: A Queda de Murdock
+Elektra Assassina
+Vingadores: Sob Cerco
+Homem-Aranha: A Última Caçada de Kraven
+== Anos 90
+Desafio Infinito
+Homem-Aranha: Carnificina Total
+X-Men: A Era do Apocalipse
+Vingadores para Sempre
+Inumanos
+== De 2001 à Invasão Secreta
+Homem-Aranha: De Volta ao Lar
+Novos X-Men
+Alias
+Surpreendentes X-Men
+Vingadores: A Queda
+Capitão América: O Soldado Invernal
+Dinastia M
+Planeta Hulk
+Aniquilação (HQ)
+Guerra Civil
+Eternos
+Doutor Estranho: O Juramento
+Hulk Contra o Mundo
+Invasão Secreta
+== De 2012 em diante
+Vingadores vs. X-Men
+Gavião Arqueiro
+Thor: O Deus do Trovão
+Homem-Aranha Superior
+A Era de Ultron
+Infinito
+Ms. Marvel
+Thor: A Deusa do Trovão
+Visão
+Pantera Negra: Uma Nação sob Nossos Pés
+Cavaleiro da Lua: Lunático
+Império Secreto
+O Imortal Hulk
+Dinastia X / Potências de X
+== Outras linhas do tempo
+1602
+Terra X
+Ultimate Homem-Aranha
+Os Supremos
+Miles Morales
+Zumbis Marvel
+O Velho Logan
+
+[dc-em-ordem] DC em ordem cronológica | ordem-hqs
+Das primeiras equipes às crises que recomeçaram o universo, separado por época.
+== Os primeiros heróis
+Sociedade da Justiça: A Era de Ouro
+DC: A Nova Fronteira
+== A grande crise
+Crise nas Infinitas Terras
+Superman: O Que Aconteceu ao Homem de Aço?
+== O recomeço: primeiros anos
+Superman: O Homem de Aço
+Superman: As Quatro Estações
+Batman: Ano Um
+Mulher-Maravilha: Deuses e Mortais
+Arqueiro Verde: Ano Um
+LJA: Ano Um
+Batman: O Longo Dia das Bruxas
+Batman: Vitória Sombria
+Robin: Ano Um
+Batgirl: Ano Um
+== Anos 80 e 90
+Liga da Justiça Internacional
+Batman: A Piada Mortal
+Batman: Morte em Família
+Asilo Arkham
+A Morte do Superman
+Batman: A Queda do Morcego
+Zero Hora
+Liga da Justiça: Torre de Babel
+== De 2002 a 2011
+Batman: Silêncio
+Crise de Identidade
+Lanterna Verde: Renascimento
+Batman: Sob o Capuz
+Crise Infinita
+52
+Batman e Filho
+Lanterna Verde: A Guerra dos Anéis
+Batman: Descanse em Paz
+Superman: Brainiac
+Crise Final
+Flash: Renascimento
+A Noite Mais Densa
+O Dia Mais Claro
+Ponto de Ignição
+== Os Novos 52
+Batman: Ano Zero
+Liga da Justiça: Origem
+Batman: A Corte das Corujas
+Mulher-Maravilha: Sangue
+Batman: A Morte da Família
+Vilania Eterna
+== Renascimento
+Universo DC: Renascimento
+Noites de Trevas: Metal
+O Relógio do Juízo Final
+Heróis em Crise
+== Outros mundos e futuros
+Superman: Terra Um
+Batman: Terra Um
+Superman: Entre a Foice e o Martelo
+Superman: Grandes Astros
+Injustiça: Deuses Entre Nós
+Batman: Cavaleiro Branco
+Batman: O Cavaleiro das Trevas
+Batman: O Cavaleiro das Trevas 2
+O Reino do Amanhã
+Legião dos Super-Heróis: A Saga das Trevas Eternas
+
 # ======================================================= SUPER-HERÓIS
 [marvel] Marvel | herois
 Homem-Aranha, X-Men, Vingadores, Demolidor, Hulk, Thor e as grandes guerras do universo Marvel, separados por herói.
@@ -56,6 +194,8 @@ Deadpool
 Pantera Negra: Uma Nação sob Nossos Pés
 Doutor Estranho: O Juramento
 Surfista Prateado: Parábola
+Inumanos
+Eternos
 == Outros mundos da Marvel
 Marvels
 1602
@@ -83,6 +223,8 @@ Patrulha do Destino
 Lanterna Verde: Renascimento
 Flash: Renascimento
 Arqueiro Verde: Ano Um
+Mulher-Maravilha: Deuses e Mortais
+Lanterna Verde: A Guerra dos Anéis
 == Clássicos para adultos
 Watchmen
 V de Vingança
@@ -95,6 +237,8 @@ Homem-Aranha: Azul
 Miles Morales
 Homem-Aranha Superior
 Homem-Aranha: De Volta ao Lar
+Homem-Aranha: A Morte de Gwen Stacy
+Homem-Aranha: Carnificina Total
 
 [batman] Batman e Gotham | herois
 Da origem à velhice: as histórias essenciais do Cavaleiro das Trevas e da cidade que ele protege.
@@ -116,6 +260,12 @@ Gotham City contra o Crime
 Coringa
 Batman: Terra Um
 Mulher-Gato: Cidade Eterna
+Batman: A Queda do Morcego
+Robin: Ano Um
+Batgirl: Ano Um
+Batman: Sob o Capuz
+Batman: A Morte da Família
+Batman: Ano Zero
 
 [superman] Superman | herois
 O último filho de Krypton em suas melhores fases, da fazenda no Kansas à morte nas mãos de Apocalypse.
@@ -128,12 +278,14 @@ Superman: Terra Um
 Superman: Brainiac
 Superman Esmaga a Klan
 Superman: O Que Aconteceu ao Homem de Aço?
+Superman: O Homem de Aço
 
 [x-men] X-Men e Wolverine | herois
 Mutantes odiados pelo mundo que defendem: da Fênix Negra à era de Krakoa, com as histórias solo do Wolverine.
 == X-Men
 X-Men: A Saga da Fênix Negra
 X-Men: Dias de um Futuro Esquecido
+X-Men: Deus Ama, o Homem Mata
 X-Men: A Era do Apocalipse
 Novos X-Men
 Surpreendentes X-Men
@@ -157,6 +309,13 @@ Os Supremos
 Dinastia M
 Vingadores: A Queda
 A Ascensão de Thanos
+Vingadores: A Guerra Kree-Skrull
+Vingadores: Sob Cerco
+Vingadores para Sempre
+Aniquilação (HQ)
+Vingadores vs. X-Men
+A Era de Ultron
+Império Secreto
 == Capitão América e Homem de Ferro
 Capitão América: O Soldado Invernal
 Homem de Ferro: O Demônio na Garrafa
@@ -181,6 +340,10 @@ LJA: Ano Um
 DC: A Nova Fronteira
 O Reino do Amanhã
 Injustiça: Deuses Entre Nós
+Liga da Justiça Internacional
+Sociedade da Justiça: A Era de Ouro
+Legião dos Super-Heróis: A Saga das Trevas Eternas
+Vilania Eterna
 == Crises
 Crise nas Infinitas Terras
 Crise de Identidade
@@ -189,6 +352,12 @@ Crise Final
 A Noite Mais Densa
 Ponto de Ignição
 O Relógio do Juízo Final
+Zero Hora
+52
+O Dia Mais Claro
+Universo DC: Renascimento
+Noites de Trevas: Metal
+Heróis em Crise
 
 [outros-herois] Outros super-heróis | herois
 Heróis e vigilantes que vivem fora dos universos principais da Marvel e da DC.
@@ -367,11 +536,32 @@ Descender
 Black Hammer
 autor: Jeff Lemire
 
-[star-wars] Star Wars | sagas
-Quadrinhos e livros da galáxia muito, muito distante.
-Darth Vader
+[star-wars] Star Wars em ordem cronológica | ordem-livros
+Da Alta República à queda do Império e além, na ordem em que a história acontece.
+== Séculos antes dos filmes
 Star Wars: Luz dos Jedi
+== A queda da República e o Império
+Star Wars: Catalisador
+Star Wars: Ahsoka
+Star Wars: Lordes dos Sith
+Star Wars: Tarkin
+Star Wars: Um Novo Amanhecer
+Star Wars: Thrawn
+Star Wars: Leia, Princesa de Alderaan
+== Durante a guerra contra o Império
+Star Wars: Estrelas Perdidas
+Star Wars: Battlefront: Companhia do Crepúsculo
+Darth Vader
+== Depois da vitória
+Star Wars: Legado de Sangue
+Star Wars: Phasma
+== Legends: a outra linha do tempo
+Star Wars: Darth Bane: Caminho da Destruição
+Star Wars: Darth Plagueis
+Star Wars: Kenobi
+Star Wars: Herdeiro do Império
 Star Wars: Império do Mal
+== Para rir
 Academia Jedi
 
 [hqs-ficcao-cientifica] Ficção científica em HQ | quadrinhos
@@ -961,7 +1151,7 @@ autor: Ai Yazawa
 autor: Hiro Mashima
 
 # ======================================================= SAGAS
-[harry-potter] Harry Potter e o mundo bruxo | sagas
+[harry-potter] Harry Potter e o mundo bruxo | ordem-livros
 Os sete livros na ordem, a peça e os livros da biblioteca de Hogwarts.
 == Os sete livros
 Harry Potter e a Pedra Filosofal
@@ -977,7 +1167,7 @@ Animais Fantásticos e Onde Habitam
 Animais Fantásticos
 Os contos de beedle, o bardo
 
-[percy-jackson] Percy Jackson e os mundos de Rick Riordan | sagas
+[percy-jackson] Percy Jackson e os mundos de Rick Riordan | ordem-livros
 Deuses gregos, romanos, egípcios e nórdicos soltos no mundo de hoje, com cada série na ordem.
 == Percy Jackson e os Olimpianos
 O Ladrão de Raios
@@ -985,7 +1175,6 @@ O Mar de Monstros
 A Maldição do Titã
 A Batalha do Labirinto
 O Último Olimpiano
-O cálice dos Deuses
 Percy Jackson e os Deuses Gregos
 == Os Heróis do Olimpo
 O Herói Perdido
@@ -993,6 +1182,8 @@ O Filho de Netuno
 A Marca de Atena
 A casa de Hades
 O sangue do Olimpo
+== O último ano de escola
+O cálice dos Deuses
 == As Provações de Apolo
 O oráculo oculto
 A Profecia das Sombras
@@ -1014,36 +1205,43 @@ O navio dos mortos
 == The 39 Clues
 O Labirinto dos Ossos
 
-[terra-media] Tolkien e a Terra-média | sagas
-O Hobbit, O Senhor dos Anéis e as lendas antigas que vieram antes deles.
-O Hobbit
-O Senhor dos Anéis
+[terra-media] Tolkien e a Terra-média | ordem-livros
+Da criação do mundo à queda de Sauron, na ordem em que a história acontece. Para começar, muita gente prefere O Hobbit.
+== Os Dias Antigos
 O Silmarillion
-O Senhor dos Anéis: A Sociedade do Anel
-Contos Inacabados de Númenor e da Terra-média
-Os Filhos de Húrin
 Beren e Lúthien
+Os Filhos de Húrin
 A Queda de Gondolin
-Árvore e folha
+Contos Inacabados de Númenor e da Terra-média
+== A Terceira Era
+O Hobbit
+O Senhor dos Anéis: A Sociedade do Anel
 As Duas Torres
 O Retorno do Rei
+== Outras edições e textos
+O Senhor dos Anéis
+Árvore e folha
 
-[duna] Duna | sagas
-A saga de Arrakis na ordem de publicação, mais a história da Irmandade.
+[duna] Duna | ordem-livros
+A saga de Arrakis na ordem em que a história acontece. Se for a sua primeira vez, comece por Duna.
+== Milênios antes
+Irmandade de Duna
+== A saga
 Duna
 Messias de Duna
 Filhos de Duna
 Imperador Deus de Duna
 Hereges de Duna
 Herdeiras de Duna
-Irmandade de Duna
 
-[jogos-vorazes] Jogos Vorazes | sagas
-Panem, a Capital e a revolta que começou numa arena.
+[jogos-vorazes] Jogos Vorazes | ordem-livros
+Panem na ordem em que a história acontece, da juventude de Snow à revolta.
+== Antes de Katniss
+A Cantiga dos Pássaros e das Serpentes
+== A trilogia
 Jogos Vorazes
 Em Chamas
 A Esperança
-A Cantiga dos Pássaros e das Serpentes
 
 [mochileiro-das-galaxias] O Guia do Mochileiro das Galáxias | sagas
 A trilogia de seis livros: cinco de Douglas Adams e o que Eoin Colfer escreveu depois.
@@ -1054,7 +1252,7 @@ Até Mais, e Obrigado Pelos Peixes!
 Praticamente Inofensiva
 E Tem Outra Coisa
 
-[torre-negra] A Torre Negra | sagas
+[torre-negra] A Torre Negra | ordem-livros
 O pistoleiro Roland atrás do homem de preto, na saga mais longa de Stephen King.
 A Torre Negra: O Pistoleiro
 A Torre Negra: A Escolha dos Três

@@ -9,7 +9,7 @@ import { useAuth } from '../contexts/AuthContext.jsx';
 import { useToast } from '../contexts/ToastContext.jsx';
 import { useMarcas } from '../contexts/MarcasContext.jsx';
 import { colecoesApi } from '../services/api.js';
-import { agruparPorSecao, contarObras, nomeCategoria } from '../utils/colecoes.js';
+import { agruparPorSecao, contarObras, nomeCategoria, temOrdem } from '../utils/colecoes.js';
 import CardLivro from '../components/livros/CardLivro.jsx';
 import FormColecao from '../components/colecoes/FormColecao.jsx';
 import TelaCarregamento from '../components/avela/TelaCarregamento.jsx';
@@ -60,7 +60,7 @@ export default function Colecao() {
 
   // "Li" marcado nos cards atualiza o progresso na hora
   const livros = useMemo(
-    () => (dados?.livros || []).map((l) => ({ ...l, lido: logado ? marcas.lidos.has(l.id) : false })),
+    () => (dados?.livros || []).map((l, i) => ({ ...l, numero: i + 1, lido: logado ? marcas.lidos.has(l.id) : false })),
     [dados, marcas.lidos, logado],
   );
   const lidos = livros.filter((l) => l.lido).length;
@@ -259,6 +259,12 @@ export default function Colecao() {
             <div className="grade-livros">
               {g.livros.map((l) => (
                 <div key={l.id} className="colecao__item">
+                  {temOrdem(colecao.categoria) && (
+                    <p className="colecao__numero">
+                      <span className="sr-only">Número </span>
+                      {l.numero}
+                    </p>
+                  )}
                   <CardLivro livro={l} />
                   {colecao.minha && (
                     <button type="button" className="link-botao colecao__tirar" onClick={() => tirar(l)}>

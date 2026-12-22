@@ -239,3 +239,62 @@ Mangá|Overlord|Kugane Maruyama|2014|16|Overlord manga|O jogo online ia ser desl
 Mangá|Spice and Wolf|Isuna Hasekura|2007|16|Spice and Wolf|O mercador Lawrence encontra na carroça uma deusa loba que quer voltar para o norte. A viagem mistura comércio, conversa afiada e romance.|12656614
 Mangá|Initial D|Shuichi Shigeno|1995|12|Initial D|Takumi entrega tofu de madrugada num carro velho e, sem querer, virou o melhor piloto da serra. Os corredores da região querem desafiá-lo.
 Mangá|The Prince of Tennis|Takeshi Konomi|1999|L|The Prince of Tennis|Ryoma tem doze anos e já ganhou torneios nos Estados Unidos. Na nova escola, quer passar por cima dos veteranos e do próprio pai.
+# ---- Marvel, DC e Star Wars: o que faltava para a ordem cronológica
+HQ|Vingadores: A Guerra Kree-Skrull|Roy Thomas|1971|10|Avengers Kree Skrull War|Dois impérios alienígenas entram em guerra e a Terra fica no meio. Os Vingadores precisam impedir a batalha enquanto o próprio país desconfia deles.
+HQ|Homem-Aranha: A Morte de Gwen Stacy|Gerry Conway|1973|12|Spider-Man Death of Gwen Stacy|O Duende Verde descobre quem é o Homem-Aranha e sequestra a namorada dele. O que acontece na ponte muda Peter Parker para sempre.
+HQ|X-Men: Deus Ama, o Homem Mata|Chris Claremont|1982|12|X-Men God Loves Man Kills|Um pregador famoso convence multidões de que os mutantes são obra do mal. Os X-Men se unem ao velho inimigo Magneto para enfrentá-lo.
+HQ|Vingadores: Sob Cerco|Roger Stern|1986|12|Avengers Under Siege|O Barão Zemo reúne um exército de vilões e toma a mansão dos Vingadores. Os heróis caem um a um antes de conseguir reagir.
+HQ|Homem-Aranha: Carnificina Total|Tom DeFalco|1993|14|Spider-Man Maximum Carnage|O assassino Carnificina foge e espalha o caos por Nova York. Para detê-lo, o Homem-Aranha aceita a ajuda de Venom.
+HQ|Venom: Protetor Letal|David Michelinie|1993|14|Venom Lethal Protector|Eddie Brock faz um trato com o Homem-Aranha e se muda para São Francisco. Lá tenta ser herói do seu jeito, que é bem violento.|-
+HQ|Vingadores para Sempre|Kurt Busiek|1998|12|Avengers Forever|Vingadores tirados do passado, do presente e do futuro se juntam para proteger Rick Jones. O inimigo é o próprio senhor do tempo.
+HQ|Inumanos|Paul Jenkins|1998|12|Inhumans Paul Jenkins|O reino escondido de Attilan é atacado por fora e traído por dentro. Seu rei, Raio Negro, não pode falar sem destruir tudo.
+HQ|Novos Vingadores: Motim|Brian Michael Bendis|2005|12|New Avengers Breakout|Uma fuga em massa numa prisão de supervilões junta heróis que nunca tinham trabalhado juntos. Nasce ali uma nova equipe.|-
+HQ|Homem de Ferro: Extremis|Warren Ellis|2005|14|Iron Man Extremis|Um vírus que reescreve o corpo humano cai nas mãos de um terrorista. Tony Stark precisa mudar a si mesmo para vencê-lo.|-
+HQ|Aniquilação (HQ)|Keith Giffen|2006|12|Annihilation Marvel Giffen|Uma onda de naves sai da Zona Negativa e devora planetas inteiros. Nova e outros heróis do espaço lideram a resistência.
+HQ|Eternos|Neil Gaiman|2006|12|Eternals Neil Gaiman|Um estudante de medicina ouve de um estranho que os dois são seres imortais que esqueceram quem são. Aos poucos, a memória volta.
+HQ|X-Men: Complexo de Messias|Ed Brubaker|2007|12|X-Men Messiah Complex|Nasce o primeiro bebê mutante em muito tempo, e todos querem pegá-lo. Os X-Men correm para chegar antes dos inimigos.|-
+HQ|Guardiões da Galáxia|Dan Abnett|2008|12|Guardians of the Galaxy Dan Abnett|Depois de duas guerras no espaço, o Senhor das Estrelas monta uma equipe para evitar a próxima. O grupo inclui um guaxinim e uma árvore.|-
+HQ|O Cerco|Brian Michael Bendis|2010|12|Siege Bendis Marvel|Norman Osborn comanda a segurança do país e decide invadir Asgard. Capitão América, Thor e Homem de Ferro voltam a lutar lado a lado.|-
+HQ|Vingadores vs. X-Men|Brian Michael Bendis|2012|12|Avengers vs X-Men|A Fênix volta à Terra atrás de uma jovem mutante. Os Vingadores a veem como ameaça, os X-Men como esperança, e as equipes entram em guerra.
+HQ|A Era de Ultron|Brian Michael Bendis|2013|12|Age of Ultron|O robô Ultron venceu e o mundo está em ruínas. Wolverine decide voltar no tempo e impedir que ele seja criado.
+HQ|Guerra Civil II|Brian Michael Bendis|2016|12|Civil War II|Um jovem consegue prever crimes antes que aconteçam. Capitã Marvel quer usar as visões, e Homem de Ferro acha isso errado.|-
+HQ|Império Secreto|Nick Spencer|2017|12|Secret Empire Nick Spencer|O Capitão América teve o passado reescrito e agora serve à Hidra. Com o país dominado, os heróis enfrentam quem mais admiravam.
+HQ|Legião dos Super-Heróis: A Saga das Trevas Eternas|Paul Levitz|1982|12|Legion of Super-Heroes Great Darkness Saga|No século 30, servos sombrios roubam objetos de poder por toda a galáxia. A Legião descobre tarde quem é o mestre deles.
+HQ|Superman: O Homem de Aço|John Byrne|1986|10|Superman Man of Steel John Byrne|A origem do Superman recontada depois da Crise. Clark Kent sai de Smallville, conhece Lois Lane e faz de Lex Luthor um inimigo.
+HQ|Mulher-Maravilha: Deuses e Mortais|George Pérez|1987|12|Wonder Woman Gods and Mortals|Diana deixa a ilha das amazonas para impedir os planos do deus da guerra. No mundo dos homens, tudo é novo para ela.
+HQ|Liga da Justiça Internacional|Keith Giffen|1987|12|Justice League International Giffen|Uma Liga formada por heróis que mal se suportam tenta salvar o mundo. Entre uma missão e outra, sobram brigas e piadas.
+HQ|Sociedade da Justiça: A Era de Ouro|James Robinson|1993|14|The Golden Age James Robinson DC|A Segunda Guerra acabou e os primeiros heróis tentam viver como pessoas comuns. Um deles entra para a política com um segredo.
+HQ|Batman: A Queda do Morcego|Doug Moench|1993|14|Batman Knightfall|Bane solta os criminosos do Arkham para cansar Batman antes de atacá-lo. O herói cai, e outro homem assume a capa.
+HQ|Zero Hora|Dan Jurgens|1994|12|Zero Hour Crisis in Time|O tempo está sendo apagado do fim para o começo. Os heróis descobrem que o responsável já foi um deles.
+HQ|Batman: Terra de Ninguém|Bob Gale|1999|14|Batman No Man's Land|Um terremoto destrói Gotham e o governo abandona a cidade. Gangues dividem as ruas, e Batman precisa reconquistá-las.|-
+HQ|Robin: Ano Um|Chuck Dixon|2000|12|Robin Year One|Dick Grayson começa a lutar ao lado do Batman ainda menino. Um encontro com o Duas-Caras mostra o preço dessa vida.
+HQ|Batgirl: Ano Um|Chuck Dixon|2003|12|Batgirl Year One|Barbara Gordon vai a uma festa fantasiada de morcego e acaba impedindo um crime. Falta convencer o Batman de que ela serve para isso.
+HQ|Superman/Batman: Inimigos Públicos|Jeph Loeb|2003|12|Superman Batman Public Enemies|O presidente Lex Luthor culpa o Superman por um meteoro que vem contra a Terra. Ele e Batman fogem de heróis e vilões ao mesmo tempo.|-
+HQ|Batman: Sob o Capuz|Judd Winick|2005|14|Batman Under the Red Hood|Um novo Capuz Vermelho toma o crime de Gotham e mata quem o enfrenta. Batman reconhece os movimentos dele.
+HQ|52|Geoff Johns|2006|12|52 DC Comics Geoff Johns|Superman, Batman e Mulher-Maravilha somem por um ano. Heróis de segundo escalão seguram o mundo, semana após semana.
+HQ|Lanterna Verde: A Guerra dos Anéis|Geoff Johns|2007|12|Green Lantern Sinestro Corps War|Sinestro monta uma tropa movida pelo medo e declara guerra aos Lanternas Verdes. A Terra é o próximo alvo.|9946543
+HQ|O Dia Mais Claro|Geoff Johns|2010|12|Brightest Day Geoff Johns|Doze heróis e vilões voltam da morte sem saber por quê. Cada um recebe uma tarefa da luz que os trouxe.
+HQ|Batman: A Morte da Família|Scott Snyder|2012|14|Batman Death of the Family Snyder|O Coringa volta depois de um ano sumido, usando o próprio rosto como máscara. O alvo agora são os aliados do Batman.
+HQ|Batman: Ano Zero|Scott Snyder|2013|12|Batman Zero Year|Uma nova versão dos primeiros dias do Batman. O Charada apaga as luzes de Gotham e desafia a cidade a vencê-lo.
+HQ|Vilania Eterna|Geoff Johns|2013|12|Forever Evil Geoff Johns|A Liga da Justiça desaparece e uma versão maligna dela toma a Terra. Quem sobra para reagir é Lex Luthor.
+HQ|Universo DC: Renascimento|Geoff Johns|2016|12|DC Universe Rebirth Geoff Johns|Wally West tenta voltar de fora do tempo, mas ninguém se lembra dele. Alguém roubou dez anos da vida dos heróis.
+HQ|Noites de Trevas: Metal|Scott Snyder|2017|12|Dark Nights Metal|Batman investiga um metal antigo e abre a porta de um universo sombrio. De lá saem versões monstruosas dele mesmo.
+HQ|Heróis em Crise|Tom King|2018|14|Heroes in Crisis|Um refúgio secreto onde heróis tratam seus traumas vira cena de um massacre. Arlequina e Gladiador Dourado são os suspeitos.
+Ficção Científica|Star Wars: Mestre e Aprendiz|Claudia Gray|2019|12|Star Wars Master and Apprentice|Qui-Gon Jinn e o jovem Obi-Wan não se entendem, e a parceria está por um fio. Uma missão num planeta em crise põe os dois à prova.|-
+Ficção Científica|Star Wars: Discípulo Sombrio|Christie Golden|2015|14|Star Wars Dark Disciple|Os Jedi decidem assassinar o conde Dookan para acabar com a guerra. O escolhido precisa se aliar a uma antiga aprendiz dos Sith.|-
+Ficção Científica|Star Wars: Catalisador|James Luceno|2016|12|Star Wars Catalyst Rogue One|O cientista Galen Erso estuda uma fonte de energia capaz de ajudar milhões. O amigo Krennic quer usá-la numa arma secreta.|8084626
+Ficção Científica|Star Wars: Ahsoka|E. K. Johnston|2016|12|Star Wars Ahsoka|Depois da queda dos Jedi, Ahsoka Tano se esconde numa lua agrícola. Quando o Império chega, ela precisa decidir se volta a lutar.
+Ficção Científica|Star Wars: Lordes dos Sith|Paul S. Kemp|2015|14|Star Wars Lords of the Sith|Darth Vader e o Imperador caem num planeta hostil, cercados por rebeldes. Só têm um ao outro, e não confiam nem nisso.
+Ficção Científica|Star Wars: Tarkin|James Luceno|2014|12|Star Wars Tarkin|O governador Tarkin caça rebeldes que roubaram sua nave, com Vader a seu lado. No caminho, vemos como ele ficou tão frio.
+Ficção Científica|Star Wars: Um Novo Amanhecer|John Jackson Miller|2014|12|Star Wars A New Dawn|Kanan Jarrus esconde que quase foi Jedi e trabalha com explosivos. A piloto Hera e um plano cruel do Império o tiram do sossego.
+Ficção Científica|Star Wars: Thrawn|Timothy Zahn|2017|12|Star Wars Thrawn 2017|Um alienígena de pele azul é encontrado num planeta perdido e entra para a frota imperial. A inteligência dele o leva muito longe.
+Ficção Científica|Star Wars: Leia, Princesa de Alderaan|Claudia Gray|2017|12|Leia Princess of Alderaan|Aos dezesseis anos, Leia percebe que os pais escondem alguma coisa. Ao investigar, encontra o começo da rebelião.|8571199
+Ficção Científica|Star Wars: Estrelas Perdidas|Claudia Gray|2015|12|Star Wars Lost Stars|Dois amigos de infância entram juntos na academia imperial. A guerra os coloca em lados opostos, e eles se amam.
+Ficção Científica|Star Wars: Battlefront: Companhia do Crepúsculo|Alexander Freed|2015|14|Star Wars Battlefront Twilight Company|A guerra vista por soldados rebeldes comuns, longe dos heróis famosos. Uma desertora do Império pode mudar o rumo da tropa.
+Ficção Científica|Star Wars: Marcas da Guerra|Chuck Wendig|2015|12|Star Wars Aftermath|O Imperador morreu, mas o Império não acabou. Uma piloto rebelde volta para buscar o filho e tropeça numa reunião secreta.|-
+Ficção Científica|Star Wars: Legado de Sangue|Claudia Gray|2016|12|Star Wars Bloodline|Anos depois da vitória, a senadora Leia vê a Nova República travar. Uma investigação e um segredo de família mudam tudo.
+Ficção Científica|Star Wars: Phasma|Delilah S. Dawson|2017|14|Star Wars Phasma|Uma espiã da Resistência é interrogada e conta a origem da capitã Phasma. A história começa num planeta moribundo.
+Ficção Científica|Star Wars: Darth Bane: Caminho da Destruição|Drew Karpyshyn|2006|14|Darth Bane Path of Destruction|Um mineiro explorado vira soldado e depois aprendiz dos Sith. Ele conclui que a ordem só sobrevive se tiver apenas dois.|10885187
+Ficção Científica|Star Wars: Darth Plagueis|James Luceno|2012|14|Star Wars Darth Plagueis|O mestre Sith que queria vencer a morte treina o jovem Palpatine. Juntos, os dois preparam a queda da República.
+Ficção Científica|Star Wars: Kenobi|John Jackson Miller|2013|12|Star Wars Kenobi|Obi-Wan tenta viver escondido em Tatooine sem chamar atenção. Os problemas dos colonos vizinhos não deixam.
+Ficção Científica|Star Wars: Herdeiro do Império|Timothy Zahn|1991|12|Star Wars Heir to the Empire|Cinco anos depois da vitória rebelde, o grão-almirante Thrawn reúne o que sobrou da frota. Ele quase não erra.

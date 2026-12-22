@@ -233,3 +233,20 @@ input[type='search'], .painel input { border-radius: 4px; }
 .arquivos-volume__escolha select { min-height: 44px; padding: 0.35rem 0.6rem; border: 1px solid var(--borda-campo); border-radius: 4px; background: var(--superficie); color: var(--texto); font: inherit; }
 .arquivos-volume__antigo { display: grid; gap: 0.5rem; padding-top: 1rem; border-top: 1px solid var(--borda); }
 .arquivos-volume__antigo > p { margin: 0; }
+
+/* ---------- Ordem cronológica ---------- */
+.colecao__numero { margin: 0; font-weight: 700; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+
+/* ---------- Tutorial da primeira visita ---------- */
+.modal.tutorial { width: min(520px, calc(100vw - 2rem)); max-width: none; max-height: calc(100dvh - 2rem); padding: 1.75rem; text-align: left; border: 1px solid var(--borda); border-radius: 6px; background: var(--superficie); color: var(--texto); }
+.tutorial__conta { margin: 0; font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+.tutorial h2 { margin: 0.25rem 0 0.75rem; font-size: 1.45rem; outline: none; }
+.tutorial__corpo { min-height: 13rem; }
+.tutorial__corpo p { margin: 0 0 1rem; color: var(--texto); }
+.tutorial__corpo dl { margin: 0; }
+.tutorial__corpo dt { font-weight: 700; }
+.tutorial__corpo dd { margin: 0 0 0.8rem; color: var(--texto-suave); }
+.tutorial__acoes { display: flex; justify-content: space-between; gap: 0.75rem; margin-top: 1rem; }
+
+/* no celular o título e o link ocupam linhas separadas em vez de vazar da margem */
+@media (max-width: 560px) { .prateleiras__topo { flex-wrap: wrap; } .prateleiras__topo .titulo-secao { flex: 1 1 100%; } }

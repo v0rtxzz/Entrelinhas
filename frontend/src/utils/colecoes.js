@@ -1,5 +1,7 @@
 // Categorias das coleções, na ordem em que aparecem no site.
 export const CATEGORIAS = [
+  { id: 'ordem-hqs', nome: 'Em ordem cronológica', variante: 'classico', resumo: 'Por onde começar e o que ler depois, separado por época.' },
+  { id: 'ordem-livros', nome: 'Em ordem cronológica', variante: 'classico', resumo: 'As grandes sagas na ordem em que a história acontece.' },
   { id: 'herois', nome: 'Marvel, DC e heróis', variante: 'classico', resumo: 'Cada universo no seu lugar, e cada herói na sua prateleira.' },
   { id: 'quadrinhos', nome: 'HQs', variante: 'classico', resumo: 'Turma da Mônica, tirinhas, quadrinhos brasileiros, europeus e autorais.' },
   { id: 'mangas', nome: 'Mangás', variante: 'classico', resumo: 'Por revista, por assunto e por autor.' },
@@ -18,15 +20,18 @@ export const CATEGORIAS = [
 /** Em que aba do site cada categoria mora: HQs, Mangás ou Livros. */
 export function tipoDaCategoria(id) {
   if (id === 'pessoal') return '';
-  return { herois: 'hq', quadrinhos: 'hq', mangas: 'manga' }[id] || 'livro';
+  return { 'ordem-hqs': 'hq', herois: 'hq', quadrinhos: 'hq', mangas: 'manga' }[id] || 'livro';
 }
+
+/** Coleções em que o número de cada obra na fila importa. */
+export const temOrdem = (categoria) => String(categoria).startsWith('ordem-');
 
 /** Qual "figurino" do Avelã representa cada categoria. */
 export const varianteDaCategoria = (id) => CATEGORIAS.find((c) => c.id === id)?.variante || 'classico';
 
 /** "12 HQs", "1 mangá", "30 títulos": o nome certo para o que a coleção guarda. */
 export function contarObras(total, categoria) {
-  const [um, varios] = { herois: ['HQ', 'HQs'], quadrinhos: ['HQ', 'HQs'], mangas: ['mangá', 'mangás'] }[categoria] || [
+  const [um, varios] = { 'ordem-hqs': ['HQ', 'HQs'], herois: ['HQ', 'HQs'], quadrinhos: ['HQ', 'HQs'], mangas: ['mangá', 'mangás'] }[categoria] || [
     'título',
     'títulos',
   ];

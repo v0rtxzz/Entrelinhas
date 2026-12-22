@@ -11,7 +11,7 @@ import { TIPOS } from '../../utils/constantes.js';
 import CardColecao from './CardColecao.jsx';
 
 // Na aba de livros só as mais procuradas; o resto fica em "Ver todas"
-const NA_INICIAL = ['sagas', 'generos', 'vestibular'];
+const NA_INICIAL = ['ordem-livros', 'sagas', 'generos', 'vestibular'];
 
 /** `categorias` troca as faixas: as abas de HQs e de mangás mostram só as delas. */
 export default function PrateleirasColecoes({ categorias = NA_INICIAL }) {

@@ -17,7 +17,7 @@ from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 SEEDS = AQUI.parent.parent / 'database' / 'seeds'
-CATEGORIAS = {'herois', 'quadrinhos', 'mangas', 'sagas', 'generos', 'conhecimento', 'autores', 'temas'}
+CATEGORIAS = {'ordem-hqs', 'ordem-livros', 'herois', 'quadrinhos', 'mangas', 'sagas', 'generos', 'conhecimento', 'autores', 'temas'}
 QUADRINHOS = {'HQ', 'Mangá'}
 TEXTO = r"'((?:[^']|'')*)'"
 
@@ -64,7 +64,7 @@ def ler_regras():
         linha = bruta.strip()
         if not linha or linha.startswith(('#', 'ficha: ')):
             continue
-        m = re.fullmatch(r'\[([a-z0-9]+(?:-[a-z0-9]+)*)\] (.+?) \| (\w+)', linha)
+        m = re.fullmatch(r'\[([a-z0-9]+(?:-[a-z0-9]+)*)\] (.+?) \| ([\w-]+)', linha)
         if m:
             atual = dict(slug=m[1], titulo=m[2], categoria=m[3], descricao='', itens=[], linha=n)
             colecoes.append(atual)
@@ -115,7 +115,7 @@ def main():
         abertas.add(slug)
         c, saida = por_slug[slug], {}
         fora = {achar(n, t) for n, _, tipo, t in c['itens'] if tipo == 'fora'}
-        so_quadrinhos = c['categoria'] in ('herois', 'quadrinhos', 'mangas')
+        so_quadrinhos = c['categoria'] in ('ordem-hqs', 'herois', 'quadrinhos', 'mangas')
 
         def por(regra, n, valor, secao):
             campo = 1 if regra == 'autor' else 3
@@ -168,7 +168,7 @@ def main():
                         (marvel | dc, de['outros-herois'], 'Marvel/DC e outros heróis')):
         erros += [f'{obras[cod][0]} está em {nomes}' for cod in a & b]
     for c in colecoes:
-        certo = {'mangas': {'Mangá'}, 'herois': {'HQ'}, 'quadrinhos': {'HQ'}}.get(c['categoria'])
+        certo = {'mangas': {'Mangá'}, 'herois': {'HQ'}, 'ordem-hqs': {'HQ'}, 'quadrinhos': {'HQ'}}.get(c['categoria'])
         for cod, _ in prontas[c['slug']]:
             if certo and obras[cod][3] not in certo:
                 erros.append(f"[{c['slug']}] {obras[cod][0]} é {obras[cod][3]}")
