@@ -902,3 +902,256 @@ Não Ficção|Inferior|Angela Saini|2017|12|INFERIOR|Por muito tempo a ciência 
 Não Ficção|Sociedade de Risco|Ulrich Beck|1986|12|Risikogesellschaft|Poluição, radiação e crises não respeitam classe nem fronteira. Beck descreve uma sociedade que fabrica os próprios perigos.|OL796394W:576379
 Romance|História da Violência|Édouard Louis|2016|16|Histoire de la violence|Na noite de Natal, Édouard leva um desconhecido para casa e quase morre. Ouve a irmã recontar tudo atrás da porta.|OL17323554W:7402044
 Romance|Viagens no Scriptorium|Paul Auster|2006|12|Travels in the Scriptorium|Um velho acorda num quarto com fotos e um manuscrito, sem saber quem é. As visitas parecem saídas de outros livros.|OL1682221W:581571
+Conto|Kojiki|Ō no Yasumaro|712|14|古事記|Os deuses criam as ilhas do Japão, brigam e se casam. É o livro japonês mais antigo que chegou até nós.|OL1148493W:9014643
+Não Ficção|Arthashastra|Kautilya|-300|14|The Arthashastra|Um manual indiano para governar: impostos, espiões, guerra e justiça. Foi escrito para reis que não queriam perder o trono.|OL319529W:15261647
+Não Ficção|O Livro Vermelho|Mao Tsé-Tung|1964|14|毛主席语录|Frases do líder chinês reunidas num livrinho de bolso. Na Revolução Cultural, era perigoso andar sem ele.|OL345423W:3064931
+Não Ficção|História Eclesiástica do Povo Inglês|Beda|731|12|Historia ecclesiastica gentis Anglorum|Um monge conta como a Inglaterra se tornou cristã. Entre reis e milagres, é a principal fonte sobre aqueles séculos.|OL1322922W:119541
+Não Ficção|A Alexíada|Ana Comnena|1148|12|Ἀλεξιάς|Uma princesa bizantina escreve a história do pai imperador. Ela viu de perto a passagem dos primeiros cruzados.|OL4193739W:104379
+Não Ficção|O Livro Negro do Comunismo|Stéphane Courtois e outros|1997|16|Le Livre noir du communisme|Historiadores fazem o balanço das mortes sob regimes comunistas. O livro e os seus números geraram debate no mundo todo.|OL8297612W:412832
+Poesia|Jaguadarte|Lewis Carroll|1871|L|Jabberwocky|Um herói enfrenta um monstro num poema cheio de palavras inventadas. Alice o encontrou do outro lado do espelho.|OL151377W:773481
+Não Ficção|História dos Reis da Bretanha|Godofredo de Monmouth|1136|12|Historia regum Britanniae|Metade crônica, metade invenção, o livro espalhou pela Europa a fama do rei Artur e de Merlin.|OL7982126W:103734
+Poesia|As Argonáuticas|Apolônio de Rodes|-250|12|Ἀργοναυτικά|Jasão reúne heróis e parte atrás do velocino de ouro. Medeia, apaixonada, trai a própria família para ajudá-lo.|OL8303207W:324892
+Não Ficção|As Institutas da Religião Cristã|João Calvino|1536|12|Christianae religionis institutio|Calvino organiza num só livro o que pensa sobre Deus, a fé e a igreja. Virou a base das igrejas reformadas.|OL938509W:12406427
+Romance|Tirant lo Blanc|Joanot Martorell|1490|16|Tirant lo Blanch|Um cavaleiro luta por Constantinopla e se enrola em amores. Cervantes o chamou de melhor livro do mundo.|OL2989199W:566347
+Não Ficção|Antiguidades Judaicas|Flávio Josefo|94|12|Ἰουδαϊκὴ ἀρχαιολογία|Um judeu que vivia em Roma conta a história do seu povo desde a criação. É leitura básica para entender a época.|OL137580W:414798
+Conto|Heptameron|Margarida de Navarra|1558|16|L'Heptaméron|Presos por uma enchente, dez viajantes contam histórias de amor e traição. Depois, homens e mulheres discutem cada uma.|OL1147931W:12964150
+Filosofia|Da Natureza dos Deuses|Cícero|-45|L|De natura deorum|Três amigos de escolas diferentes discutem se os deuses existem e se ligam para nós. Cícero deixa o leitor decidir.|OL67545W:118624
+Não Ficção|A Constituição de Atenas|Aristóteles|-330|L|Ἀθηναίων πολιτεία|Como a democracia ateniense nasceu e funcionava, cargo por cargo. O texto ficou perdido até o fim do século XIX.|OL151501W:15577
+Filosofia|A Era da Razão|Thomas Paine|1794|12|The Age of Reason|Paine acreditava em Deus, mas não nas igrejas. Examina a Bíblia com lógica e paga caro pela franqueza.|OL266817W:314079
+Fantasia|Mestre Gil de Ham|J. R. R. Tolkien|1949|L|Farmer Giles of Ham|Um fazendeiro gorducho espanta um gigante sem querer e vira herói. Agora todos esperam que ele enfrente o dragão.|OL27517W:14590539
+Conto|O Conde Lucanor|Dom Juan Manuel|1335|12|Libro de los exemplos del Conde Lucanor et de Patronio|Sempre que tem um problema, o conde pede conselho ao criado. Ele responde com uma história.|OL249192W:2270370
+Ficção Científica|A Raça Futura|Edward Bulwer-Lytton|1871|12|The Coming Race|Um homem cai numa mina e descobre um povo superior que domina uma energia misteriosa. Eles pensam em subir.|OL61825W:13512733
+Poesia|Farsália|Lucano|65|14|Bellum civile|A guerra entre César e Pompeu em versos, sem deuses e sem heróis limpos. O autor morreu por conspirar contra Nero.|OL2566239W:6013872
+Romance|A Aldeia de Stiepántchikovo e Seus Habitantes|Fiódor Dostoiévski|1859|12|Село Степанчиково и его обитатели|Um hóspede falso e vaidoso manda na casa de um coronel bom demais. É o Dostoiévski mais engraçado.|OL11465755W:2682485
+Suspense|007: Somente para Seus Olhos|Ian Fleming|1960|14|For Your Eyes Only|Cinco missões curtas de James Bond, da vingança na Jamaica a um roubo de documentos perto de Paris.|OL85748W:109569
+Aventura|A Esfinge dos Gelos|Júlio Verne|1897|10|Le Sphinx des glaces|Um navio parte para a Antártida atrás de sobreviventes. Verne continua a história que Edgar Allan Poe deixou sem fim.|OL35080560W:14058636
+Filosofia|O Único e a Sua Propriedade|Max Stirner|1844|14|Der Einzige und sein Eigenthum|Deus, pátria, humanidade: para Stirner, tudo isso são fantasmas que mandam em nós. Ele defende o eu sem desculpas.|OL1445824W:340343
+Não Ficção|Memórias da Segunda Guerra Mundial|Winston Churchill|1948|12|The Second World War|O homem que comandou o Reino Unido conta a guerra por dentro. Traz cartas, ordens e as próprias dúvidas.|OL134333W:7347623
+Romance|Tono-Bungay|H. G. Wells|1909|12|Tono-Bungay|O tio de George fica milionário com um tônico que não serve para nada. O sobrinho sabe e ajuda.|OL52269W:15550430
+Fantasia|Ferreiro de Bosque Grande|J. R. R. Tolkien|1967|L|Smith of Wootton Major|Um menino engole uma estrela escondida no bolo da festa. Ela lhe abre as portas do reino das fadas.|OL27510W:8948299
+Filosofia|Enéadas|Plotino|270|12|Ἐννεάδες|Tudo vem do Uno e quer voltar para ele. As aulas de Plotino influenciaram cristãos, árabes e renascentistas.|OL67087W:104067
+Não Ficção|Um Estudo da História|Arnold Toynbee|1934|12|A Study of History|Por que civilizações nascem e desabam? Toynbee comparou mais de vinte e viu na resposta aos desafios a chave.|OL1108523W:121255
+Romance|O Aventuroso Simplicissimus|Hans Jakob von Grimmelshausen|1668|14|Der Abentheuerliche Simplicissimus Teutsch|Um menino ingênuo é jogado na Guerra dos Trinta Anos. Vira bobo da corte, soldado, ladrão e eremita.|OL1437469W:1018161
+Filosofia|Da República|Cícero|-51|L|De re publica|Qual é o melhor governo? Romanos ilustres conversam sobre justiça e poder, e Cipião conta um sonho.|OL67541W:12193002
+Ficção Científica|Hector Servadac|Júlio Verne|1877|L|Hector Servadac|Um cometa raspa a Terra e leva um pedaço dela com gente em cima. Os passageiros demoram a entender onde estão.|OL1100005W:1659688
+Não Ficção|Fogo e Fúria|Michael Wolff|2018|14|Fire and Fury|Um jornalista passou meses nos corredores da Casa Branca de Donald Trump. Conta intrigas do primeiro ano, algumas contestadas.|OL17830805W:8123783
+Não Ficção|Hojoki|Kamo no Chomei|1212|L|方丈記|Depois de incêndio, fome e terremoto, um monge se muda para uma cabana minúscula. Dali pensa em como tudo passa.|OL2533488W:926897
+Não Ficção|O Mensageiro das Estrelas|Galileu Galilei|1610|L|Sidereus Nuncius|Galileu aponta a luneta para o céu e vê montanhas na Lua e luas em Júpiter. Este livrinho mudou o universo.|OL16806156W:3069747
+Filosofia|Memoráveis|Xenofonte|-370|L|Ἀπομνημονεύματα|Xenofonte conheceu Sócrates e não aceitou a condenação dele. Aqui recorda conversas simples do mestre.|OL687223W:564202
+Aventura|A Jangada|Júlio Verne|1881|L|La Jangada – Huit Cents lieues sur l'Amazone|Uma família desce o Amazonas numa jangada do tamanho de uma aldeia. O pai esconde uma condenação à morte.|OL22503924W:10472035
+Romance|Erec e Enide|Chrétien de Troyes|1170|12|Érec et Énide|Erec casou e largou as armas, e o reino comenta. Ele sai pelo mundo com a esposa para provar o contrário.|OL26688W:324753
+Não Ficção|LTI: A Linguagem do Terceiro Reich|Victor Klemperer|1947|14|LTI – Lingua Tertii Imperii|Um professor judeu anotou em segredo como os nazistas mudavam as palavras. As palavras mudavam as pessoas.|OL801421W:630976
+Suspense|Jogos Patrióticos|Tom Clancy|1987|14|Patriot Games|De férias em Londres, Jack Ryan impede um atentado contra a família real. Os terroristas querem vingança.|OL449013W:258363
+Conto|O Crocodilo|Fiódor Dostoiévski|1865|L|Крокодил|Um funcionário é engolido por um crocodilo e resolve ficar lá dentro. A preocupação geral é o prejuízo do dono.|OL166919W:3129112
+Romance|Ivain, o Cavaleiro do Leão|Chrétien de Troyes|1180|12|Yvain ou le Chevalier au Lion|Ivain esquece a promessa feita à esposa e enlouquece. Ganha a amizade de um leão e tenta merecer o perdão.|OL24422040W:7005581
+Teatro|Marat/Sade|Peter Weiss|1964|16|Marat/Sade|Internos de um hospício encenam o assassinato de Marat, dirigidos pelo marquês de Sade. A peça foge do controle.|OL2199219W:433523
+Fantasia|O Livro dos Contos Perdidos|J. R. R. Tolkien|1983|12|The Book of Lost Tales|As primeiras versões das lendas da Terra-média, escritas pelo jovem Tolkien. Um marinheiro chega à ilha dos elfos e escuta.|OL27435W:14623776
+Não Ficção|O Mítico Homem-Mês|Frederick P. Brooks Jr.|1975|L|The Mythical Man-Month|Pôr mais gente num projeto atrasado atrasa ainda mais. Brooks aprendeu isso na IBM e explica o porquê.|OL3510570W:6915361
+Não Ficção|A Alma do Homem sob o Socialismo|Oscar Wilde|1891|12|The Soul of Man under Socialism|Wilde sonha com um mundo em que as máquinas trabalham e as pessoas criam. O socialismo dele serve à liberdade de cada um.|OL14877866W:2949599
+Romance|Confissões do Impostor Felix Krull|Thomas Mann|1954|14|Bekenntnisse des Hochstaplers Felix Krull|Bonito e sem escrúpulos, Felix descobre que o mundo gosta de ser enganado. De garçom, passa a marquês.|OL14866651W:12370435
+Romance|Atala|François-René de Chateaubriand|1801|12|Atala|Numa floresta da América, uma jovem cristã salva um prisioneiro indígena. Um voto da mãe impede o amor dos dois.|OL230965W:10583152
+Não Ficção|A Guerra de Guerrilhas|Che Guevara|1960|14|La guerra de guerrillas|Escrito logo depois da vitória em Cuba, é um manual e um retrato da revolução. Influenciou grupos em toda a América Latina.|OL63448W:4688902
+Suspense|Perigo Real e Imediato|Tom Clancy|1989|14|Clear and Present Danger|Os Estados Unidos começam uma guerra secreta contra o cartel de drogas da Colômbia. Jack Ryan descobre tarde.|OL448924W:538280
+Romance|O Fauno de Mármore|Nathaniel Hawthorne|1860|12|The Marble Faun|Três artistas americanos e um conde italiano vivem em Roma. Um crime por impulso acaba com a inocência de todos.|OL455336W:14809460
+Romance|Do Outro Lado do Rio, Entre as Árvores|Ernest Hemingway|1950|14|Across the River and into the Trees|Um coronel doente passa um fim de semana em Veneza com a jovem que ama. Entre jantares, repassa a guerra.|OL62974W:967286
+Romance|Um dos Nossos|Willa Cather|1922|12|One of Ours|Claude não se encaixa na fazenda nem no casamento. A Primeira Guerra lhe dá um sentido e cobra o preço.|OL12830W:12667865
+Não Ficção|Relatos de um Peregrino Russo|Anônimo|1884|L|Откровенные рассказы странника духовному своему отцу|Um homem pobre atravessa a Rússia a pé querendo aprender a rezar sem parar. Leva pão seco e uma Bíblia.|OL19479093W:963207
+Infantil|A Casa no Cantinho do Pooh|A. A. Milne|1928|L|The House at Pooh Corner|Pooh e Leitão resolvem construir uma casa para Ió, e conhecem o saltitante Tigrão. A despedida no fim emociona adultos.|OL476471W:8743133
+Teatro|Anfitrião|Plauto|-190|14|Amphitruo|Júpiter toma a forma de um general para dormir com a mulher dele. O marido volta e encontra a si mesmo em casa.|OL8972886W:3080721
+Conto|Contos da Chuva e da Lua|Ueda Akinari|1776|14|雨月物語|Nove histórias japonesas de fantasmas que voltam por amor, promessa ou vingança. Uma delas virou filme de Mizoguchi.|OL117164W:10743448
+Biografia|Mao: A História Desconhecida|Jung Chang e Jon Halliday|2005|16|Mao|Dez anos de pesquisa e entrevistas para um retrato duro do líder chinês. Historiadores discutem parte das conclusões.|OL3763273W:15217079
+Terror|Horror em Amityville|Jay Anson|1977|16|The Amityville Horror|A família compra barato uma casa onde houve um massacre. Vinte e oito dias depois, foge no meio da noite.|OL6437366W:9274840
+Não Ficção|História Verdadeira da Conquista da Nova Espanha|Bernal Díaz del Castillo|1632|14|Historia verdadera de la conquista de la Nueva España|Um soldado de Cortés conta, já velho, a queda do império asteca. Ele esteve lá e se irrita com quem escreveu sem ver.|OL2974718W:12182288
+Terror|A Colina dos Sonhos|Arthur Machen|1907|14|The Hill of Dreams|Um rapaz adormece nas ruínas de um forte romano e nunca mais acorda direito. Vai a Londres escrever e se perde.|OL3389031W:8823881
+Filosofia|Princípios da Filosofia do Direito|G. W. F. Hegel|1820|14|Grundlinien der Philosophie des Rechts|O que torna uma pessoa livre: a vontade, a família, o trabalho, o Estado? Marx começou discutindo com este livro.|OL678544W:6307972
+Teatro|O Poder das Trevas|Liev Tolstói|1886|16|Власть тьмы|Numa aldeia russa, uma traição leva a um crime, e o crime leva a outro. A peça ficou anos proibida.|OL457787W:9169088
+Suspense|O Último Jurado|John Grisham|2004|14|The Last Juror|Um assassino ameaça vingança contra os jurados que o condenaram. Nove anos depois sai da prisão, e eles começam a morrer.|OL77013W:6529355
+Romance|Hollywood|Charles Bukowski|1989|16|Hollywood|Chinaski é convidado a escrever um filme e conhece atores, trapaceiros e produtores sem dinheiro. Aconteceu mesmo com o autor.|OL50442W:7381096
+Romance|Esplendores e Misérias das Cortesãs|Honoré de Balzac|1847|14|Splendeurs et misères des courtisanes|Um poeta ambicioso é guiado por um criminoso disfarçado de padre. O plano depende de uma mulher que o ama.|OL85235W:1278096
+Filosofia|Shobogenzo|Dogen|1253|12|正法眼藏|Um mestre zen japonês escreve sobre sentar, lavar a louça e o que é o tempo. Texto difícil e muito estudado.|OL1963435W:722954
+Ficção Científica|Dr. Bloodmoney|Philip K. Dick|1965|14|Dr. Bloodmoney, or How We Got Along After the Bomb|Depois das bombas, uma comunidade se reergue na Califórnia. Um homem preso em órbita lê livros para todos pelo rádio.|OL2172502W:9251753
+Não Ficção|O Que É Matemática?|Richard Courant e Herbert Robbins|1941|L|What Is Mathematics?|Dos números inteiros ao cálculo, com ideias em vez de decoreba. Einstein elogiou a clareza do livro.|OL811195W:123325
+Romance|Arrowsmith|Sinclair Lewis|1925|12|Arrowsmith|Um médico quer fazer ciência séria e só encontra pressa e dinheiro. Uma epidemia numa ilha testa seus princípios.|OL51147W:14091153
+Suspense|A Garota na Teia de Aranha|David Lagercrantz|2015|16|Det som inte dödar oss|Lisbeth Salander e Mikael Blomkvist voltam por causa de um cientista morto. O filho dele viu tudo e só consegue desenhar.|OL20261658W:10425069
+Romance|Fumaça|Ivan Turguêniev|1867|12|Дым|Numa cidade de águas alemã, um russo prestes a casar reencontra o primeiro amor. Tudo parece virar fumaça.|OL43364W:1979426
+Romance|Kipps|H. G. Wells|1905|L|Kipps|Um balconista herda uma fortuna e tenta virar gente fina. As regras à mesa são piores que a pobreza.|OL52261W:109086
+Romance|Walden II|B. F. Skinner|1948|12|Walden Two|Um psicólogo imagina uma comunidade planejada pela ciência do comportamento. Os visitantes não sabem se é paraíso ou gaiola.|OL1725491W:14810
+Romance|Elmer Gantry|Sinclair Lewis|1927|14|Elmer Gantry|Mulherengo e beberrão, Elmer descobre que tem talento para pregar. A fé dos outros vira carreira.|OL51144W:295333
+Romance|César Birotteau|Honoré de Balzac|1837|12|César Birotteau|Um perfumista honesto fica rico, dá um baile e aposta tudo num negócio. A falência chega com educação.|OL15225349W:967332
+Filosofia|Tratado da Reforma do Entendimento|Baruch Espinosa|1677|L|Tractatus de Intellectus Emendatione|Riqueza, fama e prazer não bastaram. Espinosa procura um bem que dure e um método para pensar direito.|OL36051W:13855685
+Aventura|Resgatem o Titanic!|Clive Cussler|1976|14|Raise the Titanic!|O navio afundado leva no cofre um mineral que pode decidir a Guerra Fria. Dirk Pitt recebe a ordem de trazê-lo de volta.|OL84918W:14428261
+Romance|Vento Leste, Vento Oeste|Pearl S. Buck|1930|12|East Wind: West Wind|Criada para obedecer, uma jovem chinesa casa com um médico que estudou no Ocidente. Os costumes se chocam dentro de casa.|OL1140133W:786032
+Romance|Os Anos (Virginia Woolf)|Virginia Woolf|1937|12|The Years|Cinquenta anos da família Pargiter em Londres, um dia de cada vez. O mundo muda, e as conversas ficam pela metade.|OL39575W:116636
+Não Ficção|História Universal|H. G. Wells|1920|12|The Outline of History|O autor de A Guerra dos Mundos conta a história da Terra, dos primeiros seres vivos à Primeira Guerra.|OL52264W:6983070
+Não Ficção|Anarquismo e Outros Ensaios|Emma Goldman|1910|14|Anarchism and Other Essays|Goldman fala de prisões, voto, casamento e amor livre. Pouca gente nos Estados Unidos foi tão vigiada.|OL2983646W:8853817
+Ficção Científica|A Nuvem Negra|Fred Hoyle|1957|12|The Black Cloud|Uma nuvem gigante vem na direção do Sol e pode apagar a luz. Os astrônomos descobrem que ela pensa.|OL7477971W:7189416
+Filosofia|A Essência do Cristianismo|Ludwig Feuerbach|1841|14|Das Wesen des Christentums|Deus seria a imagem do que o ser humano tem de melhor, posta no céu. A tese virou a cabeça do jovem Marx.|OL1443037W:2196023
+Romance|Caniços ao Vento|Grazia Deledda|1913|12|Canne al vento|Na Sardenha, um criado cuida de três irmãs nobres e falidas e guarda uma culpa. A chegada de um sobrinho agita a casa.|OL1438050W:14821871
+Ficção Científica|As Areias de Marte|Arthur C. Clarke|1951|L|The Sands of Mars|Um escritor viaja a Marte na primeira nave de passageiros. A colônia esconde dele um projeto.|OL17406W:6931272
+Filosofia|Sobre a Vida Feliz|Sêneca|58|L|De vita beata|Todos querem ser felizes e quase todos correm para o lado errado. Sêneca aponta a virtude e responde a quem critica sua riqueza.|OL8974631W:988366
+Teatro|Arte|Yasmina Reza|1994|12|Art|Serge paga uma fortuna por um quadro todo branco. Dois amigos dão opinião, e a amizade começa a rachar.|OL34311207W:13190721
+Terror|Merrick|Anne Rice|2000|16|Merrick|Um vampiro pede a uma bruxa de Nova Orleans que chame o fantasma de uma menina. Louis precisa pedir perdão.|OL77848W:8281172
+Não Ficção|A Lei|Frédéric Bastiat|1850|L|La Loi|Para Bastiat, a lei existe para proteger, e estraga quando tira de uns para dar a outros. Clássico do liberalismo.|OL20173100W:8866623
+Romance|Os Tolos Morrem Antes|Mario Puzo|1978|16|Fools Die|Um escritor endividado conhece os bastidores de Las Vegas e de Hollywood. Do mesmo autor de O Poderoso Chefão.|OL1673261W:10525945
+Romance|Convite para uma Decapitação|Vladimir Nabokov|1935|14|Приглашение на казнь|Cincinnatus foi condenado por ser opaco num mundo de gente transparente. Ninguém conta a ele o dia da execução.|OL16273321W:10994985
+Terror|O Terror|Dan Simmons|2007|16|The Terror|Em 1845, dois navios ingleses ficam presos no gelo do Ártico. A fome e o frio não são os únicos caçadores.|OL1963316W:1174846
+Não Ficção|O Grande Conflito|Ellen G. White|1858|L|The Great Controversy|Uma das fundadoras da Igreja Adventista conta a história cristã como uma luta entre o bem e o mal.|OL1887655W:14620589
+Ficção Científica|Terra Imperial|Arthur C. Clarke|1975|12|Imperial Earth|Duncan vem de Titã para a festa dos quinhentos anos dos Estados Unidos. Na Terra, encontra um amigo e um mistério.|OL17404W:759527
+Romance|O Vigarista|Herman Melville|1857|12|The Confidence-Man|Num barco do Mississippi, um homem muda de disfarce e pede confiança aos passageiros. Quase todos caem.|OL102721W:9130864
+Não Ficção|TAZ: Zona Autônoma Temporária|Hakim Bey|1991|16|T.A.Z.|Em vez de tomar o poder, criar festas e espaços livres que somem antes de serem vistos. Inspirou artistas e hackers.|OL2504288W:714982
+Suspense|A Quinta Mulher|Henning Mankell|1996|16|Den femte kvinnan|Um observador de pássaros cai numa armadilha de estacas. O inspetor Wallander percebe que alguém castiga homens violentos.|OL158657W:8317178
+Suspense|O Gerente Noturno|John le Carré|1993|14|The Night Manager|O gerente de um hotel de luxo tem contas a acertar com um traficante de armas. Aceita entrar na casa dele como espião.|OL181821W:8870676
+Fantasia|Sussurro|Becca Fitzpatrick|2009|14|Hush, hush|Nora ganha um parceiro de biologia que sabe demais sobre ela. Patch já teve asas, e alguém quer vê-la morta.|OL13775226W:6606615
+Romance|Big Sur|Jack Kerouac|1962|16|Big Sur|Famoso e cansado, Kerouac se esconde numa cabana perto do mar. O silêncio e a bebida não ajudam.|OL65938W:96412
+Não Ficção|Cosmos: Esboço de uma Descrição Física do Mundo|Alexander von Humboldt|1845|L|Kosmos|Humboldt tentou pôr num só livro o céu, a Terra e a vida, tudo ligado. Darwin levava suas obras no Beagle.|OL20678657W:9349508
+Aventura|Amanhã, Quando a Guerra Começou|John Marsden|1993|12|Tomorrow, When the War Began|Sete amigos voltam de um acampamento e acham as casas vazias. O país foi invadido enquanto eles estavam fora.|OL18180896W:279446
+Teatro|Doce Pássaro da Juventude|Tennessee Williams|1959|16|Sweet Bird of Youth|Um galã que não deu certo volta à cidade natal com uma atriz decadente. O pai da ex-namorada o espera.|OL30287W:8748989
+Romance|O Dom|Vladimir Nabokov|1938|12|Дар|Um jovem poeta russo vive de aulas em Berlim, ama e aprende a escrever. É a despedida de Nabokov da língua russa.|OL626985W:13672846
+Romance|Luta Incerta|John Steinbeck|1936|14|In Dubious Battle|Dois militantes organizam uma greve de colhedores de maçã na Califórnia. A causa é justa, e eles também usam as pessoas.|OL23198W:6517309
+Romance|Justine|Lawrence Durrell|1957|16|Justine|Em Alexandria, um professor lembra o caso com uma mulher casada e indecifrável. É o primeiro livro de um quarteto.|OL48302W:8260630
+Filosofia|O Banquete (Xenofonte)|Xenofonte|-365|14|Συμπόσιον|Num jantar com música e piadas, cada convidado diz do que mais se orgulha. Sócrates responde que é de ser alcoviteiro.|OL15391945W:3079000
+Suspense|A Princesa de Gelo|Camilla Läckberg|2003|16|Isprinsessan|A escritora Erica encontra a amiga de infância morta numa banheira congelada. Numa vila de pescadores, todos sabiam algo.|OL15178392W:6716209
+Conto|Colomba|Prosper Mérimée|1840|14|Colomba|Um oficial volta à Córsega, e a irmã espera que ele vingue o pai. Colomba não aceita um não.|OL7999561W:971134
+Ficção Científica|Shikasta|Doris Lessing|1979|14|Shikasta|Um enviado de outro mundo relata o que deu errado no planeta Shikasta. O leitor logo reconhece a Terra.|OL31248W:8260597
+Romance|Autobiografia de um Ex-Negro|James Weldon Johnson|1912|14|The Autobiography of an Ex-Colored Man|Filho de mãe negra e pai branco, um músico pode passar por branco. Um linchamento decide por ele.|OL37208W:15126572
+Romance|Noite do Oráculo|Paul Auster|2003|14|Oracle Night|Um escritor em recuperação compra um caderno azul e volta a escrever. O que inventa começa a vazar para a vida.|OL1682233W:9088925
+Romance|O Último Magnata|F. Scott Fitzgerald|1941|12|The Love of the Last Tycoon|Monroe Stahr manda num estúdio de Hollywood e se apaixona por quem lembra a esposa morta. Ficou inacabado.|OL468454W:967798
+Romance|As Sete Luas de Maali Almeida|Shehan Karunatilaka|2022|16|The Seven Moons of Maali Almeida|Um fotógrafo acorda morto no Sri Lanka em guerra. Tem sete luas para mostrar as fotos e descobrir quem o matou.|OL27816355W:13822859
+Suspense|O Morto ao Telefone|John le Carré|1961|12|Call for the Dead|Um funcionário se mata e deixa marcada uma ligação para acordar. George Smiley acha estranho. É o primeiro livro dele.|OL29776W:204521
+Romance|De Amor e de Sombra|Isabel Allende|1984|14|De amor y de sombra|Uma jornalista e um fotógrafo investigam uma moça que faz milagres. Encontram um crime da ditadura.|OL1905374W:14060712
+Romance|Milkman|Anna Burns|2018|14|Milkman|Uma jovem que lê andando chama a atenção de um paramilitar. Na Irlanda do Norte dos anos 1970, boato é sentença.|OL20805383W:10104057
+Ficção Científica|Clãs da Lua Alfa|Philip K. Dick|1964|14|Clans of the Alphane Moon|Uma lua que era hospital psiquiátrico virou uma sociedade própria. A Terra manda gente para retomá-la.|OL2172521W:9251846
+Biografia|O Irlandês|Charles Brandt|2004|16|I Heard You Paint Houses|No fim da vida, Frank Sheeran contou que matava para a máfia e que matou Jimmy Hoffa. Scorsese filmou.|OL4979625W:852656
+Romance|O Crime do Padre Mouret|Émile Zola|1875|14|La Faute de l'abbé Mouret|Um padre jovem perde a memória e é cuidado por uma moça num jardim abandonado. Depois ele lembra quem é.|OL118937W:2140458
+Não Ficção|Um Espelho Distante|Barbara W. Tuchman|1978|12|A Distant Mirror|O século XIV teve peste, guerra e dois papas ao mesmo tempo. Tuchman o conta seguindo um cavaleiro francês.|OL3378547W:5071195
+Fantasia|Marcada|P. C. Cast e Kristin Cast|2007|14|Marked|Zoey recebe uma marca na testa e precisa ir para uma escola de vampiros. Lá, descobre que não é uma novata comum.|OL5805254W:9395466
+Fantasia|Warbreaker|Brandon Sanderson|2009|12|Warbreaker|Duas irmãs princesas, um deus que não acredita em si e magia feita de cor e de sopro. A guerra se aproxima.|OL5738149W:14658347
+Infantil|Ella Enfeitiçada|Gail Carson Levine|1997|L|Ella Enchanted|Uma fada deu a Ella o dom de obedecer a qualquer ordem. É uma maldição, e ela quer quebrá-la sozinha.|OL14372W:50323
+Romance|A Alegria de Viver|Émile Zola|1884|14|La Joie de vivre|Órfã e generosa, Pauline vai morar com parentes à beira-mar. Eles gastam sua herança, e ela continua a sorrir.|OL118958W:11663697
+Romance|As Confissões de Nat Turner|William Styron|1967|16|The Confessions of Nat Turner|Em 1831, um pregador escravizado liderou uma revolta na Virgínia. O romance o faz falar na véspera da morte.|OL86542W:12369340
+Biografia|Surpreendido pela Alegria|C. S. Lewis|1955|L|Surprised by Joy|O criador de Nárnia conta a infância, a guerra e como passou de ateu a cristão contra a própria vontade.|OL71159W:10846294
+Romance|Corpos Vis|Evelyn Waugh|1930|14|Vile Bodies|Os jovens ricos de Londres vão de festa em festa e viram notícia. Adam tenta juntar dinheiro para casar.|OL5721561W:191097
+Infantil|O Tigre que Veio para o Chá|Judith Kerr|1968|L|The Tiger Who Came to Tea|Um tigre toca a campainha e pede para entrar. Come tudo, bebe até a água da torneira e vai embora.|OL1742438W:294
+Romance|Rei, Dama, Valete|Vladimir Nabokov|1928|14|Король, дама, валет|Um rapaz do interior trabalha para o tio rico e vira amante da tia. Os dois planejam um acidente.|OL15301292W:967331
+Romance|A História do Amor|Nicole Krauss|2005|12|The History of Love|Um velho escreveu um livro para a mulher que amava e o perdeu. Uma menina tem o nome da personagem.|OL5814543W:251178
+Ficção Científica|Armada|Ernest Cline|2015|12|Armada|Zack vê pela janela da escola uma nave do seu videogame favorito. O jogo era treinamento.|OL17343072W:13046638
+Ficção Científica|Simulacron-3|Daniel F. Galouye|1964|12|Simulacron-3|Cientistas criam uma cidade virtual para testar produtos. Um deles começa a desconfiar da própria cidade.|OL6904242W:14710919
+Não Ficção|O Início do Infinito|David Deutsch|2011|12|The Beginning of Infinity|Para o físico, todo problema tem solução se houver boa explicação. Ele passa por estrelas, arte e política.|OL4325174W:10870600
+Romance|Tudo o que Nunca Contei|Celeste Ng|2014|14|Everything I Never Told You|Lydia está morta, e a família ainda não sabe. Pais e irmãos descobrem o quanto calavam uns dos outros.|OL17295077W:7383473
+Biografia|Se o Grão Não Morre|André Gide|1926|16|Si le grain ne meurt|Gide conta a infância protestante, os primeiros desejos e a viagem à África que o libertou. Escandalizou os amigos.|OL630874W:12971007
+Ficção Científica|A Eva Futura|Auguste de Villiers de l'Isle-Adam|1886|14|L'Ève future|Um lorde ama a beleza de uma mulher e detesta o que ela diz. Thomas Edison oferece uma cópia mecânica.|OL827243W:147538
+Teatro|Mariana Pineda|Federico García Lorca|1927|12|Mariana Pineda|Mariana borda a bandeira dos rebeldes por amor a um deles. Presa, precisa escolher entre delatar e morrer.|OL722544W:4910104
+Romance|A Família|Mario Puzo|2001|16|The Family|O papa Alexandre VI queria um império para os filhos. Puzo trata os Bórgia como a primeira família do crime.|OL1673259W:8276478
+Romance|Microservos|Douglas Coupland|1995|12|Microserfs|Programadores largam a Microsoft para abrir a própria empresa. Dan anota no computador as manias e os medos do grupo.|OL14854130W:7446224
+Romance|Amor|Toni Morrison|2003|16|Love|Duas mulheres velhas se odeiam na mesma casa. As duas foram do mesmo homem, dono de um hotel que já foi o melhor da costa.|OL15843891W:6807088
+Biografia|Vivendo Minha Vida|Emma Goldman|1931|14|Living My Life|Da fábrica de roupas à prisão e à Rússia revolucionária. A anarquista mais famosa dos Estados Unidos se explica.|OL2983647W:14817301
+Não Ficção|Helter Skelter|Vincent Bugliosi e Curt Gentry|1974|16|Helter Skelter|O promotor que condenou Charles Manson conta a investigação passo a passo. O motivo era o mais difícil de provar.|OL2588975W:250197
+Não Ficção|O Papalagui|Erich Scheurmann|1920|L|Der Papalagi|Um chefe de Samoa descreve os estranhos hábitos dos brancos. O autor alemão inventou quase tudo, mas a crítica ficou.|OL2215019W:8251845
+Suspense|O Caso dos Chocolates Envenenados|Anthony Berkeley|1929|12|The Poisoned Chocolates Case|Seis detetives amadores recebem o mesmo crime sem solução. Cada um apresenta um culpado diferente e convincente.|OL5591844W:8135532
+Suspense|Eu Sei o que Vocês Fizeram no Verão Passado|Lois Duncan|1973|12|I Know What You Did Last Summer|Quatro jovens juraram esconder um atropelamento. Um ano depois, chega o primeiro bilhete.|OL29699W:7426407
+Suspense|Um Espião Perfeito|John le Carré|1986|14|A Perfect Spy|Magnus Pym some depois do enterro do pai trapaceiro. Escondido, escreve ao filho como aprendeu a trair todos.|OL15723132W:7127165
+Teatro|Becket ou a Honra de Deus|Jean Anouilh|1959|12|Becket ou l'Honneur de Dieu|O rei nomeia o melhor amigo arcebispo para controlar a Igreja. Becket leva o cargo a sério.|OL7947611W:967141
+Romance|Glória|Vladimir Nabokov|1932|12|Подвиг|Martin, exilado russo, sonha com um feito heroico e inútil. Decide atravessar sozinho a fronteira soviética.|OL627073W:6988228
+Não Ficção|A Revolução Permanente|Leon Trótski|1930|14|Перманентная революция|Para Trótski, a revolução não pode parar num país nem numa etapa. O livro responde aos ataques de Stálin.|OL538910W:9284846
+Romance|E Se Fosse Verdade...|Marc Levy|2000|L|Et si c'était vrai|Arthur acha uma mulher no armário que só ele enxerga. O corpo dela está em coma num hospital.|OL8453885W:980131
+Aventura|O Triângulo de Ouro|Maurice Leblanc|1918|12|Le Triangle d'or|Na Primeira Guerra, um capitão e uma enfermeira procuram um tesouro em ouro. Quem resolve é Arsène Lupin.|OL7989922W:11044152
+Romance|O Plano Infinito|Isabel Allende|1991|14|El plan infinito|Filho de um pregador ambulante, Gregory cresce entre latinos na Califórnia. Persegue o sucesso e se perde.|OL1905313W:41649
+Romance|A Rainha Branca|Philippa Gregory|2009|14|The White Queen|Elizabeth Woodville, viúva e pobre, casa em segredo com o rei Eduardo IV. A corte não perdoa.|OL59933W:10959129
+Não Ficção|A Bíblia Não Tinha Razão|Israel Finkelstein e Neil Asher Silberman|2001|12|The Bible Unearthed|Dois arqueólogos comparam os relatos bíblicos com o que as escavações mostram. Muita coisa não bate, e isso ensina.|OL2183242W:9363855
+Romance|Armance|Stendhal|1827|12|Armance|Octave ama a prima e guarda um segredo que não consegue contar. É o primeiro romance de Stendhal.|OL733637W:3107334
+Suspense|O Quarto K|Mario Puzo|1990|16|The Fourth K|Um presidente da família Kennedy vê a filha sequestrada por terroristas. O que ele faz depois assusta mais que o crime.|OL1673194W:8277443
+Não Ficção|A Globalização e Seus Malefícios|Joseph Stiglitz|2002|12|Globalization and Its Discontents|O economista trabalhou no Banco Mundial e ganhou o Nobel. Mostra como o FMI piorou crises que devia resolver.|OL624826W:247709
+Não Ficção|IBM e o Holocausto|Edwin Black|2001|14|IBM and the Holocaust|Os cartões perfurados da empresa ajudaram os nazistas a contar e localizar pessoas. Black segue os documentos.|OL4103951W:2380220
+Suspense|Nada Dura para Sempre|Sidney Sheldon|1994|16|Nothing Lasts Forever|Três médicas dividem um apartamento e um hospital cheio de homens. Uma é acusada de matar um paciente por dinheiro.|OL1881765W:3872400
+Romance|Belo Desastre|Jamie McGuire|2011|16|Beautiful Disaster|Abby quer distância de confusão, e Travis é a confusão em pessoa. Uma aposta os põe no mesmo apartamento por um mês.|OL16726733W:8272815
+Suspense|Em Águas Profundas|Patricia Highsmith|1957|14|Deep Water|Vic tolera os amantes da mulher e um dia diz, de brincadeira, que matou um deles. A ideia pega.|OL59432W:12585266
+Suspense|Um Capricho dos Deuses|Sidney Sheldon|1987|14|Windmills of the Gods|Uma professora do Kansas é nomeada embaixadora na Romênia. Alguém a escolheu para morrer lá.|OL1881769W:6942313
+Não Ficção|Estados Fracassados|Noam Chomsky|2006|14|Failed States|Chomsky usa contra os Estados Unidos a etiqueta que o país põe nos outros. Guerra, leis e democracia passam pelo exame.|OL71679W:581590
+Filosofia|O Livre-Arbítrio|Santo Agostinho|395|L|De libero arbitrio|Se Deus é bom, de onde vem o mal? Agostinho responde a um amigo pondo o peso na escolha humana.|OL8468508W:592563
+Romance|O Diabo no Corpo|Raymond Radiguet|1923|16|Le Diable au corps|Um adolescente se apaixona por uma mulher cujo marido está na guerra. O autor escreveu aos dezoito anos.|OL24314848W:10832195
+Aventura|O Rei do Inverno|Bernard Cornwell|1995|16|The Winter King|Um velho monge conta o Artur que conheceu: guerreiro, sem coroa e cheio de erros. A Bretanha é lama e sangue.|OL23272W:173825
+Não Ficção|Estatismo e Anarquia|Mikhail Bakunin|1873|14|Государственность и анархия|Bakunin avisa que um Estado dos trabalhadores criaria novos chefes. Marx leu e respondeu nas margens.|OL8321818W:335341
+Suspense|Um Estranho no Espelho|Sidney Sheldon|1976|16|A Stranger in the Mirror|Um comediante adorado por todos é cruel nos bastidores. A atriz que casa com ele tem uma lista de vinganças.|OL1881774W:4649
+Romance|O Pessoal de July|Nadine Gordimer|1981|14|July's People|Uma guerra derruba o apartheid, e uma família branca foge para a aldeia do empregado. Agora é dele a casa.|OL10471901W:2540226
+Romance|Cassandra|Christa Wolf|1983|14|Kassandra|A caminho da morte, a profetisa de Troia lembra a guerra que previu. Ninguém acreditou porque não convinha.|OL751417W:8332887
+Suspense|As Areias do Tempo|Sidney Sheldon|1988|16|The Sands of Time|Quatro freiras fogem de um convento atacado na Espanha. Caem no meio da guerra entre o exército e os bascos.|OL1881761W:9416292
+Romance|Falconer|John Cheever|1977|16|Falconer|Um professor viciado mata o irmão e vai para a prisão. Lá dentro, contra tudo, encontra algum amor.|OL1992161W:8981405
+Suspense|A Outra Face|Sidney Sheldon|1970|16|The Naked Face|Pessoas ligadas a um psicanalista começam a morrer. A polícia desconfia dele, e ele desconfia dos pacientes.|OL1881770W:9640110
+Romance|O Sino|Iris Murdoch|1958|14|The Bell|Uma comunidade religiosa espera um sino novo, e o antigo aparece no fundo do lago. Ninguém ali é tão santo.|OL1326304W:15156391
+Romance|A Nau dos Insensatos|Katherine Anne Porter|1962|14|Ship of Fools|Em 1931, um navio leva passageiros do México à Alemanha. Presos juntos, mostram o preconceito que viria a dominar tudo.|OL1446723W:6562284
+Filosofia|O Porco-Espinho e a Raposa|Isaiah Berlin|1953|L|The Hedgehog And The Fox|A raposa sabe muitas coisas; o porco-espinho sabe uma só. Berlin usa a imagem para entender Tolstói.|OL930405W:807397
+Fantasia|Todos os Pássaros no Céu|Charlie Jane Anders|2016|14|All the Birds in the Sky|Ela fala com pássaros, ele constrói máquinas do tempo de dois segundos. Adultos, estão em lados opostos do fim do mundo.|OL17357379W:7435137
+Suspense|Escrito nas Estrelas|Sidney Sheldon|1992|14|The Stars Shine Down|Lara saiu do nada e constrói arranha-céus. Quem subiu tão rápido deixou inimigos em cada andar.|OL15164135W:6615549
+Romance|Um Certo Sorriso|Françoise Sagan|1956|14|Un Certain Sourire|Dominique, entediada em Paris, aceita um caso sem compromisso com o tio do namorado. O compromisso aparece.|OL584283W:5541022
+Não Ficção|Miséria à Americana|Barbara Ehrenreich|2001|12|Nickel and Dimed|Uma jornalista tenta viver de salário mínimo como garçonete, faxineira e vendedora. A conta nunca fecha.|OL2520811W:12646596
+Conto|A Pane|Friedrich Dürrenmatt|1956|14|Die Panne|O carro quebra, e um vendedor aceita jantar com juristas aposentados. Eles brincam de tribunal, e ele é o réu.|OL37256713W:14643956
+Romance|Criação|Gore Vidal|1981|14|Creation|Um embaixador persa conhece Buda, Confúcio e a Atenas de Sócrates. Velho e cego, conta o que ouviu de cada um.|OL7974922W:212680
+Biografia|Carta a Minha Filha|Maya Angelou|2008|14|Letter to My Daughter|Angelou só teve um filho homem e escreve às milhares de filhas que o mundo lhe deu. Lições curtas e vividas.|OL14951921W:6397768
+Suspense|Jazz Branco|James Ellroy|1992|16|White Jazz|Um policial corrupto de Los Angeles recebe um caso para ser queimado nele. As frases são curtas como socos.|OL553839W:77777
+Romance|Os Espólios de Poynton|Henry James|1897|L|The Spoils of Poynton|Uma viúva não aceita deixar os móveis raros para a noiva do filho. Uma jovem amiga fica no meio da disputa.|OL276379W:119500
+Suspense|O Manipulador|John Grisham|2012|14|The Racketeer|Um advogado preso injustamente diz saber quem matou um juiz. Troca o nome pela liberdade, e esse é só o começo.|OL19987302W:12371195
+Suspense|Nove Desconhecidos|Liane Moriarty|2018|14|Nine Perfect Strangers|Nove pessoas estressadas vão a um spa que promete mudar suas vidas em dez dias. A dona leva a promessa a sério demais.|OL19761911W:9331101
+Poesia|Poemas Saturninos|Paul Verlaine|1866|12|Poèmes saturniens|O primeiro livro de Verlaine, com a música triste que o tornou famoso. Traz a Canção de Outono.|OL8970736W:977095
+Suspense|O Silêncio do Túmulo|Arnaldur Indriðason|2001|16|Grafarþögn|Um osso humano aparece numa obra em Reykjavik. O inspetor Erlendur desenterra uma história de violência em casa.|OL17420025W:7542559
+Fantasia|A Sacerdotisa de Avalon|Marion Zimmer Bradley|2000|14|Priestess of Avalon|Helena cresce entre as sacerdotisas da ilha e parte por amor a um romano. O filho dela será o imperador Constantino.|OL23761W:1012
+Romance|Marianela|Benito Pérez Galdós|1878|L|Marianela|Nela é guia de um rapaz cego que a imagina linda. Um médico chega com a cura, e ela teme ser vista.|OL815453W:2270468
+Romance|A Duquesa de Langeais|Honoré de Balzac|1834|12|La Duchesse de Langeais|Uma duquesa brinca com um general apaixonado até perceber que também ama. Já é tarde.|OL85196W:3103423
+Suspense|Em Águas Sombrias|Paula Hawkins|2017|16|Into the Water|Uma escritora aparece morta no rio onde outras mulheres morreram. A irmã volta para cuidar da sobrinha e duvida.|OL17765039W:8047692
+Terror|O Diário Secreto de Laura Palmer|Jennifer Lynch|1990|16|The Secret Diary of Laura Palmer|O diário da garota morta de Twin Peaks, dos doze anos ao fim. Por trás da rainha do baile há abuso e medo.|OL4201255W:10263610
+Terror|The Walking Dead: A Ascensão do Governador|Robert Kirkman e Jay Bonansinga|2011|16|The Walking Dead: Rise of the Governor|Antes de mandar em Woodbury, ele fugia dos mortos com o irmão e a filha. O romance mostra como virou monstro.|OL17722004W:8773169
+Não Ficção|O Império Americano: Hegemonia ou Sobrevivência|Noam Chomsky|2003|14|Hegemony or Survival|Chomsky repassa décadas de guerras e golpes apoiados pelos Estados Unidos. Pergunta aonde essa ambição nos leva.|OL71680W:581334
+Suspense|Jornada sob o Sol da Meia-Noite|Keigo Higashino|1999|16|白夜行|Em 1973, um homem é morto num prédio abandonado em Osaka. O detetive segue por vinte anos duas crianças ligadas ao caso.|OL21575925W:13096373
+Suspense|Headhunters|Jo Nesbø|2008|16|Hodejegerne|Um caçador de executivos rouba quadros para bancar a vida de luxo. Escolhe a vítima errada.|OL29259530W:7703698
+Romance|A Infância de Jesus|J. M. Coetzee|2013|12|The Childhood of Jesus|Um homem e um menino chegam a uma cidade onde ninguém tem passado. Procuram a mãe do garoto e escolhem uma.|OL16805771W:11184082
+Não Ficção|O Segredo da Flor de Ouro|Carl Gustav Jung e Richard Wilhelm|1929|12|太乙金華宗旨|Um texto chinês de meditação traduzido por Wilhelm e comentado por Jung. O encontro mudou a obra do psicólogo.|OL17795707W:8078293
+Romance|O Que Você Está Enfrentando|Sigrid Nunez|2020|14|What Are You Going Through|Uma amiga com câncer pede companhia para os últimos dias. Pedro Almodóvar levou a história ao cinema.|OL20935205W:10302700
+Não Ficção|Como Matei Plutão e Por Que Foi Merecido|Mike Brown|2010|L|How I Killed Pluto and Why It Had It Coming|O astrônomo procurava o décimo planeta e acabou tirando o nono da lista. Recebeu cartas furiosas de crianças.|OL15550776W:8282039
+Biografia|Antes que Anoiteça|Reinaldo Arenas|1992|16|Antes que anochezca|Arenas lutou pela revolução cubana e depois foi preso por ser gay e escritor. Contou tudo antes de morrer.|OL15841513W:6804891
+Romance|Nostalgia|Mircea Cărtărescu|1989|14|Nostalgia|Um jogador de roleta-russa que nunca perde e crianças que sonham umas com as outras. Bucareste vira delírio.|OL15996625W:15235055
+Romance|Homem Comum|Philip Roth|2006|14|Everyman|Começa no enterro de um publicitário e volta para contar sua vida pelas doenças. Roth olha a velhice sem consolo.|OL74656W:167443
+Suspense|O Alfaiate do Panamá|John le Carré|1996|14|The Tailor of Panama|Um alfaiate endividado inventa segredos para um espião inglês. As mentiras convencem governos.|OL8257433W:205019
+Suspense|Manhã, Tarde e Noite|Sidney Sheldon|1995|14|Morning, Noon and Night|Um milionário cai do iate, e os filhos que o odiavam se reúnem pela herança. Aparece mais uma filha.|OL1881764W:430448
+Não Ficção|O Triângulo das Bermudas|Charles Berlitz|1974|L|The Bermuda Triangle|Navios e aviões somem no Atlântico, e Berlitz sugere causas fantásticas. Muitos casos foram desmentidos depois.|OL3384738W:6880996
+Não Ficção|Uma Igreja com Propósitos|Rick Warren|1995|L|The purpose driven church|O pastor conta como sua igreja cresceu organizando tudo em torno de cinco propósitos. Leitura comum entre líderes evangélicos.|OL2690657W:169235
+Não Ficção|O Fim da Pobreza|Jeffrey Sachs|2005|12|The End of Poverty|O economista acredita que a miséria extrema pode acabar nesta geração. Mostra quanto custaria e por onde começar.|OL3816927W:872274
+Suspense|O Juízo Final|Sidney Sheldon|1991|14|The Doomsday Conspiracy|Um oficial precisa achar as testemunhas da queda de um balão nos Alpes. Descobre que não era um balão.|OL1881759W:9869423
+Romance|Juventude|J. M. Coetzee|2002|14|Youth|Um rapaz sai da África do Sul para virar poeta em Londres e vira programador. Coetzee não poupa o jovem que foi.|OL500450W:10331272
+Suspense|A Ira dos Anjos|Sidney Sheldon|1980|16|Rage of Angels|No primeiro dia de trabalho, Jennifer quase perde a carreira por causa da máfia. Vira uma advogada temida e dividida.|OL15398323W:6617318
+Suspense|O Céu Está Caindo|Sidney Sheldon|2000|14|The Sky Is Falling|Uma repórter estranha a morte de cinco pessoas da mesma família. A pista passa pelo mundo todo.|OL16047848W:6944109
+Romance|O Pintor de Batalhas|Arturo Pérez-Reverte|2006|14|El pintor de batallas|Um ex-fotógrafo de guerra pinta um mural numa torre. O homem de uma de suas fotos aparece para matá-lo.|OL992482W:1726275
+Romance|A Princesa Leal|Philippa Gregory|2005|14|The Constant Princess|Catarina de Aragão foi criada para ser rainha da Inglaterra. Viúva cedo, mente para cumprir o destino.|OL59941W:474832
+Não Ficção|O Algoritmo Mestre|Pedro Domingos|2015|L|The Master Algorithm|Existem cinco escolas de aprendizado de máquina. O autor imagina o algoritmo que juntaria todas.|OL19663805W:9321915
+Conto|Crônica de um Amor Louco|Charles Bukowski|1972|16|Tales of Ordinary Madness|Bêbados, apostadores e amores tortos em Los Angeles. O conto da mulher mais linda da cidade abre o livro.|OL50428W:662814
+Romance|O Médico Rural|Honoré de Balzac|1833|L|Le Médecin de campagne|Um médico transforma uma aldeia miserável dos Alpes num lugar próspero. Ele tenta pagar um erro antigo.|OL15225691W:967304
+Romance|Grande Hotel|Vicki Baum|1929|12|Menschen im Hotel|Uma bailarina cansada, um barão ladrão e um contador doente se cruzam num hotel de Berlim. Dois dias mudam tudo.|OL3219073W:12533187
+Não Ficção|O Homem É Aquilo que Ele Pensa|James Allen|1903|L|As a Man Thinketh|Um livrinho sobre como os pensamentos moldam a vida. É um dos avós da autoajuda.|OL1066848W:850412
+Romance|Casa de Areia e Névoa|Andre Dubus III|1999|16|House of Sand and Fog|Kathy perde a casa por um erro da prefeitura, e um coronel iraniano a compra. Os dois têm razão.|OL483502W:8231772
+Não Ficção|Sem Lugar para se Esconder|Glenn Greenwald|2014|12|No Place to Hide|O jornalista que recebeu os documentos de Snowden conta os dias em Hong Kong e o que eles revelaram.|OL16819228W:10791692
+Suspense|A Casa da Rússia|John le Carré|1989|12|The Russia House|Um editor beberrão recebe segredos militares soviéticos por engano. Vira espião e se apaixona pela mensageira.|OL21180743W:10340275
+Romance|Amor sem Escalas|Walter Kirn|2001|14|Up in the Air|Ryan vive em aviões e quer chegar a um milhão de milhas. O trabalho dele é demitir gente.|OL88002W:241921
+Filosofia|Os Elementos da Filosofia Moral|James Rachels|1986|12|The Elements of Moral Philosophy|Certo e errado dependem da cultura? E a eutanásia? Uma introdução à ética por casos reais.|OL1883665W:3996717
+Aventura|Stonehenge|Bernard Cornwell|1999|16|Stonehenge|Três irmãos disputam uma tribo há quatro mil anos. Um deles é obrigado a erguer um templo de pedra.|OL23318W:23285
+Biografia|3.096 Dias|Natascha Kampusch|2010|16|3096 Tage|Sequestrada aos dez anos a caminho da escola, Natascha viveu oito num porão. Ela mesma conta como resistiu e fugiu.|OL15378577W:6593901
+Romance|Meu Pequeno País|Gaël Faye|2016|14|Petit Pays|Gabriel rouba mangas com os amigos no Burundi. A guerra e o genocídio no país vizinho acabam com a infância.|OL17841200W:8863388
+Ficção Científica|Coração de Aço|Brandon Sanderson|2013|12|Steelheart|Pessoas ganharam poderes e viraram tiranas. David viu o mais forte deles sangrar e quer vingança.|OL16807297W:10496896
+Não Ficção|O Culto do Amador|Andrew Keen|2007|L|The Cult of the Amateur|Se todos publicam de graça, quem paga jornalistas e músicos? Uma crítica à internet feita bem no começo.|OL8053028W:10192502
+Não Ficção|Contra a Democracia|Jason Brennan|2016|12|Against Democracy|E se o voto dependesse de conhecimento? O filósofo defende uma ideia incômoda e responde às objeções.|OL20228215W:8881697
+Romance|O Silêncio das Mulheres|Pat Barker|2018|16|The Silence of the Girls|Briseida era rainha e virou prêmio de guerra de Aquiles. A Ilíada contada por quem não teve voz.|OL19749360W:8670439
+Romance|Relatório ao Greco|Nikos Kazantzákis|1961|12|Αναφορά στον Γκρέκο|O autor de Zorba presta contas da vida ao pintor El Greco. Passa por Creta, mosteiros, Nietzsche e Buda.|OL85539W:377504
+Não Ficção|Meta-história|Hayden White|1973|14|Metahistory|Historiadores também contam histórias, com enredo e estilo. White mostra isso em oito autores do século XIX.|OL1828973W:9514807
+Romance|O Templo dos Meus Familiares|Alice Walker|1989|16|The Temple of My Familiar|Lissie se lembra de todas as vidas que já viveu. Três casais ligam África e Américas através dela.|OL1815835W:403298
+Suspense|Irresistível Paixão|Elmore Leonard|1996|14|Out of Sight|Um ladrão de bancos foge da prisão e se esconde num porta-malas com a agente que devia prendê-lo.|OL111686W:238989
+Infantil|A Guerra dos Botões|Louis Pergaud|1912|10|La Guerre des boutons|Garotos de duas aldeias brigam todo dia, e o prisioneiro perde os botões da roupa. Para não perder, lutam pelados.|OL34789192W:13539110
+Romance|10 Minutos e 38 Segundos neste Mundo Estranho|Elif Shafak|2019|16|10 Minutes 38 Seconds in This Strange World|Leila foi morta, mas a mente funciona por mais alguns minutos. Cada um traz um sabor e uma lembrança de Istambul.|OL24796408W:11560010
+Suspense|O Oficial e o Espião|Robert Harris|2013|14|An Officer and a Spy|O coronel Picquart descobre que Dreyfus foi condenado no lugar do verdadeiro traidor. O Exército prefere não saber.|OL18821822W:8369542
+Romance|Hippie|Paulo Coelho|2018|14|Hippie|Em 1970, o jovem Paulo embarca num ônibus de Amsterdã ao Nepal. Vai com Karla, que procura outra coisa.|OL17917962W:10502901
+Romance|Ontem à Noite no Telegraph Club|Malinda Lo|2021|14|Last Night at the Telegraph Club|San Francisco, 1954: Lily se apaixona por uma colega e descobre um bar de mulheres. A família sino-americana corre risco.|OL21915364W:10716118
+Não Ficção|Quem Pagou a Conta?|Frances Stonor Saunders|1999|12|Who Paid the Piper?|Na Guerra Fria, a CIA financiou revistas, concertos e exposições. Muitos artistas não sabiam.|OL548260W:14849523
+Não Ficção|Abundância|Peter Diamandis e Steven Kotler|2012|L|Abundance|Os autores apostam que a tecnologia vai dar água, energia e saúde para todos. Um livro otimista, com números.|OL16263026W:7105433
+Não Ficção|O Que Esperar Quando Você Está Esperando|Heidi Murkoff|1984|L|What to Expect When You're Expecting|Guia da gravidez mês a mês, em perguntas e respostas. Não troca o médico, mas acalma a madrugada.|OL2140076W:693116
+Romance|Um Amor Incômodo|Elena Ferrante|1992|16|L'amore molesto|A mãe de Delia aparece afogada usando só um sutiã novo. A filha volta a Nápoles para entender.|OL8958588W:961742
+Suspense|O Presidente Desapareceu|Bill Clinton e James Patterson|2018|14|The President Is Missing|Um vírus ameaça desligar o país, e o presidente some sem segurança. Um dos autores já teve o cargo.|OL20869042W:10187923
+Não Ficção|Rumo à Estação Finlândia|Edmund Wilson|1940|12|To the Finland station|A história da ideia de revolução, de um professor francês até Lênin descendo do trem em 1917.|OL1904332W:501600
+Não Ficção|A Prisão da Fé|Lawrence Wright|2013|14|Going Clear|O jornalista investiga a Cientologia, seu fundador e as estrelas de Hollywood. Ouviu mais de duzentas pessoas.|OL16802212W:12927140
+Filosofia|As Fontes do Self|Charles Taylor|1989|12|Sources of the Self|De onde veio a ideia de que cada um tem um eu interior? Taylor procura de Platão aos românticos.|OL2007622W:5383727
+Romance|O Palácio de Inverno|John Boyne|2009|12|The house of special purpose|Um camponês russo vira guarda do filho do czar e se apaixona por Anastácia. Velho em Londres, ele relembra.|OL14909595W:10625375
