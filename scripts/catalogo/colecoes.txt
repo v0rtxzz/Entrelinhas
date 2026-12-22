@@ -692,6 +692,7 @@ Kent State
 Louis Riel
 Grama
 Paracuellos
+À Sombra das Torres Ausentes
 == Reportagem e viagem
 Palestina
 Notas sobre Gaza
@@ -1120,6 +1121,8 @@ Blue Period
 Food Wars! Shokugeki no Soma
 Beastars
 Toradora!
+Chibi Maruko-chan
+Solanin
 
 [mangas-historicos] Samurais e história | mangas
 Do Japão feudal à Segunda Guerra, com passagens pela China, pela Ásia Central e pela Inglaterra.
@@ -1344,6 +1347,11 @@ Acheron
 Drácula
 Carmilla
 Entrevista com o Vampiro
+A História do Ladrão de Corpos
+O Vampiro Armand
+Circo dos Horrores
+Noturno
+Morto Até o Anoitecer
 
 [sagas-de-fantasia] Outras sagas de fantasia | sagas
 Séries para quem quer morar num mundo inventado por muitos livros.
@@ -1799,6 +1807,8 @@ Lugares Escuros
 O Casal que Mora ao Lado
 autor: Freida McFadden
 autor: Harlan Coben
+O Talentoso Ripley
+Conte-me Seus Sonhos
 == Detetives clássicos
 O Signo dos Quatro
 usar: agatha-christie
@@ -1811,6 +1821,7 @@ O Ladrão de Casaca
 Arsène Lupin contra Herlock Sholmes
 O falcão maltês
 A mulher de branco
+A Máscara de Dimitrios
 == Investigação e crime
 Os Homens que não Amavam as Mulheres
 A Rainha do Castelo de Ar
@@ -1845,6 +1856,10 @@ O Testamento
 A Confraria
 O perdão
 O Advogado Mafioso
+O Espião que Sabia Demais
+O Jardineiro Fiel
+A Identidade Bourne
+Pátria Amada
 == Mais suspense
 genero: Suspense
 fora: Vigiar e Punir
@@ -1882,6 +1897,10 @@ A Máscara da Morte Rubra
 Os Mistérios de Udolpho
 O Grande Deus Pã
 O Papel de Parede Amarelo
+Nas Montanhas da Loucura
+O Caso de Charles Dexter Ward
+O Monge
+Vathek
 == Terror de hoje
 Bird Box
 O Vilarejo
@@ -1892,6 +1911,10 @@ O Homem de Giz
 Corpos Secos
 Entrevista com o Vampiro
 Guerra Mundial Z
+Orgulho e Preconceito e Zumbis
+Noturno
+Amaldiçoado
+A Estrada da Noite
 == Stephen King
 Carrie
 O Iluminado
@@ -1917,6 +1940,7 @@ O Instituto
 == Para os mais novos
 Coraline e a Porta Secreta
 autor: R. L. Stine
+Circo dos Horrores
 == Mais terror
 genero: Terror
 
@@ -1946,6 +1970,7 @@ Não Vai Acontecer Aqui
 A Peste Escarlate
 O Último Homem
 A Guerra das Salamandras
+Fluam, Minhas Lágrimas, Disse o Policial
 == Espaço e outros planetas
 Duna
 Perdido em Marte
@@ -1967,6 +1992,12 @@ Piquenique na Estrada
 autor: John Scalzi
 autor: Martha Wells
 O Planeta dos Macacos
+É Difícil Ser um Deus
+Spin
+Leviatã Desperta
+Tau Zero
+Perelandra
+Aquela Força Medonha
 == Realidade virtual e ciberespaço
 Neuromancer
 Jogador Nº 1
@@ -1986,6 +2017,7 @@ Fúria Vermelha
 Máquinas Mortais
 O Ouro do Predador
 A Hospedeira
+Eu Sou o Número Quatro
 == Clássicos
 A Máquina do Tempo
 O Homem Invisível
@@ -2003,6 +2035,12 @@ Ao Redor da Lua
 O Homem Ilustrado
 Além do Planeta Silencioso
 O Andarilho das Estrelas
+A Guerra dos Mundos
+Tigre! Tigre!
+Aelita
+A Invenção de Morel
+Invasores de Corpos
+Não Tenho Boca e Preciso Gritar
 == Mais ficção científica
 genero: Ficção Científica
 fora: Os dragões do Éden
@@ -2046,6 +2084,11 @@ As Crônicas de Nárnia: A Viagem do Peregrino da Alvorada
 A Princesa e o Goblin
 A Maravilhosa Terra de Oz
 Ozma de Oz
+O Último Unicórnio
+O Visconde Partido ao Meio
+A Casa dos Muitos Caminhos
+O Castelo no Ar
+Sete Minutos Depois da Meia-Noite
 == Hogwarts
 usar: harry-potter
 == Terra-média
@@ -2175,6 +2218,8 @@ As Vantagens de Ser Invisível
 Os 13 Porquês
 Vidas sem Rumo
 Anne da Ilha
+Tartarugas Até Lá Embaixo
+O Diário da Princesa
 == Aventura e fantasia
 Rangers, Ordem dos Arqueiros: Ruínas de Gorlan
 Halt em Perigo
@@ -2235,6 +2280,10 @@ A Princesa e o Goblin
 A Maravilhosa Terra de Oz
 Ozma de Oz
 Anne da Ilha
+João Felpudo
+Uma Casa de Romãs
+Pollyanna Moça
+A História do Doutor Dolittle
 == Ilustrados para os pequenos
 O Monstro das Cores
 Onde Está o Bolinha?
@@ -2256,10 +2305,13 @@ Marcelo, Marmelo, Martelo
 autor: Mo Willems
 O Gatola da Cartola
 Ferdinando, o Touro
+Jumanji
 == Para ler sozinho
 Matilda
 A Bolsa Amarela
 Meu Pé de Laranja Lima
+A Invenção de Hugo Cabret
+A História de Despereaux
 genero: Infantil
 Capitão Cueca e a Invasão das Incrivelmente Malvadas Garotas
 A Coisa Terrível que Aconteceu com Barnaby Brocket
@@ -2332,6 +2384,7 @@ Ponciá Vicêncio
 Um Defeito de Cor
 A Vida Invisível de Eurídice Gusmão
 O Peso do Pássaro Morto
+O Xangô de Baker Street
 == Século 20
 Vidas Secas
 A Hora da Estrela
@@ -2406,6 +2459,12 @@ A filha única
 No tempo das borboletas
 Quando deixamos de entender o mundo
 Vinte Poemas de Amor e uma Canção Desesperada
+Os Detetives Selvagens
+A Morte de Artemio Cruz
+Boquitas Pintadas
+A Invenção de Morel
+Cem Sonetos de Amor
+O Amante Japonês
 
 [literatura-africana] Literaturas africanas | generos
 Romances e contos da Nigéria, de Moçambique, de Angola, do Senegal e de outros países do continente.
@@ -2428,6 +2487,7 @@ A greve dos mendigos
 A mais recôndita memória dos homens
 Americanah
 Hibisco Roxo
+Tempo de Migrar para o Norte
 
 [literatura-asiatica] Histórias da Ásia | generos
 Coreia, China, Índia, Japão, Afeganistão, Turquia e Omã em romances para viajar sem sair do lugar.
@@ -2471,6 +2531,16 @@ Eu Sou um Gato
 O Livro do Travesseiro
 Contos Estranhos do Estúdio do Ócio
 O Livro do Chá
+À Margem da Água
+Kitchen
+Querida Konbini
+Musashi
+Kyoto
+A Casa das Belas Adormecidas
+O Pôr do Sol
+O Elefante Desaparece
+Um Rapaz Adequado
+Rubaiyat
 
 [literatura-portuguesa] Literatura portuguesa | generos
 De Camões e Eça a Saramago e Valter Hugo Mãe.
@@ -2593,6 +2663,27 @@ Humilhados e Ofendidos
 O Adolescente
 Primeiro Amor
 Recordações da Casa dos Mortos
+Parzival
+Barnaby Rudge
+Adam Bede
+O Que Fazer? (romance)
+Oroonoko
+Jacques, o Fatalista, e Seu Amo
+Waverley
+Daniel Deronda
+O Negro do Narciso
+Os Papéis de Aspern
+Mathilda
+O Americano
+A Religiosa
+A Prima Bette
+A Fortuna dos Rougon
+Paulo e Virgínia
+A Felicidade Conjugal
+Gargântua
+Viagem ao Redor do Meu Quarto
+O Monge
+À Margem da Água
 == Século 20
 A Metamorfose
 O Estrangeiro
@@ -2710,6 +2801,29 @@ Bom Dia, Tristeza
 Os Vagabundos Iluminados
 A Esmorga
 Eu Sou um Gato
+Viagem ao Fim da Noite
+Finnegans Wake
+Os Frutos da Terra
+Almoço Nu
+O Pioneers!
+Misto-Quente
+Ada ou Ardor
+Os Deuses Têm Sede
+Os Cadernos de Malte Laurids Brigge
+Homo Faber
+Contraponto
+O Inverno da Nossa Desesperança
+Riso no Escuro
+Os Subterrâneos do Vaticano
+Foi Apenas um Sonho
+Auto de Fé
+Petróleo!
+O Eleito
+As Asas da Pomba
+Sem Olhos em Gaza
+Alexis ou o Tratado do Vão Combate
+O Videota
+Cartas na Rua
 
 [ficcao-historica] Ficção histórica | generos
 Guerras, reis, catedrais e gente comum no meio da História.
@@ -2754,6 +2868,16 @@ Salammbô
 A Resposta
 Taras Bulba
 Pimpinela Escarlate
+A Lista de Schindler
+Hamnet
+Scarlett
+A Irmã de Ana Bolena
+Waverley
+Os Deuses Têm Sede
+Barnaby Rudge
+Um Cavalheiro em Moscou
+Musashi
+Breve História de Sete Assassinatos
 
 [contos-do-mundo] Contos do mundo | generos
 Histórias curtas de várias línguas, para ler uma por noite.
@@ -2830,6 +2954,17 @@ Assassínio na Catedral
 O Cid
 Os Bandoleiros
 A Trágica História do Doutor Fausto
+Longa Jornada Noite Adentro
+Guilherme Tell
+Equus
+Amadeus
+Natã, o Sábio
+A Vida de Galileu
+Yerma
+Panorama Visto da Ponte
+O Pai
+O Despertar da Primavera
+O Balcão
 
 [romances-contemporaneos] Romances contemporâneos | generos
 Família, casamento, perda e recomeço em romances das últimas décadas.
@@ -2872,6 +3007,45 @@ A Fogueira das Vaidades
 Raízes
 A Escolha de Sofia
 Onze Minutos
+Os Detetives Selvagens
+Meridiano de Sangue
+O Arco-Íris da Gravidade
+O Diabo Veste Prada
+O Mundo Segundo Garp
+As Correções
+Tartarugas Até Lá Embaixo
+Sobrevivente
+Todos os Belos Cavalos
+Um Rapaz Adequado
+A Linha da Beleza
+O Simpatizante
+A Bastarda de Istambul
+Expurgo
+Breve História de Sete Assassinatos
+Água para Elefantes
+Possessão
+Garota, Mulher, Outras
+Yellowface
+A Marca Humana
+Jazz
+A Pomba
+O Mapa e o Território
+Pobres Criaturas
+Um Cavalheiro em Moscou
+Pequenos Incêndios por Toda Parte
+Vita Brevis
+Demon Copperhead
+Brooklyn
+História do Novo Sobrenome
+História de Quem Foge e de Quem Fica
+História da Menina Perdida
+Os Sonhos de Einstein
+Preciosa
+História da Violência
+Viagens no Scriptorium
+O General do Exército Morto
+Abril Despedaçado
+Hamnet
 sobra: Romance
 Os Versos Satânicos
 Ruído Branco
@@ -2899,6 +3073,7 @@ A Vida Inteligente no Universo
 Breve História de Quase Tudo
 Diálogo sobre os Dois Máximos Sistemas do Mundo
 O Senhor Está Brincando, Sr. Feynman!
+Minha Breve História
 == Vida e evolução
 A Grande História da Evolução
 O Maior Espetáculo da Terra
@@ -2910,6 +3085,8 @@ A decodificadora
 A História do Corpo Humano
 O Gene Egoísta
 A Origem das Espécies
+Inferior
+Lab Girl
 == Cérebro e medicina
 O Homem que Confundiu Sua Mulher com um Chapéu
 Como a Mente Funciona
@@ -2942,6 +3119,10 @@ Bilhões e Bilhões
 A Estrutura das Revoluções Científicas
 Contra o método
 O que É Ciência, Afinal?
+A Arte de Resolver Problemas
+O Último Teorema de Fermat
+Novum Organum
+O Sinal e o Ruído
 == Livros de estudo
 Fundamentos de física
 Mecânica Clássica
@@ -2982,6 +3163,10 @@ Ascensão e Queda do Terceiro Reich
 Dez Dias que Abalaram o Mundo
 Homenagem à Catalunha
 Deuses, Túmulos e Sábios
+Anábase
+A Guerra das Gálias
+Germânia
+Enterrem Meu Coração na Curva do Rio
 
 [brasil-e-america-latina] Entender o Brasil e a América Latina | conhecimento
 Formação, escravidão, ditadura, cultura e cotidiano do nosso canto do mundo.
@@ -3035,6 +3220,11 @@ A Origem da Família, da Propriedade Privada e do Estado
 O Suicídio
 O Caminho da Servidão
 O Homem Unidimensional
+Discursos sobre a Primeira Década de Tito Lívio
+Que Fazer?
+As Regras do Método Sociológico
+Deus e o Estado
+Sociedade de Risco
 == Mundo de hoje
 Vigiar e Punir
 A Sociedade do Espetáculo
@@ -3061,6 +3251,13 @@ A Conquista do Pão
 A Doutrina do Choque
 21 Lições para o Século 21
 Na Pior em Paris e Londres
+Cultura Livre
+Gomorra
+Como as Democracias Morrem
+Utopia para Realistas
+Amor Líquido
+Eterna Vigilância
+Para Ler o Pato Donald
 
 [antirracismo] Racismo, colonialismo e resistência | conhecimento
 Ensaios e memórias sobre raça, colônia e liberdade.
@@ -3090,6 +3287,10 @@ Amada
 Um Defeito de Cor
 Olhos d'Água
 Ponciá Vicêncio
+Estrelas Além do Tempo
+O Coração de uma Mulher
+Oroonoko
+Tempo de Migrar para o Norte
 
 [feminismo-e-mulheres] Mulheres e feminismo | conhecimento
 Ensaios, memórias e romances sobre ser mulher ontem e hoje.
@@ -3116,6 +3317,11 @@ Mulheres que Correm com os Lobos
 Kim Jiyoung, Nascida em 1982
 Novas Cartas Portuguesas
 O Papel de Parede Amarelo
+A Cidade das Damas
+Má Feminista
+Calibã e a Bruxa
+Inferior
+Os Diários do Câncer
 
 [filosofia] Filosofia | conhecimento
 Dos diálogos de Platão ao existencialismo, com portas de entrada para quem está começando.
@@ -3141,6 +3347,11 @@ Ensaios
 Manual de Epicteto
 A Consolação da Filosofia
 A Cidade de Deus
+Críton
+Cartas a Lucílio
+Novum Organum
+Tratado Teológico-Político
+Da Natureza das Coisas
 == Mais filosofia
 O Mal-Estar na Civilização
 genero: Filosofia
@@ -3175,6 +3386,10 @@ Fora de Série: Outliers
 A Interpretação dos Sonhos
 O Mal-Estar na Civilização
 A Arte de Amar
+Homens São de Marte, Mulheres São de Vênus
+Tipos Psicológicos
+Previsivelmente Irracional
+Como Mudar Sua Mente
 == Hábitos e vida prática
 Hábitos Atômicos
 O Poder do Hábito
@@ -3206,6 +3421,9 @@ O Poder do Agora
 Os Quatro Compromissos
 Ikigai
 As Portas da Percepção
+O Segredo
+Quem Mexeu no Meu Queijo?
+A Arte e a Ciência de Memorizar Tudo
 
 [negocios-e-dinheiro] Negócios e dinheiro | conhecimento
 Vendas, liderança, empresas e finanças para a vida real.
@@ -3234,6 +3452,7 @@ Endomarketing de A a Z
 A Arte da Guerra
 O Livro dos Cinco Anéis
 Steve Jobs
+Quem Mexeu no Meu Queijo?
 == Influência e comunicação
 Como Fazer Amigos e Influenciar Pessoas
 A Arte de Falar em Público
@@ -3242,6 +3461,7 @@ As Leis da Natureza Humana
 Dar e Receber
 Como convencer alguém em 90 segundos
 As Armas da Persuasão
+O Maior Vendedor do Mundo
 
 [fe-e-espiritualidade] Fé, mitos e espiritualidade | conhecimento
 Religiões, mitologias e tradições de vários povos, lado a lado.
@@ -3253,6 +3473,9 @@ Mitologia dos orixás
 O livro dos mortos do antigo Egito
 A Odisseia
 A Ilíada
+O Ramo de Ouro
+Edda em Prosa
+Os Trabalhos e os Dias
 == Cristianismo
 Cristianismo Puro e Simples
 Cartas a Malcolm
@@ -3261,6 +3484,7 @@ Zelota
 Confissões
 Filho do Hamas
 Este Mundo Tenebroso
+Legenda Áurea
 == Outras tradições
 O Livro dos Médiuns
 Autobiografia de um Iogue
@@ -3283,6 +3507,9 @@ Imitação de Cristo
 A Cidade de Deus
 A Conferência dos Pássaros
 Por Que Não Sou Cristão
+As Sete Leis Espirituais do Sucesso
+Maktub
+Eu e Tu
 
 [artes-e-escrita] Artes, escrita e literatura | conhecimento
 Para escrever melhor, olhar um quadro e entender como as histórias funcionam.
@@ -3295,6 +3522,7 @@ Seis passeios pelos bosques da ficção
 Desvendando os Quadrinhos
 Cartas extraordinárias
 Achei que meu pai fosse Deus
+A Jornada do Escritor
 == Olhar
 Modos de Ver
 Isso é Arte?
@@ -3327,6 +3555,7 @@ Sistemas Operacionais Modernos
 Organização Estruturada de Computadores
 Criptografia e segurança de redes
 Superinteligência
+Os Inovadores
 
 [biografias-e-memorias] Biografias e memórias | conhecimento
 Vidas contadas por quem viveu ou por quem investigou a fundo.
@@ -3347,12 +3576,18 @@ Steve Jobs
 Só Garotos
 Em Busca de Mim
 A Noite
+Estou Feliz que Minha Mãe Morreu
+O Castelo de Vidro
+O Coração de uma Mulher
+Minha Breve História
 == Crimes reais
 Ted Bundy
 Suzane assassina e manipuladora
 O Inocente
 O nome da morte
 A Sangue Frio
+Underground
+Gomorra
 == Viagens
 Na Natureza Selvagem
 Tempo de Dádivas
@@ -3362,6 +3597,9 @@ A Massai Branca
 Terra dos Homens
 Na Pior em Paris e Londres
 As Valkírias
+O Grande Bazar Ferroviário
+Tocando o Vazio
+Viagem ao Redor do Meu Quarto
 == Mais vidas
 genero: Biografia
 Eu, Malika Oufkir
@@ -3393,6 +3631,10 @@ As heroínas saem do armário
 O Quarto de Giovanni
 Mrs. Dalloway
 Maurice
+A Linha da Beleza
+Alexis ou o Tratado do Vão Combate
+História da Violência
+Garota, Mulher, Outras
 == HQs
 Heartstopper
 Fun Home
@@ -3485,6 +3727,18 @@ Vinte Poemas de Amor e uma Canção Desesperada
 Thérèse Desqueyroux
 O Imoralista
 Assassínio na Catedral
+Os Frutos da Terra
+Longa Jornada Noite Adentro
+Os Deuses Têm Sede
+O Inverno da Nossa Desesperança
+Kyoto
+A Casa das Belas Adormecidas
+Jazz
+Auto de Fé
+O Eleito
+Os Subterrâneos do Vaticano
+A Caverna
+Cem Sonetos de Amor
 
 [virou-filme-ou-serie] Virou filme ou série | temas
 Leia antes de assistir, ou depois, para brigar com a adaptação.
@@ -3554,6 +3808,36 @@ A Época da Inocência
 A Sangue Frio
 Um Bonde Chamado Desejo
 Raízes
+A Guerra dos Mundos
+O Xangô de Baker Street
+O Talentoso Ripley
+A Lista de Schindler
+O Espião que Sabia Demais
+O Diabo Veste Prada
+Amadeus
+Eu Sou o Número Quatro
+A Identidade Bourne
+Abril Despedaçado
+A Invenção de Hugo Cabret
+Jumanji
+O Jardineiro Fiel
+Hamnet
+Sete Minutos Depois da Meia-Noite
+Água para Elefantes
+Foi Apenas um Sonho
+Gomorra
+A Irmã de Ana Bolena
+Pobres Criaturas
+Um Cavalheiro em Moscou
+Estrelas Além do Tempo
+Pequenos Incêndios por Toda Parte
+Brooklyn
+Petróleo!
+Leviatã Desperta
+Preciosa
+O Diário da Princesa
+Morto Até o Anoitecer
+Vício Inerente
 == HQs
 Heartstopper
 Persépolis
@@ -3611,6 +3895,7 @@ autor: Fiódor Dostoiévski
 autor: Liev Tolstói
 Taras Bulba
 Primeiro Amor
+O Que Fazer? (romance)
 == Século 20
 O Mestre e Margarida
 Nós
