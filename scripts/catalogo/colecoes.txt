@@ -202,6 +202,7 @@ Doutor Estranho: O Juramento
 Surfista Prateado: Parábola
 Inumanos
 Eternos
+Pantera Negra: Mundo de Wakanda
 == Outros mundos da Marvel
 Marvels
 1602
@@ -236,6 +237,8 @@ Flash: Renascimento
 Arqueiro Verde: Ano Um
 Mulher-Maravilha: Deuses e Mortais
 Lanterna Verde: A Guerra dos Anéis
+Arqueiro Verde: O Espírito da Flecha
+Os Jovens Titãs
 == Clássicos para adultos
 Watchmen
 V de Vingança
@@ -280,6 +283,13 @@ Batman: Sob o Capuz
 Batman: A Morte da Família
 Batman: Ano Zero
 Superman/Batman: Inimigos Públicos
+Batman: O Homem que Ri
+Sereias de Gotham
+Batman: Ano 100
+Capuz Vermelho e os Foragidos
+Batman: Noel
+Batman: Gothic
+Asa Noturna
 
 [superman] Superman | herois
 O último filho de Krypton em suas melhores fases, da fazenda no Kansas à morte nas mãos de Apocalypse.
@@ -294,6 +304,7 @@ Superman Esmaga a Klan
 Superman: O Que Aconteceu ao Homem de Aço?
 Superman: O Homem de Aço
 Superman/Batman: Inimigos Públicos
+Superman: O Último Filho
 
 [x-men] X-Men e Wolverine | herois
 Mutantes odiados pelo mundo que defendem: da Fênix Negra à era de Krakoa, com as histórias solo do Wolverine.
@@ -306,6 +317,7 @@ Novos X-Men
 Surpreendentes X-Men
 Dinastia X / Potências de X
 Dinastia M
+Ultimate X-Men
 == Wolverine
 Eu, Wolverine
 Wolverine: Arma X
@@ -334,6 +346,7 @@ Império Secreto
 == Capitão América e Homem de Ferro
 Capitão América: O Soldado Invernal
 Homem de Ferro: O Demônio na Garrafa
+Capitão América: Morre uma Lenda
 == Thor
 Thor: O Deus do Trovão
 Thor: A Deusa do Trovão
@@ -363,6 +376,7 @@ Liga da Justiça Internacional
 Sociedade da Justiça: A Era de Ouro
 Legião dos Super-Heróis: A Saga das Trevas Eternas
 Vilania Eterna
+Odisseia Cósmica
 == Crises
 Crise nas Infinitas Terras
 Crise de Identidade
@@ -398,6 +412,9 @@ Ex Machina
 The Spirit
 O Corvo
 O Máskara
+O Fantasma
+DC versus Marvel
+Rising Stars
 
 # ======================================================= QUADRINHOS
 [turma-da-monica] Turma da Mônica | quadrinhos
@@ -461,6 +478,18 @@ Zits
 Dilbert
 Krazy Kat
 Little Nemo
+Dennis, o Pimentinha
+Dick Tracy
+Spy vs. Spy
+Belinda
+Príncipe Valente
+Doonesbury
+Pogo
+The Boondocks
+A.C.
+Terry e os Piratas
+Moomin
+A Louca dos Gatos
 
 [asterix-e-tintim] Astérix, Tintim e os clássicos franco-belgas | quadrinhos
 Gauleses, repórteres, caubóis e viajantes do espaço: a escola de quadrinhos da França e da Bélgica.
@@ -482,6 +511,8 @@ capa: Corto Maltese
 capa: Blacksad
 capa: Judge Dredd
 == França e Bélgica
+A Caçada
+Era a Guerra de Trincheiras
 usar: asterix-e-tintim
 Arzach
 A Garagem Hermética
@@ -498,11 +529,13 @@ A Diferença Invisível
 Azul É a Cor Mais Quente
 == Suíça
 Pílulas Azuis
+Castelo de Areia
 == Itália
 Corto Maltese
 Tex
 Dylan Dog
 Sharaz-De
+Kobane Calling
 == Espanha
 Blacksad
 Mortadelo e Salaminho
@@ -515,6 +548,9 @@ Ethel e Ernest
 Guarda lunar
 Tank Girl
 Juca e Chico
+Quando o Vento Sopra
+Rupert Bear
+Modesty Blaise
 
 [hqs-argentinas] HQs argentinas | quadrinhos
 Da Mafalda ao Eternauta: humor e ficção científica dos nossos vizinhos.
@@ -547,6 +583,11 @@ Daytripper
 Os Leões de Bagdá
 Homem-Animal
 Patrulha do Destino
+Morte: O Alto Preço da Vida
+Os Perdedores
+Orquídea Negra
+Punk Rock Jesus
+John Constantine, Hellblazer
 
 [alan-moore] Alan Moore | quadrinhos
 O roteirista inglês que mudou o que se esperava de uma história em quadrinhos.
@@ -621,6 +662,13 @@ Guarda lunar
 Sweet Tooth
 DMZ
 Bitch Planet
+Ronin
+O Estado Elétrico
+Zot!
+Camelot 3000
+Projetos Manhattan
+Punk Rock Jesus
+Zita, a Garota do Espaço
 
 [hqs-fantasia] Fantasia e aventura em HQ | quadrinhos
 Espadas, deuses, dragões e mundos inventados.
@@ -641,6 +689,15 @@ Habibi
 Little Nemo
 Lumberjanes
 Corto Maltese
+Príncipe Valente
+Cerebus
+Terry e os Piratas
+A Guerra dos Tronos (HQ)
+A Lenda de Korra: Guerras Territoriais
+Camelot 3000
+Lore Olympus
+Beowulf (HQ)
+O Livro do Cemitério (HQ)
 
 [hqs-terror-e-crime] Terror, crime e mistério em HQ | quadrinhos
 Detetives, cidades malditas, monstros e conspirações.
@@ -659,6 +716,9 @@ Mort Cinder
 Coraline (HQ)
 Monstro do Pântano
 iZombie
+Through the Woods
+Frankenstein (Junji Ito)
+John Constantine, Hellblazer
 == Crime e conspiração
 Blacksad
 O Departamento da Verdade
@@ -672,6 +732,10 @@ Kill or Be Killed
 Deadly Class
 Cidade de Vidro
 Meu Amigo Dahmer
+Dick Tracy
+Os Perdedores
+The Hunting Accident
+Modesty Blaise
 
 [hqs-faroeste] Faroeste em HQ | quadrinhos
 Duelos, poeira e estrada: do faroeste clássico ao fantástico.
@@ -693,6 +757,12 @@ Louis Riel
 Grama
 Paracuellos
 À Sombra das Torres Ausentes
+Quando o Vento Sopra
+A Arte de Charlie Chan Hock Chye
+Era a Guerra de Trincheiras
+O Último Dia no Vietnã
+Santos
+Uma Metamorfose Iraniana
 == Reportagem e viagem
 Palestina
 Notas sobre Gaza
@@ -700,6 +770,9 @@ Notas sobre Gaza
 Pyongyang
 Shenzhen
 Fugir
+Crônicas de Jerusalém
+Kobane Calling
+Crônicas Birmanesas
 == Memórias
 Fun Home
 Retalhos
@@ -718,6 +791,20 @@ Irmãs
 Coragem
 Meu Amigo Dahmer
 Pagando por Sexo
+Frango com Ameixas
+Patos: Dois Anos nos Campos de Petróleo
+Eu Nunca Gostei de Você
+The Hunting Accident
+O Quinto Beatle
+When Stars Are Scattered
+Our Cancer Year
+O Melhor que Podíamos Fazer
+Cicatrizes
+Tomboy
+Lighter Than My Shadow
+Be Prepared
+Ouse Decepcionar
+Uma Metamorfose Iraniana
 
 [hqs-jovens] HQs para jovens leitores | quadrinhos
 Escola, amizade, primeiro amor e aventura, para quem está começando nos quadrinhos.
@@ -730,6 +817,13 @@ Drama
 Irmãs
 Coragem
 O Chinês Americano
+Awkward
+When Stars Are Scattered
+All's Faire in Middle School
+Tomboy
+Brave
+Stargazing
+Be Prepared
 == Aventura e fantasia
 Amulet: O Guardião da Pedra
 Bone
@@ -741,6 +835,14 @@ Coraline (HQ)
 Boxers
 O Príncipe e a Costureira
 Hilda e o Troll
+Os Lobos Dentro das Paredes
+Zot!
+A Lenda de Korra: Guerras Territoriais
+Moomin
+Mooncakes
+Zita, a Garota do Espaço
+Owly
+O Livro do Cemitério (HQ)
 == Primeiro amor e vida adulta
 Heartstopper
 Laura Dean Vive Terminando Comigo
@@ -751,6 +853,9 @@ Giant Days
 On a Sunbeam
 Avatar: A Lenda de Aang: A Promessa
 As Tartarugas Ninja
+Lore Olympus
+The Magic Fish
+Mooncakes
 
 [graphic-novels] Graphic novels autorais | quadrinhos
 Livros em quadrinhos sobre gente comum, memória, cidades e solidão, de autores com voz própria.
@@ -779,6 +884,10 @@ Cachalote
 Logicomix
 Cidade de Vidro
 Desvendando os Quadrinhos
+Eu Nunca Gostei de Você
+A Arte de Charlie Chan Hock Chye
+O Quinto Beatle
+Monica
 
 # ======================================================= MANGÁS
 [shonen-jump] Sucessos da Shonen Jump | mangas
@@ -811,6 +920,7 @@ Shaman King
 Hoshin Engi
 Hikaru no Go
 Whistle!
+Level E
 == Anos 2000
 Gintama
 Reborn!
@@ -823,6 +933,8 @@ Buso Renkin
 Muhyo & Roji
 Sand Land
 The Prince of Tennis
+Black Cat
+Nura: Rise of the Yokai Clan
 == De 2010 em diante
 Haikyu!!
 Black Clover
@@ -838,6 +950,11 @@ Boruto
 Food Wars! Shokugeki no Soma
 World Trigger
 Kuroko no Basket
+Kagurabachi
+The Elusive Samurai
+Burn the Witch
+Witch Watch
+Mission: Yozakura Family
 
 [mangas-de-acao] Ação e batalhas | mangas
 Lutas, poderes e equipes improváveis, de séries que saíram em outras revistas.
@@ -888,6 +1005,25 @@ Bungo Stray Dogs
 Blue Lock
 World Trigger
 Hajime no Ippo
+Baki the Grappler
+Samurai Deeper Kyo
+Gachiakuta
+A Certain Scientific Railgun
+Black Cat
+Kagurabachi
+A Lei de Ueki
+GetBackers
+Saiyuki
+Code:Breaker
+Tekkon Kinkreet
+Gunsmith Cats
+O-Parts Hunter
+Daemons of the Shadow Realm
+Twin Star Exorcists
+Mission: Yozakura Family
+Blood Lad
+Saint Seiya: The Lost Canvas
+Nabari no Ou
 
 [dragon-ball] Dragon Ball e Akira Toriyama | mangas
 Goku, a robô Arale e o deserto de Sand Land: os mundos de Akira Toriyama.
@@ -912,6 +1048,28 @@ Fushigi Yugi
 Tsubasa: Reservoir Chronicle
 Yona: A Princesa do Alvorecer
 Spice and Wolf
+Rozen Maiden
+X/1999
+Gakuen Alice
+07-Ghost
+A Lei de Ueki
+A Menina do Outro Lado
+Flying Witch
+Burn the Witch
+Fênix
+Land of the Lustrous
+Ranking of Kings
+Witch Watch
+O-Parts Hunter
+Sleepy Princess in the Demon Castle
+RG Veda
+Saint Seiya: The Lost Canvas
+Sacrificial Princess and the King of Beasts
+Drifting Dragons
+Children of the Whales
+Time Stranger Kyoko
+A Jornada de Shuna
+Crianças do Mar
 == Preso em outro mundo
 Sword Art Online: Aincrad
 Tensei Shitara Slime Datta Ken
@@ -920,6 +1078,7 @@ No Game No Life
 The Beginning After the End
 Is It Wrong to Try to Pick Up Girls in a Dungeon?
 Overlord
+Welcome to Demon School! Iruma-kun
 == Espíritos, vampiros e demônios
 Natsume's Book of Friends
 Black Butler
@@ -941,6 +1100,19 @@ Pandora Hearts
 A Noiva do Mago
 Solo Leveling
 KonoSuba
+Kekkaishi
+Rin-ne
+Nura: Rise of the Yokai Clan
+Saiyuki
+Inu x Boku SS
+Zombie-Loan
+Chibi Vampire
+Daemons of the Shadow Realm
+Twin Star Exorcists
+Blood Lad
+The Duke of Death and His Maid
+Wish
+Mao
 
 [mangas-de-ficcao-cientifica] Ficção científica e robôs | mangas
 Do primeiro robô de Tezuka à Neo-Tóquio de Akira: máquinas, espaço e futuro.
@@ -973,6 +1145,24 @@ Psycho-Pass
 Heavenly Delusion
 World Trigger
 Inuyashiki
+Cells at Work!
+Aria
+Galaxy Express 999
+Capitão Harlock
+Gunslinger Girl
+Kowloon Generic Romance
+A Certain Scientific Railgun
+Space Brothers
+Saikano
+Fênix
+Land of the Lustrous
+Astra Lost in Space
+Yokohama Kaidashi Kikō
+The Darwin Incident
+Level E
+King of Thorn
+Children of the Whales
+Please Save My Earth
 
 [junji-ito-e-terror] Junji Ito e o terror japonês | mangas
 Espirais, fantasmas e pesadelos: mangás para ler com a luz acesa.
@@ -997,6 +1187,13 @@ Ajin
 Devilman
 Highschool of the Dead
 Deadman Wonderland
+Mieruko-chan
+Summer Time Rendering
+Zom 100: Bucket List of the Dead
+School-Live!
+King of Thorn
+Pet Shop of Horrors
+Thus Spoke Kishibe Rohan
 
 [mangas-de-suspense] Suspense e mistério | mangas
 Assassinos, conspirações e jogos mentais que prendem até o último capítulo.
@@ -1019,6 +1216,20 @@ Ichi the Killer
 The Push Man
 Banana Fish
 Bungo Stray Dogs
+Kakegurui
+Gunslinger Girl
+Liar Game
+Moriarty the Patriot
+Summer Time Rendering
+The Kindaichi Case Files
+As Flores do Mal (mangá)
+Gunsmith Cats
+Tomodachi Game
+The Darwin Incident
+Kaiji
+Ikigami: Prenúncio da Morte
+Mao
+Spiral: The Bonds of Reasoning
 
 [mangas-de-romance] Romance | mangas
 Primeiros amores, triângulos e comédias românticas.
@@ -1041,6 +1252,28 @@ Basara
 Ao Haru Ride: A Primavera de Nossas Vidas
 Boys Over Flowers
 Yona: A Princesa do Alvorecer
+A Rosa de Versalhes
+The Fragrant Flower Blooms with Dignity
+Blue Box
+Chihayafuru
+Kowloon Generic Romance
+Emma (Kaoru Mori)
+ReLIFE
+Skip and Loafer
+Kids on the Slope
+My Little Monster
+Saikano
+A Sign of Affection
+One Week Friends
+Say I Love You
+After the Rain
+We Were There
+Wolf Girl and Black Prince
+Peach Girl
+Sacrificial Princess and the King of Beasts
+Red River
+Dengeki Daisy
+Please Save My Earth
 == Comédia romântica
 Kaguya-sama: Love Is War
 Horimiya
@@ -1062,10 +1295,37 @@ Video Girl Ai
 Maison Ikkoku
 Urusei Yatsura
 Skip Beat!
+Minha Adorável Cosplayer
+Fly Me to the Moon
+Rin-ne
+Don't Toy With Me, Miss Nagatoro
+Monthly Girls' Nozaki-kun
+Teasing Master Takagi-san
+The Dangers in My Heart
+The Wallflower
+S.A: Special A
+My Love Story!!
+Shikimori's Not Just a Cutie
+Tomo-chan Is a Girl!
+Kubo Won't Let Me Be Invisible
+Inu x Boku SS
+A Couple of Cuckoos
+Kodocha
+Chibi Vampire
+Hi Score Girl
+The Duke of Death and His Maid
 == Amor entre iguais
 Given
 Sasaki and Miyano
 Citrus
+Gravitation
+Bloom Into You
+Wandering Son
+Whisper Me a Love Song
+O Cara que Estou a Fim Não é um Cara?!
+Wish
+Sweet Blue Flowers
+Antique Bakery
 
 [garotas-magicas] Garotas mágicas | mangas
 Transformações, cartas e amizade: as heroínas que marcaram os anos 90 e as que vieram depois.
@@ -1074,6 +1334,11 @@ Cardcaptor Sakura
 Magic Knight Rayearth
 Puella Magi Madoka Magica
 A Princesa e o Cavaleiro
+Tokyo Mew Mew
+Mermaid Melody Pichi Pichi Pitch
+Sugar Sugar Rune
+Shugo Chara!
+Codename: Sailor V
 
 [mangas-de-esporte] Esporte e competição | mangas
 Quadra, campo, tatame e tabuleiro: treino, derrota e revanche.
@@ -1094,6 +1359,15 @@ Blue Lock
 The Prince of Tennis
 Initial D
 Kuroko no Basket
+Baki the Grappler
+Ashita no Joe
+Blue Box
+Speed Racer
+Chihayafuru
+March Comes in Like a Lion
+Medalist
+Yowamushi Pedal
+Ping Pong
 
 [mangas-do-cotidiano] Cotidiano e comédia | mangas
 Histórias leves sobre escola, comida, trabalho, arte e família.
@@ -1123,6 +1397,48 @@ Beastars
 Toradora!
 Chibi Maruko-chan
 Solanin
+GTO: Great Teacher Onizuka
+K-On!
+Cells at Work!
+Sayonara, Zetsubou-Sensei
+Bocchi the Rock!
+Aria
+Nichijou
+Miss Kobayashi's Dragon Maid
+My Deer Friend Nokotan
+Himouto! Umaru-chan
+WataMote
+Sazae-san
+Yakitate!! Japan
+Gon
+March Comes in Like a Lion
+Skip and Loafer
+Bunny Drop
+Zom 100: Bucket List of the Dead
+Thermae Romae
+Is the Order a Rabbit?
+School-Live!
+New Game!
+Grand Blue Dreaming
+Pop Team Epic
+You're Under Arrest
+Haven't You Heard? I'm Sakamoto
+Keep Your Hands Off Eizouken!
+Flying Witch
+Yokohama Kaidashi Kikō
+Wandering Son
+Hi Score Girl
+Sleepy Princess in the Demon Castle
+Cromartie High School
+Blue Giant
+City
+Moyasimon
+Oishinbo
+Baby & Me
+Life Lessons with Uramichi Oniisan
+Wave, Listen to Me!
+Antique Bakery
+Sunny
 
 [mangas-historicos] Samurais e história | mangas
 Do Japão feudal à Segunda Guerra, com passagens pela China, pela Ásia Central e pela Inglaterra.
@@ -1137,16 +1453,28 @@ Blade: A Lâmina do Imortal
 Afro Samurai
 Golden Kamuy
 Dororo
+Samurai Deeper Kyo
+The Elusive Samurai
+Nabari no Ou
+House of Five Leaves
 == Guerra e século 20
 Gen Pés Descalços
 Adolf
 Showa: Uma História do Japão
 Marcha para a Morte!
 NonNonBa
+Neste Canto do Mundo
+Pumpkin Scissors
 == Outros povos e épocas
 A Bride's Story
 Buddha
 Requiem do Rei das Rosas
+A Rosa de Versalhes
+Emma (Kaoru Mori)
+Thermae Romae
+Arte (Kei Okubo)
+Red River
+Ōoku: The Inner Chambers
 
 [clamp] CLAMP | mangas
 O quarteto de autoras de Sakura, Chobits e Tsubasa, com histórias que se cruzam entre si.

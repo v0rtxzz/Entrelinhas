@@ -1155,3 +1155,250 @@ Não Ficção|Rumo à Estação Finlândia|Edmund Wilson|1940|12|To the Finland 
 Não Ficção|A Prisão da Fé|Lawrence Wright|2013|14|Going Clear|O jornalista investiga a Cientologia, seu fundador e as estrelas de Hollywood. Ouviu mais de duzentas pessoas.|OL16802212W:12927140
 Filosofia|As Fontes do Self|Charles Taylor|1989|12|Sources of the Self|De onde veio a ideia de que cada um tem um eu interior? Taylor procura de Platão aos românticos.|OL2007622W:5383727
 Romance|O Palácio de Inverno|John Boyne|2009|12|The house of special purpose|Um camponês russo vira guarda do filho do czar e se apaixona por Anastácia. Velho em Londres, ele relembra.|OL14909595W:10625375
+Mangá|GTO: Great Teacher Onizuka|Tōru Fujisawa|1997|16|GTO|Onizuka era chefe de gangue e resolve ser professor. Dão a ele a pior turma da escola, e ele não desiste de ninguém.|OL8809116W:957030
+Mangá|Tokyo Mew Mew|Mia Ikumi|2000|10|東京ミュウミュウ|Cinco garotas recebem DNA de animais ameaçados e passam a defender a Terra enquanto trabalham num café.|OL5759361W:865413
+Mangá|Mermaid Melody Pichi Pichi Pitch|Pink Hanamori|2002|L|ぴちぴちピッチ|Lucia é uma princesa sereia que vai à terra procurar uma pérola. Para vencer os inimigos, ela canta.|OL12284356W:212372
+Mangá|K-On!|Kakifly|2007|L|けいおん!|Quatro alunas salvam o clube de música da escola. Ensaiam pouco, tomam muito chá e viram uma banda de verdade.|OL16486695W:12880191
+Mangá|Kakegurui|Homura Kawamoto|2014|16|賭󠄀ケグルイ|Numa escola de ricos, quem manda é quem ganha no jogo. Yumeko chega e aposta pelo prazer de poder perder tudo.|OL19742034W:9245713
+Mangá|A Rosa de Versalhes|Riyoko Ikeda|1972|12|ベルサイユのばら|Oscar foi criada como homem para comandar a guarda de Maria Antonieta. A Revolução a obriga a escolher um lado.|OL21665277W:11314092
+Mangá|Minha Adorável Cosplayer|Shinichi Fukuda|2018|16|その着せ替え人形は恋をする|Gojo costura roupas de boneca em segredo. A garota mais popular da sala descobre e pede a ele um cosplay.|OL21884644W:15239589
+Mangá|Cells at Work!|Akane Shimizu|2015|12|はたらく細胞|O corpo humano por dentro: glóbulos vermelhos entregam oxigênio, os brancos lutam e as plaquetas são crianças.|OL20049306W:8789343
+Mangá|Sayonara, Zetsubou-Sensei|Kōji Kumeta|2005|14|さよなら絶望先生|Um professor vê desespero em tudo, e a aluna nova só vê o lado bom. A sátira não perdoa nada do Japão.|OL15640477W:9292017
+Mangá|Rozen Maiden|Peach-Pit|2002|14|Rozen Maiden|Jun não sai do quarto. Uma boneca viva chega pelo correio e o arrasta para a disputa dela com as irmãs.|OL8993346W:878845
+Mangá|Bocchi the Rock!|Aki Hamazi|2018|L|ぼっち・ざ・ろっく！|Bocchi toca guitarra muito bem, sozinha e trancada no armário. Um dia, uma banda a chama e ela tem de sair.|OL35753085W:15236505
+Mangá|Aria|Kozue Amano|2002|L|ARIA|Marte virou um planeta de água, e Akari aprende a conduzir gôndolas em Neo-Veneza. Nada corre, e isso é o melhor.|OL8752813W:758597
+Mangá|Nichijou|Keiichi Arawi|2006|L|日常|Uma robô com chave nas costas, uma cientista de oito anos e três colegas de sala. O dia comum vira absurdo.|OL15378106W:15091329
+Mangá|X/1999|CLAMP|1992|16|X|Kamui volta a Tóquio e descobre que o fim do mundo depende dele: salvar as pessoas ou o planeta.|OL8214693W:813932
+Mangá|Baki the Grappler|Keisuke Itagaki|1991|16|グラップラー刃牙|Baki quer ser o lutador mais forte do mundo. O posto já tem dono: o próprio pai, que é um monstro.|OL34755068W:13479971
+Mangá|Galaxy Express 999|Leiji Matsumoto|1977|12|銀河鉄道999|Tetsuro embarca num trem que cruza as estrelas para ganhar um corpo de máquina. Em cada parada, ele muda de ideia.|OL8897529W:813545
+Mangá|Miss Kobayashi's Dragon Maid|Coolkyousinnjya|2013|14|小林さんちのメイドラゴン|Bêbada, Kobayashi convidou um dragão para morar com ela. No dia seguinte, ele bate à porta vestido de empregada.|OL19731395W:12749501
+Mangá|My Deer Friend Nokotan|Oshioshio|2019|14|しかのこのこのここしたんたん|Torako esconde da escola que já foi delinquente. A aluna nova tem chifres de cervo e fareja o segredo.|OL25550837W:15098061
+Mangá|Himouto! Umaru-chan|SankakuHead|2013|L|干物妹!うまるちゃん|Na rua, Umaru é a aluna perfeita. Em casa, veste um capuz de hamster, come salgadinho e explora o irmão.|OL20154844W:8799897
+Mangá|Fly Me to the Moon|Kenjiro Hata|2018|12|トニカクカワイイ|Nasa pede em casamento a garota que o salvou de um acidente. Ela aceita, e os dois mal se conhecem.|OL21684771W:14825881
+Mangá|WataMote|Nico Tanigawa|2011|14|私がモテないのはどう考えてもお前らが悪い!|Tomoko achava que no ensino médio seria popular. Ela mal consegue dizer bom dia, e a culpa é sempre dos outros.|OL19706307W:11687134
+Mangá|Sazae-san|Machiko Hasegawa|1946|L|サザエさん|A dona de casa Sazae vive descalça de tanta pressa. A tira acompanhou o Japão do pós-guerra dia a dia.|OL9065715W:1043598
+Mangá|Capitão Harlock|Leiji Matsumoto|1977|12|宇宙海賊キャプテンハーロック|A Terra desistiu de lutar. Harlock, pirata do espaço, segue sozinho contra uma invasão em que ninguém acredita.|OL20148690W:8792889
+Mangá|Samurai Deeper Kyo|Akimine Kamijyo|1999|16|SAMURAI DEEPER KYO|Uma caçadora de recompensas acha um vendedor de remédios medroso. Dentro dele dorme o matador de mil homens.|OL8981645W:865402
+Mangá|Sugar Sugar Rune|Moyoco Anno|2003|L|シュガシュガルーン|Duas bruxinhas vêm à Terra disputar o trono. Ganha quem recolher mais corações apaixonados.|OL8897790W:212214
+Mangá|Gunslinger Girl|Yu Aida|2002|16|GUNSLINGER GIRL|Meninas entre a vida e a morte ganham corpo artificial e uma arma. O governo italiano as chama de assistência.|OL8752718W:758582
+Mangá|Gakuen Alice|Tachibana Higuchi|2003|10|学園アリス|Mikan segue a melhor amiga até uma escola para crianças com dons. O dela é anular o dos outros.|OL9786483W:2843808
+Mangá|Ashita no Joe|Ikki Kajiwara|1968|12|あしたのジョー|Joe sai da rua e do reformatório para o boxe. Ele só sabe lutar até não sobrar nada, só cinza.|OL38047966W:15239055
+Mangá|Shugo Chara!|Peach-Pit|2005|L|しゅごキャラ!|Todos acham Amu fria e durona. Ela deseja mudar, e da cama saem três ovos com quem ela gostaria de ser.|OL9167496W:212553
+Mangá|The Fragrant Flower Blooms with Dignity|Saka Mikami|2021|12|薫る花は凛と咲く|Rintaro tem cara de mau e estuda na escola malvista. Kaoruko, da escola de elite ao lado, não vê isso nele.|OL37443145W:15133089
+Mangá|Kekkaishi|Yellow Tanabe|2003|12|結界師|Yoshimori quer fazer bolos, mas toda noite precisa expulsar monstros da escola construída em terra sagrada.|OL8783045W:863671
+Mangá|07-Ghost|Yuki Amemiya|2005|14|07-GHOST|Teito foi escravo e é o melhor da academia militar. Descobre quem matou o pai e foge para uma igreja.|OL20007237W:12776245
+Mangá|Gachiakuta|Kei Urana|2022|16|ガチアクタ|Quem é condenado cai no abismo do lixo. Rudo aprende lá embaixo a lutar com objetos que alguém amou.|OL37439927W:14554229
+Mangá|Welcome to Demon School! Iruma-kun|Osamu Nishi|2017|10|魔入りました！入間くん|Os pais vendem Iruma a um demônio, que o adota como neto. Na escola nova, ninguém pode saber que ele é humano.|OL28712827W:14415117
+Mangá|Rin-ne|Rumiko Takahashi|2009|12|境界のRINNE|Sakura vê fantasmas desde pequena. O colega Rinne ajuda as almas a partir, e é pobre demais para o serviço.|OL34989133W:13944135
+Mangá|Don't Toy With Me, Miss Nagatoro|Nanashi|2017|16|イジらないで、長瀞さん|Uma caloura implica com o veterano tímido que desenha. A provocação vai virando outra coisa.|OL20699247W:9375600
+Mangá|Blue Box|Kōji Miura|2021|L|アオのハコ|Taiki joga badminton e gosta da estrela do basquete. Um dia, ela aparece morando na casa dele.|OL28353585W:13745877
+Mangá|Speed Racer|Tatsuo Yoshida|1966|L|マッハGoGoGo|Speed corre pelo mundo no Mach 5, carro cheio de truques feito pelo pai. Um piloto mascarado o vigia.|OL17825796W:8117307
+Mangá|Gravitation|Maki Murakami|1996|16|グラビテーション|Shuichi quer que sua banda estoure. Um escritor famoso diz que a letra dele é um lixo, e ele se apaixona.|OL5798934W:865474
+Mangá|Chihayafuru|Yuki Suetsugu|2007|L|ちはやふる|Chihaya descobre o karuta, jogo de cartas com poemas antigos. Quer ser a melhor e reunir os amigos de infância.|OL15974431W:13035672
+Mangá|Kowloon Generic Romance|Jun Mayuzuki|2019|14|九龍ジェネリックロマンス|Reiko trabalha numa imobiliária e gosta do colega. Um dia acha a foto da noiva dele, e o rosto é o dela.|OL27281407W:14408907
+Mangá|Monthly Girls' Nozaki-kun|Izumi Tsubaki|2011|L|月刊少女野崎くん|Chiyo se declara, e Nozaki entende que ela quer um autógrafo. Ele desenha mangá romântico em segredo.|OL20011853W:15160851
+Mangá|Emma (Kaoru Mori)|Kaoru Mori|2002|14|エマ|Na Londres vitoriana, uma criada de óculos e um herdeiro rico se apaixonam. A diferença de classe não perdoa.|OL8699558W:749562
+Mangá|Yakitate!! Japan|Takashi Hashiguchi|2001|L|焼きたて!!ジャぱん|Kazuma tem mãos quentes e um sonho: criar o pão do Japão. Os jurados reagem a cada mordida com exagero.|OL8783683W:765313
+Mangá|Gon|Masashi Tanaka|1991|L|ゴン|Gon é um dinossauro pequeno, forte e mal-humorado que ficou para trás. Não há uma só palavra, só natureza.|OL725953W:1729397
+Mangá|Teasing Master Takagi-san|Sōichirō Yamamoto|2013|L|からかい上手の高木さん|Takagi sempre vence as brincadeiras e deixa Nishikata vermelho. Ele planeja a revanche e perde de novo.|OL19751444W:14640801
+Mangá|A Certain Scientific Railgun|Kazuma Kamachi|2009|14|とある科学の超電磁砲|Mikoto dispara moedas com eletricidade numa cidade de estudantes com poderes. Alguém está fazendo clones dela.|OL17440430W:7583145
+Mangá|Codename: Sailor V|Naoko Takeuchi|1991|L|コードネームはセーラーV|Mina gosta de esporte e de garotos. Um gato branco avisa que ela é Sailor V, antes de existir Sailor Moon.|OL5855140W:15238149
+Mangá|Black Cat|Kentaro Yabuki|2000|12|BLACK CAT|Train era o melhor assassino de uma sociedade secreta. Largou tudo para caçar recompensas e viver solto.|OL9017508W:984665
+Mangá|Liar Game|Shinobu Kaitani|2005|14|LIAR GAME|Nao é honesta demais e recebe uma mala de dinheiro num jogo de mentiras. Para não falir, pede ajuda a um golpista.|OL35051894W:14022145
+Mangá|March Comes in Like a Lion|Chica Umino|2007|L|3月のライオン|Rei é jogador profissional de shogi aos 17 anos e vive sozinho. Três irmãs o chamam para jantar.|OL16016856W:15215127
+Mangá|ReLIFE|Yayoiso|2013|12|ReLIFE|Arata tem 27 anos e nenhum emprego. Uma pílula o faz parecer ter 17, e ele volta à escola por um ano.|OL47037497W:15677075
+Mangá|Kagurabachi|Takeru Hokazono|2023|16|カグラバチ|Chihiro aprendia a forjar espadas com o pai. Mataram o pai e levaram as lâminas, e ele vai buscá-las.|OL38010701W:14617789
+Mangá|Moriarty the Patriot|Ryōsuke Takeuchi|2016|14|憂国のモリアーティ|E se Moriarty fosse o herói? O professor planeja crimes perfeitos para derrubar a nobreza inglesa.|OL21684763W:10505274
+Mangá|Skip and Loafer|Misaki Takamatsu|2018|L|スキップとローファー|Mitsumi sai do interior para Tóquio com a vida planejada. Tropeça no primeiro dia e faz um amigo.|OL25484063W:13820250
+Mangá|Bunny Drop|Yumi Unita|2005|12|うさぎドロップ|No enterro do avô, Daikichi conhece Rin, filha que ninguém sabia existir. Solteiro, decide criá-la.|OL19086631W:8402525
+Mangá|Mieruko-chan|Tomoki Izumi|2018|14|見える子ちゃん|Miko passou a ver fantasmas horríveis. A única defesa que encontrou é fingir que não está vendo nada.|OL34755223W:13480227
+Mangá|A Lei de Ueki|Tsubasa Fukuchi|2001|L|うえきの法則|Ueki transforma lixo em árvore. Entra num torneio que escolhe o próximo deus e luta pelos outros.|OL8783659W:765310
+Mangá|The Dangers in My Heart|Norio Sakurai|2018|14|僕の心のヤバイやつ|Ichikawa se imagina um psicopata. Observa a garota mais bonita da sala e descobre que ela come escondida.|OL38038639W:15147810
+Mangá|GetBackers|Yuya Aoki|1999|14|GetBackers-奪還屋|Ban tem uma mão que esmaga e Ginji solta choque. Juntos recuperam qualquer coisa roubada, quase sempre sem lucro.|OL5855357W:865719
+Mangá|The Wallflower|Tomoko Hayakawa|2000|12|ヤマトナデシコ七変化♡|Quatro rapazes moram de graça numa mansão se transformarem a sobrinha da dona numa dama. Ela adora terror.|OL19971176W:9051338
+Mangá|Summer Time Rendering|Yasuki Tanaka|2017|16|サマータイムレンダ|Shinpei volta à ilha para o enterro de uma amiga. Há sombras tomando o lugar das pessoas, e o dia se repete.|OL35032943W:13999820
+Mangá|The Elusive Samurai|Yūsei Matsui|2021|14|逃げ上手の若君|O jovem Tokiyuki perde a família e o clã numa traição. O talento dele não é lutar, é fugir.|OL26664167W:13554187
+Mangá|Zom 100: Bucket List of the Dead|Haro Aso|2018|16|ゾン100〜ゾンビになるまでにしたい100のこと〜|Akira odeia o emprego. Quando os zumbis tomam Tóquio, ele comemora a folga e faz uma lista do que quer viver.|OL24235606W:10715941
+Mangá|Space Brothers|Chūya Koyama|2007|L|宇宙兄弟|Dois irmãos juraram ir ao espaço. O caçula já está a caminho da Lua, e o mais velho foi demitido.|OL29354098W:13006962
+Mangá|The Kindaichi Case Files|Yōzaburō Kanari|1992|14|金田一少年の事件簿|Kindaichi parece um aluno preguiçoso, mas é neto de um grande detetive. Onde ele vai, alguém morre.|OL13741585W:865491
+Mangá|A Menina do Outro Lado|Nagabe|2015|12|とつくにの少女|Shiva, uma menina, vive na floresta com uma criatura de chifres. Os dois não podem se tocar.|OL34312054W:13199594
+Mangá|Thermae Romae|Mari Yamazaki|2008|14|テルマエ・ロマエ|Um arquiteto da Roma antiga sem ideias afunda na água e sai num banho público do Japão de hoje.|OL17455308W:7612838
+Mangá|Is the Order a Rabbit?|Koi|2011|L|ご注文はうさぎですか?|Cocoa aluga um quarto num café cheio de coelhos. Um deles, no balcão, fala com voz de avô.|OL24798924W:11563499
+Mangá|S.A: Special A|Maki Minami|2003|10|S・A|Hikari perde para Kei em tudo desde os seis anos. Está tão ocupada em vencê-lo que não nota que ele a ama.|OL19702304W:2806169
+Mangá|School-Live!|Norimitsu Kaihō|2012|14|がっこうぐらし!|Quatro garotas moram na escola e adoram o clube. Só uma delas não percebe por que as janelas estão quebradas.|OL20644911W:9270015
+Mangá|My Love Story!!|Kazune Kawahara|2011|L|俺物語!!|Takeo é enorme, e as garotas sempre preferem o amigo bonito. Ele salva Yamato e tem certeza de que ela também.|OL19983658W:14553672
+Mangá|New Game!|Shōtarō Tokunō|2013|L|NEW GAME!|Aoba se forma e vai trabalhar na empresa que fez o jogo de sua infância. Todos acham que ela é criança.|OL19749183W:15116295
+Mangá|Kids on the Slope|Yuki Kodama|2007|12|坂道のアポロン|Em 1966, um aluno de piano clássico conhece o mais brigão da escola. O jazz os une no porão de uma loja.|OL35033566W:14000550
+Mangá|Neste Canto do Mundo|Fumiyo Kōno|2006|12|この世界の片隅に|Suzu se casa e vai para Kure, perto de Hiroshima. Desenha, cozinha com pouco e tenta viver durante a guerra.|OL19731992W:13813062
+Mangá|Grand Blue Dreaming|Kenji Inoue|2014|16|ぐらんぶる|Iori se muda para perto do mar e espera uma vida nova na faculdade. O clube de mergulho quase só bebe.|OL20172169W:15221507
+Mangá|Shikimori's Not Just a Cutie|Keigo Maki|2018|L|可愛いだけじゃない式守さん|Izumi é azarado e vive em perigo. A namorada é uma graça, até a hora em que precisa salvá-lo.|OL21911000W:12954825
+Mangá|Tomo-chan Is a Girl!|Fumita Yanagida|2015|12|トモちゃんは女の子!|Tomo se declara ao melhor amigo, que entende como amizade. Ele a trata como mais um dos rapazes.|OL20172779W:8819558
+Mangá|My Little Monster|Robico|2008|12|となりの怪物くん|Shizuku só pensa em estudar. Vai entregar a matéria ao colega suspenso, e ele resolve que são amigos.|OL19994374W:11683648
+Mangá|Pop Team Epic|Ōkawa Bkub|2014|12|ポプテピピック|Uma baixinha brava e uma alta calma fazem piadas que não explicam. Nada tem sentido, e é de propósito.|OL22706107W:10488841
+Mangá|Nura: Rise of the Yokai Clan|Hiroshi Shiibashi|2008|12|ぬらりひょんの孫|Rikuo é um quarto monstro. De dia quer ser um bom menino, de noite comanda os espíritos do avô.|OL17376391W:7455702
+Mangá|You're Under Arrest|Kōsuke Fujishima|1986|12|逮捕しちゃうぞ|Miyuki entende de motores, Natsumi tem força de sobra. As duas policiais de trânsito não deixam ninguém escapar.|OL8898462W:989519
+Mangá|Saikano|Shin Takahashi|1999|16|最終兵器彼女|Chise e Shuji acabaram de começar a namorar. Ela é a arma secreta do exército, e a guerra a leva aos poucos.|OL8783407W:863296
+Mangá|A Sign of Affection|suu Morishita|2019|L|ゆびさきと恋々|Yuki é surda e nunca saiu muito do seu mundo. No trem, um rapaz que viajou por toda parte quer aprender a língua dela.|OL24241610W:10720565
+Mangá|Haven't You Heard? I'm Sakamoto|Nami Sano|2012|L|坂本ですが？|Sakamoto faz tudo com elegância, até fugir de uma abelha. Os rivais tentam humilhá-lo e só o ajudam a brilhar.|OL20007261W:12188777
+Mangá|Bloom Into You|Nio Nakatani|2015|12|やがて君になる|Yuu não sabe o que é se apaixonar. Uma veterana se declara e pede uma coisa: que ela não a ame de volta.|OL20686232W:9358940
+Mangá|Keep Your Hands Off Eizouken!|Sumito Ōwara|2016|L|映像研には手を出すな!|Três alunas querem fazer um desenho animado. Uma inventa mundos, outra anima e a terceira cuida do dinheiro.|OL20892206W:10223725
+Mangá|Saiyuki|Kazuya Minekura|1999|14|最遊記|Um monge que fuma e atira viaja para o oeste com três companheiros. Os monstros ficaram loucos, e há um culpado.|OL5855009W:865738
+Mangá|Flying Witch|Chihiro Ishizuka|2012|L|ふらいんぐうぃっち|Makoto, bruxa de quinze anos, vai morar com os primos no interior. Planta, passeia e colhe mandrágora.|OL19712076W:12750129
+Mangá|As Flores do Mal (mangá)|Shūzō Oshimi|2009|16|惡の華|Kasuga rouba a roupa de ginástica de uma colega. Outra aluna viu, e o silêncio dela tem um preço.|OL19271992W:15273783
+Mangá|Kubo Won't Let Me Be Invisible|Nene Yukimori|2019|L|久保さんは僕を許さない|Shiraishi é tão apagado que ninguém o nota. Kubo nota sempre, e adora provocar.|OL26664184W:12749497
+Mangá|One Week Friends|Matcha Hazuki|2012|L|一週間フレンズ。|Toda segunda-feira, Kaori esquece os amigos. Yuki se apresenta de novo e pede outra vez para ser amigo dela.|OL19737644W:13203609
+Mangá|Burn the Witch|Tite Kubo|2018|12|バーン・ザ・ウィッチ|Na Londres de baixo, dragões existem e só bruxas os enxergam. Duas delas trabalham para controlá-los.|OL25316194W:14204466
+Mangá|Fênix|Osamu Tezuka|1967|14|火の鳥|Quem beber o sangue da fênix não morre. Do passado ao futuro distante, pessoas se perdem atrás dela.|OL5769568W:813877
+Mangá|Code:Breaker|Akimine Kamijyo|2008|16|CØDE:BREAKER|Sakura vê um colega queimar pessoas com chama azul. Ele não existe no papel e pune quem escapa da lei.|OL15267703W:6667582
+Mangá|Say I Love You|Kanae Hazuki|2008|14|好きっていいなよ。|Mei não confia em ninguém desde pequena. Sem querer, acerta um chute no rapaz mais popular da escola.|OL20032998W:13641192
+Mangá|Inu x Boku SS|Cocoa Fujiwara|2009|14|妖狐×僕SS|Ririchiyo se muda para um prédio de luxo para ficar só. Cada morador traz um segurança, e o dela é uma raposa.|OL20009103W:15279172
+Mangá|Land of the Lustrous|Haruko Ichikawa|2012|14|宝石の国|Seres feitos de pedras preciosas lutam contra quem quer usá-los de enfeite. O mais frágil busca uma função.|OL19731995W:15212071
+Mangá|After the Rain|Jun Mayuzuki|2014|14|恋は雨上がりのように|Akira era corredora e se machucou. Na lanchonete onde trabalha, apega-se ao gerente, bem mais velho.|OL20554260W:9196594
+Mangá|Astra Lost in Space|Kenta Shinohara|2016|L|彼方のアストラ|Nove alunos vão acampar em outro planeta e acabam jogados no espaço. Um deles não quer que voltem.|OL22449026W:10462992
+Mangá|Arte (Kei Okubo)|Kei Okubo|2013|12|アルテ|Na Florença do século 16, uma nobre corta o cabelo e procura um mestre que aceite uma mulher pintora.|OL24570104W:11222057
+Mangá|Ranking of Kings|Sōsuke Tōka|2017|10|王様ランキング|O príncipe Bojji não ouve e mal segura uma espada. Todos riem, menos uma sombra que vira sua amiga.|OL34755084W:13479990
+Mangá|A Couple of Cuckoos|Miki Yoshikawa|2020|12|カッコウの許嫁|Nagi e Erika foram trocados na maternidade. Os pais têm uma solução: que os dois se casem.|OL34952769W:13786235
+Mangá|Medalist|Tsurumaikada|2020|L|メダリスト|Inori já é considerada velha para patinar no gelo. Tsukasa também começou tarde e aceita ser o técnico dela.|OL34755087W:13479998
+Mangá|Witch Watch|Kenta Shinohara|2021|L|ウィッチウォッチ|Nico volta para treinar como bruxa na casa do amigo de infância. As magias quase sempre dão errado.|OL38406047W:14640608
+Mangá|Zombie-Loan|Peach-Pit|2002|14|ZOMBIE-LOAN|Dois rapazes deviam ter morrido num acidente. Para pagar a dívida, caçam zumbis para uma agência.|OL9496056W:2601696
+Mangá|Tekkon Kinkreet|Taiyō Matsumoto|1993|16|鉄コン筋クリート|Preto e Branco são órfãos e donos das ruas da cidade. A máfia chega para derrubar tudo.|OL8897521W:11888458
+Mangá|Yokohama Kaidashi Kikō|Hitoshi Ashinano|1994|L|ヨコハマ買い出し紀行|O mar subiu e a humanidade se apaga devagar. Uma androide cuida de um café e espera os poucos fregueses.|OL9061743W:12855315
+Mangá|Gunsmith Cats|Kenichi Sonoda|1991|16|ガンスミスキャッツ|Rally vende armas em Chicago e caça bandidos. A sócia adora bombas, e o carro delas não para inteiro.|OL35247912W:14277221
+Mangá|Wandering Son|Takako Shimura|2002|12|放浪息子|Shuichi quer ser menina, e Yoshino quer ser menino. Os dois crescem dividindo o segredo.|OL16574630W:7090684
+Mangá|O-Parts Hunter|Seishi Kishimoto|2001|14|666〜サタン〜|Ruby procura relíquias e acha Jio, menino que só confia em dinheiro. Dentro dele mora um demônio.|OL8783829W:765363
+Mangá|Yowamushi Pedal|Wataru Watanabe|2008|L|弱虫ペダル|Onoda pedala noventa quilômetros para comprar brinquedos de anime. O clube de ciclismo percebe.|OL20475809W:15086761
+Mangá|Kodocha|Miho Obana|1994|L|こどものおもちゃ|Sana é atriz aos onze anos e tem energia de sobra. Decide enfrentar o pior aluno da sala, que está sofrendo.|OL5859525W:956988
+Mangá|Chibi Vampire|Yuna Kagesaki|2003|14|かりん|Karin é uma vampira ao contrário: produz sangue demais e precisa dar. O colega novo piora tudo.|OL9000793W:878855
+Mangá|Tomodachi Game|Mikoto Yamaguchi|2013|16|トモダチゲーム|Cinco amigos são forçados a jogar por uma dívida. As regras são simples, difícil é não trair.|OL35033527W:14000492
+Mangá|The Darwin Incident|Shun Umezawa|2020|14|ダーウィン事変|Charlie é meio humano, meio chimpanzé. Ele só quer estudar, e um grupo extremista tem planos para ele.|OL34262420W:13160252
+Mangá|Daemons of the Shadow Realm|Hiromu Arakawa|2021|14|黄泉のツガイ|Dois gêmeos nascidos entre a noite e o dia foram separados. Cada um tem quem o proteja e quem o use.|OL34262479W:15275597
+Mangá|Hi Score Girl|Rensuke Oshikiri|2010|12|ハイスコアガール|Em 1991, Haruo só é bom em fliperama. A colega rica e calada que nunca fala o derrota sem piscar.|OL25450871W:12417255
+Mangá|We Were There|Yūki Obata|2002|14|僕等がいた|Nanami se apaixona pelo rapaz mais querido da sala. Ele ainda não se recuperou da namorada que morreu.|OL17399589W:7502018
+Mangá|Kaiji|Nobuyuki Fukumoto|1996|16|賭博黙示録カイジ|Kaiji foi fiador de um amigo e herdou a dívida. Num navio, joga pedra, papel e tesoura pela própria vida.|OL20617272W:9246127
+Mangá|Sleepy Princess in the Demon Castle|Kagiji Kumanomata|2016|L|魔王城でおやすみ|A princesa foi raptada pelo rei demônio e não quer fugir. O problema é que na cela ela não dorme.|OL19751435W:12953594
+Mangá|Whisper Me a Love Song|Eku Takeshima|2019|L|ささやくように恋を唄う|Himari ouve uma veterana cantar e diz que foi amor à primeira vista. Falava da música, e a outra entendeu diferente.|OL22160341W:12817094
+Mangá|Wolf Girl and Black Prince|Ayuko Hatta|2011|14|オオカミ少女と黒王子|Erika inventou um namorado para as amigas. O rapaz da foto topa fingir, desde que ela obedeça como um cachorro.|OL20978125W:10315535
+Mangá|Peach Girl|Miwa Ueda|1997|14|ピーチガール|Momo nada e tem a pele bronzeada, e por isso a julgam. A melhor amiga quer tudo o que é dela.|OL5854526W:874062
+Mangá|Twin Star Exorcists|Yoshiaki Sukeno|2013|14|双星の陰陽師|Rokuro largou o exorcismo e quer ser qualquer outra coisa. Uma garota cai do céu, e a profecia fala dos dois.|OL35077918W:14055150
+Mangá|RG Veda|CLAMP|1989|14|聖伝-RG VEDA|Um rei tomou o céu à força. A profecia reúne seis estrelas contra ele, e a primeira é uma criança.|OL5750858W:874300
+Mangá|Cromartie High School|Eiji Nonaka|2000|14|魁!!クロマティ高校|Kamiyama é bom aluno e entra na pior escola de Tóquio. Entre os colegas há um robô e um gorila.|OL8753019W:758681
+Mangá|Mission: Yozakura Family|Hitsuji Gondaira|2019|12|夜桜さんちの大作戦|Taiyo só fala com a amiga de infância, filha de uma família de espiões. Para viver, casa-se com ela.|OL21715062W:10396401
+Mangá|Level E|Yoshihiro Togashi|1995|12|レベルE|Um príncipe alienígena cai na Terra. É o mais inteligente do universo e só usa isso para atormentar os outros.|OL34755060W:13479956
+Mangá|Ping Pong|Taiyō Matsumoto|1996|12|ピンポン|Smile joga pingue-pongue muito bem e não liga. Peco vive disso. Um campeonato muda o que cada um pensa de si.|OL20873604W:10194624
+Mangá|King of Thorn|Yūji Iwahara|2002|16|いばらの王|Uma doença transforma gente em pedra. Alguns são congelados e acordam num castelo tomado por espinhos e monstros.|OL9000769W:878822
+Mangá|Blue Giant|Shinichi Ishizuka|2013|L|BLUE GIANT|Dai ouve jazz ao vivo uma vez e compra um saxofone. Toca na beira do rio todo dia para ser o melhor do mundo.|OL39253344W:14658430
+Mangá|Blood Lad|Yūki Kodama|2009|14|ブラッドラッド|Staz é um vampiro que manda num bairro do inferno e só liga para o Japão. Uma humana aparece, e vira fantasma.|OL17526743W:7755153
+Mangá|City|Keiichi Arawi|2016|L|CITY|Uma universitária sem dinheiro, uma velha dona de restaurante e uma cidade inteira de gente esquisita.|OL43449278W:15090186
+Mangá|Ikigami: Prenúncio da Morte|Motorō Mase|2005|16|イキガミ|O governo escolhe jovens para morrer e avisa um dia antes. Fujimoto é o funcionário que entrega a carta.|OL34907138W:13715989
+Mangá|O Cara que Estou a Fim Não é um Cara?!|Sumiko Arai|2022|L|気になってる人が男じゃなかった|Aya se apaixona pelo atendente estiloso da loja de discos. Não sabe que é a colega quieta da carteira ao lado.|OL44691347W:15156258
+Mangá|The Duke of Death and His Maid|Inoue|2017|12|死神坊ちゃんと黒メイド|Tudo o que o duque toca morre. A empregada não tem medo e vive chegando perto demais.|OL26084076W:14707896
+Mangá|Saint Seiya: The Lost Canvas|Shiori Teshirogi|2006|12|聖闘士星矢 THE LOST CANVAS 冥王神話|No século 18, Tenma vira cavaleiro de Pégaso. O amigo de infância dele é o corpo escolhido por Hades.|OL24166342W:10580521
+Mangá|Moyasimon|Masayuki Ishikawa|2004|12|もやしもん|Tadayasu enxerga micróbios a olho nu e conversa com eles. Entra na faculdade de agricultura e todos querem usá-lo.|OL17485068W:7671927
+Mangá|Oishinbo|Tetsu Kariya|1983|12|美味しんぼ|Um jornalista preguiçoso tem o melhor paladar do Japão. Precisa montar o cardápio perfeito e enfrentar o pai.|OL35078436W:7684679
+Mangá|Wish|CLAMP|1995|12|Wish|Um médico acha um anjo preso numa árvore e ganha um desejo. Ele diz que já tem tudo o que quer.|OL8214685W:865227
+Mangá|Sacrificial Princess and the King of Beasts|Yū Tomofuji|2015|10|贄姫と獣の王|Sariphi é a nonagésima nona oferta ao rei das feras. Ela não tem medo dele e acaba virando rainha.|OL19751209W:15113868
+Mangá|Sweet Blue Flowers|Takako Shimura|2004|12|青い花|Fumi reencontra a amiga de infância no trem da escola. Entre amores que dão errado, as duas voltam a se aproximar.|OL19720985W:12750139
+Mangá|Drifting Dragons|Taku Kuwabara|2016|12|空挺ドラゴンズ|A tripulação de um navio voador caça dragões, vende a carne e cozinha o resto. As receitas vêm junto.|OL35032977W:13999857
+Mangá|Children of the Whales|Abi Umeda|2013|12|クジラの子らは砂上に歌う|Numa ilha que navega num mar de areia, quem tem poder morre cedo. Chakuro registra tudo, até acharem alguém.|OL19728128W:8779787
+Mangá|Baby & Me|Marimo Ragawa|1991|L|赤ちゃんと僕|A mãe morreu, e Takuya, de dez anos, cuida do irmão bebê. Ele cansa, sente raiva e ama.|OL8783418W:764944
+Mangá|Red River|Chie Shinohara|1995|14|天は赤い河のほとり|Yuri é puxada para o império hitita por uma rainha que quer seu sangue. O príncipe a protege.|OL8783019W:863357
+Mangá|Mao|Rumiko Takahashi|2019|14|MAO|Nanoka morreu num acidente e está viva. Atravessa uma rua velha, cai no passado e conhece um exorcista amaldiçoado.|OL25316193W:12160611
+Mangá|Pumpkin Scissors|Ryōtarō Iwanaga|2002|16|パンプキン・シザーズ|A guerra acabou, e a miséria ficou. Um pelotão do exército cuida do que sobrou, com um gigante gentil.|OL9466750W:2405582
+Mangá|Spiral: The Bonds of Reasoning|Kyō Shirodaira|1999|12|スパイラル 〜推理の絆〜|O irmão detetive de Ayumu sumiu atrás das Crianças da Lâmina. Agora elas testam Ayumu, com enigmas que matam.|OL9065270W:1043217
+Mangá|Nabari no Ou|Yuhki Kamatani|2004|14|隠の王|Miharu não liga para nada. Dentro dele está a técnica ninja mais poderosa, e todos os clãs a querem.|OL17540489W:7782611
+Mangá|Dengeki Daisy|Kyousuke Motomi|2007|14|電撃デイジー|Teru perdeu o irmão e só tem um celular, em que alguém chamado Daisy a consola. Daisy trabalha na escola.|OL34848655W:13631765
+Mangá|Time Stranger Kyoko|Arina Tanemura|2000|L|時空異邦人KYOKO|Kyoko só não vira princesa se acordar a irmã gêmea. Para isso, procura doze pessoas e doze pedras do tempo.|OL35247032W:14276185
+Mangá|A Jornada de Shuna|Hayao Miyazaki|1983|10|シュナの旅|O príncipe de um vale pobre parte atrás de uma semente dourada que pode acabar com a fome.|OL20006893W:15277270
+Mangá|Life Lessons with Uramichi Oniisan|Gaku Kuze|2017|14|うらみちお兄さん|Na TV, Uramichi faz ginástica com as crianças. Entre um sorriso e outro, conta como é ser um adulto cansado.|OL24348094W:10872465
+Mangá|Please Save My Earth|Saki Hiwatari|1986|14|ぼくの地球を守って|Sete jovens japoneses têm o mesmo sonho: eram cientistas na Lua, vigiavam a Terra e morreram lá.|OL8699516W:863064
+Mangá|House of Five Leaves|Natsume Ono|2005|14|さらい屋 五葉|Um samurai tímido demais para o emprego aceita ser guarda-costas. O patrão chefia um bando de sequestradores.|OL17397368W:7497597
+Mangá|Wave, Listen to Me!|Hiroaki Samura|2014|14|波よ聞いてくれ|Minare reclama do ex para um estranho num bar. No dia seguinte, ouve o desabafo no rádio.|OL21670344W:15139833
+Mangá|Pet Shop of Horrors|Matsuri Akino|1994|16|Petshop of Horrors|Conde D vende animais raros em Chinatown. Há um contrato, e quem quebra uma cláusula se arrepende.|OL24335379W:865498
+Mangá|Crianças do Mar|Daisuke Igarashi|2006|12|海獣の子供|Ruka passa o verão no aquário e conhece dois meninos criados no mar. Peixes do mundo todo estão sumindo.|OL17927793W:14363666
+Mangá|Antique Bakery|Fumi Yoshinaga|1999|14|西洋骨董洋菓子店|Quatro homens tocam uma confeitaria aberta até de madrugada. O dono não suporta doce e guarda um trauma.|OL8809154W:814571
+Mangá|Ōoku: The Inner Chambers|Fumi Yoshinaga|2004|16|大奥|Uma doença mata os homens do Japão. As mulheres governam, e o palácio do xogum guarda os rapazes mais belos.|OL17321210W:7400198
+Mangá|Thus Spoke Kishibe Rohan|Hirohiko Araki|1997|14|岸辺露伴は動かない|Rohan desenha mangá e lê as pessoas como livros. Atrás de boas histórias, encontra regras que não se quebram.|OL28182324W:15260681
+Mangá|Sunny|Taiyō Matsumoto|2010|12|Sunny|Num lar para crianças longe dos pais, um carro velho e parado leva cada uma aonde ela quiser.|OL19702067W:11888664
+HQ|O Fantasma|Lee Falk|1936|L|The Phantom|Há quatro séculos o mesmo mascarado guarda a selva de Bengala. O segredo é que o filho sempre assume.|OL17444737W:7591741
+HQ|Dennis, o Pimentinha|Hank Ketcham|1951|L|Dennis the Menace|Dennis tem cinco anos e muita boa vontade. Quem paga é o vizinho, o senhor Wilson.|OL16067408W:11574418
+HQ|Dick Tracy|Chester Gould|1931|12|Dick Tracy|O detetive de queixo quadrado persegue vilões de cara deformada. Usava rádio no pulso em 1946.|OL6812930W:880120
+HQ|Spy vs. Spy|Antonio Prohías|1961|10|Spy vs. Spy|Um espião de preto e um de branco armam ciladas um para o outro. Não falam, e nunca há vencedor.|OL18571841W:6305652
+HQ|Belinda|Chic Young|1930|L|Blondie|Belinda era festeira e casou com Dagoberto por amor. Ele só pensa em sanduíche, soneca e no patrão.|OL34956588W:13828206
+HQ|Príncipe Valente|Hal Foster|1937|10|Prince Valiant|Um príncipe exilado chega à corte do rei Artur e vira cavaleiro. Ele cresce, casa e envelhece nas páginas.|OL5295775W:15710575
+HQ|Crônicas de Jerusalém|Guy Delisle|2011|12|Chroniques de Jérusalem|Delisle passa um ano em Jerusalém cuidando dos filhos enquanto a mulher trabalha. Desenha muros e filas.|OL16807979W:13104735
+HQ|Ronin|Frank Miller|1984|16|Ronin|Um samurai sem mestre renasce numa Nova York em ruínas. O demônio que matou seu senhor veio junto.|OL253462W:710357
+HQ|Os Lobos Dentro das Paredes|Neil Gaiman|2003|L|The Wolves in the Walls|Lucy ouve lobos nas paredes de casa. Ninguém acredita, e quando os lobos saem, acaba tudo.|OL679344W:8763452
+HQ|DC versus Marvel|Peter David|1996|10|DC vs. Marvel|Dois universos se chocam e os heróis de cada lado têm de lutar. Alguns resultados foram votados pelos leitores.|OL861444W:798124
+HQ|Doonesbury|Garry Trudeau|1970|14|Doonesbury|Universitários dos anos 1970 envelhecem junto com o país. A tira ganhou o Pulitzer falando de política.|OL31748657W:14459973
+HQ|Pogo|Walt Kelly|1951|L|Pogo|Um gambá filósofo e os bichos do pântano falam enrolado e acertam em cheio na política americana.|OL4969190W:15040395
+HQ|Cerebus|Dave Sim|1977|16|Cerebus|Um porco-da-terra de espada começa como piada de bárbaro. Vira primeiro-ministro, papa e muito mais.|OL2128696W:707718
+HQ|The Boondocks|Aaron McGruder|1999|14|The Boondocks|Dois irmãos negros vão morar com o avô num bairro branco e rico. Huey não deixa nada passar.|OL5729328W:469320
+HQ|Frango com Ameixas|Marjane Satrapi|2004|14|Pollo con ciruelas|Quebraram o instrumento de Nasser Ali, e nenhum outro serve. Ele se deita e decide morrer, em oito dias.|OL5735184W:139383
+HQ|O Estado Elétrico|Simon Stålenhag|2018|14|The Electric State|Em 1997, uma garota e um robô cruzam a América de carro. Pelo caminho, gente presa a capacetes virtuais.|OL19761147W:10511493
+HQ|A.C.|Johnny Hart|1958|L|B.C|Homens das cavernas inventam a roda, o fogo e a piada ruim. Formigas e mariscos também comentam.|OL15552542W:9680144
+HQ|Terry e os Piratas|Milton Caniff|1934|12|Terry and the Pirates|O garoto Terry vai à China atrás de um tesouro e fica. Enfrenta piratas e a perigosa Dragon Lady.|OL8556051W:2007901
+HQ|Quando o Vento Sopra|Raymond Briggs|1982|12|When the Wind Blows|Um casal de aposentados segue o folheto do governo para sobreviver à bomba atômica. Eles confiam nele.|OL462804W:9760952
+HQ|Rupert Bear|Mary Tourtel|1920|L|Rupert Bear 1966|Um urso branco de cachecol xadrez sai para um recado e acaba em outro mundo. Sempre volta para o chá.|OL19355424W:8469605
+HQ|Batman: O Homem que Ri|Ed Brubaker|2005|14|Batman, the man who laughs|O primeiro encontro do Batman com o Coringa: corpos sorrindo e um aviso pela TV de quem morre à meia-noite.|OL5753162W:14981957
+HQ|Kobane Calling|Zerocalcare|2015|16|Kobane Calling|O autor sai de Roma para a fronteira da Síria e encontra os curdos que resistem ao Estado Islâmico.|OL20702197W:15223302
+HQ|Patos: Dois Anos nos Campos de Petróleo|Kate Beaton|2022|16|Ducks|Para pagar a faculdade, Kate vai trabalhar no petróleo do Canadá. Quase só há homens, e isso pesa.|OL27043624W:12554333
+HQ|Crônicas Birmanesas|Guy Delisle|2007|12|Chroniques birmanes|Delisle vive um ano em Mianmar com a mulher e o bebê. A ditadura aparece nos detalhes do dia.|OL8026699W:6746955
+HQ|Zot!|Scott McCloud|1984|10|Zot!|Jenny é infeliz na Terra. Zot vem de um mundo onde tudo deu certo e não entende a tristeza dela.|OL640819W:6589027
+HQ|A Caçada|Pierre Christin|1983|16|The hunting party|Velhos líderes comunistas se reúnem na Polônia para caçar. Um deles não deve voltar vivo.|OL5137687W:732690
+HQ|Sereias de Gotham|Paul Dini|2009|14|Gotham City Sirens|Mulher-Gato, Hera Venenosa e Arlequina dividem um apartamento. Confiar uma na outra é a parte difícil.|OL20000755W:9069079
+HQ|Capitão América: Morre uma Lenda|Jeph Loeb|2007|12|Fallen Son: The Death of Captain America|O Capitão América morreu. Wolverine, Vingadores e Homem-Aranha passam, cada um, por uma fase do luto.|OL21015963W:13620660
+HQ|A Guerra dos Tronos (HQ)|Daniel Abraham|2011|16|A Game of Thrones|Os Stark, os Lannister e o Trono de Ferro em quadrinhos, na adaptação do livro de George R. R. Martin.|OL16665845W:14646189
+HQ|Morte: O Alto Preço da Vida|Neil Gaiman|1993|16|Death: The High Cost of Living|Um dia a cada século, a Morte vive como gente. Ela passa esse dia com um rapaz que queria morrer.|OL679275W:10484446
+HQ|Batman: Ano 100|Paul Pope|2006|14|Batman: Year 100|Gotham, 2039: um policial federal é morto e o suspeito usa capa. Num Estado que vigia tudo, ele não existe.|OL20015473W:12331046
+HQ|Eu Nunca Gostei de Você|Chester Brown|1994|14|I Never Liked You|Chester é adolescente e não consegue dizer palavrão nem o que sente. A mãe está doente, e ele se cala.|OL5429009W:734386
+HQ|Os Perdedores|Andy Diggle|2003|16|The Losers|Uma equipe de elite foi traída pela CIA e dada como morta. Ela volta para cobrar, roubo por roubo.|OL5858907W:748863
+HQ|Orquídea Negra|Neil Gaiman|1988|16|Black Orchid|Uma heroína é morta e renasce, metade planta. Vai procurar quem era, sem usar violência.|OL679322W:710382
+HQ|A Lenda de Korra: Guerras Territoriais|Michael Dante DiMartino|2017|12|The Legend of Korra: Turf Wars|Korra e Asami voltam do mundo espiritual juntas. Um empresário quer o portal, e as gangues querem a cidade.|OL19714040W:15183014
+HQ|Camelot 3000|Mike W. Barr|1982|12|Camelot 3000|No ano 3000, alienígenas invadem a Terra. O rei Artur acorda, e a távola renasce em pessoas de hoje.|OL22298080W:10451767
+HQ|The Hunting Accident|David L. Carlson|2017|16|The Hunting Accident: A True Story of Crime and Poetry|O pai de Charlie dizia que ficou cego caçando. Foi num assalto, e na prisão Dante o salvou.|OL24343840W:10866551
+HQ|A Arte de Charlie Chan Hock Chye|Sonny Liew|2015|14|The Art Of Charlie Chan Hock Chye|A vida de um quadrinista de Singapura que nunca existiu conta a história real que o país prefere calar.|OL26416223W:12370994
+HQ|Arqueiro Verde: O Espírito da Flecha|Kevin Smith|2001|14|Green Arrow: Quiver|Oliver Queen morreu e aparece vivo, sem memória dos últimos anos. Voltar tem um preço, e alguém quer cobrar.|OL543272W:798662
+HQ|Modesty Blaise|Peter O'Donnell|1965|14|Modesty Blaise|Modesty comandou uma rede de crimes e se aposentou rica. O tédio a leva a trabalhar para os ingleses.|OL3021337W:6292128
+HQ|Awkward|Svetlana Chmakova|2015|L|Awkward|No primeiro dia, Peppi empurra o menino que quis ajudá-la. Pedir desculpa é difícil, e os clubes são rivais.|OL17635402W:8967454
+HQ|Capuz Vermelho e os Foragidos|Scott Lobdell|2011|14|Red Hood and The Outlaws|Jason Todd, o Robin que morreu e voltou, junta-se a Arsenal e Estelar. Nenhum deles quer ser herói.|OL16673213W:14416162
+HQ|Era a Guerra de Trincheiras|Jacques Tardi|1982|16|C'était la guerre des tranchées|Soldados franceses nas trincheiras de 1914. Não há herói nem glória, só lama, medo e ordens.|OL17556605W:7814804
+HQ|Batman: Noel|Lee Bermejo|2011|12|Batman: Noël|Batman usa um pai pobre como isca para o Coringa. Na noite de Natal, três visitas o fazem pensar.|OL26239012W:12239069
+HQ|O Quinto Beatle|Vivek J. Tiwary|2013|14|The Fifth Beatle|Brian Epstein ouviu os Beatles num porão e os levou ao mundo. Era gay quando isso dava cadeia.|OL19707626W:11631515
+HQ|Projetos Manhattan|Jonathan Hickman|2012|16|Manhattan Projects|O projeto da bomba atômica era fachada. Atrás dela, cientistas loucos conquistavam outros mundos.|OL17551145W:7803906
+HQ|Punk Rock Jesus|Sean Gordon Murphy|2012|16|Punk Rock Jesus|Um reality show cria um clone de Jesus. O garoto cresce, foge do programa e monta uma banda punk.|OL17091429W:7333135
+HQ|When Stars Are Scattered|Victoria Jamieson|2020|10|When Stars Are Scattered|Omar cuida do irmão num campo de refugiados no Quênia. Ir à escola significa deixá-lo sozinho.|OL20757578W:12920668
+HQ|Our Cancer Year|Harvey Pekar|1994|16|Our Cancer Year|No ano da Guerra do Golfo, Harvey descobre um câncer. Ele e a mulher, Joyce, contam tudo juntos.|OL3469982W:811761
+HQ|Lore Olympus|Rachel Smythe|2018|16|Lore Olympus|Perséfone chega ao Olimpo e Hades a nota numa festa. O mito grego vira romance de celular e escritório.|OL24219093W:15251863
+HQ|Rising Stars|J. Michael Straczynski|1999|14|Rising Stars|Uma luz no céu dá poderes a 113 crianças de uma cidade. Adultas, elas começam a ser mortas.|OL33785156W:15622311
+HQ|O Último Dia no Vietnã|Will Eisner|2000|14|Last Day in Vietnam|Eisner foi ao Vietnã e à Coreia como desenhista do Exército. Conta seis histórias de quem estava lá.|OL1871582W:814969
+HQ|Moomin|Tove Jansson|1954|L|Moomin|Os Moomins são trolls redondos e gentis que vivem num vale. Hóspedes, enchentes e fama não lhes tiram a calma.|OL2196060W:943964
+HQ|Odisseia Cósmica|Jim Starlin|1988|12|Cosmic Odyssey|Darkseid e os heróis se aliam contra algo pior. Batman, Superman e outros defendem quatro planetas.|OL3038467W:797941
+HQ|O Melhor que Podíamos Fazer|Thi Bui|2017|14|The Best We Could Do|Thi Bui tem um filho e quer entender os pais, que fugiram do Vietnã de barco com crianças pequenas.|OL19668251W:8781760
+HQ|Through the Woods|Emily Carroll|2014|14|Through the Woods|Cinco contos de mata escura: irmãs que somem, um noivo rico, algo que mora dentro da parede.|OL17321978W:9013404
+HQ|Batman: Gothic|Grant Morrison|1990|16|Batman Gothic|Alguém mata os chefões de Gotham. Batman reconhece o assassino: um professor de sua infância, morto há anos.|OL646609W:797926
+HQ|The Magic Fish|Trung Le Nguyen|2020|12|The Magic Fish|Tiến lê contos de fadas com a mãe, que veio do Vietnã. Não sabe dizer na língua dela que é gay.|OL20760827W:10527484
+HQ|Mooncakes|Suzanne Walker|2019|12|Mooncakes|Nova é uma bruxa que trabalha na livraria das avós. Reencontra Tam, amor de infância, que vira lobo.|OL21334300W:12094528
+HQ|Monica|Daniel Clowes|2023|16|Monica|A vida de Monica contada em nove histórias de gêneros diferentes. Ela procura a mãe que a largou.|OL35729334W:14598264
+HQ|Cicatrizes|David Small|2009|16|Stitches|David foi operado aos 14 anos e acordou sem voz. Ninguém contou que era câncer, nem de quem era a culpa.|OL2979890W:8539471
+HQ|All's Faire in Middle School|Victoria Jamieson|2017|L|All's faire in middle school|Imogene cresceu numa feira medieval e vai à escola pela primeira vez. Lá, as regras ninguém explica.|OL19664911W:12518440
+HQ|Frankenstein (Junji Ito)|Junji Ito|1994|16|Itou Junji Kyoufu Manga Collection|Junji Ito desenha o romance de Mary Shelley bem de perto. A criatura nunca deu tanto medo nem tanta pena.|OL19765030W:12004296
+HQ|Beowulf (HQ)|Gareth Hinds|1999|14|Beowulf|O guerreiro Beowulf enfrenta Grendel, a mãe dele e um dragão. O poema antigo vira aquarela e sangue.|OL8505490W:3035314
+HQ|John Constantine, Hellblazer|Garth Ennis|1991|16|John Constantine, Hellblazer|John Constantine tem câncer de pulmão e pouco tempo. Tem também muita lábia, e o diabo não gosta dele.|OL858597W:798000
+HQ|Asa Noturna|Chuck Dixon|1996|12|Nightwing|Dick Grayson deixou de ser Robin. Muda-se para Blüdhaven, cidade pior que Gotham, e começa sozinho.|OL631632W:798235
+HQ|Tomboy|Liz Prince|2014|14|Tomboy|Liz nunca quis usar vestido. Da infância à adolescência, ela descobre que não há um só jeito de ser menina.|OL17063121W:14257164
+HQ|Ultimate X-Men|Mark Millar|2001|14|Ultimate X-Men|Nova versão dos X-Men, do zero: jovens caçados por robôs gigantes, e Xavier os reúne contra Magneto.|OL5749635W:535689
+HQ|Brave|Svetlana Chmakova|2017|L|Brave|Jensen acha que não sofre bullying, só tem dias difíceis. O jornal da escola o faz olhar melhor.|OL17814971W:8103642
+HQ|Zita, a Garota do Espaço|Ben Hatke|2011|L|Zita the Spacegirl|Zita aperta um botão e o amigo é levado para outro planeta. Ela vai atrás dele e vira heroína.|OL15668870W:6682674
+HQ|Os Jovens Titãs|Geoff Johns|2003|12|Teen Titans|Robin, Superboy, Kid Flash e Moça-Maravilha querem sair da sombra dos mentores. Mudam-se para uma torre nova.|OL5747037W:748960
+HQ|Owly|Andy Runton|2004|L|Owly|Uma coruja gentil só queria amigos, e os bichos pequenos têm medo dela. Uma minhoca fica.|OL21865438W:14432070
+HQ|Superman: O Último Filho|Geoff Johns|2006|10|Last Son|Uma nave cai com um menino kryptoniano. Clark e Lois o acolhem, e o general Zod vem buscar o filho.|OL19960434W:12486828
+HQ|Pantera Negra: Mundo de Wakanda|Roxane Gay|2016|14|World of Wakanda|Ayo e Aneka são da guarda do Pantera Negra e se apaixonam. Precisam escolher entre o rei e o povo.|OL20056500W:14445831
+HQ|Stargazing|Jen Wang|2019|L|Stargazing|Christine é certinha, e Moon não é. As duas ficam amigas, e Moon conta que ouve seres das estrelas.|OL20454313W:9120286
+HQ|Lighter Than My Shadow|Katie Green|2013|16|Lighter than my shadow|Katie come cada vez menos, e a sombra dela cresce. A autora desenha a doença e a longa volta.|OL19717197W:11247854
+HQ|O Livro do Cemitério (HQ)|P. Craig Russell|2014|12|The Graveyard Book Graphic Novel|Um bebê escapa de um assassino e entra num cemitério. Os fantasmas o criam, e cada capítulo tem um desenhista.|OL17061398W:12372722
+HQ|Santos|Gene Luen Yang|2013|14|Saints|Na China de 1900, uma menina sem nome encontra lugar entre os cristãos. É o outro lado de Boxers.|OL17333000W:7411147
+HQ|Be Prepared|Vera Brosgol|2018|L|Be prepared|Vera quer se encaixar e vai a um acampamento russo. O banheiro é um buraco, e as amigas não aparecem.|OL20438019W:10927400
+HQ|A Louca dos Gatos|Sarah Andersen|2018|12|Herding Cats|Tiras curtas sobre ansiedade, internet e preguiça. O que sobra de bom é o gato.|OL20190519W:12370575
+HQ|Ouse Decepcionar|Özge Samancı|2015|14|Dare to disappoint|Özge cresce na Turquia e todos têm um plano para ela: o pai, a escola, o país. Ela quer outra coisa.|OL20017169W:14813022
+HQ|Castelo de Areia|Pierre Oscar Lévy|2011|16|Sandcastle Writer Pierre Oscar Levy|Treze pessoas passam o dia numa praia isolada. Acham um corpo e percebem que estão envelhecendo rápido.|OL17556489W:15156032
+HQ|Uma Metamorfose Iraniana|Mana Neyestani|2012|14|Iranian Metamorphosis|Mana desenhou uma barata que falava uma palavra errada. Houve protestos, prisão e uma longa fuga do Irã.|OL21068428W:15219683
