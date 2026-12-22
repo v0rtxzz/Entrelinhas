@@ -9,6 +9,7 @@
 // Embaixo ficam as funções de cada recurso, agrupadas por assunto.
 // =====================================================================
 import { supabase } from '../config/supabase.js';
+import { adultoLiberado } from '../utils/idade.js';
 
 const BASE = `${(import.meta.env.VITE_API_URL || '').replace(/\/$/, '')}/api`;
 
@@ -25,10 +26,10 @@ async function requisicao(caminho, { metodo = 'GET', corpo, parametros } = {}) {
   const token = data.session?.access_token;
 
   let url = `${BASE}${caminho}`;
-  if (parametros) {
-    const limpos = Object.entries(parametros).filter(([, v]) => v !== undefined && v !== null && v !== '');
-    if (limpos.length) url += `?${new URLSearchParams(limpos)}`;
-  }
+  const limpos = Object.entries(parametros || {}).filter(([, v]) => v !== undefined && v !== null && v !== '');
+  // sem isso a API não devolve obras 18+ (ver "Controle de idade")
+  if (metodo === 'GET' && adultoLiberado() && !parametros?.adulto) limpos.push(['adulto', '1']);
+  if (limpos.length) url += `?${new URLSearchParams(limpos)}`;
 
   let resposta;
   try {
@@ -58,7 +59,7 @@ export const livrosApi = {
   listar: (filtros) => requisicao('/livros', { parametros: filtros }),
   opcoesFiltro: (tipo) => requisicao('/livros/opcoes-filtro', { parametros: { tipo } }),
   destaques: (limite = 6) => requisicao('/livros/destaques', { parametros: { limite } }),
-  buscar: (id) => requisicao(`/livros/${id}`),
+  buscar: (id, parametros) => requisicao(`/livros/${id}`, { parametros }),
   criar: (livro) => requisicao('/livros', { metodo: 'POST', corpo: livro }),
   atualizar: (id, livro) => requisicao(`/livros/${id}`, { metodo: 'PUT', corpo: livro }),
   excluir: (id) => requisicao(`/livros/${id}`, { metodo: 'DELETE' }),

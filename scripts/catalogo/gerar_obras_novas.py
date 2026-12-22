@@ -103,24 +103,21 @@ def main():
 -- ---------------------------------------------------------------------
 -- Gerado por scripts/catalogo/gerar_obras_novas.py a partir de
 -- obras_novas.txt. Não edite à mão. Só a ficha, nunca o texto da obra.
--- As sinopses foram escritas para o site. Obras 18+ ficam no arquivo,
--- mas só entram no banco quando o dono decidir.
+-- As sinopses foram escritas para o site. A API esconde as obras 18+
+-- até a pessoa liberar no Controle de idade.
 -- Rodar de novo não duplica: só completa a sinopse de quem está sem.
 -- =====================================================================
 insert into livros (codigo_acervo, titulo, autor, ano_publicacao, genero, tematica, classificacao_etaria, capa_url, sinopse)
 select * from (values
 """
-    vivos = [l for l in linhas if l[6] != '18']
-    adultos = [l for l in linhas if l[6] == '18']
-    corpo = ',\n'.join('  (' + ', '.join(g.sql(v) for v in l) + ')' for l in vivos)
-    corpo = corpo.replace(', null, ', ', null::integer, ', 1) if ', null, ' in corpo.split('\n')[0] and vivos[0][3] is None else corpo
+    corpo = ',\n'.join('  (' + ', '.join(g.sql(v) for v in l) + ')' for l in linhas)
+    corpo = corpo.replace(', null, ', ', null::integer, ', 1) if ', null, ' in corpo.split('\n')[0] and linhas[0][3] is None else corpo
     fim = """
 ) as nova(codigo_acervo, titulo, autor, ano_publicacao, genero, tematica, classificacao_etaria, capa_url, sinopse)
 on conflict (codigo_acervo) do update set sinopse = coalesce(livros.sinopse, excluded.sinopse);
 """
-    fora = ''.join(f'-- 18+: {l[1]} ({l[2]})\n' for l in adultos)
-    SAIDA.write_text(cab + corpo + fim + fora, 'utf-8', newline='\n')
-    print('no arquivo:', len(vivos), '| 18+ anotadas:', len(adultos))
+    SAIDA.write_text(cab + corpo + fim, 'utf-8', newline='\n')
+    print('no arquivo:', len(linhas), '| 18+:', sum(l[6] == '18' for l in linhas))
 
 
 if __name__ == '__main__':

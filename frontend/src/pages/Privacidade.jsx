@@ -1,4 +1,6 @@
 // Política de privacidade e termos de uso (exigidos pelo Google para o login com Google).
+import { Link } from 'react-router-dom';
+
 export default function Privacidade() {
   return (
     <div className="container" style={{ maxWidth: 760, padding: '2rem 1rem', lineHeight: 1.6 }}>
@@ -44,6 +46,14 @@ export default function Privacidade() {
         Use só imagens que você tem o direito de usar. Não é permitido nudez, violência, ofensa, nem a foto de outra
         pessoa sem autorização. Quem tem conta pode denunciar uma imagem no próprio perfil em que ela aparece, e a equipe
         pode removê-la.
+      </p>
+
+      <h2>Obras 18+</h2>
+      <p>
+        O catálogo tem obras indicadas para maiores de 18 anos, por violência, sexo ou outros temas fortes. Não há pornografia. Elas
+        ficam escondidas até a pessoa liberar no <Link to="/controle-de-idade">Controle de idade</Link>, onde os
+        responsáveis também podem travar a opção com uma senha. Essa escolha e a trava ficam guardadas só no navegador
+        do aparelho, não na sua conta.
       </p>
 
       <h2>Onde ficam guardados</h2>

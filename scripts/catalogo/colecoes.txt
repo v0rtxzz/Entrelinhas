@@ -197,6 +197,7 @@ Demolidor: A Queda de Murdock
 == Outros heróis
 Ms. Marvel
 Deadpool
+Deadpool Massacra o Universo Marvel
 Pantera Negra: Uma Nação sob Nossos Pés
 Doutor Estranho: O Juramento
 Surfista Prateado: Parábola
@@ -994,6 +995,7 @@ Ultimate Muscle
 Tower of God
 Hell's Paradise
 Black Lagoon
+Jormungand
 Akame ga Kill!
 Claymore
 Hellsing
@@ -1211,6 +1213,7 @@ City Hunter
 Homunculus
 Mirai Nikki: Diário do Futuro
 Btooom!
+Alice in Borderland
 Battle Royale
 Ichi the Killer
 The Push Man
@@ -1449,6 +1452,7 @@ Samurai Champloo
 Vagabond
 Vinland Saga
 Lobo Solitário
+Basilisk
 Blade: A Lâmina do Imortal
 Afro Samurai
 Golden Kamuy

@@ -137,8 +137,9 @@ describe('GET /api/colecoes', () => {
     expect(r.body.colecoes[0]).toMatchObject({ slug: 'fuvest-2027', total: 1200, lidos: 0, minha: false });
     expect(r.body.colecoes[0].capas).toEqual([{ id: 1, titulo: 'Dom Casmurro', autor: 'Machado de Assis' }]);
     expect(r.body.colecoes[0]).not.toHaveProperty('contagem');
-    // visitante não tem leituras para contar
-    expect(consultas('colecao_livros')).toHaveLength(0);
+    // visitante não tem leituras para contar: só a conta das obras 18+
+    expect(consultas('colecao_livros')).toHaveLength(1);
+    expect(consultas('colecao_livros')[0].usou('eq')).toEqual(['livros.classificacao_etaria', '18']);
     // visitante só vê as oficiais (sem dono)
     expect(consultas('colecoes')[0].usou('is')).toEqual(['dono_id', null]);
   });
@@ -147,6 +148,7 @@ describe('GET /api/colecoes', () => {
     entrarComo('token-bom', LEITORA);
     responder('colecoes', { data: [{ id: 7, slug: 'marvel', dono_id: null, contagem: [{ count: 1500 }], capas: [] }], error: null });
     responder('colecao_livros', (c) => {
+      if (c.usou('eq')[0] === 'livros.classificacao_etaria') return { data: [], error: null };
       const [inicio] = c.usou('range');
       return { data: Array.from({ length: inicio ? 3 : 1000 }, (_, i) => ({ colecao_id: 7, livro_id: inicio + i })), error: null };
     });
@@ -161,7 +163,6 @@ describe('GET /api/colecoes', () => {
     const r = await request(app).get('/api/colecoes');
     expect(r.status).toBe(200);
     expect(r.body).toEqual({ colecoes: [] });
-    expect(consultas('colecao_livros')).toHaveLength(0);
   });
 });
 
@@ -369,5 +370,64 @@ describe('leitura por volume', () => {
     const r = await comLogin(request(app).get('/api/livros/1/leitura?volume=abc'));
     expect(r.status).toBe(400);
     expect(consultas('progresso_leitura')).toHaveLength(0);
+  });
+});
+
+describe('obras 18+ (controle de idade)', () => {
+  const ADULTA = { ...LIVRO, id: 2, titulo: 'Berserk', classificacao_etaria: '18', capa_url: 'capa', sinopse: 'texto' };
+
+  it('somem das listas até a pessoa liberar', async () => {
+    responder('livros', { data: [], count: 0, error: null });
+    for (const rota of ['/api/livros', '/api/livros/opcoes-filtro', '/api/livros/destaques']) {
+      await request(app).get(rota);
+      await request(app).get(`${rota}?adulto=1`);
+    }
+    consultas('livros').forEach((c, i) =>
+      expect(c.usou('neq')).toEqual(i % 2 ? null : ['classificacao_etaria', '18']),
+    );
+    expect(consultas('livros')).toHaveLength(6);
+  });
+
+  it('a ficha sem liberação não entrega capa nem sinopse', async () => {
+    responder('livros', { data: ADULTA, error: null });
+    const r = await request(app).get('/api/livros/2');
+    expect(r.body).toEqual({
+      restrito: true,
+      livro: { id: 2, titulo: 'Berserk', genero: 'Romance', classificacao_etaria: '18' },
+    });
+    const liberada = await request(app).get('/api/livros/2?adulto=1');
+    expect(liberada.body.restrito).toBeUndefined();
+    expect(liberada.body.livro.sinopse).toBe('texto');
+  });
+
+  it('coleção só com obras 18+ não aparece até liberar', async () => {
+    responder('colecoes', { data: [{ id: 7, slug: 'x', contagem: [{ count: 1 }], capas: [{ livros: ADULTA }] }], error: null });
+    responder('colecao_livros', { data: [{ colecao_id: 7, livro_id: 2 }], error: null });
+    expect((await request(app).get('/api/colecoes')).body.colecoes).toEqual([]);
+    expect((await request(app).get('/api/colecoes?adulto=1')).body.colecoes).toHaveLength(1);
+  });
+
+  it('saem da coleção, das capas e do total', async () => {
+    responder('colecoes', (c) =>
+      c.usou('maybeSingle')
+        ? { data: { id: 7, slug: 'x', titulo: 'X', dono_id: null }, error: null }
+        : {
+            data: [{ id: 7, slug: 'x', contagem: [{ count: 2 }], capas: [{ livros: ADULTA }, { livros: LIVRO }] }],
+            error: null,
+          },
+    );
+    responder('colecao_livros', (c) => ({
+      data: c.usou('eq')[0] === 'livros.classificacao_etaria'
+        ? [{ colecao_id: 7, livro_id: 2 }]
+        : [{ livro_id: 1, livros: LIVRO }, { livro_id: 2, livros: ADULTA }],
+      error: null,
+    }));
+    const lista = await request(app).get('/api/colecoes');
+    expect(lista.body.colecoes[0].total).toBe(1);
+    expect(lista.body.colecoes[0].capas.map((l) => l.id)).toEqual([1]);
+    const uma = await request(app).get('/api/colecoes/x');
+    expect(uma.body.livros.map((l) => l.id)).toEqual([1]);
+    const liberada = await request(app).get('/api/colecoes/x?adulto=1');
+    expect(liberada.body.livros.map((l) => l.id)).toEqual([1, 2]);
   });
 });

@@ -4,9 +4,12 @@
 // então dá para compartilhar o link de uma busca.
 // =====================================================================
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useAdulto } from '../../utils/idade.js';
 import { CLASSIFICACOES, ORDENACOES } from '../../utils/constantes.js';
 
 export default function Filtros({ filtros, opcoes, aoMudar, aoLimpar, temFiltroAtivo, soLivros = true }) {
+  const { liberado } = useAdulto();
   const [abertoNoCelular, setAbertoNoCelular] = useState(false);
   const classificacoesMarcadas = filtros.classificacao ? filtros.classificacao.split(',') : [];
 
@@ -104,7 +107,7 @@ export default function Filtros({ filtros, opcoes, aoMudar, aoLimpar, temFiltroA
         <fieldset className="filtros__idades">
           <legend>Classificação etária</legend>
           <div>
-            {CLASSIFICACOES.map((c) => (
+            {CLASSIFICACOES.filter((c) => liberado || c.valor !== '18').map((c) => (
               <button
                 key={c.valor}
                 type="button"
@@ -117,6 +120,9 @@ export default function Filtros({ filtros, opcoes, aoMudar, aoLimpar, temFiltroA
               </button>
             ))}
           </div>
+          <Link to="/controle-de-idade" className="filtros__adulto">
+            {liberado ? 'Esconder obras 18+' : 'Obras 18+ estão escondidas'}
+          </Link>
         </fieldset>
 
         {temFiltroAtivo && (

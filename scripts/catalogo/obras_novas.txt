@@ -1402,3 +1402,7 @@ HQ|A Louca dos Gatos|Sarah Andersen|2018|12|Herding Cats|Tiras curtas sobre ansi
 HQ|Ouse Decepcionar|Özge Samancı|2015|14|Dare to disappoint|Özge cresce na Turquia e todos têm um plano para ela: o pai, a escola, o país. Ela quer outra coisa.|OL20017169W:14813022
 HQ|Castelo de Areia|Pierre Oscar Lévy|2011|16|Sandcastle Writer Pierre Oscar Levy|Treze pessoas passam o dia numa praia isolada. Acham um corpo e percebem que estão envelhecendo rápido.|OL17556489W:15156032
 HQ|Uma Metamorfose Iraniana|Mana Neyestani|2012|14|Iranian Metamorphosis|Mana desenhou uma barata que falava uma palavra errada. Houve protestos, prisão e uma longa fuga do Irã.|OL21068428W:15219683
+Mangá|Alice in Borderland|Haro Aso|2010|18|Alice in Borderland|Três amigos acordam numa Tóquio vazia, onde só se vive ganhando jogos. Cada carta do baralho é uma prova mortal.|OL25518265W:12441379
+Mangá|Basilisk|Masaki Segawa|2003|18|Basilisk|Dois clãs ninjas têm dez guerreiros cada e ordem de se matar. Os herdeiros dos dois lados se amam.|OL34755064W:13479960
+Mangá|Jormungand|Keitaro Takahashi|2006|18|Jormungand|Jonah odeia armas e foi criança-soldado. Agora protege uma vendedora de armas que fala em paz mundial.|OL17562060W:7825694
+HQ|Deadpool Massacra o Universo Marvel|Cullen Bunn|2012|18|Deadpool Massacra o Universo Marvel|Um tratamento dá errado e Deadpool ouve uma voz nova. Ela manda matar todos os heróis, um por um.|OL17494245W:7690266

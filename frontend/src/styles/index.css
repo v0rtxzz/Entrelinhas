@@ -14,3 +14,4 @@
 @import './colecoes.css';    /* coleções, prateleiras e minha estante */
 @import './visual.css';      /* identidade atual: manda nas anteriores */
 @import './perfil.css';      /* foto, fundo e topo do perfil */
+@import './idade.css';       /* aviso 18+ e controle de idade */

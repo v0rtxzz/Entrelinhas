@@ -24,6 +24,8 @@ import ArquivoPessoal from '../components/leitor/ArquivoPessoal.jsx';
 import ArquivosPorVolume from '../components/leitor/ArquivosPorVolume.jsx';
 import OndeComprar from '../components/livros/OndeComprar.jsx';
 import VolumesDaSerie from '../components/livros/VolumesDaSerie.jsx';
+import AvisoIdade from '../components/idade/AvisoIdade.jsx';
+import { useAdulto } from '../utils/idade.js';
 import ColecoesDoLivro from '../components/colecoes/ColecoesDoLivro.jsx';
 
 export default function DetalheLivro() {
@@ -34,6 +36,7 @@ export default function DetalheLivro() {
   const { avisar } = useToast();
   const { definirNota, alternarCurtida, alternarQueroLer, alternarLi, aplicarRegistro, exigirLogin } = useMarcas();
 
+  const { liberado } = useAdulto();
   const [livro, setLivro] = useState(null);
   const [minhaNota, setMinhaNota] = useState(null);
   const [favorito, setFavorito] = useState(false);
@@ -59,6 +62,11 @@ export default function DetalheLivro() {
   const carregar = useCallback(async () => {
     try {
       const dados = await livrosApi.buscar(id);
+      if (dados.restrito) {
+        setLivro(dados.livro);
+        setEstado('restrito');
+        return;
+      }
       ehParticular.current = Boolean(dados.livro.dono_id);
       setLivro(dados.livro);
       setMinhaNota(dados.minhaNota);
@@ -77,7 +85,7 @@ export default function DetalheLivro() {
   // Espera saber se está logado (para trazer a nota e as marcas do usuário)
   useEffect(() => {
     if (!carregandoAuth) carregar();
-  }, [carregar, carregandoAuth, logado]);
+  }, [carregar, carregandoAuth, logado, liberado]);
 
   // RF23 + RF24 + RF31 — meia estrela; o servidor devolve a média já recalculada
   async function avaliar(nota) {
@@ -142,6 +150,14 @@ export default function DetalheLivro() {
   }
 
   if (estado === 'carregando') return <TelaCarregamento telaCheia={false} />;
+
+  if (estado === 'restrito') {
+    return (
+      <div className="container">
+        <AvisoIdade titulo={livro.titulo} />
+      </div>
+    );
+  }
 
   if (estado === 'nao-encontrado' || !livro) {
     return (

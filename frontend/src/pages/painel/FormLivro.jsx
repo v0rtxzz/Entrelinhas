@@ -57,7 +57,7 @@ export default function FormLivro() {
   useEffect(() => {
     if (!editando) return;
     livrosApi
-      .buscar(id)
+      .buscar(id, { adulto: 1 })
       .then(({ livro: dados }) => {
         // null vira '' para os inputs controlados
         setLivro(Object.fromEntries(Object.keys(LIVRO_VAZIO).map((k) => [k, dados[k] ?? ''])));

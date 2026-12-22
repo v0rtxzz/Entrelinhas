@@ -16,6 +16,8 @@ export default function Rodape() {
             Como funciona e como instalar
           </button>
           {' · '}
+          <Link to="/controle-de-idade">Controle de idade</Link>
+          {' · '}
           <Link to="/privacidade">Privacidade e termos de uso</Link>
         </p>
       </div>

@@ -1,0 +1,108 @@
+# OBRAS 18+ que entram no site. As fichas vêm de catalogo_aberto.sql; aqui só a escolha.
+# Ficam de fora: pornografia, capa com nudez e capa ruim.
+# código|título (só para conferir)|número da capa|sinopse escrita por nós
+# Depois de mudar: python -X utf8 scripts/catalogo/gerar_obras_adultas.py
+OL-M-OL34314636W|Chainsaw Man|15768892|Denji caça demônios para pagar a dívida do pai. Quando morre, volta com motosserras no lugar dos braços.
+OL-M-C7900452|Tokyo Ghoul|7900452|Kaneki sai com uma moça e quase vira jantar. Um transplante o deixa meio humano, meio ghoul, com fome de carne humana e sem lugar em nenhum dos lados.
+OL-M-OL8783776W|Vagabond|863044|O jovem Takezo quer ser invencível e só deixa mortos pelo caminho. Com o nome de Musashi, ele descobre que a espada é a parte fácil.
+OL-M-OL8988597W|Berserk|869205|Guts carrega uma espada maior que ele e uma marca que atrai demônios. O mercenário caça quem foi seu melhor amigo e traiu todo o bando.
+OL-M-C8443603|Vinland Saga|8443603|Thorfinn cresce no bando do viking que matou seu pai, à espera do duelo que vai vingá-lo. Aos poucos, a guerra mostra que não devolve nada a ninguém.
+OL-M-OL8897694W|Uzumaki|11888519|Uma cidade pequena é tomada por espirais: no vento, no cabelo, nos corpos. Ninguém consegue ir embora.
+OL-M-OL8897691W|Tomie|11881273|Todo homem que ama Tomie acaba querendo matá-la. Ela sempre volta, linda, e às vezes volta em dobro.
+OL-M-C813974|Gyo|11888652|Um cheiro podre invade a praia, e os peixes saem do mar andando com pernas de metal.
+OL-M-OL22706333W|Gantz|10489138|Dois rapazes morrem no metrô e acordam numa sala com uma esfera preta. Ela dá armas, um alvo alienígena e pouco tempo para caçar.
+OL-M-OL8494153W|Hellsing|9889060|A Inglaterra caça vampiros com a ajuda de um deles: Alucard, que obedece à última herdeira da família Hellsing.
+OL-M-OL35078310W|Ajin|10541639|Kei é atropelado, morre e levanta. Quem não morre vira cobaia do governo, e ele precisa fugir.
+OL-M-OL8911317W|Parasyte|13683465|Parasitas entram na cabeça das pessoas e tomam o corpo. O de Shinichi errou o caminho e virou a mão dele.
+OL-H-OL24344876W|Tungstênio|10867976|Em Salvador, um ex-sargento vê dois homens pescando com explosivos e resolve agir. O calor, um policial e um traficante fazem o dia sair do controle.
+OL-H-C2737891|Batman: A Piada Mortal|2737891|O Coringa quer provar que basta um dia ruim para enlouquecer qualquer um. Escolhe o comissário Gordon.
+OL-H-C652474|Do Inferno|652474|Londres, 1888. Moore e Campbell seguem os crimes de Jack, o Estripador, e mostram uma cidade inteira envolvida, dos becos ao palácio.
+OL-H-C13749227|300|7152136|Leônidas leva trezentos espartanos para segurar o exército persa num desfiladeiro. Ninguém espera voltar.
+OL-H-OL24616733W|Sin City|11286763|Marv acorda ao lado de uma mulher morta, a única que foi gentil com ele. Vai atrás do culpado numa cidade em que a polícia e a igreja também têm dono.
+OL-H-C15270949|Asilo Arkham|15270949|Os internos tomaram o asilo e exigem que Batman entre. Lá dentro, ele percorre os corredores e a dúvida de que talvez devesse ficar.
+OL-H-OL19348099W|Kick-Ass|8459974|Dave é um garoto comum que compra uma fantasia e decide ser herói. A primeira surra quase o mata, e ele volta para a rua mesmo assim.
+OL-H-C7508162|Sandman|8821484|Um culto tenta prender a Morte e pega o irmão dela, Sonho. Setenta anos depois ele se solta e vai buscar o que perdeu.
+OL-H-OL16484573W|Habibi|15167481|Dodola e Zam, duas crianças fugidas da escravidão, crescem num barco encalhado no deserto. Separados, passam anos tentando se reencontrar.
+OL-H-OL24344304W|Saga|10867159|Alana e Marko são soldados de lados opostos que se apaixonam e têm uma filha. A guerra inteira passa a perseguir a família pelo espaço.
+OL-H-OL5753154W|Y: O Último Homem|798859|Uma praga mata todos os machos do planeta, menos Yorick e seu macaco. Ele cruza um mundo refeito pelas mulheres para achar a namorada.
+OL-H-OL8548335W|The Walking Dead|844763|Rick acorda do coma num hospital vazio e encontra as ruas tomadas por mortos que andam. Com o tempo, os vivos viram o perigo maior.
+OL-H-OL21008180W|Invencível|15107765|Mark é filho do maior herói da Terra e ganha poderes aos 17 anos. O pai tem um segredo terrível.
+OL-H-OL858565W|Preacher|798084|O pastor Jesse Custer ganha uma voz a que ninguém consegue desobedecer. Com a ex-namorada e um vampiro irlandês, sai pelo Texas para cobrar explicações de Deus.
+OL-H-OL858550W|The Boys|2288920|Os super-heróis são celebridades cruéis, protegidas por uma empresa. Billy Bruto monta uma equipe para vigiá-los e, quando preciso, bater de volta.
+OL-H-OL13453816W|Locke & Key|6671226|Após a morte do pai, três irmãos se mudam para a casa da família. Há chaves mágicas, e algo no poço as quer.
+OL-H-OL21257669W|O Incal|15120815|John Difool, detetive de quinta, recebe um objeto de luz. Todos os poderes da galáxia passam a persegui-lo.
+OL-M-C11416604|Hokuto no Ken|11416604|Depois da guerra nuclear, sobrou deserto. Kenshiro anda por ele com uma arte marcial que mata num toque.
+OL-M-C765229|Claymore|14857364|Monstros comem gente disfarçados de gente. Quem os caça são mulheres meio monstro, com espada enorme e prazo contado.
+OL-M-C12044993|Black Lagoon|12044993|Rock é um funcionário sequestrado por piratas e largado pela própria empresa. Ele troca o escritório pelo barco dos contrabandistas e pela pontaria de Revy.
+OL-M-C13128909|Golden Kamuy|8758464|Um soldado e uma menina ainu procuram ouro escondido. O mapa está tatuado na pele de presos fugidos.
+OL-M-C8872818|Blade: A Lâmina do Imortal|8872818|Manji não consegue morrer até matar mil homens maus. Ele aceita proteger Rin, que quer se vingar da escola de espada que acabou com sua família.
+OL-M-C13348455|Afro Samurai|13348455|Quem usa a faixa número um é o maior guerreiro do mundo, e só o número dois pode desafiá-lo. Afro viu o pai morrer por ela e quer a faixa de volta.
+OL-M-C874491|Blame!|874491|Numa cidade que cresce sozinha e não tem fim, Killy procura há séculos um humano com o gene certo.
+OL-M-C13926492|Biomega|13926492|Um vírus transforma a humanidade em mortos-vivos. Zoichi, um agente sintético de moto, procura a garota que resiste à infecção.
+OL-M-C8536820|Deadman Wonderland|7482915|Ganta é acusado de matar a turma inteira. A prisão dele é um parque onde os presos lutam para o público.
+OL-M-C12116480|Btooom!|12116480|Ryota é um dos melhores do mundo num jogo de bombas. Um dia acorda numa ilha em que o jogo é real e, para sair, é preciso eliminar outras pessoas.
+OL-M-C4932814|Battle Royale|4932814|Uma turma de escola é levada para uma ilha, recebe armas e três dias. Só um aluno pode voltar, e os colegas precisam decidir em quem confiar.
+OL-M-C7502947|Mirai Nikki: Diário do Futuro|7502925|Doze pessoas recebem diários que contam o futuro. Só uma pode sobrar, e a colega apaixonada de Yuki sabe matar.
+OL-M-C14055733|Akame ga Kill!|14618626|Tatsumi vai à capital ganhar dinheiro e descobre a podridão do império. Entra para um grupo de assassinos.
+OL-M-C8746604|Psycho-Pass|8746604|No Japão do futuro, um sistema mede a chance de cada um cometer crimes. A história acompanha o inspetor Kogami antes de ele virar um dos caçados.
+OL-M-C14435483|Fire Punch|14435483|Num mundo congelado, Agni se regenera e queima em chamas que não apagam. Ele só continua de pé para se vingar de quem matou sua irmã.
+OL-M-C13479983|Homunculus|13479983|Nakoshi mora no carro e aceita, por dinheiro, que furem seu crânio. Depois disso, passa a ver as pessoas na forma dos traumas que escondem.
+OL-M-C959005|MW|959005|Um gás secreto matou uma ilha inteira, e dois sobreviventes guardam o segredo. Um virou padre, o outro virou um assassino brilhante.
+OL-M-C958992|Ode a Kirihito|958992|O médico Kirihito investiga uma doença que deforma as pessoas até parecerem cães. Quando ele adoece, descobre o que os colegas fazem para proteger a carreira.
+OL-M-C944790|The Push Man|944790|Contos curtos sobre operários e solitários na Tóquio dos anos 60. Tatsumi mostra vidas apertadas, desejos calados e decisões ruins.
+OL-M-C13915785|Devilman|13915785|Para enfrentar os demônios que voltaram à Terra, o tímido Akira se funde a um deles. O que mais assusta, no fim, é a reação dos humanos.
+OL-M-C7845205|Drifters|7845204|Guerreiros de várias épocas somem na hora da morte e acordam em outro mundo. Nobunaga já está fazendo planos.
+OL-M-C10205805|Heavenly Delusion|10205805|Crianças vivem num lugar seguro e fechado. Lá fora, dois jovens cruzam um Japão em ruínas atrás do paraíso.
+OL-H-C10322478|Coringa|9242496|O Coringa sai do asilo e quer Gotham de volta. Quem conta é um bandido pequeno que virou motorista dele.
+OL-H-C749260|Crise de Identidade|749260|A esposa de um herói da Liga da Justiça é morta dentro de casa. A investigação desenterra um acordo que os próprios heróis esconderam.
+OL-H-C748907|Transmetropolitan|748907|O jornalista Spider Jerusalem volta, a contragosto, à cidade que odeia. Com uma coluna e nenhum freio, vai atrás das mentiras de políticos e presidentes.
+OL-H-C8523247|100 Balas|8523247|O agente Graves entrega a desconhecidos uma maleta: uma arma, cem balas sem rastro e a prova de quem arruinou sua vida. A escolha fica com eles.
+OL-H-C1729413|Escalpo|1729413|Dash volta à reserva indígena de onde fugiu e vira policial do chefão local. Ninguém ali sabe que ele trabalha disfarçado para o FBI.
+OL-H-C749131|WE3|749131|Um cão, uma gata e um coelho foram transformados em armas de guerra. Quando mandam descartá-los, eles fogem e procuram uma casa.
+OL-H-C13880794|Vampiro Americano|13880794|No Velho Oeste, o bandido Skinner Sweet vira um vampiro de outro tipo, que anda ao sol. Décadas depois, uma atriz de Hollywood ganha o mesmo destino.
+OL-H-C535779|Alias|535779|Jessica Jones já foi super-heroína e hoje é detetive particular, com contas atrasadas e bebida demais. Um caso simples a coloca no meio de uma armação.
+OL-H-C13887095|Zumbis Marvel|13887095|Os heróis da Marvel viraram zumbis e comeram a cidade. A fome não passa, e a consciência também não.
+OL-H-C8849269|A Casta dos Metabarões|8849269|Dois robôs contam a história da maior linhagem de guerreiros do universo. A cada geração, o filho precisa vencer o pai para herdar o título.
+OL-H-C11881150|Grama|11881150|A coreana Ok-sun é levada ainda menina e escravizada pelo exército japonês na Segunda Guerra. Já idosa, conta à autora o que viveu e como resistiu.
+OL-H-C11455712|Copacabana|11455712|Diana faz programa no calçadão para sustentar a mãe. Quando aparece a chance de um golpe, a noite carioca mostra quem ali pode ser amigo.
+OL-H-C8746080|Monstress|8746080|Maika sobreviveu à guerra e carrega um monstro antigo dentro do corpo. Todos os lados o querem.
+OL-H-C7866728|Deadly Class|7866728|Em 1987, Marcus vive na rua até ser chamado para uma escola secreta de assassinos. As provas são mortais, e os colegas também.
+OL-H-C1464857|Criminal|1464857|Leo planeja roubos e tem uma regra: fugir antes que dê errado. Convencido a fazer um último serviço, ele quebra a própria regra.
+OL-H-C8890988|The Fade Out|8890988|Hollywood, 1948. Um roteirista acorda bêbado ao lado de uma atriz morta e vê o estúdio inventar outra versão para o crime.
+OL-H-C14321288|Kill or Be Killed|14321288|Dylan sobrevive a uma tentativa de suicídio e recebe a visita de um demônio. Para continuar vivo, ele deve matar uma pessoa má por mês.
+OL-H-C12705637|Alguma Coisa Está Matando as Crianças|12705637|Crianças somem numa cidade pequena, e a única que voltou fala de monstros. Uma forasteira de olhos enormes acredita nela e veio para caçá-los.
+OL-H-C12247778|Outcast|12247778|Kyle passou a vida cercado de gente possuída, da mãe à esposa. Com um pastor da cidade, ele tenta entender por que os demônios o procuram.
+OL-H-C9106434|Miracleman|9106434|Mike é um homem comum com dor de cabeça e sonhos de voo. Ao lembrar uma palavra, volta a ser um super-herói e descobre que seu passado é falso.
+OL-H-C672610|O Corvo|672610|Eric e a noiva são mortos por uma gangue. Um ano depois ele volta, guiado por um corvo, para acertar as contas com cada um.
+OL-H-C924660|O Máskara|924660|Uma máscara antiga dá a quem a usa poderes de desenho animado e tira toda a culpa. Nas mãos de um homem ressentido, a graça vira massacre.
+OL-H-C12514768|Patience|12514768|Jack perde a esposa grávida, assassinada em casa. Anos depois, encontra um jeito de viajar no tempo e tenta impedir o crime.
+OL-H-C139070|David Boring|139070|David procura a mulher ideal, que ele montou a partir de lembranças. A busca passa por um tiro, uma ilha em família e o medo do fim do mundo.
+OL-M-C10509811|Hell's Paradise|10509811|Um ninja condenado à morte só não morre. Ganha o perdão se achar o elixir da vida numa ilha que mata.
+OL-M-C10534224|Lobo Solitário|814971|O carrasco do xogum perde a mulher e a honra. Vira assassino de aluguel e leva o filho pequeno no carrinho.
+OL-M-C11898369|Dorohedoro|11898369|Caiman tem cabeça de lagarto e nenhuma memória. Com a amiga Nikaido, ele caça feiticeiros no Buraco para achar quem o transformou.
+OL-H-C14206723|O Justiceiro|14206723|Frank Castle volta a Nova York para acabar com a família mafiosa Gnucci. Esconde-se num prédio velho, com vizinhos que ele não esperava proteger.
+OL-OL18020194W|É Assim que Acaba|15267548|Lily abre sua floricultura e se apaixona por Ryle, um neurocirurgião. Quando ele fica violento, ela se vê diante da mesma escolha que a mãe teve.
+OL-OL257943W|A Guerra dos Tronos|15139462|Ned Stark aceita ser o braço direito do rei e leva as filhas para uma corte cheia de armadilhas. No norte gelado, algo mais antigo acorda.
+OL-OL81613W|It: A Coisa|14563910|Sete crianças enfrentam um mal que toma a forma do que elas temem, quase sempre um palhaço. Vinte e sete anos depois, ele volta, e elas precisam voltar também.
+OL-OL24178205W|A Hipótese do Amor|15100276|Olive beija um desconhecido para convencer a amiga de que está namorando. O desconhecido é o professor mais temido do departamento, e ele topa a farsa.
+OL-OL20234863W|Garota em Pedaços|12396722|Charlie tem dezessete anos, perdeu quase tudo e se machuca para aguentar. Ao sair do hospital, tenta recomeçar em outra cidade, com pouco dinheiro e muita recaída.
+OL-OL20577143W|O Lado Feio do Amor|15139092|Tate e Miles combinam um caso sem perguntas sobre o passado nem planos para o futuro. O trato dura até um dos dois começar a sentir mais.
+OL-OL20068530W|Verity|15261335|Lowen é contratada para terminar a série de uma escritora famosa que sofreu um acidente. No escritório da casa, acha um texto com confissões assustadoras.
+OL-OL20090688W|Vermelho, Branco e Sangue Azul|12716038|O filho da presidente dos Estados Unidos e um príncipe inglês se detestam e precisam fingir amizade para a imprensa. O fingimento vira namoro escondido.
+OL-OL17370186W|Uma Vida Pequena|8145941|Quatro amigos chegam a Nova York com ambição e pouco dinheiro. Ao longo das décadas, o que os une é Jude e o passado de abusos que ele não consegue contar.
+OL-OL17352669W|Corte de Espinhos e Rosas|14346848|Feyre mata um lobo na floresta e, como castigo, é levada para as terras dos feéricos. O dono da casa usa máscara e esconde uma maldição.
+OL-OL81634W|Misery|15129204|O escritor Paul Sheldon sofre um acidente e é salvo por sua maior fã. Ela não gostou do último livro e não vai deixá-lo sair até ele escrever outro.
+OL-OL16607146W|Trono de Vidro|12586231|Celaena, a assassina mais famosa do reino, sai das minas para disputar o posto de campeã do rei. Os outros competidores começam a aparecer mortos.
+OL-OL18016709W|Fogo & Sangue|10328380|A história dos reis Targaryen, da conquista de Westeros à guerra entre irmãos que quase acabou com os dragões. Contada como crônica de um estudioso da corte.
+OL-OL42430111W|O Acordo|15240020|Hannah precisa de ajuda para chamar a atenção de um rapaz, e Garrett, do time de hóquei, precisa passar na matéria. Eles fazem um trato e mudam de ideia no caminho.
+OL-OL273644W|A Cor Púrpura|15088412|Celie escreve cartas a Deus para contar os abusos do padrasto e do marido. Com a ajuda de outras mulheres, aprende a se defender e a gostar de si mesma.
+OL-OL19747970W|Todas as Suas (Im)perfeições|12919260|Quinn e Graham se amam, mas a dificuldade de ter um filho foi calando os dois. Uma caixa fechada no dia do casamento pode ser a última chance.
+OL-OL8034526W|Me Chame pelo Seu Nome|15160797|Num verão na Itália, Elio se apaixona por Oliver, o hóspede do pai. As poucas semanas juntos ficam com ele pela vida inteira.
+OL-OL261794W|Laranja Mecânica|8742962|Alex passa as noites batendo e roubando com os amigos, numa gíria só deles. Preso, serve de teste para um tratamento que tira dele a escolha de ser mau.
+OL-OL17553509W|O cavaleiro dos Sete Reinos|15172018|Dunk é um cavaleiro andante sem dinheiro, e Egg, o escudeiro careca, esconde quem é. Três aventuras em Westeros, quase um século antes de A Guerra dos Tronos.
+OL-OL8368141W|Eu, Christiane F.|15097003|Aos treze anos, Christiane já usava heroína e se prostituía numa estação de Berlim. O relato dela a dois jornalistas mostra como tudo aconteceu tão rápido.
+OL-OL1872814W|Flor do Deserto|10437432|Waris nasceu entre nômades da Somália, sofreu mutilação na infância e fugiu de um casamento forçado. Virou modelo e voz contra a violência que viveu.
+OL-OL50450W|Pulp|15203786|Nick Belane é o detetive mais azarado de Los Angeles. A Dona Morte o contrata para achar um escritor que já devia ter morrido.
+OL-OL5962663W|Sorte|15657343|Alice Sebold conta o estupro que sofreu no primeiro ano da faculdade e o que veio depois. A polícia disse que ela teve sorte, porque sobreviveu.
+OL-OL2737320W|Réquiem para um Sonho|15222944|Harry, a namorada e um amigo sonham em enriquecer vendendo heroína. A mãe dele toma remédios para emagrecer e aparecer na televisão. Os quatro afundam.
+OL-OL1955929W|Wild Cards|15126267|Em 1946, um vírus alienígena cai sobre Nova York. Quase todos morrem, muitos se deformam e uns poucos ganham poderes. Vários autores contam o que veio depois.

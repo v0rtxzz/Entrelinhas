@@ -5,11 +5,12 @@
 // =====================================================================
 import { supabasePublico } from '../config/supabase.js';
 import { naoEncontrado, verificar } from '../utils/ErroApi.js';
+import { podeMostrar, querAdulto } from '../utils/idade.js';
 import { notaEmEstrelas } from '../utils/validacoes.js';
 import { anexarEuCurti } from './resenhasController.js';
 
 const UUID = /^[0-9a-f-]{36}$/i;
-const COLUNAS_LIVRO = 'id, titulo, autor, genero, capa_url, media_estrelas';
+const COLUNAS_LIVRO = 'id, titulo, autor, genero, capa_url, media_estrelas, classificacao_etaria';
 
 /** Monta o perfil público de um usuário (usado também no /perfil). */
 export async function montarPerfilPublico(usuarioId, visitante = null) {
@@ -99,5 +100,11 @@ export async function montarPerfilPublico(usuarioId, visitante = null) {
 // GET /api/usuarios/:id/perfil-publico
 export async function perfilPublico(req, res) {
   if (!UUID.test(req.params.id)) throw naoEncontrado('Leitor não encontrado.');
-  res.json(await montarPerfilPublico(req.params.id, req.usuario));
+  const perfil = await montarPerfilPublico(req.params.id, req.usuario);
+  const adulto = querAdulto(req);
+  res.json({
+    ...perfil,
+    top4: perfil.top4.map((l) => (l && podeMostrar(l, adulto) ? l : null)),
+    resenhas: perfil.resenhas.filter((r) => podeMostrar(r.livros, adulto)),
+  });
 }

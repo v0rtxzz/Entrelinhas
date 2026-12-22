@@ -4,6 +4,7 @@
 // =====================================================================
 import { supabasePublico } from '../config/supabase.js';
 import { naoEncontrado, verificar } from '../utils/ErroApi.js';
+import { podeMostrar, querAdulto, semAdultas } from '../utils/idade.js';
 import { inteiroOuNulo, limparBusca, limparTexto } from '../utils/sanitizar.js';
 import { notaEmEstrelas, validarLivro, validarStatus } from '../utils/validacoes.js';
 import { volumesLidosDe } from './volumesController.js';
@@ -42,7 +43,7 @@ export async function listar(req, res) {
   const inicio = (pagina - 1) * porPagina;
 
   let consulta = supabasePublico.from('livros').select(COLUNAS_CARD, { count: 'exact' });
-  consulta = filtrarTipo(consulta, q.tipo);
+  consulta = semAdultas(filtrarTipo(consulta, q.tipo), querAdulto(req));
 
   // RF14 — busca por título, autor ou descrição
   const busca = limparBusca(q.busca);
@@ -110,9 +111,9 @@ export async function opcoesFiltro(req, res) {
   const dados = [];
   for (let inicio = 0; ; inicio += BLOCO) {
     const bloco = verificar(
-      await filtrarTipo(
-        supabasePublico.from('livros').select('autor, genero, tematica, ano_publicacao'),
-        req.query.tipo,
+      await semAdultas(
+        filtrarTipo(supabasePublico.from('livros').select('autor, genero, tematica, ano_publicacao'), req.query.tipo),
+        querAdulto(req),
       )
         .order('id', { ascending: true })
         .range(inicio, inicio + BLOCO - 1),
@@ -141,9 +142,7 @@ export async function destaques(req, res) {
   const limite = Math.min(inteiroOuNulo(req.query.limite) || 6, 20);
 
   const livros = verificar(
-    await supabasePublico
-      .from('livros')
-      .select(COLUNAS_CARD)
+    await semAdultas(supabasePublico.from('livros').select(COLUNAS_CARD), querAdulto(req))
       .gt('total_avaliacoes', 0)
       .order('media_estrelas', { ascending: false })
       .order('total_avaliacoes', { ascending: false })
@@ -164,6 +163,13 @@ export async function buscarPorId(req, res) {
   // req.db: visitante vê só o acervo; logado vê também os livros dele (RLS)
   const livro = verificar(await req.db.from('livros').select('*').eq('id', id).maybeSingle());
   if (!livro) throw naoEncontrado('Livro não encontrado.');
+
+  // Obra 18+ sem liberação: só o bastante para o aviso, sem capa nem sinopse
+  if (!livro.dono_id && !podeMostrar(livro, querAdulto(req))) {
+    const { titulo, genero, classificacao_etaria } = livro;
+    res.json({ restrito: true, livro: { id, titulo, genero, classificacao_etaria } });
+    return;
+  }
 
   let minhaNota = null;
   let favorito = false;

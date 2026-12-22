@@ -9,6 +9,7 @@
 import crypto from 'node:crypto';
 import { dadosInvalidos, naoEncontrado, verificar } from '../utils/ErroApi.js';
 import { inteiroOuNulo, limparTexto } from '../utils/sanitizar.js';
+import { FAIXA_ADULTA, podeMostrar, querAdulto } from '../utils/idade.js';
 import { COLUNAS_CARD } from './livrosController.js';
 
 const COLUNAS_COLECAO = 'id, slug, titulo, descricao, categoria, emoji, ordem, dono_id, publica, updated_at';
@@ -24,7 +25,27 @@ async function idsLidos(req) {
 // O banco já manda pronto o total e as 4 primeiras capas de cada coleção.
 // Buscar todos os livros aqui não serve: o Supabase corta a resposta em
 // 1000 linhas e, com muitas coleções, os totais sairiam errados.
-const RESUMO_COLECAO = `${COLUNAS_COLECAO}, contagem:colecao_livros ( count ), capas:colecao_livros ( posicao, livros ( id, titulo, autor, capa_url, genero ) )`;
+const RESUMO_COLECAO = `${COLUNAS_COLECAO}, contagem:colecao_livros ( count ), capas:colecao_livros ( posicao, livros ( id, titulo, autor, capa_url, genero, classificacao_etaria ) )`;
+const CAPAS_NO_CARTAO = 4;
+
+/** Quantas obras 18+ há em cada coleção, para o total bater com o que aparece. */
+async function adultasPorColecao(req) {
+  const totais = new Map();
+  const BLOCO = 1000;
+  for (let inicio = 0; ; inicio += BLOCO) {
+    const bloco = verificar(
+      await req.db
+        .from('colecao_livros')
+        .select('colecao_id, livro_id, livros!inner ( classificacao_etaria )')
+        .eq('livros.classificacao_etaria', FAIXA_ADULTA)
+        .order('colecao_id')
+        .order('livro_id')
+        .range(inicio, inicio + BLOCO - 1),
+    );
+    for (const i of bloco) totais.set(i.colecao_id, (totais.get(i.colecao_id) || 0) + 1);
+    if (bloco.length < BLOCO) return totais;
+  }
+}
 
 /** Quantos livros a pessoa já leu em cada coleção: Map(colecao_id -> total). */
 async function lidosPorColecao(req) {
@@ -57,21 +78,30 @@ export async function listar(req, res) {
     .order('ordem')
     .order('titulo')
     .order('posicao', { referencedTable: 'capas' })
-    .limit(4, { referencedTable: 'capas' });
+    .limit(CAPAS_NO_CARTAO * 4, { referencedTable: 'capas' }); // folga: as 18+ podem sair
   if (req.usuario) consulta = consulta.or(`dono_id.is.null,dono_id.eq.${req.usuario.id}`);
   else consulta = consulta.is('dono_id', null);
   const categoria = limparTexto(req.query.categoria, { maximo: 30 });
   if (categoria) consulta = consulta.eq('categoria', categoria);
-  const [resposta, lidos] = await Promise.all([consulta, lidosPorColecao(req)]);
-  res.json({
-    colecoes: verificar(resposta).map(({ contagem, capas, ...c }) => ({
-      ...c,
-      minha: Boolean(req.usuario && c.dono_id === req.usuario.id),
-      total: contagem?.[0]?.count || 0,
-      lidos: lidos.get(c.id) || 0,
-      capas: (capas || []).map((i) => i.livros).filter(Boolean),
-    })),
-  });
+  const adulto = querAdulto(req);
+  const [resposta, lidos, adultas] = await Promise.all([
+    consulta,
+    lidosPorColecao(req),
+    adulto ? new Map() : adultasPorColecao(req),
+  ]);
+  const total = (contagem, id) => Math.max(0, (contagem?.[0]?.count || 0) - (adultas.get(id) || 0));
+  const colecoes = verificar(resposta).map(({ contagem, capas, ...c }) => ({
+    ...c,
+    minha: Boolean(req.usuario && c.dono_id === req.usuario.id),
+    total: total(contagem, c.id),
+    lidos: Math.min(lidos.get(c.id) || 0, total(contagem, c.id)),
+    capas: (capas || [])
+      .map((i) => i.livros)
+      .filter((l) => l && podeMostrar(l, adulto))
+      .slice(0, CAPAS_NO_CARTAO),
+  }));
+  // coleção oficial só com obras escondidas não aparece
+  res.json({ colecoes: colecoes.filter((c) => c.total || !adultas.has(c.id) || c.minha) });
 }
 
 // ---------------------------------------------------------------------
@@ -92,7 +122,7 @@ export async function buscar(req, res) {
     idsLidos(req),
   ]);
   const livros = verificar(itens)
-    .filter((i) => i.livros)
+    .filter((i) => i.livros && podeMostrar(i.livros, querAdulto(req)))
     .map((i) => ({ ...i.livros, secao: i.secao, posicao: i.posicao, lido: lidos.has(i.livro_id) }));
   const proximo = req.usuario ? livros.find((l) => !l.lido) || null : null;
 

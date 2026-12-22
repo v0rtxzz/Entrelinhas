@@ -6,13 +6,14 @@
 // =====================================================================
 import { supabasePublico } from '../config/supabase.js';
 import { naoEncontrado, verificar } from '../utils/ErroApi.js';
+import { podeMostrar, querAdulto } from '../utils/idade.js';
 import { inteiroOuNulo } from '../utils/sanitizar.js';
 import { notaEmEstrelas, validarLeitura } from '../utils/validacoes.js';
 import { garantirLivro, salvarCurtida, salvarNota } from './avaliacoesController.js';
 
 const COLUNAS =
   'id, livro_id, usuario_id, lido_em, releitura, nota, curtiu, resenha_id, created_at, ' +
-  'livros ( id, titulo, autor, genero, capa_url, media_estrelas )';
+  'livros ( id, titulo, autor, genero, capa_url, media_estrelas, classificacao_etaria )';
 
 const UUID = /^[0-9a-f-]{36}$/i;
 
@@ -86,7 +87,8 @@ export async function minhas(req, res) {
 // GET /api/usuarios/:id/leituras?ano=2026   (diário público)
 export async function doUsuario(req, res) {
   if (!UUID.test(req.params.id)) throw naoEncontrado('Leitor não encontrado.');
-  res.json({ leituras: await diarioDe(req.params.id, req.query.ano) });
+  const leituras = await diarioDe(req.params.id, req.query.ano);
+  res.json({ leituras: leituras.filter((l) => podeMostrar(l.livros, querAdulto(req))) });
 }
 
 // ---------------------------------------------------------------------

@@ -57,7 +57,7 @@ function AbaAcervo() {
 
   const carregar = useCallback(async () => {
     try {
-      setDados(await livrosApi.listar({ busca: buscaAtrasada, pagina, porPagina: 20, ordem: 'recentes' }));
+      setDados(await livrosApi.listar({ adulto: 1, busca: buscaAtrasada, pagina, porPagina: 20, ordem: 'recentes' }));
     } catch (e) {
       avisar(e.message, 'erro');
     }

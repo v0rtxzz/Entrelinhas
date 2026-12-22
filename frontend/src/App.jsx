@@ -6,6 +6,7 @@
 //  /livros/:id                Ficha do livro + resenhas
 //  /ler/:id                   Leitura do livro dentro do site (tela cheia)
 //  /privacidade              Política de privacidade e termos
+//  /controle-de-idade       Mostrar ou esconder obras 18+ e trava dos responsáveis
 //  /leitores/:id             Perfil público de um leitor
 //  /entrar  /cadastrar        Login e cadastro
 //  /esqueci-senha /nova-senha Recuperação de senha
@@ -29,6 +30,7 @@ import NaoEncontrado from './pages/NaoEncontrado.jsx';
 // Telas que só são baixadas quando a pessoa abre: o acervo carrega mais rápido
 const Perfil = lazy(() => import('./pages/Perfil.jsx'));
 const Privacidade = lazy(() => import('./pages/Privacidade.jsx'));
+const ControleIdade = lazy(() => import('./pages/ControleIdade.jsx'));
 const Leitor = lazy(() => import('./pages/Leitor.jsx'));
 const LeituraLivro = lazy(() => import('./pages/LeituraLivro.jsx'));
 const Colecoes = lazy(() => import('./pages/Colecoes.jsx'));
@@ -80,6 +82,7 @@ export default function App() {
         />
 
         <Route path="privacidade" element={<Privacidade />} />
+        <Route path="controle-de-idade" element={<ControleIdade />} />
         <Route path="leitores/:id" element={<Leitor />} />
         <Route path="entrar" element={<Entrar />} />
         <Route path="cadastrar" element={<Cadastrar />} />
