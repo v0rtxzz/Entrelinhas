@@ -12,7 +12,7 @@
 //   uma/duas páginas. Teclado: ← → (ou PageUp/PageDown/espaço).
 // =====================================================================
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Link, useLocation, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext.jsx';
 import { useToast } from '../contexts/ToastContext.jsx';
 import { leitorApi, pessoaisApi } from '../services/api.js';
@@ -23,6 +23,7 @@ import PainelAjustes from '../components/leitor/PainelAjustes.jsx';
 import {
   AJUSTES_PADRAO,
   guardarAjustes,
+  chaveDoArquivo,
   guardarPreferenciaPaginas,
   guardarProgressoLocal,
   lerAjustes,
@@ -49,6 +50,10 @@ function tituloDoCapitulo(titulo, tituloLivro) {
 
 export default function LeituraLivro() {
   const { id } = useParams();
+  const [busca] = useSearchParams();
+  const pedido = Number(busca.get('volume'));
+  const volume = Number.isInteger(pedido) && pedido > 0 && pedido < 1000 ? pedido : 0; // 0 = obra única
+  const chave = chaveDoArquivo(id, volume);
   const local = useLocation();
   const { logado } = useAuth();
   const { avisar } = useToast();
@@ -117,8 +122,8 @@ export default function LeituraLivro() {
     (async () => {
       setEstado('carregando');
       try {
-        const dados = await leitorApi.abrir(id);
-        const texto = dados.pessoal ? await pessoaisApi.baixar(id) : await leitorApi.texto(dados.livro.arquivo_texto);
+        const dados = await leitorApi.abrir(id, volume);
+        const texto = dados.pessoal ? await pessoaisApi.baixar(chave) : await leitorApi.texto(dados.livro.arquivo_texto);
         if (!vivo) return;
         const caps = (texto.capitulos || []).filter((c) => c.blocos?.length);
         const comPaginas = Boolean(dados.pessoal && texto.paginas > 0);
@@ -126,13 +131,13 @@ export default function LeituraLivro() {
 
         // Onde parou: o mais recente entre a conta e este navegador
         const daConta = dados.progresso;
-        const doNavegador = lerProgressoLocal(id);
+        const doNavegador = lerProgressoLocal(chave);
         let inicio = daConta || doNavegador;
         if (daConta && doNavegador && new Date(doNavegador.updated_at) > new Date(daConta.updated_at)) inicio = doNavegador;
         const capInicial = Math.min(Math.max(0, inicio?.capitulo || 0), Math.max(0, caps.length - 1));
         const blocoInicial = Math.min(Math.max(0, inicio?.bloco || 0), Math.max(0, (caps[capInicial]?.blocos.length || 0) - 1));
 
-        setLivro(dados.livro);
+        setLivro(volume ? { ...dados.livro, titulo: `${dados.livro.titulo}, volume ${volume}` } : dados.livro);
         setCapitulos(caps);
         setGrifos(dados.grifos || []);
         setCap(capInicial);
@@ -141,7 +146,7 @@ export default function LeituraLivro() {
         setTemPaginas(comPaginas);
         posicaoPaginas.current = Number(inicio?.percentual) || 0;
         // Quadrinho só tem páginas; texto lido de imagem (OCR) pode ter erros, então começa nelas
-        const modo = caps.length ? lerPreferenciaPaginas(id).modo || (texto.ocr ? 'paginas' : 'texto') : 'paginas';
+        const modo = caps.length ? lerPreferenciaPaginas(chave).modo || (texto.ocr ? 'paginas' : 'texto') : 'paginas';
         if (comPaginas && modo === 'paginas') {
           setEstado('paginas');
           if (posicaoPaginas.current > 0) avisar('Continuando de onde você parou.');
@@ -158,7 +163,7 @@ export default function LeituraLivro() {
     return () => {
       vivo = false;
     };
-  }, [id, avisar]);
+  }, [id, volume, chave, avisar]);
 
   useEffect(() => {
     if (livro) document.title = `${livro.titulo} · Entrelinhas`;
@@ -279,20 +284,20 @@ export default function LeituraLivro() {
     const p = pendente.current;
     if (!p) return;
     pendente.current = null;
-    leitorApi.salvarProgresso(id, p).catch(() => {
+    leitorApi.salvarProgresso(id, { ...p, volume }).catch(() => {
       // sem internet: fica salvo no navegador e vai na próxima vez
     });
-  }, [id]);
+  }, [id, volume]);
 
   useEffect(() => {
     if (estado !== 'pronto') return undefined;
     const posicao = { capitulo: cap, bloco: blocoAtual, percentual: Math.round(percentualMostrado * 100) / 100 };
-    guardarProgressoLocal(id, posicao);
+    guardarProgressoLocal(chave, posicao);
     if (!logado) return undefined;
     pendente.current = posicao;
     const t = setTimeout(enviarProgresso, 1500);
     return () => clearTimeout(t);
-  }, [estado, id, cap, blocoAtual, percentualMostrado, logado, enviarProgresso]);
+  }, [estado, chave, cap, blocoAtual, percentualMostrado, logado, enviarProgresso]);
 
   // Nas páginas originais a posição é o percentual; capítulo e parágrafo
   // vão junto (aproximados) para o texto abrir perto do mesmo ponto.
@@ -301,26 +306,26 @@ export default function LeituraLivro() {
     (p) => {
       posicaoPaginas.current = p;
       const posicao = { ...posicaoDoPercentual(mapa, p), percentual: Math.round(p * 100) / 100 };
-      guardarProgressoLocal(id, posicao);
+      guardarProgressoLocal(chave, posicao);
       if (!logado) return;
       pendente.current = posicao;
       clearTimeout(tempoPaginas.current);
       tempoPaginas.current = setTimeout(enviarProgresso, 1500);
     },
-    [id, mapa, logado, enviarProgresso],
+    [chave, mapa, logado, enviarProgresso],
   );
   useEffect(() => () => clearTimeout(tempoPaginas.current), []);
 
   const verPaginas = () => {
     posicaoPaginas.current = percentualMostrado;
-    guardarPreferenciaPaginas(id, { modo: 'paginas' });
+    guardarPreferenciaPaginas(chave, { modo: 'paginas' });
     setPainel(null);
     setBalao(null);
     setEstado('paginas');
   };
   const verTexto = () => {
     const { capitulo: c, bloco } = posicaoDoPercentual(mapa, posicaoPaginas.current);
-    guardarPreferenciaPaginas(id, { modo: 'texto' });
+    guardarPreferenciaPaginas(chave, { modo: 'texto' });
     destino.current = { bloco };
     setCap(c);
     setBlocoAtual(bloco);
@@ -514,7 +519,7 @@ export default function LeituraLivro() {
     setBalao(null);
     window.getSelection()?.removeAllRanges();
     try {
-      const { grifo, mensagem } = await leitorApi.criarGrifo(id, corpo);
+      const { grifo, mensagem } = await leitorApi.criarGrifo(id, { ...corpo, volume });
       setGrifos((lista) => [...lista, grifo]);
       avisar(mensagem);
     } catch (e) {
@@ -605,8 +610,10 @@ export default function LeituraLivro() {
   if (estado === 'paginas') {
     return (
       <LeitorDePaginas
-        key={id}
+        key={chave}
         id={id}
+        chave={chave}
+        volume={volume}
         livro={livro}
         percentualInicial={posicaoPaginas.current}
         ajustes={ajustes}
@@ -754,8 +761,8 @@ export default function LeituraLivro() {
         {naUltimaPagina ? (
           <div className="ler__fim">
             <span>Fim · você terminou {livro.titulo}</span>
-            <Link to={`/livros/${id}`} state={{ registrar: true }} className="botao botao--primario botao--p">
-              Avaliar e registrar no diário
+            <Link to={`/livros/${id}`} state={{ registrar: !volume }} className="botao botao--primario botao--p">
+              {volume ? 'Voltar para a série' : 'Avaliar e registrar no diário'}
             </Link>
           </div>
         ) : (
@@ -821,7 +828,7 @@ export default function LeituraLivro() {
           <h2>Grifos e notas</h2>
           {!logado ? (
             <p className="ler__vazio">
-              <Link to="/entrar" state={{ voltarPara: `/ler/${id}` }}>
+              <Link to="/entrar" state={{ voltarPara: `/ler/${id}${volume ? `?volume=${volume}` : ''}` }}>
                 Entre
               </Link>{' '}
               para grifar trechos e escrever notas. Elas ficam salvas na sua conta.
@@ -857,7 +864,7 @@ export default function LeituraLivro() {
           posicao={balao.posicao}
           grifo={balao.tipo === 'existente' ? balao.grifo : null}
           logado={logado}
-          voltarPara={`/ler/${id}`}
+          voltarPara={`/ler/${id}${volume ? `?volume=${volume}` : ''}`}
           aoFechar={() => setBalao(null)}
           aoEscolherCor={(cor) => (balao.tipo === 'novo' ? criarGrifo(cor) : editarGrifo(balao.grifo, { cor }))}
           aoSalvarNota={(nota) =>

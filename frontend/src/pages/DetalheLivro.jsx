@@ -21,6 +21,7 @@ import ModalRegistrarLeitura from '../components/diario/ModalRegistrarLeitura.js
 import { SeloClassificacao } from '../components/livros/Selos.jsx';
 import SecaoResenhas from '../components/resenhas/SecaoResenhas.jsx';
 import ArquivoPessoal from '../components/leitor/ArquivoPessoal.jsx';
+import ArquivosPorVolume from '../components/leitor/ArquivosPorVolume.jsx';
 import OndeComprar from '../components/livros/OndeComprar.jsx';
 import VolumesDaSerie from '../components/livros/VolumesDaSerie.jsx';
 import ColecoesDoLivro from '../components/colecoes/ColecoesDoLivro.jsx';
@@ -254,8 +255,17 @@ export default function DetalheLivro() {
             ) : (
               <>
                 <h2>Tem o seu exemplar em PDF ou EPUB?</h2>
-                <p>O texto não vem no site. Envie o seu arquivo para ler aqui.</p>
-                <ArquivoPessoal livroId={livro.id} />
+                {livro.total_volumes > 1 ? (
+                  <>
+                    <p>O texto não vem no site. Envie um volume por vez: cada um lembra a página em que você parou.</p>
+                    <ArquivosPorVolume key={livro.id} livroId={livro.id} total={livro.total_volumes} />
+                  </>
+                ) : (
+                  <>
+                    <p>O texto não vem no site. Envie o seu arquivo para ler aqui.</p>
+                    <ArquivoPessoal livroId={livro.id} />
+                  </>
+                )}
               </>
             )}
           </section>

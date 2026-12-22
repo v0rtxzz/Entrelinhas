@@ -332,3 +332,32 @@ describe('Foto e fundo do perfil', () => {
 function limparPerfil() {
   responder('perfis', { data: { ...LEITORA, cargo: 'bibliotecaria' }, error: null });
 }
+
+describe('leitura por volume', () => {
+  const comLogin = (pedido) => pedido.set('Authorization', 'Bearer token-bom');
+  beforeEach(() => {
+    entrarComo('token-bom', LEITORA);
+    responder('livros', { data: { ...LIVRO, arquivo_texto: null }, error: null });
+    responder('grifos', { data: [], error: null });
+    responder('progresso_leitura', { data: { volume: 3, capitulo: 0, bloco: 0, percentual: 40 }, error: null });
+  });
+
+  it('guarda o ponto da leitura no volume pedido', async () => {
+    const r = await comLogin(request(app).put('/api/livros/1/progresso')).send({ capitulo: 0, bloco: 0, percentual: 40, volume: 3 });
+    expect(r.status).toBe(200);
+    const [linha, opcoes] = consultas('progresso_leitura')[0].usou('upsert');
+    expect(linha).toMatchObject({ livro_id: 1, usuario_id: LEITORA.id, volume: 3 });
+    expect(opcoes).toEqual({ onConflict: 'usuario_id,livro_id,volume' });
+  });
+
+  it('sem volume, vale como obra única', async () => {
+    await comLogin(request(app).put('/api/livros/1/progresso')).send({ capitulo: 0, bloco: 0, percentual: 40 });
+    expect(consultas('progresso_leitura')[0].usou('upsert')[0].volume).toBe(0);
+  });
+
+  it('recusa volume que não existe', async () => {
+    const r = await comLogin(request(app).get('/api/livros/1/leitura?volume=abc'));
+    expect(r.status).toBe(400);
+    expect(consultas('progresso_leitura')).toHaveLength(0);
+  });
+});

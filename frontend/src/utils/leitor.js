@@ -180,6 +180,11 @@ export function guardarAjustes(ajustes) {
 }
 
 /** Leitor de páginas originais: { modo: 'texto'|'paginas', invertido } por livro. */
+/** Nome do arquivo e das lembranças no navegador: "12" ou, numa série, "12-v3". */
+export function chaveDoArquivo(livroId, volume) {
+  return volume ? `${livroId}-v${volume}` : String(livroId);
+}
+
 export function lerPreferenciaPaginas(livroId) {
   try {
     return JSON.parse(localStorage.getItem(`entrelinhas:paginas:${livroId}`) || '{}') || {};

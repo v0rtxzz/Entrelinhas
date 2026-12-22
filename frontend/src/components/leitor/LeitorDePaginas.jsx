@@ -55,6 +55,8 @@ function Pagina({ numero, total, largura, altura, desenhar }) {
 export default function LeitorDePaginas({
   livro,
   id,
+  chave,
+  volume,
   percentualInicial,
   ajustes,
   aoMudarAjuste,
@@ -73,7 +75,7 @@ export default function LeitorDePaginas({
   const [barrasVisiveis, setBarrasVisiveis] = useState(true);
   const [area, setArea] = useState({ l: 0, a: 0 });
   const [invertido, setInvertido] = useState(
-    () => lerPreferenciaPaginas(id).invertido ?? /mang[aá]/i.test(livro.genero || ''),
+    () => lerPreferenciaPaginas(chave).invertido ?? /mang[aá]/i.test(livro.genero || ''),
   );
   const mesa = useRef(null);
   const memoria = useRef(new Map());
@@ -86,7 +88,7 @@ export default function LeitorDePaginas({
     let aberto = null;
     (async () => {
       try {
-        const [bytes, { abrirPdf }] = await Promise.all([pessoaisApi.baixarPaginas(id), import('../../utils/pdf.js')]);
+        const [bytes, { abrirPdf }] = await Promise.all([pessoaisApi.baixarPaginas(chave), import('../../utils/pdf.js')]);
         if (!vivo) return;
         aberto = await abrirPdf(bytes);
         const primeira = (await aberto.getPage(1)).getViewport({ scale: 1 });
@@ -117,7 +119,7 @@ export default function LeitorDePaginas({
       guardadas.clear();
       aberto?.destroy().catch(() => {});
     };
-  }, [id]);
+  }, [chave]);
 
   // ---------- tamanho da tela ----------
   useLayoutEffect(() => {
@@ -254,7 +256,7 @@ export default function LeitorDePaginas({
 
   function mudarSentido(valor) {
     setInvertido(valor);
-    guardarPreferenciaPaginas(id, { invertido: valor });
+    guardarPreferenciaPaginas(chave, { invertido: valor });
   }
 
   if (erro || !pdf) {
@@ -357,8 +359,8 @@ export default function LeitorDePaginas({
         {noFim ? (
           <div className="ler__fim">
             <span>Fim · você terminou {livro.titulo}</span>
-            <Link to={`/livros/${id}`} state={{ registrar: true }} className="botao botao--primario botao--p">
-              Avaliar e registrar no diário
+            <Link to={`/livros/${id}`} state={{ registrar: !volume }} className="botao botao--primario botao--p">
+              {volume ? 'Voltar para a série' : 'Avaliar e registrar no diário'}
             </Link>
           </div>
         ) : (

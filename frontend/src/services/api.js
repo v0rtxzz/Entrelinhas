@@ -108,7 +108,7 @@ export const leiturasApi = {
 const URL_TEXTOS = `${(import.meta.env.VITE_SUPABASE_URL || '').replace(/\/$/, '')}/storage/v1/object/public/textos`;
 
 export const leitorApi = {
-  abrir: (livroId) => requisicao(`/livros/${livroId}/leitura`),
+  abrir: (livroId, volume) => requisicao(`/livros/${livroId}/leitura`, { parametros: { volume: volume || undefined } }),
   /** Baixa o JSON com o texto completo (fica no Storage do Supabase). */
   texto: async (arquivo) => {
     const r = await fetch(`${URL_TEXTOS}/${encodeURIComponent(arquivo)}`);
@@ -125,27 +125,30 @@ export const leitorApi = {
 // ---------------------------------------------------------------------
 // ARQUIVO PESSOAL (PDF/EPUB que a própria pessoa enviou)
 // Fica no bucket PRIVADO "pessoais", em <usuario>/<livro>.json.
+// Nas séries é um arquivo por volume: <usuario>/<livro>-v<numero>.json.
+// "chave" é o nome sem a extensão (veja chaveDoArquivo em utils/leitor.js).
 // Só a dona ou o dono da conta consegue ler, trocar ou apagar.
 // ---------------------------------------------------------------------
-async function caminhoPessoal(livroId) {
+async function caminhoPessoal(chave) {
   const { data } = await supabase.auth.getSession();
   const uid = data.session?.user?.id;
   if (!uid) throw new ErroRequisicao('Entre na sua conta para usar seus arquivos.', 401);
-  return `${uid}/${Number(livroId)}.json`;
+  if (!/^\d+(-v\d{1,3})?$/.test(String(chave))) throw new ErroRequisicao('Livro não encontrado.', 404);
+  return `${uid}/${chave}.json`;
 }
 
 export const pessoaisApi = {
   /** true/false: a pessoa já enviou um arquivo para este livro? */
-  existe: async (livroId) => {
-    const caminho = await caminhoPessoal(livroId);
+  existe: async (chave) => {
+    const caminho = await caminhoPessoal(chave);
     const [pasta, nome] = caminho.split('/');
     const { data, error } = await supabase.storage.from('pessoais').list(pasta, { search: nome, limit: 5 });
     if (error) return false;
     return (data || []).some((f) => f.name === nome);
   },
   /** Envia (ou troca) o arquivo convertido. Devolve quantas páginas originais ficaram guardadas. */
-  enviar: async (livroId, { arquivoPaginas, ...texto }) => {
-    const caminho = await caminhoPessoal(livroId);
+  enviar: async (chave, { arquivoPaginas, ...texto }) => {
+    const caminho = await caminhoPessoal(chave);
     const caminhoPdf = caminho.replace(/\.json$/, '.pdf');
     if (arquivoPaginas) {
       // o PDF vai primeiro: o texto só diz que há páginas se elas chegaram
@@ -186,8 +189,8 @@ export const pessoaisApi = {
     return texto.paginas || 0;
   },
   /** Baixa o PDF com as páginas originais (ArrayBuffer). */
-  baixarPaginas: async (livroId) => {
-    const caminho = (await caminhoPessoal(livroId)).replace(/\.json$/, '.pdf');
+  baixarPaginas: async (chave) => {
+    const caminho = (await caminhoPessoal(chave)).replace(/\.json$/, '.pdf');
     const { data, error } = await supabase.storage.from('pessoais').download(caminho);
     if (error || !data) {
       throw new ErroRequisicao('Não foi possível baixar as páginas. Confira a internet e tente de novo.', 404);
@@ -195,8 +198,8 @@ export const pessoaisApi = {
     return data.arrayBuffer();
   },
   /** Baixa o texto convertido para abrir no leitor. */
-  baixar: async (livroId) => {
-    const caminho = await caminhoPessoal(livroId);
+  baixar: async (chave) => {
+    const caminho = await caminhoPessoal(chave);
     const { data, error } = await supabase.storage.from('pessoais').download(caminho);
     if (error || !data) {
       throw new ErroRequisicao('Você ainda não enviou um arquivo deste livro. Envie o seu PDF ou EPUB na página do livro.', 404);
@@ -210,10 +213,24 @@ export const pessoaisApi = {
     if (!uid) return new Set();
     const { data, error } = await supabase.storage.from('pessoais').list(uid, { limit: 1000 });
     if (error) return new Set();
-    return new Set((data || []).map((f) => Number(f.name.replace(/\.json$/, ''))).filter(Boolean));
+    return new Set((data || []).map((f) => Number.parseInt(f.name, 10)).filter(Boolean));
   },
-  remover: async (livroId) => {
-    const caminho = await caminhoPessoal(livroId);
+  /** Volumes de uma série que já têm arquivo, em ordem. 0 = arquivo sem volume. */
+  volumes: async (livroId) => {
+    const { data: sessao } = await supabase.auth.getSession();
+    const uid = sessao.session?.user?.id;
+    if (!uid) return [];
+    const { data, error } = await supabase.storage.from('pessoais').list(uid, { limit: 1000 });
+    if (error) return [];
+    const nome = new RegExp(`^${Number(livroId)}(?:-v(\\d+))?\\.json$`);
+    return (data || [])
+      .map((f) => f.name.match(nome))
+      .filter(Boolean)
+      .map((m) => Number(m[1] || 0))
+      .sort((a, b) => a - b);
+  },
+  remover: async (chave) => {
+    const caminho = await caminhoPessoal(chave);
     const { error } = await supabase.storage.from('pessoais').remove([caminho, caminho.replace(/\.json$/, '.pdf')]);
     if (error) throw new ErroRequisicao('Não foi possível apagar o arquivo.', 500);
   },

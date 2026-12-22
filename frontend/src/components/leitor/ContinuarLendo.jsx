@@ -30,10 +30,11 @@ export default function ContinuarLendo() {
       </h2>
       <div className="continuar__trilho">
         {lista.map((p) => (
-          <Link key={p.livros.id} to={`/ler/${p.livros.id}`} className="continuar__item">
+          <Link key={`${p.livros.id}-${p.volume || 0}`} to={`/ler/${p.livros.id}${p.volume ? `?volume=${p.volume}` : ''}`} className="continuar__item">
             <CapaLivro livro={p.livros} />
             <span className="continuar__info">
               <strong>{p.livros.titulo}</strong>
+              {p.volume > 0 && <small>Volume {p.volume}</small>}
               {p.livros.autor && <small>{p.livros.autor}</small>}
               <span className="continuar__barra" aria-hidden="true">
                 <span style={{ width: `${Math.max(2, Number(p.percentual))}%` }} />

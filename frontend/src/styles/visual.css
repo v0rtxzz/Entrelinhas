@@ -224,3 +224,12 @@ input[type='search'], .painel input { border-radius: 4px; }
 .volumes__ate input { width: 5rem; min-height: 40px; padding: 0.35rem 0.6rem; border: 1px solid var(--borda-campo); border-radius: 4px; background: var(--superficie); color: var(--texto); font: inherit; }
 .volumes__limpar { margin-left: auto; padding: 0.5rem 0; border: 0; background: none; color: var(--texto-suave); font: inherit; text-decoration: underline; cursor: pointer; }
 @media (max-width: 760px) { .volumes { max-width: none; } .detalhe__info > .volumes { order: 2; } }
+
+/* ---------- Arquivo por volume (séries) ---------- */
+.arquivos-volume { display: grid; gap: 1rem; }
+.arquivos-volume h3 { margin: 0; font-size: 1rem; }
+.arquivos-volume__lista { list-style: none; margin: -0.4rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.arquivos-volume__escolha { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin: 0; }
+.arquivos-volume__escolha select { min-height: 44px; padding: 0.35rem 0.6rem; border: 1px solid var(--borda-campo); border-radius: 4px; background: var(--superficie); color: var(--texto); font: inherit; }
+.arquivos-volume__antigo { display: grid; gap: 0.5rem; padding-top: 1rem; border-top: 1px solid var(--borda); }
+.arquivos-volume__antigo > p { margin: 0; }

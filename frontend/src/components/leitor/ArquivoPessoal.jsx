@@ -10,8 +10,11 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext.jsx';
 import { useToast } from '../../contexts/ToastContext.jsx';
 import { pessoaisApi } from '../../services/api.js';
+import { chaveDoArquivo } from '../../utils/leitor.js';
 
-export default function ArquivoPessoal({ livroId }) {
+export default function ArquivoPessoal({ livroId, volume = 0, aoMudar, aoOcupar }) {
+  const chave = chaveDoArquivo(livroId, volume);
+  const alvo = volume ? `do volume ${volume}` : 'deste livro';
   const { logado, carregando } = useAuth();
   const { avisar } = useToast();
   const entrada = useRef(null);
@@ -29,13 +32,13 @@ export default function ArquivoPessoal({ livroId }) {
     if (!logado) return undefined;
     let vivo = true;
     pessoaisApi
-      .existe(livroId)
+      .existe(chave)
       .then((s) => vivo && setTem(s))
       .catch(() => vivo && setTem(false));
     return () => {
       vivo = false;
     };
-  }, [livroId, logado]);
+  }, [chave, logado]);
 
   if (carregando) return null;
 
@@ -51,10 +54,11 @@ export default function ArquivoPessoal({ livroId }) {
     const arquivo = e.target.files?.[0];
     e.target.value = '';
     if (!arquivo) return;
-    if (tem && !window.confirm('Trocar o arquivo deste livro? Seus grifos podem ficar fora do lugar se o texto mudar.'))
+    if (tem && !window.confirm(`Trocar o arquivo ${alvo}? Seus grifos podem ficar fora do lugar se o texto mudar.`))
       return;
     setErro('');
     setProgresso(0);
+    aoOcupar?.(true);
     const parada = new AbortController();
     controle.current = parada;
     setConvertendo(true);
@@ -73,8 +77,9 @@ export default function ArquivoPessoal({ livroId }) {
       setConvertendo(false);
       setProgresso(0.95);
       setMensagem('Guardando na sua conta…');
-      const guardadas = await pessoaisApi.enviar(livroId, { ...texto, livro_id: Number(livroId) });
+      const guardadas = await pessoaisApi.enviar(chave, { ...texto, livro_id: Number(livroId), ...(volume && { volume }) });
       setTem(true);
+      aoMudar?.();
       const quantas = guardadas || texto.capitulos.length;
       const nome = guardadas ? 'página' : 'parte';
       if (texto.paginas && !guardadas) avisar('Pronto para ler em texto. As páginas originais não couberam na sua conta.');
@@ -87,15 +92,17 @@ export default function ArquivoPessoal({ livroId }) {
       controle.current = null;
       setConvertendo(false);
       setProgresso(null);
+      aoOcupar?.(false);
       setMensagem('');
     }
   }
 
   async function apagar() {
-    if (!window.confirm('Apagar o seu arquivo deste livro? Seu progresso e seus grifos continuam guardados.')) return;
+    if (!window.confirm(`Apagar o seu arquivo ${alvo}? Seu progresso e seus grifos continuam guardados.`)) return;
     try {
-      await pessoaisApi.remover(livroId);
+      await pessoaisApi.remover(chave);
       setTem(false);
+      aoMudar?.();
       avisar('Arquivo apagado.');
     } catch (falha) {
       avisar(falha.message, 'erro');
@@ -115,8 +122,8 @@ export default function ArquivoPessoal({ livroId }) {
       />
 
       {tem ? (
-        <Link to={`/ler/${livroId}`} className="botao botao--primario botao--bloco">
-          Ler meu arquivo
+        <Link to={`/ler/${livroId}${volume ? `?volume=${volume}` : ''}`} className="botao botao--primario botao--bloco">
+          {volume ? `Ler o volume ${volume}` : 'Ler meu arquivo'}
         </Link>
       ) : (
         <button
@@ -125,7 +132,7 @@ export default function ArquivoPessoal({ livroId }) {
           onClick={() => entrada.current?.click()}
           disabled={ocupado || tem === null}
         >
-          {ocupado ? `Preparando… ${Math.round(progresso * 100)}%` : 'Enviar meu PDF ou EPUB'}
+          {ocupado ? `Preparando… ${Math.round(progresso * 100)}%` : volume ? `Enviar o PDF ou EPUB do volume ${volume}` : 'Enviar meu PDF ou EPUB'}
         </button>
       )}
 

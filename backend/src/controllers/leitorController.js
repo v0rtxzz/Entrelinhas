@@ -17,14 +17,24 @@ function inteiroNaoNegativo(valor) {
   return Number.isInteger(n) && n >= 0 && n < 1_000_000 ? n : null;
 }
 
+/** Volume da série (0 = obra única). Vem do ?volume= ou do corpo. */
+function lerVolume(valor) {
+  if (valor === undefined || valor === null || valor === '') return 0;
+  const n = Number(valor);
+  if (!Number.isInteger(n) || n < 0 || n > 999) throw dadosInvalidos({ volume: 'Volume inválido.' });
+  return n;
+}
+
 // ---------------------------------------------------------------------
-// GET /api/livros/:id/leitura
+// GET /api/livros/:id/leitura?volume=
 // { livro: { id, titulo, autor, arquivo_texto, capa_url, link_leitura }, pessoal,
 //   progresso: { capitulo, bloco, percentual } | null, grifos: [...] }
 // ---------------------------------------------------------------------
 export async function abrir(req, res) {
   const livroId = inteiroOuNulo(req.params.id);
   if (!livroId) throw naoEncontrado('Livro não encontrado.');
+
+  const volume = lerVolume(req.query.volume);
 
   const livro = verificar(
     await req.db
@@ -49,12 +59,14 @@ export async function abrir(req, res) {
         .from('progresso_leitura')
         .select('capitulo, bloco, percentual, updated_at')
         .eq('livro_id', livroId)
+        .eq('volume', volume)
         .eq('usuario_id', req.usuario.id)
         .maybeSingle(),
       req.db
         .from('grifos')
         .select(COLUNAS_GRIFO)
         .eq('livro_id', livroId)
+        .eq('volume', volume)
         .eq('usuario_id', req.usuario.id)
         .order('capitulo')
         .order('bloco_inicio')
@@ -69,12 +81,13 @@ export async function abrir(req, res) {
 }
 
 // ---------------------------------------------------------------------
-// PUT /api/livros/:id/progresso   { capitulo, bloco, percentual }
+// PUT /api/livros/:id/progresso   { capitulo, bloco, percentual, volume? }
 // ---------------------------------------------------------------------
 export async function salvarProgresso(req, res) {
   const livroId = inteiroOuNulo(req.params.id);
   if (!livroId) throw naoEncontrado('Livro não encontrado.');
 
+  const volume = lerVolume(req.body?.volume);
   const capitulo = inteiroNaoNegativo(req.body?.capitulo);
   const bloco = inteiroNaoNegativo(req.body?.bloco);
   const percentual = Number(req.body?.percentual);
@@ -89,12 +102,13 @@ export async function salvarProgresso(req, res) {
         {
           usuario_id: req.usuario.id,
           livro_id: livroId,
+          volume,
           capitulo,
           bloco,
           percentual: Math.round(percentual * 100) / 100,
           updated_at: new Date().toISOString(),
         },
-        { onConflict: 'usuario_id,livro_id' },
+        { onConflict: 'usuario_id,livro_id,volume' },
       )
       .select('capitulo, bloco, percentual, updated_at')
       .single(),
@@ -109,7 +123,7 @@ export async function emAndamento(req, res) {
   const lista = verificar(
     await req.db
       .from('progresso_leitura')
-      .select('capitulo, bloco, percentual, updated_at, livros ( id, titulo, autor, capa_url, genero )')
+      .select('volume, capitulo, bloco, percentual, updated_at, livros ( id, titulo, autor, capa_url, genero )')
       .eq('usuario_id', req.usuario.id)
       .lt('percentual', 99.5)
       .order('updated_at', { ascending: false })
@@ -122,7 +136,7 @@ export async function emAndamento(req, res) {
 // GRIFOS
 // POST /api/livros/:id/grifos
 //   { capitulo, bloco_inicio, offset_inicio, bloco_fim, offset_fim,
-//     texto, cor?, nota? }
+//     texto, cor?, nota?, volume? }
 // ---------------------------------------------------------------------
 function validarGrifo(corpo = {}, { parcial = false } = {}) {
   const erros = {};
@@ -162,11 +176,12 @@ export async function criarGrifo(req, res) {
   const livroId = inteiroOuNulo(req.params.id);
   if (!livroId) throw naoEncontrado('Livro não encontrado.');
   const dados = validarGrifo(req.body);
+  const volume = lerVolume(req.body?.volume);
 
   const grifo = verificar(
     await req.db
       .from('grifos')
-      .insert({ ...dados, livro_id: livroId, usuario_id: req.usuario.id })
+      .insert({ ...dados, livro_id: livroId, volume, usuario_id: req.usuario.id })
       .select(COLUNAS_GRIFO)
       .single(),
   );

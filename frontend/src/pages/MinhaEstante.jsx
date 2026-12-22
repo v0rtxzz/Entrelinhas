@@ -221,8 +221,11 @@ export default function MinhaEstante() {
                   </Link>
                   {l.autor && <small>{l.autor}</small>}
                   <div className="estante__acoes">
-                    <Link to={`/ler/${l.id}`} className="botao botao--primario botao--p">
-                      Ler
+                    <Link
+                      to={l.total_volumes > 1 ? `/livros/${l.id}` : `/ler/${l.id}`}
+                      className="botao botao--primario botao--p"
+                    >
+                      {l.total_volumes > 1 ? 'Ver meus volumes' : 'Ler'}
                     </Link>
                   </div>
                 </div>

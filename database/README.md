@@ -22,6 +22,7 @@ Cole **`setup_completo.sql`** no **SQL Editor** do Supabase → **Run**. Pronto.
 | `migrations/13_limite_arquivos_pessoais.sql` | Cada conta guarda até 100 arquivos e 50 MB no bucket `pessoais` |
 | `migrations/14_paginas_originais.sql` | O bucket `pessoais` guarda também o PDF, para o leitor mostrar as páginas originais (50 MB por arquivo; 100 MB por conta) |
 | `migrations/15_foto_e_fundo_do_perfil.sql` | Foto e fundo do perfil: colunas em `perfis`, bucket público `perfis` (cada conta só mexe na própria pasta), `denuncias_perfil` e a remoção pela equipe |
+| `migrations/16_arquivo_por_volume.sql` | Nas séries, o arquivo enviado, o ponto da leitura e os grifos são de cada volume (`volume` em `progresso_leitura` e `grifos`; 0 = obra única) |
 | `setup_completo.sql` | Os arquivos acima juntos, na ordem |
 | `seeds/livros_exemplo.sql` | 12 livros de exemplo + leituras, notas e resenhas de exemplo (uma com spoiler) usando as contas que já existem (opcional) |
 | `seeds/classicos_dominio_publico.sql` | 87 clássicos em domínio público com link de leitura na Wikisource (já inclui a migration 06) |
@@ -30,6 +31,7 @@ Cole **`setup_completo.sql`** no **SQL Editor** do Supabase → **Run**. Pronto.
 | `seeds/catalogo_aberto.sql` | O catálogo grande: livros, mangás e HQs com capa da Open Library |
 | `seeds/obras_novas.sql` | 224 obras escolhidas à mão, com capa e sinopse. Gerado por `scripts/catalogo/gerar_obras_novas.py`; rode antes de `colecoes_grandes.sql` |
 | `seeds/colecoes_grandes.sql` | 129 coleções por universo, saga, autor, gênero e assunto (Marvel, DC, mangás...). Gerado por `scripts/catalogo/gerar_colecoes.py` a partir de `colecoes.txt`; rode de novo sempre que entrar obra nova |
+| `seeds/sinopses.sql` | Sinopses escritas para o site; só preenche obra que está sem. |
 | `seeds/volumes_series.sql` | Quantos volumes cada série tem |
 | `scripts/definir_primeiro_admin.sql` | Promove sua conta a admin (rodar uma vez) |
 
