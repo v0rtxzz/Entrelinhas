@@ -2,7 +2,8 @@
 // MEU ARQUIVO — enviar o PDF/EPUB que a pessoa tem e ler no site
 // ---------------------------------------------------------------------
 // Aparece na página dos livros que não têm texto no acervo. O arquivo é
-// convertido no navegador e guardado numa pasta privada da conta.
+// convertido no navegador e guardado numa pasta privada da conta. PDF
+// leva junto as páginas originais (mangá e HQ são lidos por elas).
 // =====================================================================
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -41,7 +42,7 @@ export default function ArquivoPessoal({ livroId }) {
   if (!logado) {
     return (
       <p className="detalhe__fonte-leitura">
-        Tem este livro em PDF ou EPUB? <Link to="/entrar">Entre na sua conta</Link> para enviar e ler aqui.
+        <Link to="/entrar">Entre na sua conta</Link> para enviar. Só você consegue abrir o arquivo.
       </p>
     );
   }
@@ -72,11 +73,12 @@ export default function ArquivoPessoal({ livroId }) {
       setConvertendo(false);
       setProgresso(0.95);
       setMensagem('Guardando na sua conta…');
-      await pessoaisApi.enviar(livroId, { ...texto, livro_id: Number(livroId) });
+      const guardadas = await pessoaisApi.enviar(livroId, { ...texto, livro_id: Number(livroId) });
       setTem(true);
-      avisar(
-        `Pronto! ${texto.capitulos.length} ${texto.capitulos.length === 1 ? 'parte' : 'partes'} prontas para ler.`,
-      );
+      const quantas = guardadas || texto.capitulos.length;
+      const nome = guardadas ? 'página' : 'parte';
+      if (texto.paginas && !guardadas) avisar('Pronto para ler em texto. As páginas originais não couberam na sua conta.');
+      else avisar(`Pronto para ler: ${quantas} ${nome}${quantas === 1 ? '' : 's'}.`);
     } catch (falha) {
       if (falha?.name === 'AbortError')
         avisar(tem ? 'Leitura parada. Seu arquivo anterior continua igual.' : 'Leitura parada. Nada foi salvo.');
@@ -168,7 +170,7 @@ export default function ArquivoPessoal({ livroId }) {
             </button>
           </>
         ) : (
-          'O arquivo fica guardado só na sua conta, e o leitor lembra onde você parou.'
+          'Só você consegue abrir este arquivo: ele fica guardado na sua conta e não aparece para mais ninguém. O leitor lembra onde você parou.'
         )}
       </p>
     </div>

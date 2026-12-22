@@ -3,16 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icone-apple-180.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Entrelinhas — a biblioteca digital guiada pelo gatinho Avelã." />
-    <meta name="theme-color" content="#4a2e1c" />
+    <meta name="description" content="Dê nota, escreva resenhas e guarde o que você lê: livros, mangás e HQs. Clássicos em domínio público completos no site." />
+    <meta name="theme-color" content="#12161c" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Nunito:wght@400;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
       rel="stylesheet"
     />
-    <title>Entrelinhas · Biblioteca digital</title>
+    <title>Entrelinhas</title>
+    <script>
+      // Aplica o tema antes de desenhar a página, para não piscar
+      try {
+        var tema = localStorage.getItem('entrelinhas-tema');
+        if (!tema) tema = matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+        document.documentElement.dataset.tema = tema;
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

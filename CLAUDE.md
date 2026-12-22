@@ -16,3 +16,15 @@
 - Nenhuma menção a SESI/SENAI no app.
 - Capas sempre as originais dos livros.
 - Explicar as mudanças em português simples.
+
+## Qualidade visual (regra do dono)
+- O site está indo para um visual **mais sério**, menos fofinho. Não aumentar o
+  uso do mascote em telas novas; a troca da identidade é decidida com o dono.
+- Tudo que for feito precisa funcionar em **tema claro e escuro**.
+- **Acessibilidade sempre:** contraste AA, uso por teclado, foco visível, textos
+  alternativos, rótulos nos campos e respeito a "reduzir movimento".
+- Nada pode **parecer feito por IA**: sem gradiente roxo, cartões genéricos,
+  textos vagos ou enfeite sem função. Acabamento de produto profissional.
+- **Logo escolhido pelo dono (22/12/2026):** o "E" que é um livro visto de lado com
+  o marcador saindo do meio, em `docs/marca/simbolo.svg`. Ele é a primeira letra
+  do nome. Tinta `#12161c`, marcador `#e5b700` (no escuro: `#f3f5f7` e `#ffd21f`).

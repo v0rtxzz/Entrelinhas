@@ -124,6 +124,17 @@ export function percentualLido(mapa, capitulo, bloco) {
   return Math.min(100, Math.max(0, (antes / mapa.total) * 100));
 }
 
+/** O contrário de percentualLido: capítulo e bloco mais próximos de um percentual. */
+export function posicaoDoPercentual(mapa, percentual) {
+  const alvo = (percentual / 100) * mapa.total + 0.5;
+  let capitulo = 0;
+  while (capitulo + 1 < mapa.antesDoCapitulo.length && mapa.antesDoCapitulo[capitulo + 1] <= alvo) capitulo++;
+  const blocos = mapa.acumuladoPorBloco[capitulo] || [];
+  let bloco = 0;
+  while (bloco + 1 < blocos.length && mapa.antesDoCapitulo[capitulo] + blocos[bloco + 1] <= alvo) bloco++;
+  return { capitulo, bloco };
+}
+
 // ---------------------------------------------------------------------
 // Navegador (localStorage) — sempre dentro de try/catch
 // ---------------------------------------------------------------------
@@ -165,6 +176,23 @@ export function guardarAjustes(ajustes) {
     localStorage.setItem(CHAVE_AJUSTES, JSON.stringify(ajustes));
   } catch {
     // sem armazenamento: os ajustes valem só nesta visita
+  }
+}
+
+/** Leitor de páginas originais: { modo: 'texto'|'paginas', invertido } por livro. */
+export function lerPreferenciaPaginas(livroId) {
+  try {
+    return JSON.parse(localStorage.getItem(`entrelinhas:paginas:${livroId}`) || '{}') || {};
+  } catch {
+    return {};
+  }
+}
+
+export function guardarPreferenciaPaginas(livroId, dados) {
+  try {
+    localStorage.setItem(`entrelinhas:paginas:${livroId}`, JSON.stringify({ ...lerPreferenciaPaginas(livroId), ...dados }));
+  } catch {
+    // sem armazenamento local
   }
 }
 

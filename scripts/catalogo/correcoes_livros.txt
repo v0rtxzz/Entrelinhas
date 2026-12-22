@@ -1,0 +1,447 @@
+# Correções feitas à mão nos livros que vêm da Open Library.
+# código da obra|número da capa|título|autor|ano|gênero ou gênero/temática|idade
+# Campo vazio = fica como veio. Capa "-" = o livro fica de fora do catálogo.
+#
+# --- 150 mais populares: revisados um por um -------------------------------
+OL1968368W||As 48 Leis do Poder||||14
+OL18020194W||É Assim que Acaba||2016||18
+OL17590212W||||||14
+OL35351151W||Um Casamento Arranjado
+OL27733867W||É Assim que Começa||||18
+OL21640039W||||||12
+OL81613W||It: A Coisa||||18
+OL55806W||O Poder do Subconsciente
+OL24178205W|15100276|A Hipótese do Amor||||18
+OL1168083W||||||16
+OL17860744W||Corte de Névoa e Fúria||2016
+OL5735363W||||||14
+OL8483260W||Diário de um Banana
+OL20234863W||||2016||18
+OL20577143W||O Lado Feio do Amor||||18
+OL5720023W|||||Fantasia
+OL19761410W||As Leis da Natureza Humana
+OL17075811W||Sapiens: Uma Breve História da Humanidade
+OL19096402W||||2019||16
+OL1168007W||A Revolução dos Bichos
+OL82536W||||||12
+OL20068530W||||||18
+OL18203673W||||||16
+OL10263W|||||Infantil|L
+OL20090688W||||||18
+OL17370186W||||2015||18
+OL498556W|||||Romance|14
+OL893414W||||||14
+OL16444438W||||2012
+OL17352669W||Corte de Espinhos e Rosas||2015
+OL5819962W||O Verão que Mudou Minha Vida||2009
+OL483391W|||||Infantil|10
+OL103123W||||||14
+OL16509148W||A Canção de Aquiles||||16
+OL82565W||Harry Potter e o Enigma do Príncipe
+OL1230613W||O Estrangeiro|||Romance
+OL16142094W||||2012|Infantil|10
+OL64365W||Admirável Mundo Novo||||16
+OL7924103W||||||14
+OL468431W||||1925
+OL675783W||||||16
+OL455327W||||||14
+OL81634W||||1987||18
+OL17837119W||12 Regras para a Vida||2018
+OL5781992W|12641942|O Caçador de Pipas||||16
+OL679358W||||2002||12
+OL3335245W|13216932
+OL45790W|||||Infantil|10
+OL34774028W||||||14
+OL5819456W||A Menina que Roubava Livros||2005
+OL1892617W||Uma Breve História do Tempo
+OL27448W|13237492
+OL17797857W||Um de Nós Está Mentindo||2017
+OL266178W||O Diário de Anne Frank||1947
+OL17078706W||De Zero a Um||2014
+OL5782000W||A Cidade do Sol||||16
+OL2163649W||O Guia do Mochileiro das Galáxias
+OL471565W||E Não Sobrou Nenhum
+OL5682519W||Diário de um Banana: Dias de Cão||2009
+OL8193416W|||||Romance
+OL17332479W||Six of Crows: Sangue e Mentiras||||14
+OL5735360W||||||14
+OL20965973W||A Biblioteca da Meia-Noite|||Fantasia|16
+OL492646W||O Mar de Monstros||2006|Fantasia
+OL1089297W||O Príncipe||1532|Filosofia/Sociedade
+OL17203233W||Para Todos os Garotos que Já Amei
+OL19713513W|15278566|Os Dois Morrem no Final|||Romance
+OL274505W|||||Romance|16
+OL891786W||O Mundo se Despedaça
+OL52266W||||1897
+OL15719630W||||2011||14
+OL18016709W||||2018
+OL17356883W|12396580|||||14
+OL42430111W||||2015
+OL273644W||A Cor Púrpura||1982||18
+OL471576W||Um Crime no Expresso do Oriente||1934
+OL17360811W||Harry Potter e a Criança Amaldiçoada||2016||12
+OL81632W||||1975
+OL2965102W||||2003|Romance|14
+OL38128674W|||||Romance|18
+OL8479867W||O Nome do Vento||||14
+OL15270622W||||2009
+OL36287W||O Conde de Monte Cristo||1844
+OL20716197W||||||14
+OL16224122W||Diário de um Banana: Casa dos Horrores||2011
+OL21237606W||Pensa como um Monge
+OL492640W||||2008
+OL45885W||O BGA||1982|Infantil|10
+OL14908941W||||||14
+OL15936512W||Jogador Nº 1||2011
+OL21692056W||Jogos de Herança
+OL5819895W||||2002
+OL21745884W||Devoradores de Estrelas
+OL528094W||Autobiografia de um Iogue|Paramahansa Yogananda
+OL5738148W||Mistborn: O Império Final||2006||14
+OL98459W||||1969||16
+OL267096W||||1877
+OL19747970W||Todas as Suas (Im)perfeições||||18
+OL17054790W||Percy Jackson e os Deuses Gregos||2014
+OL17091839W||||||14
+OL16821606W||Toda Luz que Não Podemos Ver
+OL8034526W||Me Chame pelo Seu Nome||||18
+OL81628W||A Torre Negra: O Pistoleiro||1982
+OL80021W||Eu Sei por que o Pássaro Canta na Gaiola||||16
+OL53919W||||1876
+OL16664287W||A Marca de Atena||2012
+OL66562W||Razão e Sensibilidade
+OL515754W||||||14
+OL15130687W||Química: A Ciência Central|||Técnico/Ciências
+#
+# --- capa trocada por outra edição em português ----------------------------
+OL261794W|8742962|||||18
+OL1856675W|1054351|||||16
+OL1002120W|13348102
+OL471841W|15285516|O Natal de Poirot
+OL1810404W|12769759
+OL8119758W|15161647
+OL857544W|12524468
+#
+# --- título, autor, ano, gênero ou idade -----------------------------------
+OL5720027W|||||Fantasia
+OL5720022W|||||Fantasia
+OL17267509W||Diário de um Banana: Bons Tempos
+OL16797312W||Diário de um Banana: Segurando Vela||2012
+OL15505465W||Diário de um Banana: A Gota d'Água||2009|Infantil|10
+OL17181541W||A Espada do Verão
+OL17059943W||||2014
+OL17793648W||||2015
+OL32195W||||2000||16
+OL5749847W||Fora de Série: Outliers
+OL16002468W||||2011|Ficção Científica/Tecnologia
+OL66544W||||1817
+OL628450W|||||Não Ficção/Sociedade
+OL20796936W||||2020
+OL1811898W||||1985
+OL1914022W||Os Pilares da Terra||||16
+OL15739796W|||||Infantil|10
+OL14871228W|||||Infantil|10
+OL462007W|||||Infantil|10
+OL1230601W|||||Filosofia/Sociedade
+OL17365W||2001: Uma Odisseia no Espaço
+OL5962664W||Uma Vida Interrompida: Memórias de um Anjo Assassinado||2002
+OL679348W||O Livro do Cemitério
+OL3368231W||A Árvore Generosa||1964|Infantil|L
+OL21208765W||O Menino, a Toupeira, a Raposa e o Cavalo|||Infantil|10
+OL17710052W|||||Não Ficção/Desenvolvimento Pessoal
+OL16465449W||||2012|Infantil|10
+OL1955906W||||2011
+OL81594W||||2003
+OL13826369W||A Nova Segregação: Racismo e Encarceramento em Massa||2010
+OL953162W||Como Água para Chocolate
+OL7988545W||Rangers, Ordem dos Arqueiros: Ruínas de Gorlan||2004
+OL81615W||A Torre Negra: Mago e Vidro
+OL66534W|||||Romance|14
+OL52456W||||1808||14
+OL5759992W||Tem um Pássaro na Sua Cabeça!
+OL77609W|||||Filosofia/Sociedade
+OL847061W||||1982|Romance|14
+OL1214190W||Teoria da Relatividade Especial e Geral
+OL51815W|||||Filosofia/Sociedade
+OL72431W||Goosebumps: Sangue de Monstro
+OL72428W||Goosebumps: Fique Longe do Porão
+OL72273W||Goosebumps: Acampamento Fantasma
+OL72362W||Goosebumps: O Abominável Homem das Neves de Pasadena
+OL72229W||Goosebumps: O Latido do Cão Fantasma
+OL15094235W||Goosebumps: Vingança por Nós
+OL19761909W||Minha Irmã, a Serial Killer
+OL14909364W||A Rainha do Castelo de Ar
+OL14982396W||Diários do Vampiro: O Retorno
+OL15621360W||Diários do Vampiro: Diários de Stefan
+OL16099563W||Diários do Vampiro: Caçadores
+OL277730W||Diários do Vampiro: O Despertar
+OL17340134W||SPQR: Uma História da Roma Antiga
+OL15845018W||Manual do Roteiro|||Técnico
+OL273896W||Story: Substância, Estrutura, Estilo e os Princípios da Escrita de Roteiro|||Técnico
+OL5759972W||Preparado para Brincar Lá Fora?
+OL16450822W||Será que Eu Divido o Meu Sorvete?
+OL7989229W||A Grande Gripe
+OL20148038W|||||Fantasia
+OL17391W||2010: Uma Odisseia no Espaço II
+OL17409W||3001: A Odisseia Final
+OL17597666W||Animais Fantásticos e Onde Habitam
+OL17834483W||Árvore dos Desejos
+OL549598W||Diário Secreto de Adrian Mole
+OL2709370W||Estarão as Prisões Obsoletas?
+OL119430W||Associação Judaica de Polícia
+OL102732W||Bartleby, o Escrivão
+OL19764772W||O Método Bullet Journal
+OL5734646W||A Última Colônia
+OL20642154W||A Garota que Não se Calou
+OL35621W||Filhos de Sangue e Outras Histórias
+OL15520718W|||||Fantasia|12
+OL478554W|||||Não Ficção/História
+OL85747W||Diamantes São Eternos
+OL554711W||Mago: Aprendiz
+OL141870W||Os Malavoglia|Giovanni Verga|1881
+OL886738W|14849541|O Poema do Cid|Autor desconhecido
+OL1064284W||Arsène Lupin contra Herlock Sholmes
+OL20148554W||Comunhão do Sangue
+OL24136457W||Blackout: O Amor Também Brilha no Escuro
+OL5354800W||Star Trek: Portal do Tempo
+OL1753945W||C++: Como Programar
+OL7943177W||Java: Como Programar
+OL20013553W||CSS: O Manual que Faltava
+OL1054090W||O Palácio de Espelhos
+OL4985229W||As Memórias de Cleópatra
+OL16804939W||Bruxos e Bruxas: O Beijo
+OL20913736W||Godsgrave: O Espetáculo Sangrento||||16
+OL16810853W||A Coisa Terrível que Aconteceu com Barnaby Brocket
+OL3510672W||A Menina que Nunca Chorava
+OL19643667W||Atenção Plena: Mindfulness
+OL15949216W||A Aventura de Miguel Littín Clandestino no Chile
+OL102605W||Alien 3: A Desforra
+OL528896W||O que É Ciência, Afinal?
+OL275259W||História das Crenças e das Ideias Religiosas II
+OL10933750W||História da Literatura Portuguesa
+OL14872794W||História Noturna
+OL14961809W||Os Diários de Carrie
+OL1323777W||Por uma Revolução Africana
+OL15180063W||Almanaque das Curiosidades Matemáticas
+OL18500W||Lobinho na Escola de Enganação
+OL29306948W||Nós: Uma Antologia de Literatura Indígena
+OL26415491W||Os Jogadores: Dinheiro, Sexo e Bossa Nova no Coração do Mercado Financeiro
+OL24338042W||Eu Me Chamo Antônio
+OL24339087W||Solução de Dois Estados
+OL24326568W||Filhos do Éden: Herdeiros de Atlântida
+OL5714583W||George e a Caça ao Tesouro Cósmico
+OL19663638W||Aqui Estamos Nós
+OL15440338W||Querido Diário Otário: Não É Minha Culpa se Eu Sei de Tudo
+OL17363624W||Os Románov: 1613-1918
+OL31831130W||||||16
+OL5682781W|||||Fantasia
+OL5682786W|||||Fantasia
+OL5843809W|||||Ficção Científica/Tecnologia
+OL267643W|||||HQ
+OL17616846W|||||HQ
+OL20155012W|||||HQ
+OL19989005W|-
+OL19880287W|||||HQ
+OL21337755W|||||HQ
+OL15368067W||A Colher que Desaparece
+OL2068449W|11737644|Vá Aonde Seu Coração Mandar
+OL20152976W||O Coach de um Trilhão de Dólares
+OL27273917W||Endomarketing de A a Z
+OL1938211W||O Filho do Grúfalo|||Infantil|L
+OL10490647W||Um Urso Chamado Paddington|||Infantil|10
+OL5759979W||Vou Dar um Susto no Meu Amigo!|||Infantil|L
+OL15176554W||O Rapaz do Vestido|||Infantil|10
+OL5759995W||Hoje Eu Vou Voar!|||Infantil|L
+OL104358W|||||Infantil|10
+OL10619251W||Onde Está o Bolinha?|||Infantil|L
+OL464834W|||||Infantil|12
+OL17546010W||Geronimo Stilton: O Fantasma do Grande Hotel|||Infantil|10
+OL970122W||Emil e os Detetives|||Infantil|10
+OL27772W||Animorphs: O Alienígena|||Infantil|12
+OL8115229W||Animorphs: O Esquecido|||Infantil|12
+OL17351997W|||||Infantil|12
+OL46186381W|||||Infantil|10
+OL46186772W|||||Infantil|10
+OL46186119W|||||Infantil|10
+OL46569414W||Livro de Receitas de Verade|||Infantil|10
+OL2172356W||Androides Sonham com Ovelhas Elétricas?
+OL19552275W||Breves Respostas para Grandes Questões
+OL17062668W||O Poder do Pensamento Matemático
+OL14871259W||Capitão Cueca e a Sina Ridícula do Povo do Penico Roxo|||Infantil|10
+OL17897265W|13006618|A Vida Compartilhada em uma Admirável Órbita Fechada
+OL4383670W||As 1001 Horas de Asterix|||HQ|L
+#
+# --- sem capa boa em português: usa a capa de outra edição do mesmo livro --
+OL20646061W|15165596|Manual de Assassinato para Boas Garotas
+OL1063588W|15253779
+OL45866W|15465663|O Remédio Maravilhoso de Jorge|||Infantil|10
+OL62979W|15157682|O Sol Também se Levanta
+OL39396W|13306663
+OL80763W|15773425|Alex Rider: Stormbreaker
+OL860066W|15122814|||||16
+OL45793W|15773469|Charlie e o Grande Elevador de Vidro
+OL39360W|15773485
+OL41815W|15773507
+OL17716925W|15176915
+OL6017245W|15773753
+OL1992167W|15773769|Bonequinha de Luxo
+OL14933038W||O 11º Mandamento
+OL73385W|12842044|A Canção dos Dragões
+OL17332150W|9319899||||Infantil|12
+OL27405W|14828385
+OL8368141W|15097003|Eu, Christiane F.||||18
+OL2693772W|15145389
+OL26841W|13062924
+OL76974W|14359893
+OL77015W|15261640||||Não Ficção/Sociedade|16
+OL11374287W|14805160
+OL106837W|13108815
+OL10460638W|14041740|A Condição Humana
+OL1905373W|12186957
+OL1872814W|10437432|||||18
+OL17357353W|12303551|Simon vs. a Agenda Homo Sapiens
+OL29317160W|15442521
+OL796514W|10386897|O Demônio e a Senhorita Prym
+OL7923009W|4952270|O Homem Duplicado
+OL28964437W|13868281
+OL5665045W|801668
+OL28757276W|12370411
+OL2674332W|12339296
+OL1970690W|9378728|Organização Estruturada de Computadores
+OL566230W|15093253|A Condição Pós-Moderna
+OL106013W|15354553
+OL79329W|15160194
+OL29013W|11376881
+OL116089W|9268288
+OL41243W|14538082
+OL1183657W|15768204
+OL98152W|13866535
+OL63053W|15064540
+OL14872792W|13931484
+OL3384310W|15178699
+OL51805W|15560703|Fédon
+OL16071235W|7082036
+OL505740W|15020188
+OL5725977W|12638362|Artemis Fowl: A Colônia Perdida||2006
+OL18315W|12476587|O que Jesus Disse? O que Jesus Não Disse?
+OL60091W|15148467|||||10
+OL963341W|15003145
+OL19755108W|12175229
+OL5962663W|15657343|||||18
+OL796473W|12525470
+OL20884629W|11557754
+OL1905303W|13250555|Retrato em Sépia
+OL455919W|10146070
+OL60106W|11961670
+OL39567W|10733505
+OL1338186W|12187238
+OL21693958W|12003461
+OL20177518W|8824670
+OL255841W|14782929
+OL954637W|6866354
+OL796581W|8692
+OL545415W|10655429
+OL2712926W|14057480
+OL510942W|14149934
+OL457174W|11145350
+OL15202027W|14634171
+OL20742467W|12406865
+OL1002166W|598136
+OL528199W|14831698
+OL15149509W|13449682
+OL27415W|10972418
+OL151381W|12817647
+OL1246422W|12933553
+#
+# --- ficam de fora ---------------------------------------------------------
+# edição em outra língua, ou capa que não é do livro, sem outra em português
+OL93227W|-
+OL41081W|-
+OL832133W|-
+OL15968W|-
+OL527463W|-
+OL114138W|-
+OL66059W|-
+OL14872846W|-
+OL65438W|-
+OL1870518W|-
+OL59850W|-
+OL2865967W|-
+OL1972286W|-
+OL17365207W|-
+OL99386W|-
+OL1870486W|-
+OL3900345W|-
+OL1824927W|-
+OL1002149W|-
+OL14852926W|-
+OL273465W|-
+OL1010364W|-
+OL8690630W|-
+OL1002520W|-
+OL12855126W|-
+OL1248261W|-
+OL5619854W|-
+OL1005306W|-
+OL19176344W|-
+OL20025039W|-
+OL20170188W|-
+OL20294697W|-
+OL13387579W|-
+OL8953027W|-
+# repetidos: já estão na lista de HQs ou com outro título
+OL17080793W|-
+OL17061398W|-
+OL28992472W|-
+OL277761W|-
+OL4444230W||Diários do Vampiro: A Fúria
+OL1753949W|-
+# livro de colorir: não é leitura
+OL46196661W|-
+# a base só tem a folha de rosto ou uma imagem que não é a capa
+OL502943W|-
+OL97775W|-
+OL1064881W|-
+OL36845W|-
+OL31210908W|-
+OL3874393W|-
+OL9267087W|-
+OL1140014W|-
+OL15105607W|-
+OL16921658W|-
+OL17669488W|-
+OL11020320W|-
+OL15371728W|-
+OL2304931W|-
+OL1758490W|-
+OL28591553W|-
+OL5986918W|-
+OL7510868W|-
+OL5316954W|-
+OL1005609W|-
+OL13048892W|-
+OL1010103W|-
+OL27966930W|-
+OL10301830W|-
+OL1010354W|-
+OL2307018W|-
+OL10948287W|-
+OL3425874W|-
+OL1616299W|-
+OL3205919W|-
+OL3423768W|-
+OL18931048W|-
+OL18795385W|-
+OL17690382W|-
+OL19534464W|-
+OL18878795W|-
+OL19411710W|-
+OL19428436W|-
+OL19483109W|-
+OL1007096W|-
+OL27975862W|-
+OL455772W|-
+OL11200536W|-
+OL27891235W|-
+OL19602126W|-
+OL34324605W|-

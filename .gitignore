@@ -17,3 +17,10 @@ Thumbs.db
 .idea/
 *.log
 npm-debug.log*
+
+# Cache do gerador de catálogo
+scripts/catalogo/.cache/
+
+# Arquivos temporários das ferramentas
+supabase/.temp/
+__pycache__/

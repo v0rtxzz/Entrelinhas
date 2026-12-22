@@ -18,18 +18,21 @@ import { useToast } from '../contexts/ToastContext.jsx';
 import { leitorApi, pessoaisApi } from '../services/api.js';
 import PaginasDoLivro from '../components/leitor/PaginasDoLivro.jsx';
 import BalaoGrifo, { CORES_GRIFO } from '../components/leitor/BalaoGrifo.jsx';
+import LeitorDePaginas from '../components/leitor/LeitorDePaginas.jsx';
 import PainelAjustes from '../components/leitor/PainelAjustes.jsx';
 import {
   AJUSTES_PADRAO,
   guardarAjustes,
+  guardarPreferenciaPaginas,
   guardarProgressoLocal,
   lerAjustes,
+  lerPreferenciaPaginas,
   lerProgressoLocal,
   mapaDeTamanhos,
   percentualLido,
+  posicaoDoPercentual,
   trechoSelecionado,
 } from '../utils/leitor.js';
-import '../styles/leitor.css';
 
 const GUTTER = 64; // espaço entre as duas páginas (margem interna de cada uma = 32px)
 const LARGURA_DUAS_PAGINAS = 1000; // tela mais estreita que isso: sempre uma página só
@@ -51,11 +54,13 @@ export default function LeituraLivro() {
   const { avisar } = useToast();
 
   // ---------- dados ----------
-  const [estado, setEstado] = useState('carregando'); // carregando | pronto | erro
+  const [estado, setEstado] = useState('carregando'); // carregando | pronto (texto) | paginas (PDF original) | erro
   const [erro, setErro] = useState('');
   const [livro, setLivro] = useState(null);
   const [capitulos, setCapitulos] = useState([]);
   const [grifos, setGrifos] = useState([]);
+  const [temPaginas, setTemPaginas] = useState(false); // o PDF original está guardado
+  const posicaoPaginas = useRef(0); // percentual, ao trocar entre texto e páginas
 
   // ---------- posição ----------
   const [cap, setCap] = useState(0);
@@ -116,15 +121,16 @@ export default function LeituraLivro() {
         const texto = dados.pessoal ? await pessoaisApi.baixar(id) : await leitorApi.texto(dados.livro.arquivo_texto);
         if (!vivo) return;
         const caps = (texto.capitulos || []).filter((c) => c.blocos?.length);
-        if (!caps.length) throw new Error('O texto deste livro está vazio.');
+        const comPaginas = Boolean(dados.pessoal && texto.paginas > 0);
+        if (!caps.length && !comPaginas) throw new Error('O texto deste livro está vazio.');
 
         // Onde parou: o mais recente entre a conta e este navegador
         const daConta = dados.progresso;
         const doNavegador = lerProgressoLocal(id);
         let inicio = daConta || doNavegador;
         if (daConta && doNavegador && new Date(doNavegador.updated_at) > new Date(daConta.updated_at)) inicio = doNavegador;
-        const capInicial = Math.min(Math.max(0, inicio?.capitulo || 0), caps.length - 1);
-        const blocoInicial = Math.min(Math.max(0, inicio?.bloco || 0), caps[capInicial].blocos.length - 1);
+        const capInicial = Math.min(Math.max(0, inicio?.capitulo || 0), Math.max(0, caps.length - 1));
+        const blocoInicial = Math.min(Math.max(0, inicio?.bloco || 0), Math.max(0, (caps[capInicial]?.blocos.length || 0) - 1));
 
         setLivro(dados.livro);
         setCapitulos(caps);
@@ -132,6 +138,15 @@ export default function LeituraLivro() {
         setCap(capInicial);
         setBlocoAtual(blocoInicial);
         destino.current = { bloco: blocoInicial };
+        setTemPaginas(comPaginas);
+        posicaoPaginas.current = Number(inicio?.percentual) || 0;
+        // Quadrinho só tem páginas; texto lido de imagem (OCR) pode ter erros, então começa nelas
+        const modo = caps.length ? lerPreferenciaPaginas(id).modo || (texto.ocr ? 'paginas' : 'texto') : 'paginas';
+        if (comPaginas && modo === 'paginas') {
+          setEstado('paginas');
+          if (posicaoPaginas.current > 0) avisar('Continuando de onde você parou.');
+          return;
+        }
         setEstado('pronto');
         if (inicio && (capInicial > 0 || blocoInicial > 0)) avisar('Continuando de onde você parou.');
       } catch (e) {
@@ -279,6 +294,39 @@ export default function LeituraLivro() {
     return () => clearTimeout(t);
   }, [estado, id, cap, blocoAtual, percentualMostrado, logado, enviarProgresso]);
 
+  // Nas páginas originais a posição é o percentual; capítulo e parágrafo
+  // vão junto (aproximados) para o texto abrir perto do mesmo ponto.
+  const tempoPaginas = useRef(null);
+  const aoMudarPosicao = useCallback(
+    (p) => {
+      posicaoPaginas.current = p;
+      const posicao = { ...posicaoDoPercentual(mapa, p), percentual: Math.round(p * 100) / 100 };
+      guardarProgressoLocal(id, posicao);
+      if (!logado) return;
+      pendente.current = posicao;
+      clearTimeout(tempoPaginas.current);
+      tempoPaginas.current = setTimeout(enviarProgresso, 1500);
+    },
+    [id, mapa, logado, enviarProgresso],
+  );
+  useEffect(() => () => clearTimeout(tempoPaginas.current), []);
+
+  const verPaginas = () => {
+    posicaoPaginas.current = percentualMostrado;
+    guardarPreferenciaPaginas(id, { modo: 'paginas' });
+    setPainel(null);
+    setBalao(null);
+    setEstado('paginas');
+  };
+  const verTexto = () => {
+    const { capitulo: c, bloco } = posicaoDoPercentual(mapa, posicaoPaginas.current);
+    guardarPreferenciaPaginas(id, { modo: 'texto' });
+    destino.current = { bloco };
+    setCap(c);
+    setBlocoAtual(bloco);
+    setEstado('pronto');
+  };
+
   // Ao sair da página ou esconder a aba, envia na hora
   useEffect(() => {
     const aoEsconder = () => document.visibilityState === 'hidden' && enviarProgresso();
@@ -367,6 +415,7 @@ export default function LeituraLivro() {
 
   // Teclado
   useEffect(() => {
+    if (estado !== 'pronto') return undefined; // as páginas originais têm o próprio teclado
     const tecla = (e) => {
       if (e.target.closest?.('input, textarea, select, [role="dialog"]')) return;
       if (['ArrowRight', 'PageDown', ' '].includes(e.key)) {
@@ -381,7 +430,7 @@ export default function LeituraLivro() {
     };
     window.addEventListener('keydown', tecla);
     return () => window.removeEventListener('keydown', tecla);
-  }, [avancar, voltar]);
+  }, [estado, avancar, voltar]);
 
   // Toque: deslizar para os lados; tocar nas bordas vira; no meio mostra/esconde as barras
   const toque = useRef(null);
@@ -553,6 +602,24 @@ export default function LeituraLivro() {
     );
   }
 
+  if (estado === 'paginas') {
+    return (
+      <LeitorDePaginas
+        key={id}
+        id={id}
+        livro={livro}
+        percentualInicial={posicaoPaginas.current}
+        ajustes={ajustes}
+        aoMudarAjuste={mudarAjuste}
+        aoMudarPosicao={aoMudarPosicao}
+        aoVerTexto={capitulos.length ? verTexto : null}
+        voltarPara={local.state?.voltarPara || `/livros/${id}`}
+        telaCheia={telaCheia}
+        aoAlternarTelaCheia={document.fullscreenEnabled ? alternarTelaCheia : null}
+      />
+    );
+  }
+
   const tituloCap = tituloDoCapitulo(capitulo?.titulo, livro?.titulo);
   const estiloTexto = {
     columnWidth: `${larguraColuna}px`,
@@ -579,6 +646,17 @@ export default function LeituraLivro() {
           <span>{tituloCap}</span>
         </div>
         <div className="ler__acoes">
+          {temPaginas && (
+            <button
+              type="button"
+              className="ler__icone"
+              onClick={verPaginas}
+              aria-label="Ver as páginas originais do arquivo"
+              title="Páginas originais do arquivo"
+            >
+              ▤<small className="ler__rotulo">Páginas</small>
+            </button>
+          )}
           <button
             type="button"
             className={`ler__icone ${painel === 'sumario' ? 'ativo' : ''}`}

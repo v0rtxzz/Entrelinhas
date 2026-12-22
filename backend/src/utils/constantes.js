@@ -6,6 +6,9 @@ export const CLASSIFICACOES = ['L', '10', '12', '14', '16', '18'];
 
 export const STATUS_DISPONIBILIDADE = ['disponivel', 'emprestado', 'consulta_local'];
 
+// Abas do acervo: mangás e HQs são reconhecidos pelo gênero; o resto é livro
+export const GENERO_POR_TIPO = { manga: 'Mangá', hq: 'HQ' };
+
 export const AVATARES = ['classico', 'leitor', 'cachecol', 'laco', 'noturno', 'formatura'];
 
 // Ordenações do catálogo (RF15) -> coluna e direção no banco

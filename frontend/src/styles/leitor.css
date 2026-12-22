@@ -486,10 +486,40 @@
   width: min(460px, calc(100vw - 32px));
   display: flex; align-items: center; gap: 0.9rem;
   padding: 0.85rem 1rem; border-radius: 14px;
-  background: var(--marrom-escuro, #4a2e1c); color: #fff8ef;
+  background: #2f2118; color: #fff8ef;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
   font-size: 0.88rem; line-height: 1.4;
 }
 .ler__dica p { margin: 0; flex: 1; }
-.ler__dica .botao { flex: none; background: #fff8ef; color: var(--marrom-escuro, #4a2e1c); }
+.ler__dica .botao { flex: none; background: #fff8ef; color: #2f2118; }
 @media (max-width: 420px) { .ler__topo .ler__icone { min-width: 36px; padding: 0 0.3rem; } }
+
+/* ---------- páginas originais (PDF, mangá, HQ) ---------- */
+.ler--paginas { grid-template-columns: minmax(0, 1fr); } /* com zoom, quem rola é a página, não a tela */
+.ler__mesa--paginas { padding-inline: clamp(0rem, 1vw, 1rem); touch-action: auto; }
+.ler-paginas {
+  flex: 1; min-width: 0; min-height: 0;
+  overflow: auto;
+  display: flex;
+  touch-action: pan-y pinch-zoom;
+}
+.ler-paginas--zoom { touch-action: auto; }
+.ler-paginas:focus-visible { outline: 2px solid var(--foco); outline-offset: -2px; }
+/* margin auto centraliza sem cortar o começo quando a página é maior que a tela */
+.ler-paginas__par { display: flex; align-items: center; margin: auto; }
+.ler-pagina {
+  position: relative; flex: none;
+  background: #fff; /* papel do arquivo: igual em qualquer tema */
+  box-shadow: 0 2px 12px var(--leitor-sombra-folha);
+}
+.ler-pagina__desenho,
+.ler-pagina__desenho canvas { display: block; width: 100%; height: 100%; }
+/* página pesada demora um pouco: avisa só se passar de meio segundo */
+.ler-pagina__desenho:empty::before {
+  content: 'Carregando a página…';
+  display: grid; place-items: center; height: 100%;
+  color: #333; opacity: 0; animation: ler-avisar 1ms 500ms forwards;
+}
+@keyframes ler-avisar { to { opacity: 1; } }
+.ler-pagina__erro { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 1rem; text-align: center; color: #333; }
+.ler__icone:disabled { opacity: 0.35; cursor: default; }

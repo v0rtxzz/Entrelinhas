@@ -1,7 +1,7 @@
 // =====================================================================
 // PERFIL PÚBLICO DE LEITOR — /leitores/:id (RF37)
 // Só leitura: nome, avatar, 4 favoritos, números, Diário, Resenhas e
-// Notas. Nada de e-mail ou turma.
+// Notas. Nada de e-mail.
 // =====================================================================
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
@@ -36,7 +36,7 @@ export default function Leitor() {
   if (erro) {
     return (
       <div className="container">
-        <EstadoVazio titulo="Leitor não encontrado" mensagem="O Avelã procurou, mas esse perfil não existe." expressao="preocupado">
+        <EstadoVazio titulo="Leitor não encontrado" mensagem="Esse perfil não existe ou foi apagado." expressao="preocupado">
           <Link to="/" className="botao botao--primario">
             Voltar ao acervo
           </Link>

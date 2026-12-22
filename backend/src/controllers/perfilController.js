@@ -19,7 +19,7 @@ export async function meuPerfil(req, res) {
   res.json({ perfil: req.usuario, resenhas });
 }
 
-// PATCH /api/perfil   { nome?, turma_unidade?, avatar_avela? }
+// PATCH /api/perfil   { nome?, avatar_avela? }
 export async function atualizar(req, res) {
   const dados = validarPerfil(req.body);
 
@@ -28,7 +28,7 @@ export async function atualizar(req, res) {
       .from('perfis')
       .update(dados)
       .eq('id', req.usuario.id)
-      .select('id, nome, email, turma_unidade, cargo, avatar_avela, ativo, created_at')
+      .select('id, nome, email, cargo, avatar_avela, ativo, created_at')
       .single(),
   );
 

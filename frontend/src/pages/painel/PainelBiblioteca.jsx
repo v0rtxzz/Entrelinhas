@@ -1,16 +1,15 @@
 // =====================================================================
 // PAINEL DA BIBLIOTECA (bibliotecária e admin) — RF05
-// Aba "Acervo": listagem com busca, status, editar e excluir (RF08–RF11)
+// Aba "Acervo": listagem com busca, editar e excluir (RF09–RF11)
 // Aba "Moderação": todas as resenhas recentes (RF28)
 // =====================================================================
+import Avatar from '../../components/ui/Avatar.jsx';
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useToast } from '../../contexts/ToastContext.jsx';
 import { useDebounce } from '../../hooks/useDebounce.js';
 import { livrosApi, resenhasApi } from '../../services/api.js';
-import { STATUS } from '../../utils/constantes.js';
 import { formatarData } from '../../utils/formatar.js';
-import Avela from '../../components/avela/Avela.jsx';
 import EstadoVazio from '../../components/avela/EstadoVazio.jsx';
 import { Estrelas } from '../../components/livros/Estrelas.jsx';
 import { SeloClassificacao } from '../../components/livros/Selos.jsx';
@@ -21,28 +20,22 @@ import Paginacao from '../../components/ui/Paginacao.jsx';
 // Números do topo
 // ---------------------------------------------------------------------
 function Resumo({ atualizar }) {
-  const [numeros, setNumeros] = useState(null);
+  const [total, setTotal] = useState(null);
 
   useEffect(() => {
-    const contar = (filtro) => livrosApi.listar({ ...filtro, porPagina: 1 }).then((r) => r.total);
-    Promise.all([contar({}), ...STATUS.map((s) => contar({ status: s.valor }))])
-      .then(([total, ...porStatus]) => setNumeros({ total, porStatus }))
-      .catch(() => setNumeros(null));
+    livrosApi
+      .listar({ porPagina: 1 })
+      .then((r) => setTotal(r.total))
+      .catch(() => setTotal(null));
   }, [atualizar]);
 
-  if (!numeros) return null;
+  if (total === null) return null;
   return (
     <div className="resumo">
       <div className="resumo__item">
-        <strong>{numeros.total}</strong>
+        <strong>{total}</strong>
         <span>livros no acervo</span>
       </div>
-      {STATUS.map((s, i) => (
-        <div key={s.valor} className={`resumo__item resumo__item--${s.valor}`}>
-          <strong>{numeros.porStatus[i]}</strong>
-          <span>{s.rotulo.toLowerCase()}</span>
-        </div>
-      ))}
     </div>
   );
 }
@@ -73,20 +66,6 @@ function AbaAcervo() {
   }, [carregar]);
 
   useEffect(() => setPagina(1), [buscaAtrasada]);
-
-  async function mudarStatus(livro, status) {
-    try {
-      const r = await livrosApi.alterarStatus(livro.id, status);
-      setDados((d) => ({
-        ...d,
-        livros: d.livros.map((l) => (l.id === livro.id ? { ...l, status_disponibilidade: status } : l)),
-      }));
-      setVersao((v) => v + 1);
-      avisar(r.mensagem);
-    } catch (e) {
-      avisar(e.message, 'erro');
-    }
-  }
 
   async function confirmarExclusao() {
     setExcluindo(true);
@@ -136,7 +115,6 @@ function AbaAcervo() {
                   <th>Gênero</th>
                   <th>Idade</th>
                   <th>Nota</th>
-                  <th>Situação</th>
                   <th aria-label="Ações" />
                 </tr>
               </thead>
@@ -157,20 +135,6 @@ function AbaAcervo() {
                     <td>
                       <Estrelas valor={livro.media_estrelas} tamanho={13} />
                       <small> ({livro.total_avaliacoes})</small>
-                    </td>
-                    <td>
-                      <select
-                        className={`select-status select-status--${livro.status_disponibilidade}`}
-                        value={livro.status_disponibilidade}
-                        onChange={(e) => mudarStatus(livro, e.target.value)}
-                        aria-label={`Situação de ${livro.titulo}`}
-                      >
-                        {STATUS.map((s) => (
-                          <option key={s.valor} value={s.valor}>
-                            {s.rotulo}
-                          </option>
-                        ))}
-                      </select>
                     </td>
                     <td className="tabela__acoes">
                       <Link to={`/painel/livros/${livro.id}/editar`} className="botao botao--fantasma botao--p">
@@ -251,9 +215,7 @@ function AbaModeracao() {
         {dados.resenhas.map((r) => (
           <li key={r.id} className="resenha">
             <div className="resenha__cabeca">
-              <span className="avatar-redondo">
-                <Avela tamanho={36} variante={r.autor?.avatar_avela} somenteRosto decorativo />
-              </span>
+              <Avatar nome={r.autor?.nome} tamanho={36} />
               <div>
                 <strong>{r.autor?.nome}</strong> em{' '}
                 <Link to={`/livros/${r.livro_id}`}>{r.livros?.titulo || 'livro'}</Link>
@@ -292,10 +254,9 @@ export default function PainelBiblioteca() {
   return (
     <div className="container painel">
       <header className="painel__cabeca">
-        <Avela tamanho={70} variante="leitor" decorativo />
         <div>
           <h1>Painel da Biblioteca</h1>
-          <p className="texto-suave">Catalogação, disponibilidade e moderação.</p>
+          <p className="texto-suave">Catalogação e moderação.</p>
         </div>
       </header>
 

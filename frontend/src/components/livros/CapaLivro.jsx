@@ -17,6 +17,14 @@ function indicePorTexto(texto = '') {
   return soma % PALETAS.length;
 }
 
+// Capas da Open Library existem em dois tamanhos. Nos cards basta a menor (três
+// vezes mais leve); telas de alta definição escolhem a maior sozinhas.
+function tamanhosDaCapa(url, tamanho) {
+  if (tamanho === 'grande' || !/^https:\/\/covers\.openlibrary\.org\/.+-L\.jpg$/.test(url)) return { src: url };
+  const menor = url.replace(/-L\.jpg$/, '-M.jpg');
+  return { src: menor, srcSet: `${menor} 180w, ${url} 500w`, sizes: '170px' };
+}
+
 export default function CapaLivro({ livro, tamanho = 'media' }) {
   const [falhou, setFalhou] = useState(false);
 
@@ -24,9 +32,10 @@ export default function CapaLivro({ livro, tamanho = 'media' }) {
     return (
       <img
         className={`capa capa--${tamanho}`}
-        src={livro.capa_url}
+        {...tamanhosDaCapa(livro.capa_url, tamanho)}
         alt={`Capa do livro ${livro.titulo}`}
         loading="lazy"
+        decoding="async"
         onError={() => setFalhou(true)}
       />
     );

@@ -9,7 +9,7 @@ import { useMarcas } from '../../contexts/MarcasContext.jsx';
 import { Coracao } from '../ui/BotaoCurtir.jsx';
 import CapaLivro from './CapaLivro.jsx';
 import { Estrelas, formatarEstrelas } from './Estrelas.jsx';
-import { SeloClassificacao, SeloStatus } from './Selos.jsx';
+import { SeloClassificacao } from './Selos.jsx';
 
 function AcaoRapida({ ativo, rotulo, rotuloAtivo, aoClicar, children, variante }) {
   return (
@@ -60,8 +60,6 @@ export default function CardLivro({ livro, posicao }) {
             ) : (
               <span className="card-livro__sem-nota">Sem notas ainda</span>
             )}
-            {/* "Disponível" é o normal: só mostra quando foge disso (emprestado, consulta local) */}
-            {livro.status_disponibilidade !== 'disponivel' && <SeloStatus valor={livro.status_disponibilidade} />}
           </div>
         </div>
       </Link>

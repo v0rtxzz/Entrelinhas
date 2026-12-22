@@ -1,44 +1,46 @@
 /* =====================================================================
-   DESIGN TOKENS — Paleta Avelã (RNF01)
+   DESIGN TOKENS — cores, letra e formas (RNF01)
    Quer mudar uma cor no site inteiro? Mude AQUI.
    ===================================================================== */
 :root {
-  /* ---- Marrons (avelã) ---- */
-  --marrom-escuro: #4a2e1c;
-  --marrom: #6b4a3a;
-  --avela: #8a5a33;
-  --caramelo: #c8894b;
-  --caramelo-claro: #e0b27a;
+  color-scheme: light;
 
-  /* ---- Bege / creme ---- */
-  --creme: #fbf5ec;
-  --creme-forte: #fbf1e2;
-  --bege: #f1e4d0;
-  --bege-escuro: #e7d3b0;
+  /* Os nomes antigos das cores continuam, para não mexer em todas as telas.
+     No tema escuro "marrom-escuro" vira claro: ele é sempre a cor da tinta. */
+  --marrom-escuro: #12161c;
+  --marrom: #3a424e;
+  --avela: #12161c;
+  --caramelo: #e5b700;
+  --caramelo-claro: #ffd21f;
 
-  /* ---- Verdes (plantas) ---- */
-  --verde: #5e7f4e;
-  --verde-escuro: #475f3a;
-  --verde-claro: #dfe8d6;
+  --creme: #ffffff;
+  --creme-forte: #f3f4f6;
+  --bege: #eceef1;
+  --bege-escuro: #c9ced6;
 
-  /* ---- Apoio ---- */
-  --vermelho: #b0533a;
-  --vermelho-claro: #f6dfd6;
-  --dourado: #e0b04b;
-  --texto: #3b2416;
-  --texto-suave: #7a6152;
-  --branco: #fffdf9;
+  --verde: #1f7a4d;
+  --verde-escuro: #14603a;
+  --verde-claro: #e2f3ea;
+
+  --vermelho: #b3261e;
+  --vermelho-claro: #fbe9e7;
+  --dourado: #ffd21f;
+  --texto: #12161c;
+  --texto-suave: #555d69;
+  --branco: #ffffff;
 
   /* ---- Uso semântico ---- */
-  --fundo: var(--creme);
-  --superficie: var(--branco);
-  --borda: #e6d6c0;
-  --primaria: var(--marrom-escuro);
+  --fundo: #ffffff;
+  --superficie: #ffffff;
+  --borda: #dde0e5;
+  --borda-campo: #7a828e;
+  --primaria: #ffd21f;
+  --sobre-primaria: #12161c;
   --destaque: var(--caramelo);
-  --foco: #3d7bd9;
-  --cor-estrela: #e0a13b;
-  --cor-estrela-vazia: #eadfce;
-  --cor-estrela-borda: #c9882a;
+  --foco: #1d5fc4;
+  --cor-estrela: #f2c200;
+  --cor-estrela-vazia: #e3e6ea;
+  --cor-estrela-borda: #8a6d00;
 
   /* ---- Leitor de livros (tema "papel", o padrão) ---- */
   --leitor-fundo: #efe3cf;
@@ -53,18 +55,48 @@
   --grifo-azul: rgba(90, 150, 220, 0.33);
 
   /* ---- Tipografia ---- */
-  --fonte-titulo: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --fonte-titulo: 'Schibsted Grotesk', system-ui, 'Segoe UI', sans-serif;
   --fonte-leitura: 'Literata', Georgia, 'Times New Roman', serif;
-  --fonte-texto: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fonte-texto: 'Schibsted Grotesk', system-ui, 'Segoe UI', sans-serif;
 
   /* ---- Formas e espaços ---- */
-  --raio-p: 8px;
-  --raio: 14px;
-  --raio-g: 22px;
-  --sombra: 0 2px 6px rgba(74, 46, 28, 0.08), 0 8px 24px rgba(74, 46, 28, 0.06);
-  --sombra-forte: 0 12px 32px rgba(74, 46, 28, 0.18);
-  --largura-maxima: 1180px;
+  --raio-p: 4px;
+  --raio: 4px;
+  --raio-g: 4px;
+  --sombra: none;
+  --sombra-forte: 0 12px 32px rgba(10, 14, 20, 0.22);
+  --largura-maxima: 1200px;
   --transicao: 180ms ease;
+}
+
+/* ---- Tema escuro do site (botão no cabeçalho ou preferência do aparelho) ---- */
+[data-tema='escuro'] {
+  color-scheme: dark;
+  --marrom-escuro: #f3f5f7;
+  --marrom: #cdd3db;
+  --avela: #f3f5f7;
+  --caramelo: #ffd21f;
+  --caramelo-claro: #ffe166;
+  --creme: #12161c;
+  --creme-forte: #1b2129;
+  --bege: #252d37;
+  --bege-escuro: #46505e;
+  --verde: #46b27c;
+  --verde-escuro: #8fe0b5;
+  --verde-claro: #143226;
+  --vermelho: #ff8f86;
+  --vermelho-claro: #3a1b1a;
+  --texto: #f3f5f7;
+  --texto-suave: #a7afbb;
+  --branco: #12161c;
+  --fundo: #12161c;
+  --superficie: #12161c;
+  --borda: #2c343f;
+  --borda-campo: #7c8694;
+  --foco: #8ab8ff;
+  --cor-estrela: #ffd21f;
+  --cor-estrela-vazia: #2c343f;
+  --cor-estrela-borda: #a7afbb;
 }
 
 /* ---- Temas do leitor (escolhidos em "Aa" dentro do livro) ---- */

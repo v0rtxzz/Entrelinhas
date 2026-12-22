@@ -13,10 +13,17 @@
 // português/inglês de verdade, a página é desenhada como imagem e lida
 // por OCR (tesseract.js), também aqui no navegador. Os arquivos do OCR
 // ficam em /ocr no próprio site (copiados no build por scripts/copiar-ocr.mjs).
+//
+// Todo PDF também leva junto as PÁGINAS ORIGINAIS (arquivoPaginas), e o
+// leitor mostra cada uma igual ao arquivo. Mangá, HQ e livro ilustrado
+// ficam só com as páginas: transformar quadrinho em texto perde o desenho
+// e mistura as falas dos balões.
 // =====================================================================
 
-const TAMANHO_MAXIMO = 80 * 1024 * 1024; // 80 MB
-// OCR é lento (alguns segundos por página): acima disto pedimos outro formato
+import { abrirPdf, desenharPagina, prepararPaginas } from './pdf.js';
+
+const TAMANHO_MAXIMO = 200 * 1024 * 1024; // 200 MB
+// OCR é lento (alguns segundos por página): acima disto o livro fica só com as páginas originais
 export const LIMITE_PAGINAS_OCR = 150;
 // Tempo medido no teste: ~3,2 s por página com um "leitor"; dois em paralelo ≈ metade
 const SEGUNDOS_POR_PAGINA = 3.2;
@@ -45,6 +52,30 @@ export function estimarOcr(paginas) {
 
 const espacos = (t) => t.replace(/­/g, '').replace(/\s+/g, ' ').trim();
 
+// Alguns PDFs gravam o acento separado da letra ("n˜ao", "´e", "c¸"): junta os dois
+const ACENTOS = { '´': '\u0301', '`': '\u0300', 'ˆ': '\u0302', '˜': '\u0303', '¨': '\u0308' };
+export const juntarAcentos = (t) =>
+  t
+    .replace(/([´`ˆ˜¨])\s?([aeiounıAEIOUN])/g, (_, a, l) => (l === 'ı' ? 'i' : l) + ACENTOS[a])
+    .replace(/([cC])\s?¸|¸\s?([cC])/g, (_, a, b) => `${a || b}\u0327`)
+    .normalize('NFC');
+
+/**
+ * Parte das palavras (0 a 1) com símbolo no lugar de letra ("cora»c~ao",
+ * quadradinhos): sinal de fonte com a tabela de letras quebrada.
+ */
+export function letrasTrocadas(texto) {
+  const palavras = texto.split(/\s+/).filter((p) => /\p{L}/u.test(p));
+  if (!palavras.length) return 0;
+  const ruins = palavras.filter(
+    (p) => /[\uE000-\uF8FF\uFFFD\u0000-\u001F]/.test(p) || /\p{L}[~^¨´`»«¿¡§¶#$%{}[\]\\|<>=+¢£¤¥¬±÷×]+\p{Ll}/u.test(p),
+  );
+  return ruins.length / palavras.length;
+}
+
+/** O texto da página serve para ler? Senão, ela vai para o OCR. */
+const textoServe = (t) => legibilidade(t) >= 0.7 && letrasTrocadas(t) <= 0.02;
+
 /**
  * Quanto do texto parece palavra de verdade (0 a 1). Texto bom fica acima
  * de 0,8; texto com codificação quebrada fica bem abaixo de 0,5.
@@ -69,14 +100,16 @@ export function legibilidade(texto) {
 }
 
 /**
- * Recebe um File e devolve { titulo, capitulos }.
+ * Recebe um File e devolve { titulo, capitulos }. Se for PDF, vêm também
+ * `paginas` (quantas) e `arquivoPaginas` (o PDF para guardar); quadrinhos
+ * voltam com `capitulos` vazio.
  * aoProgredir(0..1, mensagem?) é opcional.
  * opcoes.signal (AbortSignal): ao abortar, para tudo (inclusive o OCR) e
  * rejeita com um erro de nome "AbortError" — veja foiInterrompido().
  */
 export async function converterArquivo(arquivo, aoProgredir = () => {}, { signal } = {}) {
   checarParada(signal);
-  if (arquivo.size > TAMANHO_MAXIMO) throw new Error('O arquivo é grande demais (máximo de 80 MB).');
+  if (arquivo.size > TAMANHO_MAXIMO) throw new Error('O arquivo é grande demais (máximo de 200 MB).');
   const nome = arquivo.name.toLowerCase();
   let resultado;
   if (nome.endsWith('.epub') || arquivo.type === 'application/epub+zip') {
@@ -89,12 +122,23 @@ export async function converterArquivo(arquivo, aoProgredir = () => {}, { signal
   checarParada(signal);
   const capitulos = resultado.capitulos.filter((c) => c.blocos.length);
   const total = capitulos.reduce((s, c) => s + c.blocos.reduce((t, b) => t + b[1].length, 0), 0);
+  const base = { versao: 1, fonte: 'arquivo-pessoal', origem: arquivo.name, titulo: resultado.titulo };
+  if (resultado.arquivoPaginas) {
+    const temTexto = capitulos.length > 0 && total >= 500;
+    return {
+      ...base,
+      capitulos: temTexto ? capitulos : [],
+      paginas: resultado.paginas,
+      ocr: Boolean(temTexto && resultado.ocr), // letras reconhecidas de imagem podem ter erros
+      arquivoPaginas: resultado.arquivoPaginas,
+    };
+  }
   if (!capitulos.length || total < 500) {
     throw new Error(
-      'Não conseguimos tirar texto deste arquivo. Confira se o PDF abre normalmente no seu computador e tente de novo.',
+      'Não conseguimos tirar texto deste arquivo. Se for um mangá ou uma HQ, envie em PDF para ver as páginas com os desenhos.',
     );
   }
-  return { versao: 1, fonte: 'arquivo-pessoal', origem: arquivo.name, titulo: resultado.titulo, capitulos };
+  return { ...base, capitulos };
 }
 
 // ---------------------------------------------------------------------
@@ -233,20 +277,83 @@ async function converterEpub(arquivo, aoProgredir, signal) {
 // PDF: extrai o texto de cada página e remonta os parágrafos
 // ---------------------------------------------------------------------
 async function converterPdf(arquivo, aoProgredir, signal) {
-  const pdfjs = await import('pdfjs-dist');
-  pdfjs.GlobalWorkerOptions.workerSrc = new URL('pdfjs-dist/build/pdf.worker.min.mjs', import.meta.url).toString();
   let pdf;
   try {
-    pdf = await pdfjs.getDocument({ data: new Uint8Array(await arquivo.arrayBuffer()) }).promise;
+    pdf = await abrirPdf(await arquivo.arrayBuffer());
   } catch (e) {
     if (e?.name === 'PasswordException') throw new Error('Este PDF tem senha e não pode ser aberto aqui.');
     throw new Error('Não foi possível abrir este PDF.');
   }
   try {
-    return await extrairDoPdf(pdf, aoProgredir, signal);
+    const extraido = await extrairDoPdf(pdf, (p, m) => aoProgredir(p * 0.8, m), signal);
+    const arquivoPaginas = await prepararPaginas(
+      pdf,
+      arquivo,
+      (n, total) => aoProgredir(0.8 + (n / total) * 0.2, `Preparando as páginas: ${n} de ${total}`),
+      () => checarParada(signal),
+    );
+    aoProgredir(1);
+    return { ...extraido, paginas: pdf.numPages, arquivoPaginas };
   } finally {
     pdf.destroy().catch(() => {}); // libera a memória mesmo se a pessoa parar
   }
+}
+
+/** Junta os pedaços de texto de uma página em linhas, na ordem de leitura. */
+function linhasDaPagina(itens, [x0, , x1]) {
+  const pedacos = itens
+    .filter((i) => i.str)
+    .map((i) => ({
+      x: i.transform[4],
+      y: i.transform[5],
+      largura: i.width || 0,
+      altura: Math.abs(i.transform[3]) || i.height || 10,
+      s: i.str,
+    }));
+  // Duas colunas: quase nada cruza o meio da folha e há texto corrido dos dois lados
+  const meio = (x0 + x1) / 2;
+  const cheios = pedacos.filter((p) => p.s.trim().length > 1);
+  const cruzam = cheios.filter((p) => p.x < meio - 6 && p.x + p.largura > meio + 6).length;
+  const ladoDireito = cheios.filter((p) => p.x >= meio - 6);
+  const ladoEsquerdo = cheios.filter((p) => p.x + p.largura <= meio + 6);
+  const corrido = (l) => l.length >= 8 && l.reduce((t, p) => t + p.s.length, 0) / l.length >= 15;
+  if (corrido(ladoDireito) && corrido(ladoEsquerdo) && cruzam <= cheios.length * 0.05) {
+    const direita = (p) => p.x + p.largura / 2 > meio;
+    return [
+      ...montarLinhas(pedacos.filter((p) => !direita(p))),
+      // mesma margem da coluna da esquerda, para o recuo de parágrafo continuar valendo
+      ...montarLinhas(pedacos.filter(direita)).map((l) => ({ ...l, x: l.x - (meio - x0) })),
+    ];
+  }
+  return montarLinhas(pedacos);
+}
+
+function montarLinhas(pedacos) {
+  const linhas = [];
+  for (const p of pedacos) {
+    let linha = linhas.find((l) => Math.abs(l.y - p.y) < p.altura * 0.5);
+    if (!linha) {
+      linha = { y: p.y, x: p.x, altura: p.altura, partes: [] };
+      linhas.push(linha);
+    }
+    linha.x = Math.min(linha.x, p.x);
+    linha.partes.push(p);
+  }
+  return linhas
+    .sort((a, b) => b.y - a.y)
+    .map(({ partes, ...l }) => {
+      partes.sort((a, b) => a.x - b.x);
+      // O PDF pode partir uma palavra em vários pedaços: só entra espaço onde há um vão de verdade
+      let texto = '';
+      let fim = null;
+      for (const p of partes) {
+        if (fim !== null && p.x - fim > p.altura * 0.12) texto += ' ';
+        texto += p.s;
+        fim = Math.max(fim ?? -Infinity, p.x + p.largura);
+      }
+      return { ...l, texto: espacos(juntarAcentos(texto)) };
+    })
+    .filter((l) => l.texto);
 }
 
 async function extrairDoPdf(pdf, aoProgredir, signal) {
@@ -258,56 +365,46 @@ async function extrairDoPdf(pdf, aoProgredir, signal) {
     aoProgredir(((n - 1) / pdf.numPages) * 0.15, 'Lendo o PDF…');
     const pagina = await pdf.getPage(n);
     const conteudo = await pagina.getTextContent();
-    const linhas = [];
-    for (const item of conteudo.items) {
-      if (!item.str) continue;
-      const y = item.transform[5];
-      const x = item.transform[4];
-      const altura = Math.abs(item.transform[3]) || item.height || 10;
-      let linha = linhas.find((l) => Math.abs(l.y - y) < altura * 0.5);
-      if (!linha) {
-        linha = { y, x, altura, partes: [] };
-        linhas.push(linha);
-      }
-      linha.x = Math.min(linha.x, x);
-      linha.partes.push({ x, s: item.str });
-    }
-    linhas.sort((a, b) => b.y - a.y);
-    const prontas = linhas
-      .map((l) => ({
-        ...l,
-        texto: espacos(
-          l.partes
-            .sort((a, b) => a.x - b.x)
-            .map((p) => p.s)
-            .join(' '),
-        ),
-      }))
-      .filter((l) => l.texto);
+    const prontas = linhasDaPagina(conteudo.items, pagina.view);
     paginas.push(prontas);
     // texto embaralhado (fonte sem mapa de letras) ou página só com imagem
     const texto = prontas.map((l) => l.texto).join(' ');
-    if (texto.replace(/\s/g, '').length < 40 || legibilidade(texto) < 0.6) precisaOcr.push(n - 1);
+    if (texto.replace(/\s/g, '').length < 40 || !textoServe(texto)) precisaOcr.push(n - 1);
     pagina.cleanup();
   }
 
   // 1b) OCR nas páginas que precisam (desenha a página e reconhece as letras)
   if (precisaOcr.length) {
-    const total = precisaOcr.length;
-    if (total > LIMITE_PAGINAS_OCR) {
-      throw new Error(
-        `Este PDF tem ${total} páginas sem texto pronto (escaneadas ou com as letras embaralhadas). ` +
-          `O site lê no máximo ${LIMITE_PAGINAS_OCR} páginas desse tipo por arquivo. ` +
-          'Envie o livro em EPUB ou um PDF com texto (em que dá para selecionar e copiar as palavras).',
-      );
+    const info = await pdf.getMetadata().catch(() => null);
+    const soPaginas = { titulo: espacos(info?.info?.Title || ''), capitulos: [] };
+    if (precisaOcr.length > LIMITE_PAGINAS_OCR) return soPaginas;
+    // Quase tudo é imagem: três páginas do meio dizem se é livro escaneado ou quadrinho
+    const embaralhadas = precisaOcr.filter((i) => paginas[i].length > 0).length;
+    if (precisaOcr.length > pdf.numPages * 0.5 && embaralhadas < precisaOcr.length * 0.5) {
+      aoProgredir(0.15, 'Vendo se o arquivo é de texto ou de imagens…');
+      const amostra = [...new Set([0.25, 0.5, 0.75].map((f) => precisaOcr[Math.floor(precisaOcr.length * f)]))];
+      const lidas = paginas.map(() => []);
+      try {
+        await lerComOcr(pdf, amostra, lidas, signal, () => {});
+      } catch (e) {
+        if (foiInterrompido(e)) throw e;
+        return soPaginas; // sem o OCR, as páginas originais resolvem
+      }
+      const letras = amostra.map((i) => {
+        const t = lidas[i].map((l) => l.texto).join(' ');
+        return legibilidade(t) >= 0.7 ? t.replace(/\s/g, '').length : 0;
+      });
+      if (letras.sort((a, b) => a - b)[Math.floor(letras.length / 2)] < 700) return soPaginas;
     }
+    const total = precisaOcr.length;
     // antes de começar: quantas páginas e quanto tempo deve levar
     aoProgredir(
       0.15,
       `Reconhecendo o texto: ${total} ${total === 1 ? 'página' : 'páginas'} para ler como imagem · ${formatarTempo(estimarOcr(total))}`,
     );
     const inicio = Date.now();
-    await lerComOcr(pdf, precisaOcr, paginas, signal, (feitas) => {
+    const antes = paginas.map((l) => l);
+    const avancou = (feitas) => {
       // com as primeiras páginas prontas, a estimativa passa a usar a velocidade real
       const restante = feitas > 0 ? ((Date.now() - inicio) / 1000 / feitas) * (total - feitas) : estimarOcr(total);
       aoProgredir(
@@ -316,6 +413,20 @@ async function extrairDoPdf(pdf, aoProgredir, signal) {
           ? `Reconhecendo o texto: página ${feitas + 1} de ${total} · falta ${formatarTempo(restante)}`
           : 'Montando os capítulos…',
       );
+    };
+    try {
+      await lerComOcr(pdf, precisaOcr, paginas, signal, avancou);
+    } catch (e) {
+      if (foiInterrompido(e)) throw e;
+      return soPaginas;
+    }
+    // o OCR só fica se saiu melhor do que o texto que já vinha no PDF
+    const nota = (ls) => {
+      const t = ls.map((l) => l.texto).join(' ');
+      return legibilidade(t) - letrasTrocadas(t);
+    };
+    precisaOcr.forEach((i) => {
+      if (antes[i].length && nota(antes[i]) > nota(paginas[i])) paginas[i] = antes[i];
     });
   }
 
@@ -473,7 +584,7 @@ async function extrairDoPdf(pdf, aoProgredir, signal) {
 
   aoProgredir(1);
   const info = await pdf.getMetadata().catch(() => null);
-  return { titulo: espacos(info?.info?.Title || ''), capitulos };
+  return { titulo: espacos(info?.info?.Title || ''), capitulos, ocr: precisaOcr.length > paginas.length * 0.2 };
 }
 
 // Linha que parece título de capítulo
@@ -564,14 +675,7 @@ async function ocrDaPagina(pdf, i, worker) {
   const pagina = await pdf.getPage(i + 1);
   const base1 = pagina.getViewport({ scale: 1 });
   const escala = Math.min(3, Math.max(1.5, 1700 / base1.width));
-  const viewport = pagina.getViewport({ scale: escala });
-  const canvas = document.createElement('canvas');
-  canvas.width = Math.ceil(viewport.width);
-  canvas.height = Math.ceil(viewport.height);
-  const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#fff';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  await pagina.render({ canvasContext: ctx, viewport }).promise;
+  const canvas = await desenharPagina(pagina, escala);
   const { data } = await worker.recognize(canvas, {}, { blocks: true, text: false });
   canvas.width = canvas.height = 0; // libera a memória
   pagina.cleanup();

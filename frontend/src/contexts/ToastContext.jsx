@@ -7,7 +7,6 @@
 //   avisar('Dica: use os filtros', 'info');
 // =====================================================================
 import { createContext, useCallback, useContext, useMemo, useState } from 'react';
-import Avela from '../components/avela/Avela.jsx';
 
 const ToastContext = createContext(null);
 const DURACAO_MS = 4500;
@@ -34,7 +33,6 @@ export function ToastProvider({ children }) {
       <div className="toasts" role="status" aria-live="polite">
         {avisos.map((aviso) => (
           <div key={aviso.id} className={`toast toast--${aviso.tipo}`}>
-            <Avela tamanho={34} expressao={aviso.tipo === 'erro' ? 'preocupado' : 'feliz'} decorativo />
             <p>{aviso.mensagem}</p>
             <button type="button" className="toast__fechar" onClick={() => fechar(aviso.id)} aria-label="Fechar aviso">
               ×

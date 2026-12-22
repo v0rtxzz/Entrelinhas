@@ -9,8 +9,6 @@ import { useAuth } from '../contexts/AuthContext.jsx';
 import { useMarcas } from '../contexts/MarcasContext.jsx';
 import { useToast } from '../contexts/ToastContext.jsx';
 import { favoritosApi, leiturasApi, perfilApi, usuariosApi } from '../services/api.js';
-import { AVATARES } from '../utils/constantes.js';
-import Avela from '../components/avela/Avela.jsx';
 import EstadoVazio from '../components/avela/EstadoVazio.jsx';
 import TelaCarregamento from '../components/avela/TelaCarregamento.jsx';
 import CardLivro from '../components/livros/CardLivro.jsx';
@@ -25,7 +23,7 @@ export default function Perfil() {
   const [dados, setDados] = useState(null);
   const [leituras, setLeituras] = useState(null);
   const [favoritos, setFavoritos] = useState(null);
-  const [form, setForm] = useState({ nome: perfil.nome, turma_unidade: perfil.turma_unidade || '', avatar_avela: perfil.avatar_avela });
+  const [form, setForm] = useState({ nome: perfil.nome, avatar_avela: perfil.avatar_avela });
   const [erros, setErros] = useState({});
   const [salvando, setSalvando] = useState(false);
 
@@ -114,34 +112,8 @@ export default function Perfil() {
 
   const meusDados = (
               <form className="cartao formulario perfil__form" onSubmit={salvar} noValidate>
-          <fieldset className="seletor-avatar">
-            <legend>Escolha seu Avelã</legend>
-            <div className="seletor-avatar__opcoes">
-              {AVATARES.map((a) => (
-                <label key={a.valor} className={`opcao-avatar ${form.avatar_avela === a.valor ? 'selecionado' : ''}`}>
-                  <input
-                    type="radio"
-                    name="avatar"
-                    value={a.valor}
-                    checked={form.avatar_avela === a.valor}
-                    onChange={() => setForm((f) => ({ ...f, avatar_avela: a.valor }))}
-                  />
-                  <Avela tamanho={64} variante={a.valor} somenteRosto decorativo />
-                  <span>{a.rotulo}</span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
-
           <Campo rotulo="Nome completo" erro={erros?.nome} obrigatorio>
             <input value={form.nome} onChange={(e) => setForm((f) => ({ ...f, nome: e.target.value }))} maxLength={120} />
-          </Campo>
-          <Campo rotulo="Unidade / Turma" erro={erros?.turma_unidade}>
-            <input
-              value={form.turma_unidade}
-              onChange={(e) => setForm((f) => ({ ...f, turma_unidade: e.target.value }))}
-              maxLength={120}
-            />
           </Campo>
           <Campo rotulo="E-mail" dica="O e-mail não pode ser alterado por aqui.">
             <input value={perfil.email} disabled />

@@ -2,19 +2,20 @@
 // MAPA DE TELAS (rotas do front-end)
 // ---------------------------------------------------------------------
 //  /                          Acervo (vitrine + filtros + destaques)
+//  /mangas  /hqs              Acervo só de mangás / só de HQs
 //  /livros/:id                Ficha do livro + resenhas
 //  /ler/:id                   Leitura do livro dentro do site (tela cheia)
 //  /privacidade              Política de privacidade e termos
 //  /leitores/:id             Perfil público de um leitor
 //  /entrar  /cadastrar        Login e cadastro
 //  /esqueci-senha /nova-senha Recuperação de senha
-//  /perfil                    🔑 Área do usuário
-//  /painel                    📚 Painel da Biblioteca (bibliotecária/admin)
-//  /painel/livros/novo        📚 Cadastrar livro
-//  /painel/livros/:id/editar  📚 Editar livro
-//  /admin                     🛡️ Painel Administrativo (só admin)
+//  /perfil                    (login) Área do usuário
+//  /painel                    (equipe) Painel da Biblioteca (bibliotecária/admin)
+//  /painel/livros/novo        (equipe) Cadastrar livro
+//  /painel/livros/:id/editar  (equipe) Editar livro
+//  /admin                     (admin) Painel Administrativo (só admin)
 // =====================================================================
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import { useAuth } from './contexts/AuthContext.jsx';
 import Layout from './components/layout/Layout.jsx';
@@ -23,21 +24,23 @@ import TelaCarregamento from './components/avela/TelaCarregamento.jsx';
 
 import Acervo from './pages/Acervo.jsx';
 import DetalheLivro from './pages/DetalheLivro.jsx';
-import Perfil from './pages/Perfil.jsx';
 import NaoEncontrado from './pages/NaoEncontrado.jsx';
-import Privacidade from './pages/Privacidade.jsx';
-import Leitor from './pages/Leitor.jsx';
-import LeituraLivro from './pages/LeituraLivro.jsx';
-import Colecoes from './pages/Colecoes.jsx';
-import Colecao from './pages/Colecao.jsx';
-import MinhaEstante from './pages/MinhaEstante.jsx';
-import Entrar from './pages/auth/Entrar.jsx';
-import Cadastrar from './pages/auth/Cadastrar.jsx';
-import EsqueciSenha from './pages/auth/EsqueciSenha.jsx';
-import NovaSenha from './pages/auth/NovaSenha.jsx';
-import PainelBiblioteca from './pages/painel/PainelBiblioteca.jsx';
-import FormLivro from './pages/painel/FormLivro.jsx';
-import PainelAdmin from './pages/painel/PainelAdmin.jsx';
+
+// Telas que só são baixadas quando a pessoa abre: o acervo carrega mais rápido
+const Perfil = lazy(() => import('./pages/Perfil.jsx'));
+const Privacidade = lazy(() => import('./pages/Privacidade.jsx'));
+const Leitor = lazy(() => import('./pages/Leitor.jsx'));
+const LeituraLivro = lazy(() => import('./pages/LeituraLivro.jsx'));
+const Colecoes = lazy(() => import('./pages/Colecoes.jsx'));
+const Colecao = lazy(() => import('./pages/Colecao.jsx'));
+const MinhaEstante = lazy(() => import('./pages/MinhaEstante.jsx'));
+const Entrar = lazy(() => import('./pages/auth/Entrar.jsx'));
+const Cadastrar = lazy(() => import('./pages/auth/Cadastrar.jsx'));
+const EsqueciSenha = lazy(() => import('./pages/auth/EsqueciSenha.jsx'));
+const NovaSenha = lazy(() => import('./pages/auth/NovaSenha.jsx'));
+const PainelBiblioteca = lazy(() => import('./pages/painel/PainelBiblioteca.jsx'));
+const FormLivro = lazy(() => import('./pages/painel/FormLivro.jsx'));
+const PainelAdmin = lazy(() => import('./pages/painel/PainelAdmin.jsx'));
 
 const EQUIPE = ['bibliotecaria', 'admin'];
 
@@ -52,9 +55,18 @@ export default function App() {
 
   return (
     <Routes>
-      <Route path="ler/:id" element={<LeituraLivro />} />
+      <Route
+        path="ler/:id"
+        element={
+          <Suspense fallback={<TelaCarregamento />}>
+            <LeituraLivro />
+          </Suspense>
+        }
+      />
       <Route element={<Layout />}>
-        <Route index element={<Acervo />} />
+        <Route index element={<Acervo key="livro" />} />
+        <Route path="mangas" element={<Acervo key="manga" tipo="manga" />} />
+        <Route path="hqs" element={<Acervo key="hq" tipo="hq" />} />
         <Route path="livros/:id" element={<DetalheLivro />} />
         <Route path="colecoes" element={<Colecoes />} />
         <Route path="colecoes/:slug" element={<Colecao />} />

@@ -100,13 +100,13 @@ export function AuthProvider({ children }) {
     if (error) throw new Error(traduzirErroAuth(error));
   }, []);
 
-  // RF01 — nome e turma vão em "data" e o gatilho do banco cria o perfil
-  const cadastrar = useCallback(async ({ nome, email, senha, turma_unidade }) => {
+  // RF01 — o nome vai em "data" e o gatilho do banco cria o perfil
+  const cadastrar = useCallback(async ({ nome, email, senha }) => {
     const { data, error } = await supabase.auth.signUp({
       email,
       password: senha,
       options: {
-        data: { nome, turma_unidade },
+        data: { nome },
         emailRedirectTo: `${window.location.origin}/entrar`,
       },
     });

@@ -45,7 +45,7 @@ export default function Entrar() {
   }
 
   return (
-    <CartaoAuth titulo="Entrar" subtitulo="Use sua conta Google ou o e-mail cadastrado na biblioteca.">
+    <CartaoAuth titulo="Entrar" subtitulo="Use sua conta Google ou o e-mail da sua conta.">
       <BotaoGoogle texto="Entrar com Google" aoErro={setErro} />
       <form onSubmit={enviar} className="formulario" noValidate>
         {erro && (

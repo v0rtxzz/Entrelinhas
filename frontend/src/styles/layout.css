@@ -24,17 +24,12 @@
 .pular-conteudo:focus { top: 1rem; }
 
 /* ---------- Logo ---------- */
-.logo { display: inline-flex; align-items: center; gap: 0.55rem; }
-.logo__texto {
-  font-family: var(--fonte-titulo);
-  font-size: 1.45rem;
-  font-weight: 700;
-  color: var(--marrom-escuro);
-  letter-spacing: -0.01em;
-}
-.logo__texto em { font-style: italic; color: var(--caramelo); }
-.logo--claro .logo__texto { color: var(--creme); }
-.logo--claro .logo__texto em { color: var(--caramelo-claro); }
+.logo { display: inline-flex; align-items: center; gap: 0.07em; font-size: 1.6rem; line-height: 1; color: #12161c; }
+.logo__texto { font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.035em; }
+.logo__simbolo { width: 0.8em; height: 0.8em; flex: none; }
+.logo__marcador { fill: #e5b700; }
+.logo--claro { color: #f3f5f7; }
+.logo--claro .logo__marcador { fill: #ffd21f; }
 
 /* ---------- Cabeçalho ---------- */
 .cabecalho {

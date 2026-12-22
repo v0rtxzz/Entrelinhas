@@ -5,12 +5,12 @@
 //   * Faixa "Livros favoritos" com 4 capas (vagas vazias com o Avelã)
 //   * Abas: Diário · Resenhas · Notas (+ Quero Ler no próprio perfil)
 // =====================================================================
+import Avatar from '../ui/Avatar.jsx';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useToast } from '../../contexts/ToastContext.jsx';
 import { livrosApi, perfilApi, resenhasApi } from '../../services/api.js';
 import { formatarMedia, plural } from '../../utils/formatar.js';
-import Avela from '../avela/Avela.jsx';
 import EstadoVazio from '../avela/EstadoVazio.jsx';
 import CapaLivro from '../livros/CapaLivro.jsx';
 import { Estrelas } from '../livros/Estrelas.jsx';
@@ -33,9 +33,7 @@ function CabecalhoLeitor({ leitor, estatisticas, children }) {
   ];
   return (
     <header className="leitor__cabeca cartao">
-      <span className="avatar-redondo avatar-redondo--g">
-        <Avela tamanho={96} variante={leitor.avatar_avela} somenteRosto decorativo />
-      </span>
+      <Avatar nome={leitor.nome} tamanho={96} />
       <div className="leitor__nome">
         <h1>{leitor.nome}</h1>
         {children}
@@ -153,12 +151,10 @@ function FaixaFavoritos({ top4, editavel, aoMudar }) {
               </>
             ) : editavel ? (
               <button type="button" className="favoritos-perfil__vazia" onClick={() => setVaga(i)} aria-label={`Escolher favorito ${i + 1}`}>
-                <Avela tamanho={54} expressao="pensativo" variante="leitor" somenteRosto decorativo />
                 <span>{vazio && i === 0 ? 'Escolha seus 4 favoritos' : 'Escolher'}</span>
               </button>
             ) : (
               <span className="favoritos-perfil__vazia favoritos-perfil__vazia--fixa" aria-hidden="true">
-                <Avela tamanho={44} expressao="dormindo" variante="noturno" somenteRosto decorativo />
               </span>
             )}
           </li>

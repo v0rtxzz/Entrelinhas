@@ -1,7 +1,6 @@
 // Card de uma coleção: mosaico com até 4 capas, nome e progresso.
 import { Link } from 'react-router-dom';
 import CapaLivro from '../livros/CapaLivro.jsx';
-import IconeAvela from '../avela/IconeAvela.jsx';
 
 export default function CardColecao({ colecao, compacto = false }) {
   const { slug, titulo, total, lidos, capas = [], publica, minha } = colecao;
@@ -12,7 +11,7 @@ export default function CardColecao({ colecao, compacto = false }) {
         {capas.length ? (
           capas.slice(0, 4).map((l) => <CapaLivro key={l.id} livro={l} tamanho="pequena" />)
         ) : (
-          <span className="card-colecao__vazio"><IconeAvela categoria={colecao.categoria} tamanho={56} /></span>
+          <span className="card-colecao__vazio" />
         )}
       </div>
       <div className="card-colecao__info">

@@ -6,8 +6,10 @@ import { supabasePublico } from '../config/supabase.js';
 import { naoEncontrado, verificar } from '../utils/ErroApi.js';
 import { inteiroOuNulo, limparBusca, limparTexto } from '../utils/sanitizar.js';
 import { notaEmEstrelas, validarLivro, validarStatus } from '../utils/validacoes.js';
+import { volumesLidosDe } from './volumesController.js';
 import {
   CLASSIFICACOES,
+  GENERO_POR_TIPO,
   ORDENACOES,
   POR_PAGINA_MAXIMO,
   POR_PAGINA_PADRAO,
@@ -19,11 +21,18 @@ export const COLUNAS_CARD =
   'id, codigo_acervo, titulo, autor, descricao, genero, tematica, ano_publicacao, ' +
   'classificacao_etaria, status_disponibilidade, capa_url, link_leitura, arquivo_texto, media_estrelas, total_avaliacoes, created_at';
 
+// Aba do acervo: ?tipo=livro | manga | hq (sem tipo = tudo)
+function filtrarTipo(consulta, tipo) {
+  if (tipo === 'livro') return consulta.not('genero', 'in', '("Mangá","HQ")');
+  if (Object.hasOwn(GENERO_POR_TIPO, tipo ?? '')) return consulta.eq('genero', GENERO_POR_TIPO[tipo]);
+  return consulta;
+}
+
 // ---------------------------------------------------------------------
 // GET /api/livros
 // Filtros combináveis (RF14–RF21):
 //   ?busca=texto  &autor=  &genero=  &tematica=  &classificacao=L,10,12
-//   &ano=1899  &status=disponivel  &leitura=1  &ordem=az|za|nota|recentes
+//   &tipo=livro|manga|hq  &ano=1899  &status=disponivel  &leitura=1  &ordem=az|za|nota|recentes
 //   &pagina=1  &porPagina=12
 // ---------------------------------------------------------------------
 export async function listar(req, res) {
@@ -33,6 +42,7 @@ export async function listar(req, res) {
   const inicio = (pagina - 1) * porPagina;
 
   let consulta = supabasePublico.from('livros').select(COLUNAS_CARD, { count: 'exact' });
+  consulta = filtrarTipo(consulta, q.tipo);
 
   // RF14 — busca por título, autor ou descrição
   const busca = limparBusca(q.busca);
@@ -76,7 +86,10 @@ export async function listar(req, res) {
   }
   consulta = consulta.order('id', { ascending: true }); // desempate estável
 
-  const { data, count } = verificar(await consulta.range(inicio, inicio + porPagina - 1));
+  const resposta = await consulta.range(inicio, inicio + porPagina - 1);
+  // PGRST103: pediu uma página depois da última -> lista vazia, não é erro
+  const { data, count } =
+    resposta.error?.code === 'PGRST103' ? { data: [], count: resposta.count ?? 0 } : verificar(resposta);
 
   res.json({
     livros: data,
@@ -91,10 +104,22 @@ export async function listar(req, res) {
 // GET /api/livros/opcoes-filtro
 // Listas para preencher os <select> dos filtros com o que EXISTE no acervo
 // ---------------------------------------------------------------------
-export async function opcoesFiltro(_req, res) {
-  const dados = verificar(
-    await supabasePublico.from('livros').select('autor, genero, tematica, ano_publicacao').limit(10000),
-  );
+export async function opcoesFiltro(req, res) {
+  // O Supabase devolve no máximo 1000 linhas por vez: busca em blocos
+  const BLOCO = 1000;
+  const dados = [];
+  for (let inicio = 0; ; inicio += BLOCO) {
+    const bloco = verificar(
+      await filtrarTipo(
+        supabasePublico.from('livros').select('autor, genero, tematica, ano_publicacao'),
+        req.query.tipo,
+      )
+        .order('id', { ascending: true })
+        .range(inicio, inicio + BLOCO - 1),
+    );
+    dados.push(...bloco);
+    if (bloco.length < BLOCO) break;
+  }
 
   const unicos = (campo) =>
     [...new Set(dados.map((l) => l[campo]).filter(Boolean))].sort((a, b) =>
@@ -144,22 +169,25 @@ export async function buscarPorId(req, res) {
   let favorito = false;
   let curti = false;
   let li = false;
+  let volumesLidos = [];
 
   if (req.usuario) {
     const uid = req.usuario.id;
-    const [avaliacao, fav, curtida, leitura] = await Promise.all([
+    const [avaliacao, fav, curtida, leitura, lidos] = await Promise.all([
       req.db.from('avaliacoes').select('nota').eq('livro_id', id).eq('usuario_id', uid).maybeSingle(),
       req.db.from('favoritos').select('id').eq('livro_id', id).eq('usuario_id', uid).maybeSingle(),
       req.db.from('curtidas_livro').select('livro_id').eq('livro_id', id).eq('usuario_id', uid).maybeSingle(),
       req.db.from('leituras').select('id').eq('livro_id', id).eq('usuario_id', uid).limit(1),
+      livro.total_volumes ? volumesLidosDe(req.db, id, uid) : [],
     ]);
     minhaNota = notaEmEstrelas(verificar(avaliacao)?.nota);
     favorito = Boolean(verificar(fav));
     curti = Boolean(verificar(curtida));
     li = verificar(leitura).length > 0;
+    volumesLidos = lidos;
   }
 
-  res.json({ livro, minhaNota, favorito, curti, li });
+  res.json({ livro, minhaNota, favorito, curti, li, volumesLidos });
 }
 
 // ---------------------------------------------------------------------

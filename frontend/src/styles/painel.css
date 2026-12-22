@@ -16,9 +16,6 @@
 }
 .resumo__item strong { display: block; font-family: var(--fonte-titulo); font-size: 1.8rem; color: var(--marrom-escuro); }
 .resumo__item span { font-size: 0.85rem; font-weight: 700; color: var(--texto-suave); }
-.resumo__item--disponivel { border-top-color: var(--verde); }
-.resumo__item--emprestado { border-top-color: var(--vermelho); }
-.resumo__item--consulta_local { border-top-color: var(--dourado); }
 
 /* ---------- Barra de busca + botão ---------- */
 .barra-ferramentas { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; margin-bottom: 1rem; }
@@ -53,10 +50,6 @@
 .tabela__acoes { display: flex; gap: 0.4rem; justify-content: flex-end; }
 .tabela__usuario { display: flex; align-items: center; gap: 0.6rem; }
 .tabela__linha--inativa { opacity: 0.6; }
-
-.select-status--disponivel { border-color: var(--verde); }
-.select-status--emprestado { border-color: var(--vermelho); }
-.select-status--consulta_local { border-color: var(--dourado); }
 
 /* ---------- Formulário de livro ---------- */
 .form-livro {

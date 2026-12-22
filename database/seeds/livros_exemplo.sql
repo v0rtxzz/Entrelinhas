@@ -59,11 +59,6 @@ values
    'O major Quaresma dedica a vida a projetos para engrandecer o Brasil, mas cada tentativa esbarra na burocracia, na política e na indiferença.',
    1915, 'Romance', 'História', '14', 'disponivel'),
 
-  ('ENT-0011', 'Fundamentos de Lógica de Programação', 'Equipe Entrelinhas',
-   'Apostila introdutória para cursos técnicos.',
-   'Algoritmos, variáveis, estruturas de decisão e repetição explicados passo a passo, com exercícios práticos para iniciantes em programação.',
-   2023, 'Técnico', 'Tecnologia', 'L', 'consulta_local'),
-
   ('ENT-0012', 'A Volta ao Mundo em 80 Dias', 'Júlio Verne',
    'Uma aposta ousada e uma corrida contra o relógio.',
    'Phileas Fogg aposta que consegue dar a volta ao planeta em oitenta dias e parte com seu criado Passepartout numa viagem cheia de imprevistos.',

@@ -14,7 +14,7 @@ Caminhos abreviados: `FE` = `frontend/src`, `BE` = `backend/src`, `DB` = `databa
 | RF05 | Painel da Bibliotecária | ✅ | `FE/pages/painel/PainelBiblioteca.jsx` |
 | RF06 | Painel Admin (cargos, desativar contas) | ✅ | `FE/pages/painel/PainelAdmin.jsx` · `BE/controllers/adminController.js` |
 | RF07 | Cadastro completo de livros (com capa) | ✅ | `FE/pages/painel/FormLivro.jsx` · `BE/controllers/livrosController.js → criar` |
-| RF08 | Disponível / Emprestado / Consulta local | ✅ | select na tabela do painel e na ficha do livro · `alterarStatus` |
+| RF08 | Disponível / Emprestado / Consulta local | Retirado das telas | o site não controla empréstimos; o campo continua no banco e na API |
 | RF09 | Listagem administrativa com busca | ✅ | aba "Acervo" do `PainelBiblioteca.jsx` |
 | RF10 | Editar livro | ✅ | `FormLivro.jsx` (modo edição) · `atualizar` |
 | RF11 | Excluir com confirmação | ✅ | `FE/components/ui/ModalConfirmar.jsx` · `excluir` |
@@ -32,7 +32,7 @@ Caminhos abreviados: `FE` = `frontend/src`, `BE` = `backend/src`, `DB` = `databa
 | RF27 | Ordenar resenhas | ✅ | select "Ordenar por" em `SecaoResenhas.jsx` |
 | RF28 | Moderação | ✅ | aba "Moderação" do painel · botão "Moderar" na ficha |
 | RF29 | Lista "Quero Ler" | ✅ | botão na ficha · aba no Perfil · `favoritosController.js` |
-| RF30 | Ranking de destaques | ✅ | "Os queridinhos da turma" em `Acervo.jsx` · `destaques` (média em meia estrela) |
+| RF30 | Ranking de destaques | ✅ | `destaques` · `GET /livros/destaques` (média em meia estrela) |
 | RF31 | Nota com meia estrela (0,5 a 5) | ✅ | `FE/components/livros/Estrelas.jsx` (`SeletorEstrelas`, slider acessível) · `validarNota` · nota 1–10 em `DB/07` |
 | RF32 | Diário de leitura (data, releitura, nota, coração, resenha) | ✅ | `ModalRegistrarLeitura.jsx` · aba Diário do perfil · `leiturasController.js` · tabela `leituras` |
 | RF33 | Curtir o livro (coração) | ✅ | `BarraAcoesLivro.jsx` · ações rápidas do `CardLivro.jsx` · tabela `curtidas_livro` |
@@ -47,6 +47,8 @@ Caminhos abreviados: `FE` = `frontend/src`, `BE` = `backend/src`, `DB` = `databa
 | RF42 | Coleções oficiais (vestibular, estudo, escolas literárias, autores, temas, momento) com progresso de leitura e "próximo livro" | ✅ | `pages/Colecoes.jsx` · `pages/Colecao.jsx` · `PrateleirasColecoes.jsx` · `10_colecoes_e_meus_livros.sql` · `seeds/colecoes.sql` |
 | RF43 | Minhas coleções: criar, editar, apagar, deixar pública ou privada, e incluir/tirar livros pela página do livro | ✅ | `ColecoesDoLivro.jsx` · `FormColecao.jsx` · `colecoesController.js` |
 | RF44 | Minha estante: cadastrar um livro que não está no acervo (só o dono vê) e ler o próprio PDF/EPUB dele | ✅ | `pages/MinhaEstante.jsx` · `FormMeuLivro.jsx` · `meusLivrosController.js` · `livros.dono_id` |
+| RF45 | Volumes das séries: marcar os que já leu dentro da página da obra | ✅ | `VolumesDaSerie.jsx` · `volumesController.js` · tabela `volumes_lidos` (`12_volumes_das_series.sql`) |
+| RF46 | Ler as páginas originais do próprio PDF (mangás e HQs) | ✅ | `LeitorDePaginas.jsx` · `utils/pdf.js` · `14_paginas_originais.sql` |
 
 ## Requisitos Não Funcionais
 
@@ -95,8 +97,9 @@ Caminhos abreviados: `FE` = `frontend/src`, `BE` = `backend/src`, `DB` = `databa
 - [ ] Filtro automático pela idade do aluno (guardar data de nascimento/nível de ensino)
 
 **Técnico**
-- [ ] Testes automáticos (Vitest no front, Supertest na API)
+- [x] Testes automáticos da API (Vitest + Supertest)
+- [ ] Testes automáticos do front
 - [ ] Limite de requisições (rate limit) na API
 - [ ] Filtro de palavrões nas resenhas antes de publicar
-- [ ] Modo escuro (só criar outra versão de `tokens.css`)
+- [x] Modo escuro
 - [ ] Busca sem acento (extensão `unaccent` do PostgreSQL)

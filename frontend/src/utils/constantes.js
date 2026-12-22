@@ -14,13 +14,6 @@ export const CLASSIFICACOES = [
   { valor: '18', rotulo: '18 anos', curto: '18' },
 ];
 
-// RF08 — situação do exemplar físico
-export const STATUS = [
-  { valor: 'disponivel', rotulo: 'Disponível' },
-  { valor: 'emprestado', rotulo: 'Emprestado' },
-  { valor: 'consulta_local', rotulo: 'Consulta local' },
-];
-
 // RF15 — ordenações do catálogo
 export const ORDENACOES = [
   { valor: 'az', rotulo: 'Título: A → Z' },
@@ -29,10 +22,17 @@ export const ORDENACOES = [
   { valor: 'recentes', rotulo: 'Cadastrados recentemente' },
 ];
 
+// Abas do acervo (a API separa pelo gênero "Mangá" e "HQ")
+export const TIPOS = {
+  livro: { rotulo: 'Livros', rota: '/', titulo: 'Todos os livros', um: 'livro encontrado', varios: 'livros encontrados' },
+  manga: { rotulo: 'Mangás', rota: '/mangas', titulo: 'Mangás', um: 'mangá encontrado', varios: 'mangás encontrados' },
+  hq: { rotulo: 'HQs', rota: '/hqs', titulo: 'HQs e quadrinhos', um: 'HQ encontrada', varios: 'HQs encontradas' },
+};
+
 // Sugestões para o formulário de livro (a bibliotecária pode digitar outros)
 export const GENEROS_SUGERIDOS = [
   'Aventura', 'Biografia', 'Conto', 'Crônica', 'Didático', 'Fantasia', 'Ficção', 'Ficção Científica',
-  'HQ / Mangá', 'Não Ficção', 'Poesia', 'Romance', 'Suspense', 'Teatro', 'Técnico', 'Terror',
+  'Filosofia', 'HQ', 'Infantil', 'Mangá', 'Não Ficção', 'Poesia', 'Romance', 'Suspense', 'Teatro', 'Técnico', 'Terror',
 ];
 
 export const TEMATICAS_SUGERIDAS = [

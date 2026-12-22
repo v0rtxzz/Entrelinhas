@@ -144,7 +144,7 @@ Todos os textos passam por `utils/sanitizar.js` (sem HTML/script) antes de ir pa
 | | |
 |---|---|
 | 🔑 `GET /perfil` | `{ perfil, resenhas }` |
-| 🔑 `PATCH /perfil` | `{ nome?, turma_unidade?, avatar_avela? }` |
+| 🔑 `PATCH /perfil` | `{ nome?, avatar_avela? }` |
 | 🔑 `PUT /perfil/favoritos` | Top 4 do perfil: `{ "livros": [12, null, 7, null] }` (posição 1 a 4; `null` = vaga vazia; sem repetir) → `{ top4 }` |
 | 🔑 `GET /perfil/marcas` | o que o usuário já fez em cada livro: `{ notas: { "12": 3.5 }, curtidos: [12], lidos: [12, 7], queroLer: [3] }` (selinhos e ações rápidas dos cards) |
 
@@ -157,7 +157,7 @@ Todos os textos passam por `utils/sanitizar.js` (sem HTML/script) antes de ir pa
                     "totalNotas": 15, "media": 3.9, "histograma": [ …10 barras… ] },
   "resenhas": [ …últimas 30, com o livro… ] }
 ```
-Só dados públicos — **nunca** e-mail, turma ou cargo.
+Só dados públicos — **nunca** e-mail ou cargo.
 
 Avatares: `classico`, `leitor`, `cachecol`, `laco`, `noturno`, `formatura`.
 
@@ -181,10 +181,13 @@ Sem login, `progresso` vem `null` e `grifos` vazio. 404 se o livro não tiver te
 Progresso e grifos são **privados** (RLS: só a própria pessoa vê).
 
 
+### Volumes das séries — RF45
+Autenticado: `PUT /livros/:id/volumes` — `{ "de": 1, "ate": 12, "lido": true }` → `{ volumesLidos: [1, 2, ...] }`
+
 ### Arquivo pessoal (PDF/EPUB) — RF41
 Livros sem texto no acervo podem ser lidos com o arquivo que a própria pessoa
 envia. O navegador converte o PDF/EPUB para o mesmo JSON do leitor e grava em
-`pessoais/<usuario>/<livro>.json` (bucket **privado**; RLS: cada conta só lê,
+`pessoais/<usuario>/<livro>.json`, junto com o PDF, em `<livro>.pdf` (bucket **privado**; RLS: cada conta só lê,
 grava e apaga a própria pasta). Para esses livros, `GET /livros/:id/leitura`
 exige login e responde `pessoal: true` — o front então baixa o texto do bucket
 privado com a sessão da pessoa. Progresso e grifos funcionam igual.

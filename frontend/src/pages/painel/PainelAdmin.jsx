@@ -2,6 +2,7 @@
 // PAINEL ADMINISTRATIVO — RF06
 // Ver todos os usuários, mudar cargo e ativar/desativar contas.
 // =====================================================================
+import Avatar from '../../components/ui/Avatar.jsx';
 import { useCallback, useEffect, useState } from 'react';
 import { useAuth } from '../../contexts/AuthContext.jsx';
 import { useToast } from '../../contexts/ToastContext.jsx';
@@ -9,7 +10,6 @@ import { useDebounce } from '../../hooks/useDebounce.js';
 import { adminApi } from '../../services/api.js';
 import { CARGOS } from '../../utils/constantes.js';
 import { formatarData } from '../../utils/formatar.js';
-import Avela from '../../components/avela/Avela.jsx';
 import EstadoVazio from '../../components/avela/EstadoVazio.jsx';
 import ModalConfirmar from '../../components/ui/ModalConfirmar.jsx';
 
@@ -75,7 +75,6 @@ export default function PainelAdmin() {
   return (
     <div className="container painel">
       <header className="painel__cabeca">
-        <Avela tamanho={70} variante="formatura" decorativo />
         <div>
           <h1>Painel Administrativo</h1>
           <p className="texto-suave">Gerencie contas e cargos (Estudante, Bibliotecária, Administrador).</p>
@@ -103,7 +102,6 @@ export default function PainelAdmin() {
             <thead>
               <tr>
                 <th>Usuário</th>
-                <th>Unidade / Turma</th>
                 <th>Desde</th>
                 <th>Cargo</th>
                 <th>Situação</th>
@@ -116,9 +114,7 @@ export default function PainelAdmin() {
                   <tr key={u.id} className={u.ativo ? '' : 'tabela__linha--inativa'}>
                     <td>
                       <div className="tabela__usuario">
-                        <span className="avatar-redondo">
-                          <Avela tamanho={34} variante={u.avatar_avela} somenteRosto decorativo />
-                        </span>
+                        <Avatar nome={u.nome} tamanho={34} />
                         <div>
                           <strong>
                             {u.nome} {souEu && <span className="etiqueta etiqueta--verde">Você</span>}
@@ -127,7 +123,6 @@ export default function PainelAdmin() {
                         </div>
                       </div>
                     </td>
-                    <td>{u.turma_unidade || '—'}</td>
                     <td>{formatarData(u.created_at)}</td>
                     <td>
                       <select

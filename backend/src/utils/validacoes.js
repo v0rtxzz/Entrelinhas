@@ -68,6 +68,18 @@ export function validarLivro(corpo = {}, { parcial = false } = {}) {
     dados.capa_url = url || null;
   }
 
+  // Série com volumes (mangás e HQs). Só entra no cadastro quando vier preenchido
+  if (corpo.total_volumes !== undefined) {
+    const vazio = corpo.total_volumes === '' || corpo.total_volumes === null;
+    const total = vazio ? null : Number(corpo.total_volumes);
+    if (!vazio && (!Number.isInteger(total) || total < 2 || total > 999)) {
+      erros.total_volumes = 'O total de volumes vai de 2 a 999. Deixe vazio se for obra única.';
+    } else {
+      dados.total_volumes = total;
+    }
+  }
+  if (corpo.serie_em_andamento !== undefined) dados.serie_em_andamento = corpo.serie_em_andamento === true;
+
   // Link de leitura gratuita (obras em domínio público)
   if (!parcial || corpo.link_leitura !== undefined) {
     const url = limparTexto(corpo.link_leitura, { maximo: 1000 });
@@ -210,7 +222,7 @@ export function validarTop4(corpo = {}) {
 }
 
 // ---------------------------------------------------------------------
-// PERFIL (RF04) — o próprio usuário só muda nome, turma e avatar
+// PERFIL (RF04) — o próprio usuário só muda nome e avatar
 // ---------------------------------------------------------------------
 export function validarPerfil(corpo = {}) {
   const erros = {};
@@ -220,9 +232,6 @@ export function validarPerfil(corpo = {}) {
     const nome = limparTexto(corpo.nome, { maximo: 120 });
     if (nome.length < 2) erros.nome = 'Informe seu nome.';
     dados.nome = nome;
-  }
-  if (corpo.turma_unidade !== undefined) {
-    dados.turma_unidade = limparTexto(corpo.turma_unidade, { maximo: 120 }) || null;
   }
   if (corpo.avatar_avela !== undefined) {
     if (!AVATARES.includes(corpo.avatar_avela)) erros.avatar_avela = 'Avatar inválido.';

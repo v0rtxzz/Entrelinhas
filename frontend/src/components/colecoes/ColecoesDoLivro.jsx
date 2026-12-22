@@ -9,7 +9,6 @@ import { useAuth } from '../../contexts/AuthContext.jsx';
 import { useToast } from '../../contexts/ToastContext.jsx';
 import { useMarcas } from '../../contexts/MarcasContext.jsx';
 import { colecoesApi } from '../../services/api.js';
-import IconeAvela from '../avela/IconeAvela.jsx';
 
 export default function ColecoesDoLivro({ livroId }) {
   const { logado } = useAuth();
@@ -96,7 +95,7 @@ export default function ColecoesDoLivro({ livroId }) {
           <span className="colecoes-livro__rotulo">Está em:</span>
           {[...oficiais, ...nas].map((c) => (
             <Link key={c.id} to={`/colecoes/${c.slug}`} className={`chip-colecao ${c.minha ? 'chip-colecao--minha' : ''}`}>
-              <IconeAvela categoria={c.categoria} tamanho={20} /> {c.titulo}
+              {c.titulo}
             </Link>
           ))}
         </div>

@@ -848,13 +848,12 @@ select c.id, l.id, v.posicao, v.secao from (values
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'projeto-107') c;
 
--- 🤖 Trilha de Dados e Inteligência Artificial (8 livros)
+-- 🤖 Trilha de Dados e Inteligência Artificial (7 livros)
 insert into public.colecoes (slug, titulo, descricao, categoria, emoji, ordem, publica) values ('dados-e-ia', 'Trilha de Dados e Inteligência Artificial', 'Do raciocínio estatístico à engenharia de sistemas de IA — a trilha técnica paralela do Projeto 107.', 'estudo', '🤖', 33, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, emoji = excluded.emoji, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'dados-e-ia');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
 select c.id, l.id, v.posicao, v.secao from (values
-  ('ENT-0011', 0, null),
   ('P107-T01', 1, null),
   ('P107-T02', 2, null),
   ('P107-T03', 3, null),

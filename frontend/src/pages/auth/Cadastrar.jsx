@@ -21,7 +21,7 @@ export default function Cadastrar() {
   const { avisar } = useToast();
   const navigate = useNavigate();
 
-  const [form, setForm] = useState({ nome: '', email: '', turma_unidade: '', senha: '', confirmarSenha: '' });
+  const [form, setForm] = useState({ nome: '', email: '', senha: '', confirmarSenha: '' });
   const [erros, setErros] = useState({});
   const [erroGeral, setErroGeral] = useState('');
   const [enviando, setEnviando] = useState(false);
@@ -46,7 +46,6 @@ export default function Cadastrar() {
         nome: form.nome.trim(),
         email: form.email.trim(),
         senha: form.senha,
-        turma_unidade: form.turma_unidade.trim(),
       });
       if (precisaConfirmarEmail) setAguardandoEmail(true);
       else avisar('Conta criada! Boas leituras!');
@@ -85,9 +84,6 @@ export default function Cadastrar() {
         </Campo>
         <Campo rotulo="E-mail" erro={erros.email} obrigatorio>
           <input type="email" autoComplete="email" value={form.email} onChange={mudar('email')} />
-        </Campo>
-        <Campo rotulo="Unidade / Turma" dica="Opcional. Ex.: 2º A, Técnico em Informática" erro={erros.turma_unidade}>
-          <input value={form.turma_unidade} onChange={mudar('turma_unidade')} maxLength={120} />
         </Campo>
         <Campo rotulo="Senha" dica="Mínimo de 6 caracteres" erro={erros.senha} obrigatorio>
           <input type="password" autoComplete="new-password" value={form.senha} onChange={mudar('senha')} />

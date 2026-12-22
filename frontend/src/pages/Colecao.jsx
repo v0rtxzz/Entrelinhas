@@ -14,7 +14,6 @@ import CardLivro from '../components/livros/CardLivro.jsx';
 import FormColecao from '../components/colecoes/FormColecao.jsx';
 import TelaCarregamento from '../components/avela/TelaCarregamento.jsx';
 import EstadoVazio from '../components/avela/EstadoVazio.jsx';
-import IconeAvela from '../components/avela/IconeAvela.jsx';
 
 const normalizar = (t = '') =>
   t
@@ -130,9 +129,6 @@ export default function Colecao() {
       </Link>
 
       <header className="colecao__topo">
-        <span className="colecao__emoji" aria-hidden="true">
-          <IconeAvela categoria={colecao.minha ? 'pessoal' : colecao.categoria} tamanho={64} />
-        </span>
         <div className="colecao__texto">
           <p className="colecao__categoria">
             {colecao.minha ? (colecao.publica ? 'Minha coleção · pública' : 'Minha coleção · particular') : nomeCategoria(colecao.categoria)}

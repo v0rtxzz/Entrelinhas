@@ -56,14 +56,15 @@ async function requisicao(caminho, { metodo = 'GET', corpo, parametros } = {}) {
 // ---------------------------------------------------------------------
 export const livrosApi = {
   listar: (filtros) => requisicao('/livros', { parametros: filtros }),
-  opcoesFiltro: () => requisicao('/livros/opcoes-filtro'),
+  opcoesFiltro: (tipo) => requisicao('/livros/opcoes-filtro', { parametros: { tipo } }),
   destaques: (limite = 6) => requisicao('/livros/destaques', { parametros: { limite } }),
   buscar: (id) => requisicao(`/livros/${id}`),
   criar: (livro) => requisicao('/livros', { metodo: 'POST', corpo: livro }),
   atualizar: (id, livro) => requisicao(`/livros/${id}`, { metodo: 'PUT', corpo: livro }),
-  alterarStatus: (id, status) =>
-    requisicao(`/livros/${id}/status`, { metodo: 'PATCH', corpo: { status_disponibilidade: status } }),
   excluir: (id) => requisicao(`/livros/${id}`, { metodo: 'DELETE' }),
+  // marca ou desmarca do volume "de" ao "ate"
+  marcarVolumes: (id, { de, ate, lido }) =>
+    requisicao(`/livros/${id}/volumes`, { metodo: 'PUT', corpo: { de, ate, lido } }),
 };
 
 // ---------------------------------------------------------------------
@@ -142,16 +143,56 @@ export const pessoaisApi = {
     if (error) return false;
     return (data || []).some((f) => f.name === nome);
   },
-  /** Envia (ou troca) o texto convertido. */
-  enviar: async (livroId, texto) => {
+  /** Envia (ou troca) o arquivo convertido. Devolve quantas páginas originais ficaram guardadas. */
+  enviar: async (livroId, { arquivoPaginas, ...texto }) => {
     const caminho = await caminhoPessoal(livroId);
+    const caminhoPdf = caminho.replace(/\.json$/, '.pdf');
+    if (arquivoPaginas) {
+      // o PDF vai primeiro: o texto só diz que há páginas se elas chegaram
+      const { error: falha } = await supabase.storage
+        .from('pessoais')
+        .upload(caminhoPdf, arquivoPaginas, { upsert: true, contentType: 'application/pdf', cacheControl: '0' });
+      if (falha) {
+        // quadrinho sem as páginas não serve; livro ainda dá para ler pelo texto
+        if (!texto.capitulos.length) {
+          throw new ErroRequisicao(
+            /row-level security/i.test(falha.message)
+              ? 'Sua conta chegou ao limite de espaço. Apague um arquivo que não usa mais e envie de novo.'
+              : 'Não foi possível guardar as páginas deste arquivo. Tente novamente.',
+            403,
+          );
+        }
+        texto = { ...texto, paginas: 0 };
+      }
+    }
     const corpo = new Blob([JSON.stringify(texto)], { type: 'application/json' });
     const { error } = await supabase.storage.from('pessoais').upload(caminho, corpo, {
       upsert: true,
       contentType: 'application/json',
       cacheControl: '0',
     });
-    if (error) throw new ErroRequisicao('Não foi possível guardar o seu arquivo. Tente novamente.', 500);
+    if (error) {
+      // o banco recusa quando a conta passa do limite (migrations 13 e 14)
+      if (/row-level security/i.test(error.message)) {
+        throw new ErroRequisicao(
+          'Sua conta chegou ao limite de espaço. Apague um arquivo que não usa mais e envie de novo.',
+          403,
+        );
+      }
+      throw new ErroRequisicao('Não foi possível guardar o seu arquivo. Tente novamente.', 500);
+    }
+    // trocou por um arquivo sem páginas (EPUB): o PDF antigo não serve mais
+    if (!texto.paginas) await supabase.storage.from('pessoais').remove([caminhoPdf]);
+    return texto.paginas || 0;
+  },
+  /** Baixa o PDF com as páginas originais (ArrayBuffer). */
+  baixarPaginas: async (livroId) => {
+    const caminho = (await caminhoPessoal(livroId)).replace(/\.json$/, '.pdf');
+    const { data, error } = await supabase.storage.from('pessoais').download(caminho);
+    if (error || !data) {
+      throw new ErroRequisicao('Não foi possível baixar as páginas. Confira a internet e tente de novo.', 404);
+    }
+    return data.arrayBuffer();
   },
   /** Baixa o texto convertido para abrir no leitor. */
   baixar: async (livroId) => {
@@ -173,7 +214,7 @@ export const pessoaisApi = {
   },
   remover: async (livroId) => {
     const caminho = await caminhoPessoal(livroId);
-    const { error } = await supabase.storage.from('pessoais').remove([caminho]);
+    const { error } = await supabase.storage.from('pessoais').remove([caminho, caminho.replace(/\.json$/, '.pdf')]);
     if (error) throw new ErroRequisicao('Não foi possível apagar o arquivo.', 500);
   },
 };

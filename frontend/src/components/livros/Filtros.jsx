@@ -4,10 +4,9 @@
 // então dá para compartilhar o link de uma busca.
 // =====================================================================
 import { useState } from 'react';
-import { CLASSIFICACOES, ORDENACOES, STATUS } from '../../utils/constantes.js';
-import { AvelaSentado } from '../avela/IconeAvela.jsx';
+import { CLASSIFICACOES, ORDENACOES } from '../../utils/constantes.js';
 
-export default function Filtros({ filtros, opcoes, aoMudar, aoLimpar, temFiltroAtivo }) {
+export default function Filtros({ filtros, opcoes, aoMudar, aoLimpar, temFiltroAtivo, soLivros = true }) {
   const [abertoNoCelular, setAbertoNoCelular] = useState(false);
   const classificacoesMarcadas = filtros.classificacao ? filtros.classificacao.split(',') : [];
 
@@ -21,21 +20,6 @@ export default function Filtros({ filtros, opcoes, aoMudar, aoLimpar, temFiltroA
   return (
     <section className="filtros" aria-label="Busca e filtros do acervo">
       <div className="filtros__linha-principal">
-        <label className="filtros__busca tem-avela">
-          <AvelaSentado />
-          <span className="sr-only">Buscar por título, autor ou descrição</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2" />
-            <path d="M16.5 16.5 L21 21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-          </svg>
-          <input
-            type="search"
-            placeholder="Buscar por título, autor ou assunto…"
-            value={filtros.buscaDigitada}
-            onChange={(e) => aoMudar('busca', e.target.value)}
-          />
-        </label>
-
         <label className="filtros__ordem">
           <span>Ordenar</span>
           <select value={filtros.ordem || 'az'} onChange={(e) => aoMudar('ordem', e.target.value)}>
@@ -58,6 +42,7 @@ export default function Filtros({ filtros, opcoes, aoMudar, aoLimpar, temFiltroA
       </div>
 
       <div className={`filtros__avancados ${abertoNoCelular ? 'aberto' : ''}`}>
+        {opcoes.autores.length > 1 && (
         <label>
           <span>Autor</span>
           <select value={filtros.autor || ''} onChange={(e) => aoMudar('autor', e.target.value)}>
@@ -67,7 +52,9 @@ export default function Filtros({ filtros, opcoes, aoMudar, aoLimpar, temFiltroA
             ))}
           </select>
         </label>
+        )}
 
+        {opcoes.generos.length > 1 && (
         <label>
           <span>Gênero</span>
           <select value={filtros.genero || ''} onChange={(e) => aoMudar('genero', e.target.value)}>
@@ -77,7 +64,9 @@ export default function Filtros({ filtros, opcoes, aoMudar, aoLimpar, temFiltroA
             ))}
           </select>
         </label>
+        )}
 
+        {opcoes.tematicas.length > 1 && (
         <label>
           <span>Temática</span>
           <select value={filtros.tematica || ''} onChange={(e) => aoMudar('tematica', e.target.value)}>
@@ -87,7 +76,9 @@ export default function Filtros({ filtros, opcoes, aoMudar, aoLimpar, temFiltroA
             ))}
           </select>
         </label>
+        )}
 
+        {opcoes.anos.length > 1 && (
         <label>
           <span>Ano</span>
           <select value={filtros.ano || ''} onChange={(e) => aoMudar('ano', e.target.value)}>
@@ -97,27 +88,18 @@ export default function Filtros({ filtros, opcoes, aoMudar, aoLimpar, temFiltroA
             ))}
           </select>
         </label>
+        )}
 
-        <label>
-          <span>Disponibilidade</span>
-          <select value={filtros.status || ''} onChange={(e) => aoMudar('status', e.target.value)}>
-            <option value="">Todas</option>
-            {STATUS.map((s) => (
-              <option key={s.valor} value={s.valor}>
-                {s.rotulo}
-              </option>
-            ))}
-          </select>
-        </label>
-
-        <label className="filtros__leitura">
-          <input
-            type="checkbox"
-            checked={filtros.leitura === '1'}
-            onChange={(e) => aoMudar('leitura', e.target.checked ? '1' : '')}
-          />
-          <span>Só livros para ler grátis</span>
-        </label>
+        {soLivros && (
+          <label className="filtros__leitura">
+            <input
+              type="checkbox"
+              checked={filtros.leitura === '1'}
+              onChange={(e) => aoMudar('leitura', e.target.checked ? '1' : '')}
+            />
+            <span>Só livros para ler grátis</span>
+          </label>
+        )}
 
         <fieldset className="filtros__idades">
           <legend>Classificação etária</legend>

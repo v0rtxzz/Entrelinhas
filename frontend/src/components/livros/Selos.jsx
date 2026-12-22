@@ -1,5 +1,5 @@
-// Selos visuais: classificação etária (RF19) e disponibilidade (RF08)
-import { CLASSIFICACOES, STATUS, rotuloDe } from '../../utils/constantes.js';
+// Selo da classificação etária (RF19)
+import { CLASSIFICACOES, rotuloDe } from '../../utils/constantes.js';
 
 export function SeloClassificacao({ valor, grande = false }) {
   const rotulo = rotuloDe(CLASSIFICACOES, valor);
@@ -12,8 +12,4 @@ export function SeloClassificacao({ valor, grande = false }) {
       {valor}
     </span>
   );
-}
-
-export function SeloStatus({ valor }) {
-  return <span className={`selo-status selo-status--${valor}`}>{rotuloDe(STATUS, valor)}</span>;
 }

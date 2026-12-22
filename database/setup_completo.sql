@@ -1,5 +1,5 @@
 -- =====================================================================
--- ENTRELINHAS · SETUP COMPLETO (gerado juntando migrations/01..11)
+-- ENTRELINHAS · SETUP COMPLETO (gerado juntando migrations/01..13)
 -- Cole TUDO no SQL Editor do Supabase e clique em Run.
 -- Pode rodar de novo sem problema (é idempotente).
 -- Os arquivos separados em migrations/ são a versão "para ler".
@@ -1243,3 +1243,138 @@ alter table public.livros
   add constraint livros_autor_no_acervo
   check (dono_id is not null or nullif(btrim(autor), '') is not null);
 
+
+-- >>>>>>>>>>>>>>>>>>>> migrations/12_volumes_das_series.sql <<<<<<<<<<<<<<<<<<<<
+-- =====================================================================
+-- ENTRELINHAS · 12 · VOLUMES DENTRO DA SÉRIE (mangás e HQs)
+-- ---------------------------------------------------------------------
+-- A série é UM título só no acervo. Os volumes aparecem dentro da página
+-- dela, e cada pessoa marca os que já leu.
+--  1. livros.total_volumes e livros.serie_em_andamento
+--  2. volumes_lidos: o que cada pessoa marcou
+--  3. RLS: a marcação é PRIVADA (só a própria pessoa)
+-- Guarda só o número do volume. Nenhum conteúdo das obras.
+-- Pode rodar mais de uma vez.
+-- =====================================================================
+alter table public.livros add column if not exists total_volumes smallint;
+alter table public.livros add column if not exists serie_em_andamento boolean not null default false;
+
+alter table public.livros drop constraint if exists livros_total_volumes_valido;
+alter table public.livros
+  add constraint livros_total_volumes_valido
+  check (total_volumes is null or total_volumes between 2 and 999);
+
+comment on column public.livros.total_volumes is 'Quantos volumes a série tem. Vazio = obra única ou total não confirmado.';
+comment on column public.livros.serie_em_andamento is 'A série ainda recebe volumes novos.';
+
+create table if not exists public.volumes_lidos (
+  usuario_id  uuid     not null references public.perfis (id) on delete cascade,
+  livro_id    bigint   not null references public.livros (id) on delete cascade,
+  numero      smallint not null check (numero between 1 and 999),
+  created_at  timestamptz not null default now(),
+  primary key (usuario_id, livro_id, numero)
+);
+
+create index if not exists idx_volumes_lidos_livro on public.volumes_lidos (livro_id);
+
+alter table public.volumes_lidos enable row level security;
+
+drop policy if exists "volumes: ver os proprios" on public.volumes_lidos;
+create policy "volumes: ver os proprios"
+  on public.volumes_lidos for select to authenticated
+  using (usuario_id = auth.uid());
+
+drop policy if exists "volumes: marcar os proprios" on public.volumes_lidos;
+create policy "volumes: marcar os proprios"
+  on public.volumes_lidos for insert to authenticated
+  with check (usuario_id = auth.uid() and public.usuario_ativo());
+
+drop policy if exists "volumes: desmarcar os proprios" on public.volumes_lidos;
+create policy "volumes: desmarcar os proprios"
+  on public.volumes_lidos for delete to authenticated
+  using (usuario_id = auth.uid());
+
+grant select, insert, delete on public.volumes_lidos to authenticated;
+
+
+-- >>>>>>>>>>>>>>>>>>>> migrations/13_limite_arquivos_pessoais.sql <<<<<<<<<<<<<<<<<<<<
+-- =====================================================================
+-- ENTRELINHAS · 13 · LIMITE DOS ARQUIVOS ENVIADOS
+-- ---------------------------------------------------------------------
+-- Cada conta guarda até 100 arquivos e 50 MB no bucket "pessoais" (um
+-- livro convertido ocupa perto de 0,3 MB). Sem limite, uma conta sozinha
+-- encheria o espaço de todo mundo.
+-- Quem chegou ao limite continua lendo, trocando por um menor e apagando.
+-- Pode rodar mais de uma vez.
+-- =====================================================================
+create or replace function public.cabe_arquivo_pessoal(p_nome text)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  -- conta os OUTROS arquivos da própria pessoa: trocar um arquivo não soma dois
+  select count(*) < 100
+     and coalesce(sum((o.metadata ->> 'size')::bigint), 0) < 50 * 1024 * 1024
+    from storage.objects o
+   where o.bucket_id = 'pessoais'
+     and o.name like (select auth.uid())::text || '/%'
+     and o.name <> p_nome;
+$$;
+
+revoke execute on function public.cabe_arquivo_pessoal(text) from public, anon;
+grant execute on function public.cabe_arquivo_pessoal(text) to authenticated, service_role;
+
+drop policy if exists "pessoais: enviar na própria pasta" on storage.objects;
+create policy "pessoais: enviar na própria pasta" on storage.objects for insert to authenticated
+  with check (
+    bucket_id = 'pessoais'
+    and (storage.foldername(name))[1] = auth.uid()::text
+    and public.cabe_arquivo_pessoal(name)
+  );
+
+drop policy if exists "pessoais: trocar na própria pasta" on storage.objects;
+create policy "pessoais: trocar na própria pasta" on storage.objects for update to authenticated
+  using (bucket_id = 'pessoais' and (storage.foldername(name))[1] = auth.uid()::text)
+  with check (
+    bucket_id = 'pessoais'
+    and (storage.foldername(name))[1] = auth.uid()::text
+    and public.cabe_arquivo_pessoal(name)
+  );
+
+
+-- >>>>>>>>>>>>>>>>>>>> migrations/14_paginas_originais.sql <<<<<<<<<<<<<<<<<<<<
+-- =====================================================================
+-- ENTRELINHAS · 14 · PÁGINAS ORIGINAIS DOS ARQUIVOS ENVIADOS
+-- ---------------------------------------------------------------------
+-- O bucket "pessoais" passa a guardar também o PDF (<usuario>/<livro>.pdf),
+-- para o leitor mostrar mangá, HQ e livro com as páginas como elas são.
+-- Continua PRIVADO, com as mesmas regras da migration 09.
+-- Limites: 50 MB por arquivo; por conta, 200 arquivos (cada PDF usa dois:
+-- as páginas e o texto) e 100 MB.
+-- Rode depois da 13. Pode rodar mais de uma vez.
+-- =====================================================================
+update storage.buckets
+   set file_size_limit = 52428800,
+       allowed_mime_types = array['application/json', 'application/pdf']
+ where id = 'pessoais';
+
+create or replace function public.cabe_arquivo_pessoal(p_nome text)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  -- conta os OUTROS arquivos da própria pessoa: trocar um arquivo não soma dois
+  select count(*) < 200
+     and coalesce(sum((o.metadata ->> 'size')::bigint), 0) < 100 * 1024 * 1024
+    from storage.objects o
+   where o.bucket_id = 'pessoais'
+     and o.name like (select auth.uid())::text || '/%'
+     and o.name <> p_nome;
+$$;
+
+revoke execute on function public.cabe_arquivo_pessoal(text) from public, anon;
+grant execute on function public.cabe_arquivo_pessoal(text) to authenticated, service_role;

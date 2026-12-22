@@ -52,6 +52,34 @@ describe('GET /api/livros', () => {
     expect(c.usou('range')).toEqual([12, 23]);
   });
 
+  it('separa livros, mangás e HQs pelo tipo', async () => {
+    responder('livros', { data: [], count: 0, error: null });
+    await request(app).get('/api/livros?tipo=manga');
+    await request(app).get('/api/livros?tipo=livro');
+    await request(app).get('/api/livros?tipo=constructor');
+    const [manga, livro, invalido] = consultas('livros');
+    expect(manga.usou('eq')).toEqual(['genero', 'Mangá']);
+    expect(livro.usou('not')).toEqual(['genero', 'in', '("Mangá","HQ")']);
+    expect(invalido.usou('eq')).toBeNull();
+  });
+
+  it('página depois da última devolve lista vazia', async () => {
+    responder('livros', { data: null, count: null, error: { code: 'PGRST103', message: 'range' } });
+    const r = await request(app).get('/api/livros?pagina=99');
+    expect(r.status).toBe(200);
+    expect(r.body.livros).toEqual([]);
+  });
+
+  it('opções de filtro juntam todos os blocos de 1000 livros', async () => {
+    responder('livros', (c) => {
+      const [inicio] = c.usou('range');
+      const tamanho = inicio === 0 ? 1000 : 1;
+      return { data: Array.from({ length: tamanho }, () => ({ autor: `Autor ${inicio}` })), error: null };
+    });
+    const r = await request(app).get('/api/livros/opcoes-filtro');
+    expect(r.body.autores).toEqual(['Autor 0', 'Autor 1000']);
+  });
+
   it('transforma erro do banco em 500 com mensagem amigável', async () => {
     responder('livros', { data: null, error: { message: 'falhou', code: 'XX000' } });
     vi.spyOn(console, 'error').mockImplementation(() => {});
@@ -66,7 +94,7 @@ describe('GET /api/livros/:id', () => {
     responder('livros', { data: LIVRO, error: null });
     const r = await request(app).get('/api/livros/1');
     expect(r.status).toBe(200);
-    expect(r.body).toEqual({ livro: LIVRO, minhaNota: null, favorito: false, curti: false, li: false });
+    expect(r.body).toEqual({ livro: LIVRO, minhaNota: null, volumesLidos: [], favorito: false, curti: false, li: false });
     expect(consultas('livros')[0].usou('eq')).toEqual(['id', 1]);
   });
 
@@ -139,6 +167,70 @@ describe('/api/meus-livros', () => {
     expect(r.status).toBe(200);
     expect(r.body.livros).toHaveLength(1);
     expect(consultas('livros')[0].usou('eq')).toEqual(['dono_id', LEITORA.id]);
+  });
+});
+
+describe('volumes da série', () => {
+  const comLogin = (pedido) => pedido.set('Authorization', 'Bearer token-bom');
+  const marcar = (corpo) => comLogin(request(app).put('/api/livros/1/volumes')).send(corpo);
+  beforeEach(() => {
+    entrarComo('token-bom', LEITORA);
+    responder('livros', { data: { ...LIVRO, total_volumes: 34 }, error: null });
+  });
+
+  it('sem login dá 401', async () => {
+    const r = await request(app).put('/api/livros/1/volumes').send({ de: 1, ate: 1, lido: true });
+    expect(r.status).toBe(401);
+    expect(consultas('volumes_lidos')).toHaveLength(0);
+  });
+
+  it('marca do primeiro ao escolhido, só para a própria pessoa', async () => {
+    responder('volumes_lidos', (c) => ({ data: c.usou('upsert') ? null : [{ numero: 1 }, { numero: 2 }], error: null }));
+    const r = await marcar({ de: 1, ate: 2, lido: true });
+    expect(r.status).toBe(200);
+    expect(r.body.volumesLidos).toEqual([1, 2]);
+    expect(consultas('volumes_lidos')[0].usou('upsert')[0]).toEqual([
+      { livro_id: 1, usuario_id: LEITORA.id, numero: 1 },
+      { livro_id: 1, usuario_id: LEITORA.id, numero: 2 },
+    ]);
+  });
+
+  it('desmarca só os volumes pedidos da própria pessoa', async () => {
+    const r = await marcar({ de: 3, ate: 3, lido: false });
+    expect(r.status).toBe(200);
+    const [c] = consultas('volumes_lidos');
+    expect(c.usou('delete')).not.toBeNull();
+    expect(c.passos).toContainEqual(['eq', 'usuario_id', LEITORA.id]);
+    expect(c.passos).toContainEqual(['eq', 'livro_id', 1]);
+    expect(c.usou('gte')).toEqual(['numero', 3]);
+    expect(c.usou('lte')).toEqual(['numero', 3]);
+  });
+
+  it.each([
+    { de: 0, ate: 3, lido: true },
+    { de: 1, ate: 35, lido: true },
+    { de: 5, ate: 2, lido: true },
+    { de: '1', ate: 2, lido: true },
+    { de: 1, ate: 2 },
+  ])('recusa pedido inválido %j', async (corpo) => {
+    const r = await marcar(corpo);
+    expect(r.status).toBe(400);
+    expect(consultas('volumes_lidos')).toHaveLength(0);
+  });
+
+  it('obra única não tem volumes para marcar', async () => {
+    responder('livros', { data: LIVRO, error: null });
+    expect((await marcar({ de: 1, ate: 1, lido: true })).status).toBe(404);
+  });
+
+  it('a ficha traz os volumes lidos de quem entrou', async () => {
+    responder('volumes_lidos', { data: [{ numero: 4 }], error: null });
+    responder('avaliacoes', { data: null, error: null });
+    responder('favoritos', { data: null, error: null });
+    responder('curtidas_livro', { data: null, error: null });
+    const r = await comLogin(request(app).get('/api/livros/1'));
+    expect(r.body.volumesLidos).toEqual([4]);
+    expect((await request(app).get('/api/livros/1')).body.volumesLidos).toEqual([]);
   });
 });
 

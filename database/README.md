@@ -18,11 +18,16 @@ Cole **`setup_completo.sql`** no **SQL Editor** do Supabase → **Run**. Pronto.
 | `migrations/09_arquivos_pessoais.sql` | Bucket PRIVADO `pessoais`: o PDF/EPUB que cada pessoa envia, já convertido para o texto do leitor (cada conta só acessa a própria pasta) |
 | `migrations/10_colecoes_e_meus_livros.sql` | Tabelas `colecoes` e `colecao_livros` (coleções oficiais e da pessoa) e `livros.dono_id` para livros particulares da "Minha estante" |
 | `migrations/11_autor_opcional_na_estante.sql` | Autor passa a ser opcional nos livros da "Minha estante" (os do acervo continuam exigindo autor) |
+| `migrations/12_volumes_das_series.sql` | `livros.total_volumes` e `serie_em_andamento`; tabela `volumes_lidos` (privada, RLS): os volumes que cada pessoa marcou dentro da série |
+| `migrations/13_limite_arquivos_pessoais.sql` | Cada conta guarda até 100 arquivos e 50 MB no bucket `pessoais` |
+| `migrations/14_paginas_originais.sql` | O bucket `pessoais` guarda também o PDF, para o leitor mostrar as páginas originais (50 MB por arquivo; 100 MB por conta) |
 | `setup_completo.sql` | Os arquivos acima juntos, na ordem |
 | `seeds/livros_exemplo.sql` | 12 livros de exemplo + leituras, notas e resenhas de exemplo (uma com spoiler) usando as contas que já existem (opcional) |
 | `seeds/classicos_dominio_publico.sql` | 87 clássicos em domínio público com link de leitura na Wikisource (já inclui a migration 06) |
 | `seeds/projeto_107.sql` | As 107 fichas do Projeto 107 (101 da trilha principal + 6 técnicos), sem texto — o leitor envia o próprio PDF/EPUB |
 | `seeds/colecoes.sql` | 43 coleções oficiais (vestibular, estudo, escolas literárias, autores, temas, momento) ligadas aos livros pelo `codigo_acervo` |
+| `seeds/catalogo_aberto.sql` | O catálogo grande: livros, mangás e HQs com capa da Open Library |
+| `seeds/volumes_series.sql` | Quantos volumes cada série tem |
 | `scripts/definir_primeiro_admin.sql` | Promove sua conta a admin (rodar uma vez) |
 
 > Se mudar algo em `migrations/`, gere o `setup_completo.sql` de novo (ou rode só o arquivo alterado).
@@ -49,7 +54,7 @@ Porque dá para curtir sem dar nota (como no Letterboxd). Assim `avaliacoes.nota
 continua obrigatória e a média não muda de lógica.
 
 ### Ordem para rodar num banco que já existe
-1. `migrations/08_leitor.sql`, `09_arquivos_pessoais.sql` e `10_colecoes_e_meus_livros.sql` e `11_autor_opcional_na_estante.sql` (as 01–07 já estão aplicadas), depois `seeds/colecoes.sql`.
+1. `migrations/08_leitor.sql`, `09_arquivos_pessoais.sql` e `10_colecoes_e_meus_livros.sql` `11_autor_opcional_na_estante.sql`, `12_volumes_das_series.sql`, `13_limite_arquivos_pessoais.sql` e `14_paginas_originais.sql` (as 01–07 já estão aplicadas), depois `seeds/colecoes.sql`.
 2. (Opcional) `seeds/livros_exemplo.sql` para ter exemplos.
 
 Banco novo: `setup_completo.sql` (já inclui 01–08) → seeds (opcional).

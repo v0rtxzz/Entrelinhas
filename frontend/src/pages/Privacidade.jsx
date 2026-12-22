@@ -7,15 +7,15 @@ export default function Privacidade() {
 
       <h2>Quem somos</h2>
       <p>
-        O Entrelinhas é uma biblioteca on-line criada como projeto de estudo. Ele permite consultar o acervo,
-        avaliar livros e ler gratuitamente obras em domínio público.
+        O Entrelinhas é uma biblioteca on-line criada para registrar leituras. Ele permite consultar o catálogo,
+        avaliar livros, mangás e HQs e ler gratuitamente obras em domínio público.
       </p>
 
       <h2>Quais dados coletamos</h2>
       <ul>
         <li>Nome e e-mail, informados no cadastro ou recebidos do Google quando você usa "Entrar com Google".</li>
-        <li>Turma/unidade, se você preencher.</li>
-        <li>Avaliações e resenhas que você publicar.</li>
+        <li>Avaliações, resenhas, coleções e o registro das suas leituras.</li>
+        <li>O arquivo PDF ou EPUB que você decidir enviar, a página em que parou e os seus grifos.</li>
       </ul>
       <p>Não coletamos senhas do Google nem acessamos seus contatos, arquivos ou outros dados da sua conta Google.</p>
 
@@ -23,6 +23,13 @@ export default function Privacidade() {
       <p>
         Apenas para identificar você no site, mostrar seu nome nas resenhas e permitir o acesso à sua área de usuário.
         Não vendemos nem compartilhamos seus dados com terceiros para publicidade.
+      </p>
+
+      <h2>Os arquivos que você envia</h2>
+      <p>
+        O PDF ou EPUB enviado fica guardado na sua conta e só abre para você, com o seu login. Ele não entra no
+        catálogo, não aparece no seu perfil e não é compartilhado com outros leitores. Você pode apagá-lo quando quiser,
+        na página do livro.
       </p>
 
       <h2>Onde ficam guardados</h2>
@@ -38,8 +45,13 @@ export default function Privacidade() {
 
       <h2>Termos de uso</h2>
       <p>
-        Ao usar o site, você se compromete a publicar resenhas respeitosas. Os livros oferecidos para leitura gratuita
-        são de domínio público e abertos em sites externos (como o Wikisource).
+        Ao usar o site, você se compromete a publicar resenhas respeitosas. Os livros oferecidos para leitura completa
+        são de domínio público. Dos demais, o site mostra só a ficha (título, autor, ano e capa).
+      </p>
+      <p>
+        Ao enviar um arquivo, você declara que tem o direito de usar aquela cópia e que ela é para a sua leitura
+        pessoal. Se você é autor, editora ou representante e encontrou algo que não deveria estar aqui, avise a
+        administração do Entrelinhas: o conteúdo é analisado e retirado quando for o caso.
       </p>
     </div>
   );

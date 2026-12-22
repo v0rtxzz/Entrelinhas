@@ -158,19 +158,6 @@
 .selo-idade--16 { background: #d0302b; }
 .selo-idade--18 { background: #1d1d1d; }
 
-/* ---------- Selos: disponibilidade ---------- */
-.selo-status {
-  display: inline-block;
-  padding: 0.1rem 0.55rem;
-  font-size: 0.75rem;
-  font-weight: 800;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-.selo-status--disponivel { background: var(--verde-claro); color: var(--verde-escuro); }
-.selo-status--emprestado { background: var(--vermelho-claro); color: var(--vermelho); }
-.selo-status--consulta_local { background: #f6ebd0; color: #8a6414; }
-
 /* ---------- Filtros ---------- */
 .filtros {
   background: var(--superficie);
@@ -259,6 +246,7 @@
   margin-bottom: -2px;
   white-space: nowrap;
 }
+a.aba { text-decoration: none; }
 .aba.ativa { color: var(--marrom-escuro); border-bottom-color: var(--caramelo); }
 .aba__contador {
   margin-left: 0.4rem;

@@ -74,7 +74,7 @@ export async function registrar(req, res) {
 
   res.status(201).json({
     leitura: formatar(registro),
-    mensagem: resenha ? 'Leitura e resenha registradas! 📖' : 'Leitura registrada no seu diário! 📖',
+    mensagem: resenha ? 'Leitura e resenha registradas!' : 'Leitura registrada no seu diário!',
   });
 }
 

@@ -1,0 +1,574 @@
+# tipo|título no site|autor|ano|idade|título para buscar a capa (se for diferente)|número da capa na Open Library (escolhida à mão; - = sem capa boa, fica de fora)
+M|One Piece|Eiichiro Oda|1997|12|One Piece|1020563
+M|Naruto|Masashi Kishimoto|1999|12
+M|Boruto|Masashi Kishimoto|2016|12
+M|Death Note|Tsugumi Ohba|2003|14
+M|Bakuman|Tsugumi Ohba|2008|12
+M|Platinum End|Tsugumi Ohba|2015|16
+M|Demon Slayer|Koyoharu Gotouge|2016|14|Demon Slayer|9364005
+M|Dragon Ball|Akira Toriyama|1984|12
+M|Dragon Ball Z|Akira Toriyama|1989|12
+M|Dr. Slump|Akira Toriyama|1980|12
+M|Bleach|Tite Kubo|2001|14
+M|Fullmetal Alchemist|Hiromu Arakawa|2001|14|Fullmetal Alchemist|863658
+M|Silver Spoon|Hiromu Arakawa|2011|12|Silver Spoon|13006971
+M|Attack on Titan|Hajime Isayama|2009|16|Attack on Titan|7471058
+M|My Hero Academia|Kohei Horikoshi|2014|12
+M|Jujutsu Kaisen|Gege Akutami|2018|16
+M|Chainsaw Man|Tatsuki Fujimoto|2018|18
+M|Look Back|Tatsuki Fujimoto|2021|14
+M|Tokyo Ghoul|Sui Ishida|2011|18|Tokyo Ghoul|7900452
+M|Hunter x Hunter|Yoshihiro Togashi|1998|14|Hunter x Hunter|2231165
+M|Yu Yu Hakusho|Yoshihiro Togashi|1990|14|YuYu Hakusho
+M|Spy x Family|Tatsuya Endo|2019|12
+M|Haikyu!!|Haruichi Furudate|2012|10|Haikyu!!|10053189
+M|Slam Dunk|Takehiko Inoue|1990|12
+M|Vagabond|Takehiko Inoue|1998|18
+M|Real|Takehiko Inoue|1999|14|Real|10759812
+M|Berserk|Kentaro Miura|1989|18
+M|Akira|Katsuhiro Otomo|1982|16
+M|Domu|Katsuhiro Otomo|1980|16
+M|Ghost in the Shell|Masamune Shirow|1989|16
+M|Sailor Moon|Naoko Takeuchi|1991|12|Sailor Moon|8432501
+M|Cardcaptor Sakura|CLAMP|1996|10|Cardcaptor Sakura|941164
+M|Chobits|CLAMP|2000|16
+M|Fruits Basket|Natsuki Takaya|1998|12
+M|Nana|Ai Yazawa|2000|16
+M|Paradise Kiss|Ai Yazawa|1999|16|Paradise Kiss|1042580
+M|Ouran High School Host Club|Bisco Hatori|2002|12
+M|Kimi ni Todoke|Karuho Shiina|2005|10|Kimi ni Todoke|13302034
+M|A Voz do Silêncio|Yoshitoki Oima|2013|14|A Silent Voice
+M|To Your Eternity|Yoshitoki Oima|2016|14
+M|Your Lie in April|Naoshi Arakawa|2011|12
+M|Blue Lock|Muneyuki Kaneshiro|2018|14|Blue Lock|-
+M|Tokyo Revengers|Ken Wakui|2017|16
+M|Black Clover|Yuki Tabata|2015|12|Black Clover|15245589
+M|Fairy Tail|Hiro Mashima|2006|14
+M|Rave Master|Hiro Mashima|1999|12|Rave Master|1992662
+M|Edens Zero|Hiro Mashima|2018|14
+M|The Seven Deadly Sins|Nakaba Suzuki|2012|16|The Seven Deadly Sins|11887712
+M|Soul Eater|Atsushi Ohkubo|2004|14
+M|Fire Force|Atsushi Ohkubo|2015|16
+M|Blue Exorcist|Kazue Kato|2009|14
+M|Black Butler|Yana Toboso|2006|16|Black Butler|6392280
+M|The Promised Neverland|Kaiu Shirai|2016|14
+M|Dr. Stone|Riichiro Inagaki|2017|12
+M|Eyeshield 21|Riichiro Inagaki|2002|12|Eyeshield 21|863551
+M|One-Punch Man|ONE|2012|14
+M|Mob Psycho 100|ONE|2012|12
+M|Assassination Classroom|Yusei Matsui|2012|14|Assassination Classroom|8536178
+M|Food Wars!|Yuto Tsukuda|2012|16|Food Wars!|-
+M|Noragami|Adachitoka|2010|14
+M|Vinland Saga|Makoto Yukimura|2005|18|Vinland Saga|8443603
+M|Planetes|Makoto Yukimura|1999|14
+M|Monster|Naoki Urasawa|1994|16
+M|20th Century Boys|Naoki Urasawa|1999|14|20th Century Boys|10521307
+M|Pluto|Naoki Urasawa|2003|14|Pluto|7578556
+M|Uzumaki|Junji Ito|1998|18
+M|Tomie|Junji Ito|1987|18
+M|Gyo|Junji Ito|2001|18|Gyo|813974
+M|Astro Boy|Osamu Tezuka|1952|10
+M|Black Jack|Osamu Tezuka|1973|14
+M|Buddha|Osamu Tezuka|1972|14
+M|Rurouni Kenshin|Nobuhiro Watsuki|1994|14
+M|Ranma 1/2|Rumiko Takahashi|1987|14|Ranma 1/2|4981251
+M|Inuyasha|Rumiko Takahashi|1996|14
+M|Maison Ikkoku|Rumiko Takahashi|1980|14
+M|Shaman King|Hiroyuki Takei|1998|12
+M|Yu-Gi-Oh!|Kazuki Takahashi|1996|12
+M|JoJo's Bizarre Adventure|Hirohiko Araki|1987|16|JoJo's Bizarre Adventure|8537510
+M|Gantz|Hiroya Oku|2000|18
+M|Battle Angel Alita|Yukito Kishiro|1990|16|Battle Angel Alita|1020574
+M|Yotsuba&!|Kiyohiko Azuma|2003|L
+M|Azumanga Daioh|Kiyohiko Azuma|1999|10|Azumanga Daioh|758564
+M|Frieren e a Jornada para o Além|Kanehito Yamada|2020|12|Frieren
+M|Komi Can't Communicate|Tomohito Oda|2016|10
+M|Kaguya-sama: Love Is War|Aka Akasaka|2015|12
+M|Horimiya|HERO|2011|12
+M|Kaiju No. 8|Naoya Matsumoto|2020|14|Kaiju No. 8|15098056
+M|Dandadan|Yukinobu Tatsu|2021|16
+M|Sakamoto Days|Yuto Suzuki|2020|14|Sakamoto Days|12748278
+M|O Marido do Meu Irmão|Gengoroh Tagame|2014|12|My Brother's Husband|8666402
+M|Gen Pés Descalços|Keiji Nakazawa|1973|14|Barefoot Gen|658287
+M|Nausicaä do Vale do Vento|Hayao Miyazaki|1982|12|Nausicaä of the Valley of the Wind
+M|Trigun|Yasuhiro Nightow|1995|14
+M|Hellsing|Kohta Hirano|1997|18
+M|D.Gray-man|Katsura Hoshino|2004|14
+M|Magi|Shinobu Ohtaka|2009|14
+M|Ajin|Gamon Sakurai|2012|18
+M|Parasyte|Hitoshi Iwaaki|1988|18
+H|Turma da Mônica|Mauricio de Sousa|1959|L|Turma da Mônica|7388197
+H|Turma da Mônica Jovem|Mauricio de Sousa|2008|10
+H|Turma da Mônica: Laços|Vitor Cafaggi|2013|L|Laços
+H|Chico Bento|Mauricio de Sousa|1961|L
+H|Cebolinha|Mauricio de Sousa|1960|L
+H|Magali|Mauricio de Sousa|1963|L
+H|Cascão|Mauricio de Sousa|1961|L|Cascão|15266771
+H|O Menino Maluquinho|Ziraldo|1980|L
+H|Daytripper|Fábio Moon|2010|16
+H|Dois Irmãos|Fábio Moon|2015|16|Two Brothers
+H|Cumbe|Marcelo D'Salete|2014|16|Run for It
+H|Angola Janga|Marcelo D'Salete|2017|16
+H|Tungstênio|Marcello Quintanilha|2014|18|Tungsten
+H|Mafalda|Quino|1964|L|Mafalda|1052097
+H|O Eternauta|Héctor Germán Oesterheld|1957|14|Eternauta
+H|Watchmen|Alan Moore|1986|16
+H|V de Vingança|Alan Moore|1982|16|V for Vendetta
+H|Batman: A Piada Mortal|Alan Moore|1988|18|The Killing Joke|2737891
+H|Do Inferno|Alan Moore|1989|18|From Hell|652474
+H|A Liga Extraordinária|Alan Moore|1999|16|The League of Extraordinary Gentlemen
+H|Batman: O Cavaleiro das Trevas|Frank Miller|1986|16|The Dark Knight Returns
+H|Batman: Ano Um|Frank Miller|1987|14|Batman: Year One|6462744
+H|300|Frank Miller|1998|18|300|13749227
+H|Sin City|Frank Miller|1991|18
+H|Batman: O Longo Dia das Bruxas|Jeph Loeb|1996|14|Batman: The Long Halloween|798282
+H|Batman: Silêncio|Jeph Loeb|2002|14|Batman: Hush|7272035
+H|Superman: As Quatro Estações|Jeph Loeb|1998|10|Superman for All Seasons
+H|Superman: Grandes Astros|Grant Morrison|2005|12|All-Star Superman
+H|Asilo Arkham|Grant Morrison|1989|18|Arkham Asylum|15270949
+H|Superman: Entre a Foice e o Martelo|Mark Millar|2003|12|Superman: Red Son
+H|Guerra Civil|Mark Millar|2006|12|Civil War
+H|Kick-Ass|Mark Millar|2008|18
+H|O Velho Logan|Mark Millar|2008|16|Old Man Logan
+H|O Reino do Amanhã|Mark Waid|1996|12|Kingdom Come
+H|Superman: O Legado das Estrelas|Mark Waid|2003|12|Superman: Birthright|748915
+H|A Morte do Superman|Dan Jurgens|1992|12|The Death of Superman
+H|Crise nas Infinitas Terras|Marv Wolfman|1985|12|Crisis on Infinite Earths
+H|Marvels|Kurt Busiek|1994|12
+H|Ponto de Ignição|Geoff Johns|2011|14|Flashpoint
+H|Batman: A Corte das Corujas|Scott Snyder|2011|14|The Court of Owls
+H|X-Men: A Saga da Fênix Negra|Chris Claremont|1980|12|Dark Phoenix Saga|535780
+H|X-Men: Dias de um Futuro Esquecido|Chris Claremont|1981|12|Days of Future Past
+H|Eu, Wolverine|Chris Claremont|1982|14|Wolverine|15166213
+H|Ultimate Homem-Aranha|Brian Michael Bendis|2000|10|Ultimate Spider-Man
+H|Miles Morales|Brian Michael Bendis|2011|10
+H|Desafio Infinito|Jim Starlin|1991|12|Infinity Gauntlet
+H|Sandman|Neil Gaiman|1989|18|The Sandman|7508162
+H|Coraline (HQ)|Neil Gaiman|2008|12|Coraline
+H|Maus|Art Spiegelman|1980|14
+H|Persépolis|Marjane Satrapi|2000|14|Persepolis
+H|Retalhos|Craig Thompson|2003|16|Blankets
+H|Habibi|Craig Thompson|2011|18
+H|Palestina|Joe Sacco|1993|16|Palestine
+H|Fun Home|Alison Bechdel|2006|16
+H|O Árabe do Futuro|Riad Sattouf|2014|14|The Arab of the Future
+H|Pílulas Azuis|Frederik Peeters|2001|16|Blue Pills
+H|Azul É a Cor Mais Quente|Julie Maroh|2010|18|Blue Is the Warmest Color|10533287
+H|Um Contrato com Deus|Will Eisner|1978|16|A Contract with God
+H|The Spirit|Will Eisner|1940|12
+H|Bone|Jeff Smith|1991|10
+H|Scott Pilgrim|Bryan Lee O'Malley|2004|14
+H|Saga|Brian K. Vaughan|2012|18
+H|Y: O Último Homem|Brian K. Vaughan|2002|18|Y: The Last Man
+H|Paper Girls|Brian K. Vaughan|2015|14
+H|The Walking Dead|Robert Kirkman|2003|18
+H|Invencível|Robert Kirkman|2003|18|Invincible
+H|Hellboy|Mike Mignola|1993|14
+H|Preacher|Garth Ennis|1995|18
+H|The Boys|Garth Ennis|2006|18
+H|Fábulas|Bill Willingham|2002|16|Fables
+H|Locke & Key|Joe Hill|2008|18
+H|The Umbrella Academy|Gerard Way|2007|16
+H|Heartstopper|Alice Oseman|2018|12
+H|Nimona|ND Stevenson|2015|12
+H|Astérix, o Gaulês|René Goscinny|1961|L|Asterix
+H|Lucky Luke|Morris|1946|L
+H|As Aventuras de Tintim|Hergé|1929|10|Tintin
+H|O Incal|Alejandro Jodorowsky|1980|18|The Incal
+H|Corto Maltese|Hugo Pratt|1967|14
+H|Calvin e Haroldo|Bill Watterson|1985|L|Calvin and Hobbes
+H|Garfield|Jim Davis|1978|L|Garfield|701781
+H|Peanuts|Charles M. Schulz|1950|L
+H|Smile|Raina Telgemeier|2010|10
+H|Desvendando os Quadrinhos|Scott McCloud|1993|12|Understanding Comics
+M|Tower of God|SIU|2010|14|Tower of God|13945698
+M|The Beginning After the End|TurtleMe|2018|12|The Beginning After the End|13151345
+M|Oshi no Ko|Aka Akasaka|2020|16|Oshi no Ko|13480250
+M|Hana-Kimi|Hisaya Nakajo|1996|12|Hana-Kimi|863287
+M|Skip Beat!|Yoshiki Nakamura|2002|12|Skip Beat!|-
+M|Vampire Knight|Matsuri Hino|2004|14|Vampire Knight|765337
+M|Ao Haru Ride|Io Sakisaka|2011|12|Ao Haru Ride|-
+M|Strobe Edge|Io Sakisaka|2007|12|Strobe Edge|7807372
+M|Omoi, Omoware, Furi, Furare|Io Sakisaka|2015|12|Love Me, Love Me Not|10179506
+M|Orange|Ichigo Takano|2012|14|Orange|11136049
+M|LoveCom|Aya Nakahara|2001|12|Love Com|765552
+M|Kamisama Kiss|Julietta Suzuki|2008|12|Kamisama Kiss|7708111
+M|Kaichou wa Maid-sama!|Hiro Fujiwara|2005|12|Maid-sama!|7464096
+M|My Little Monster|Robico|2008|12|My Little Monster|-
+M|Say I Love You|Kanae Hazuki|2008|14|Say I Love You|-
+M|Mars|Fuyumi Soryo|1996|14|Mars|956997
+M|Hot Gimmick|Miki Aihara|2000|16|Hot Gimmick|863184
+M|Boys Over Flowers|Yoko Kamio|1992|12|Boys Over Flowers|-
+M|Marmalade Boy|Wataru Yoshizumi|1992|12|Marmalade Boy|14269079
+M|Fushigi Yugi|Yuu Watase|1992|14|Fushigi Yugi|5259774
+M|Ceres: Celestial Legend|Yuu Watase|1996|16|Ceres: Celestial Legend|5274407
+M|Magic Knight Rayearth|CLAMP|1993|10|Magic Knight Rayearth|13749675
+M|Tokyo Babylon|CLAMP|1990|14|Tokyo Babylon|13748749
+M|xxxHOLiC|CLAMP|2003|14|xxxHOLiC|8747742
+M|Tsubasa: Reservoir Chronicle|CLAMP|2003|12|Tsubasa|13749582
+M|Angelic Layer|CLAMP|1999|10|Angelic Layer|1020634
+M|Clover|CLAMP|1997|12|Clover|4918014
+M|Kobato|CLAMP|2005|10|Kobato|-
+M|Gate 7|CLAMP|2011|12|Gate 7|8746613
+M|Basara|Yumi Tamura|1990|14|Basara|991976
+M|7 Seeds|Yumi Tamura|2001|16|7 Seeds|-
+M|Princess Jellyfish|Akiko Higashimura|2008|12|Princess Jellyfish|12747408
+M|Honey and Clover|Chica Umino|2000|14|Honey and Clover|2806193
+M|Snow White with the Red Hair|Sorata Akiduki|2006|10|Snow White with the Red Hair|-
+M|Requiem do Rei das Rosas|Aya Kanno|2013|16|Requiem of the Rose King|10588636
+M|Wotakoi|Fujita|2014|12|Wotakoi|8820152
+M|Sweat and Soap|Kintetsu Yamada|2018|18|Sweat and Soap|-
+M|Given|Natsuki Kizu|2013|16|Given|10078866
+M|Citrus|Saburouta|2012|16|Citrus|10894504
+M|Sasaki and Miyano|Shou Harusono|2016|12|Sasaki and Miyano|11730757
+M|Toilet-Bound Hanako-kun|AidaIro|2014|12|Toilet-Bound Hanako-kun|13260273
+M|Rosario + Vampire|Akihisa Ikeda|2004|16|Rosario + Vampire|9639079
+M|Nisekoi|Naoshi Komi|2011|12|Nisekoi|13007378
+M|The Quintessential Quintuplets|Negi Haruba|2017|14|The Quintessential Quintuplets|8820474
+M|We Never Learn|Taishi Tsutsui|2017|14|We Never Learn|13481476
+M|Rent-A-Girlfriend|Reiji Miyajima|2017|16|Rent-A-Girlfriend|10253929
+M|Love Hina|Ken Akamatsu|1998|14|Love Hina|7630919
+M|Negima!|Ken Akamatsu|2003|14|Negima!|15226684
+M|UQ Holder!|Ken Akamatsu|2013|16|UQ Holder!|7667541
+M|Oh My Goddess!|Kosuke Fujishima|1988|12|Oh My Goddess!|8951360
+M|Video Girl Ai|Masakazu Katsura|1989|16|Video Girl Ai|3235041
+M|Kimagure Orange Road|Izumi Matsumoto|1984|14|Kimagure Orange Road|13756124
+M|City Hunter|Tsukasa Hojo|1985|16|City Hunter|738313
+M|Hokuto no Ken|Buronson|1983|18|Fist of the North Star|11416604
+M|Os Cavaleiros do Zodíaco|Masami Kurumada|1986|12|Saint Seiya|5274348
+M|Captain Tsubasa: Super Campeões|Yoichi Takahashi|1981|L|Captain Tsubasa|10605816
+M|Prince of Tennis|Takeshi Konomi|1999|10|Prince of Tennis|-
+M|Hikaru no Go|Yumi Hotta|1998|10|Hikaru no Go|863188
+M|Cross Game|Mitsuru Adachi|2005|12|Cross Game|7464605
+M|Whistle!|Daisuke Higuchi|1998|10|Whistle!|863495
+M|Initial D|Shuichi Shigeno|1995|14|Initial D|-
+M|Beck|Harold Sakuishi|1999|14|Beck|13128890
+M|Major|Takuya Mitsuda|1994|10|Major|8432962
+M|Welcome to the Ballroom|Tomo Takeuchi|2011|12|Welcome to the Ballroom|13078543
+M|Blue Period|Tsubasa Yamaguchi|2017|14|Blue Period|-
+M|Reborn!|Akira Amano|2004|12|Reborn!|765281
+M|Gintama|Hideaki Sorachi|2003|14|Gintama|765557
+M|Toriko|Mitsutoshi Shimabukuro|2008|12|Toriko|14023104
+M|Claymore|Norihiro Yagi|2001|18|Claymore|765229
+M|Black Lagoon|Rei Hiroe|2002|18|Black Lagoon|12044993
+M|Golden Kamuy|Satoru Noda|2014|18|Golden Kamuy|13128909
+M|Kingdom|Yasuhisa Hara|2006|16|Kingdom|13480439
+M|Blade: A Lâmina do Imortal|Hiroaki Samura|1993|18|Blade of the Immortal|8872818
+M|Samurai Champloo|Masaru Gotsubo|2004|14|Samurai Champloo|865440
+M|Cowboy Bebop|Yutaka Nanten|1998|14|Cowboy Bebop|957027
+M|Afro Samurai|Takashi Okazaki|1998|18|Afro Samurai|13348455
+M|Neon Genesis Evangelion|Yoshiyuki Sadamoto|1994|16|Neon Genesis Evangelion|863333
+M|Knights of Sidonia|Tsutomu Nihei|2009|16|Knights of Sidonia|7836156
+M|Blame!|Tsutomu Nihei|1997|18|Blame!|874491
+M|Biomega|Tsutomu Nihei|2004|18|Biomega|13926492
+M|Appleseed|Masamune Shirow|1985|16|Appleseed|2958408
+M|Orion|Masamune Shirow|1990|16|Orion|992332
+M|Dominion|Masamune Shirow|1985|16|Dominion|2958415
+M|Deadman Wonderland|Jinsei Kataoka|2007|18|Deadman Wonderland|8536820
+M|Pandora Hearts|Jun Mochizuki|2006|14|Pandora Hearts|-
+M|Btooom!|Junya Inoue|2009|18|Btooom!|12116480
+M|Battle Royale|Koushun Takami|2000|18|Battle Royale|4932814
+M|Highschool of the Dead|Daisuke Sato|2006|18|Highschool of the Dead|11995164
+M|Doubt|Yoshiki Tonogai|2007|16|Doubt|14603608
+M|Judge|Yoshiki Tonogai|2010|16|Judge|-
+M|Mirai Nikki: Diário do Futuro|Sakae Esuno|2006|18|Future Diary|7502947
+M|Akame ga Kill!|Takahiro|2010|18|Akame ga Kill!|14055733
+M|Overlord|Kugane Maruyama|2014|16|Overlord|-
+M|No Game No Life|Yuu Kamiya|2013|16|No Game No Life|8537565
+M|Spice and Wolf|Isuna Hasekura|2007|14|Spice and Wolf|-
+M|Made in Abyss|Akihito Tsukushi|2012|18|Made in Abyss|13482133
+M|Dungeon Meshi|Ryoko Kui|2014|12|Delicious in Dungeon|13007388
+M|Tensei Shitara Slime Datta Ken|Fuse|2015|14|That Time I Got Reincarnated as a Slime|15262569
+M|Is It Wrong to Try to Pick Up Girls in a Dungeon?|Fujino Omori|2013|14|Is It Wrong to Try to Pick Up Girls in a Dungeon?|10168934
+M|Fate/Zero|Gen Urobuchi|2011|16|Fate/Zero|11251124
+M|Puella Magi Madoka Magica|Magica Quartet|2011|14|Puella Magi Madoka Magica|15264709
+M|Psycho-Pass|Midori Gotou|2012|18|Psycho-Pass|8746604
+M|Erased|Kei Sanbe|2012|16|Erased|14411718
+M|Perfect World|Rie Aruga|2014|14|Perfect World|15342210
+M|Call of the Night|Kotoyama|2019|14|Call of the Night|12039964
+M|Wind Breaker|Satoru Nii|2021|14|Wind Breaker|13986207
+M|Undead Unluck|Yoshifumi Tozuka|2020|16|Undead Unluck|13914479
+M|Mashle|Hajime Komoto|2020|12|Mashle|12102647
+M|Fire Punch|Tatsuki Fujimoto|2016|18|Fire Punch|14435483
+M|Goodbye, Eri|Tatsuki Fujimoto|2022|14|Goodbye, Eri|14135132
+M|Choujin X|Sui Ishida|2021|16|Choujin X|13351444
+M|Dead Dead Demon's Dededede Destruction|Inio Asano|2014|16|Dead Dead Demon's Dededede Destruction|8750524
+M|The Drifting Classroom|Kazuo Umezu|1972|16|The Drifting Classroom|765316
+M|Orochi|Kazuo Umezu|1969|16|Orochi|813823
+M|Homunculus|Hideo Yamamoto|2003|18|Homunculus|13479983
+M|Ichi the Killer|Hideo Yamamoto|1998|18|Ichi the Killer|12187644
+M|Shiver|Junji Ito|2015|16|Shiver|10509676
+M|Smashed|Junji Ito|2019|16|Smashed|8805162
+M|Remina|Junji Ito|2005|16|Remina|14816615
+M|Sensor|Junji Ito|2019|16|Sensor|11549055
+M|Lovesickness|Junji Ito|2021|16|Lovesickness|10865338
+M|Yamada-kun and the Seven Witches|Miki Yoshikawa|2012|14|Yamada-kun and the Seven Witches|-
+M|Billy Bat|Naoki Urasawa|2008|16|Billy Bat|8432532
+M|Master Keaton|Naoki Urasawa|1988|14|Master Keaton|10530486
+M|Asadora!|Naoki Urasawa|2018|12|Asadora!|-
+M|Yawara!|Naoki Urasawa|1986|12|Yawara!|10459228
+M|Dororo|Osamu Tezuka|1967|14|Dororo|3064406
+M|A Princesa e o Cavaleiro|Osamu Tezuka|1953|L|Princess Knight|15253905
+M|MW|Osamu Tezuka|1976|18|MW|959005
+M|Ode a Kirihito|Osamu Tezuka|1970|18|Ode to Kirihito|958992
+M|Ayako|Osamu Tezuka|1972|18|Ayako|14022835
+M|Adolf|Osamu Tezuka|1983|16|Adolf|813428
+M|Metropolis|Osamu Tezuka|1949|12|Metropolis|5274021
+M|O Livro dos Insetos Humanos|Osamu Tezuka|1970|18|The Book of Human Insects|11597588
+M|NonNonBa|Shigeru Mizuki|1977|12|NonNonBa|10299597
+M|Kitaro|Shigeru Mizuki|1959|12|Kitaro|13133807
+M|Showa: Uma História do Japão|Shigeru Mizuki|1988|14|Showa|10299341
+M|Marcha para a Morte!|Shigeru Mizuki|1973|16|Onward Towards Our Noble Deaths|12175609
+M|Um Bairro Distante|Jiro Taniguchi|1998|14|A Distant Neighborhood|7470986
+M|O Gourmet Solitário|Jiro Taniguchi|1997|12|Solitary Gourmet|14642438
+M|The Push Man|Yoshihiro Tatsumi|1969|18|The Push Man|944790
+M|Lupin III|Monkey Punch|1967|16|Lupin III|865427
+M|Doraemon|Fujiko F. Fujio|1969|L|Doraemon|7898468
+M|Crayon Shin-chan|Yoshito Usui|1990|14|Crayon Shin-chan|-
+M|Ultraman|Eiichi Shimizu|2011|12|Ultraman|-
+M|Cyborg 009|Shotaro Ishinomori|1964|12|Cyborg 009|865752
+M|Devilman|Go Nagai|1972|18|Devilman|13915785
+M|Mazinger Z|Go Nagai|1972|14|Mazinger Z|14433237
+M|Urusei Yatsura|Rumiko Takahashi|1978|14|Urusei Yatsura|4915412
+M|Mermaid Saga|Rumiko Takahashi|1984|16|Mermaid Saga|813422
+M|Beelzebub|Ryuhei Tamura|2009|14|Beelzebub|13270588
+M|Seraph of the End|Takaya Kagami|2012|14|Seraph of the End|8538470
+M|World Trigger|Daisuke Ashihara|2013|12|World Trigger|-
+M|D.N.Angel|Yukiru Sugisaki|1997|12|D.N.Angel|1040817
+M|Chrono Crusade|Daisuke Moriyama|1998|14|Chrono Crusade|758621
+M|Full Metal Panic!|Shouji Gatou|2000|14|Full Metal Panic!|758565
+M|School Rumble|Jin Kobayashi|2002|14|School Rumble|212351
+M|Genshiken|Shimoku Kio|2002|14|Genshiken|9366092
+M|Air Gear|Oh! great|2002|16|Air Gear|9026634
+M|Flame of Recca|Nobuyuki Anzai|1995|14|Flame of Recca|863071
+M|MÄR|Nobuyuki Anzai|2003|12|MÄR|863642
+M|Hoshin Engi|Ryu Fujisaki|1996|12|Hoshin Engi|765558
+M|Buso Renkin|Nobuhiro Watsuki|2003|14|Buso Renkin|765226
+M|Muhyo & Roji|Yoshiyuki Nishi|2004|12|Muhyo & Roji|2806170
+M|Pokémon Adventures|Hidenori Kusaka|1997|L|Pokémon Adventures|1321078
+M|Sand Land|Akira Toriyama|2000|10|Sand Land|863163
+M|Ultimate Muscle|Yudetamago|1998|12|Ultimate Muscle|863220
+M|Drifters|Kohta Hirano|2009|18|Drifters|7845205
+M|Gokushufudou: Tatsu Imortal|Kousuke Oono|2018|12|The Way of the Househusband|10861190
+M|Sweetness and Lightning|Gido Amagakure|2013|L|Sweetness and Lightning|10529216
+M|Heavenly Delusion|Masakazu Ishiguro|2018|18|Heavenly Delusion|10205805
+M|Our Dreams at Dusk|Yuhki Kamatani|2015|14|Our Dreams at Dusk|9330855
+M|Girls' Last Tour|Tsukumizu|2014|12|Girls' Last Tour|12656630
+M|Library Wars|Kiiro Yumi|2007|12|Library Wars|-
+H|Batman: Morte em Família|Jim Starlin|1988|14|Batman: A Death in the Family|7249255
+H|Batman: Descanse em Paz|Grant Morrison|2008|14|Batman R.I.P.|6746474
+H|Batman e Filho|Grant Morrison|2006|14|Batman and Son|1729381
+H|Batman: Cavaleiro Branco|Sean Murphy|2017|16|Batman: White Knight|12724010
+H|Coringa|Brian Azzarello|2008|18|Joker|10322478
+H|Gotham City contra o Crime|Ed Brubaker|2003|16|Gotham Central|11164823
+H|Superman: Terra Um|J. Michael Straczynski|2010|12|Superman: Earth One|12489744
+H|Superman: Brainiac|Geoff Johns|2008|12|Superman: Brainiac|11959951
+H|Mulher-Maravilha: Sangue|Brian Azzarello|2011|14|Wonder Woman: Blood|7861362
+H|Liga da Justiça: Torre de Babel|Mark Waid|2000|12|JLA: Tower of Babel|4639548
+H|LJA: Ano Um|Mark Waid|1998|12|JLA: Year One|798331
+H|A Noite Mais Densa|Geoff Johns|2009|16|Blackest Night|6456077
+H|Crise de Identidade|Brad Meltzer|2004|18|Identity Crisis|749260
+H|Crise Infinita|Geoff Johns|2005|14|Infinite Crisis|2737782
+H|Crise Final|Grant Morrison|2008|14|Final Crisis|11631691
+H|DC: A Nova Fronteira|Darwyn Cooke|2004|14|DC: The New Frontier|15271587
+H|Monstro do Pântano|Alan Moore|1984|16|Saga of the Swamp Thing|10551713
+H|Homem-Animal|Grant Morrison|1988|16|Animal Man|7720166
+H|Patrulha do Destino|Grant Morrison|1989|16|Doom Patrol|797928
+H|Senhor Milagre|Tom King|2017|16|Mister Miracle|8805644
+H|Visão|Tom King|2015|14|The Vision|12818804
+H|Injustiça: Deuses Entre Nós|Tom Taylor|2013|14|Injustice: Gods Among Us|15270721
+H|O Relógio do Juízo Final|Geoff Johns|2017|16|Doomsday Clock|12649869
+H|Transmetropolitan|Warren Ellis|1997|18|Transmetropolitan|748907
+H|Planetary|Warren Ellis|1999|16|Planetary|12259104
+H|The Authority|Warren Ellis|1999|16|The Authority|798487
+H|100 Balas|Brian Azzarello|1999|18|100 Bullets|8523247
+H|Escalpo|Jason Aaron|2007|18|Scalped|1729413
+H|Os Invisíveis|Grant Morrison|1994|18|The Invisibles|12947291
+H|DMZ|Brian Wood|2005|16|DMZ|749516
+H|Ex Machina|Brian K. Vaughan|2004|16|Ex Machina|749213
+H|Os Leões de Bagdá|Brian K. Vaughan|2006|16|Pride of Baghdad|2737752
+H|WE3|Grant Morrison|2004|18|WE3|749131
+H|Sweet Tooth|Jeff Lemire|2009|16|Sweet Tooth|11277469
+H|Lúcifer|Mike Carey|2000|16|Lucifer|749486
+H|Os Livros da Magia|Neil Gaiman|1990|14|The Books of Magic|797955
+H|iZombie|Chris Roberson|2010|16|iZombie|9258371
+H|Vampiro Americano|Scott Snyder|2010|18|American Vampire|13880794
+H|Homem-Aranha Superior|Dan Slott|2013|12|Superior Spider-Man|13793126
+H|Demolidor: O Homem Sem Medo|Frank Miller|1993|14|Daredevil: The Man Without Fear|7474185
+H|Demolidor: Amarelo|Jeph Loeb|2001|12|Daredevil: Yellow|10881889
+H|Elektra Assassina|Frank Miller|1986|16|Elektra: Assassin|661352
+H|Hulk: Cinza|Jeph Loeb|2003|12|Hulk: Gray|7611706
+H|Planeta Hulk|Greg Pak|2006|12|Planet Hulk|7394677
+H|Hulk Contra o Mundo|Greg Pak|2007|12|World War Hulk|2626130
+H|O Imortal Hulk|Al Ewing|2018|16|Immortal Hulk|8813267
+H|Capitão América: O Soldado Invernal|Ed Brubaker|2005|14|Captain America: Winter Soldier|15271645
+H|Thor: O Deus do Trovão|Jason Aaron|2012|14|Thor: God of Thunder|8459964
+H|Os Supremos|Mark Millar|2002|14|The Ultimates|3360353
+H|Invasão Secreta|Brian Michael Bendis|2008|12|Secret Invasion|12952046
+H|Guerras Secretas|Jim Shooter|1984|12|Secret Wars|13639693
+H|Infinito|Jonathan Hickman|2013|12|Infinity|10157957
+H|Alias|Brian Michael Bendis|2001|18|Alias|535779
+H|Dinastia X / Potências de X|Jonathan Hickman|2019|14|House of X|9409849
+H|Wolverine: Origem|Paul Jenkins|2001|14|Wolverine: Origin|8459971
+H|Wolverine: Arma X|Barry Windsor-Smith|1991|16|Wolverine: Weapon X|7469112
+H|Terra X|Jim Krueger|1999|12|Earth X|535527
+H|Zumbis Marvel|Robert Kirkman|2005|18|Marvel Zombies|13887095
+H|Descender|Jeff Lemire|2015|14|Descender|12649533
+H|Condado de Essex|Jeff Lemire|2009|14|Essex County|3033499
+H|Black Hole|Charles Burns|2005|18|Black Hole|10950024
+H|Love and Rockets|Jaime Hernandez|1982|18|Love and Rockets|9324384
+H|American Splendor|Harvey Pekar|1976|16|American Splendor|13964969
+H|Asterios Polyp|David Mazzucchelli|2009|16|Asterios Polyp|5984628
+H|Cidade de Vidro|Paul Karasik|1994|14|City of Glass|181855
+H|Shortcomings|Adrian Tomine|2007|16|Shortcomings|2102050
+H|Intrusos|Adrian Tomine|2015|16|Killing and Dying|8838123
+H|Berlim|Jason Lutes|2000|16|Berlin|10151081
+H|Louis Riel|Chester Brown|2003|14|Louis Riel|943967
+H|Meu Amigo Dahmer|Derf Backderf|2012|18|My Friend Dahmer|14388898
+H|Kent State|Derf Backderf|2020|16|Kent State|10485730
+H|A Marcha|John Lewis|2013|14|March|9245184
+H|Notas sobre Gaza|Joe Sacco|2009|16|Footnotes in Gaza|9347628
+H|Área de Segurança Gorazde|Joe Sacco|2000|16|Safe Area Gorazde|10010615
+H|Pyongyang|Guy Delisle|2003|14|Pyongyang|6873537
+H|Shenzhen|Guy Delisle|2000|14|Shenzhen|943963
+H|Fugir|Guy Delisle|2016|14|Hostage|8044487
+H|Logicomix|Apostolos Doxiadis|2009|12|Logicomix|6285319
+H|Ethel e Ernest|Raymond Briggs|1998|10|Ethel & Ernest|138728
+H|A Chegada|Shaun Tan|2006|L|The Arrival|1230299
+H|Aya de Yopougon|Marguerite Abouet|2005|12|Aya|8255284
+H|Blacksad|Juan Díaz Canales|2000|16|Blacksad|877144
+H|Blueberry|Jean-Michel Charlier|1963|12|Blueberry|10871443
+H|Arzach|Moebius|1975|16|Arzach|814678
+H|A Garagem Hermética|Moebius|1976|16|The Airtight Garage|13860986
+H|A Casta dos Metabarões|Alejandro Jodorowsky|1992|18|The Metabarons|8849269
+H|O Perfuraneve|Jacques Lob|1982|16|Snowpiercer|7436711
+H|Spirou e Fantásio|André Franquin|1950|L|Spirou|3235281
+H|Gaston Lagaffe|André Franquin|1957|L|Gaston|987195
+H|Barbarella|Jean-Claude Forest|1962|18|Barbarella|13162245
+H|Tex|Gianluigi Bonelli|1948|12|Tex|12140583
+H|Dylan Dog|Tiziano Sclavi|1986|16|Dylan Dog|873636
+H|Mort Cinder|Héctor Germán Oesterheld|1962|14|Mort Cinder|9122589
+H|Macanudo|Liniers|2002|L|Macanudo|1052104
+H|Paracuellos|Carlos Giménez|1977|14|Paracuellos|10886401
+H|Rugas|Paco Roca|2007|12|Wrinkles|12363001
+H|Mortadelo e Salaminho|Francisco Ibáñez|1958|L|Mortadelo y Filemón|7445643
+H|Judge Dredd|John Wagner|1977|16|Judge Dredd|12011964
+H|Tank Girl|Jamie Hewlett|1988|18|Tank Girl|12465478
+H|A Balada de Halo Jones|Alan Moore|1984|14|The Ballad of Halo Jones|749210
+H|Grama|Keum Suk Gendry-Kim|2017|18|Grass|11881150
+H|A Espera|Keum Suk Gendry-Kim|2020|14|The Waiting|11978682
+H|Astronauta: Magnetar|Danilo Beyruth|2012|10|Astronauta|10836102
+H|Penadinho: Vida|Paulo Crumbim|2015|L|Penadinho|10837885
+H|Escuta, Formosa Márcia|Marcello Quintanilha|2021|16|Escuta, Formosa Márcia|12554062
+H|Roseira, Medalha, Engenho|Jefferson Costa|2019|12|Roseira, Medalha, Engenho|10835504
+H|Cachalote|Daniel Galera|2010|16|Cachalote|12369801
+H|De:Tales|Gabriel Bá|2006|14|De:Tales|869460
+H|Pagando por Sexo|Chester Brown|2011|18|Paying for It|7246060
+H|Copacabana|Lobo|2009|18|Copacabana|11455712
+H|Conan, o Bárbaro|Roy Thomas|1970|14|Conan the Barbarian|8795714
+H|Red Sonja|Gail Simone|2013|16|Red Sonja|7639627
+H|Vampirella|Forrest J. Ackerman|1969|18|Vampirella|8982849
+H|Sharaz-De|Sergio Toppi|1979|16|Sharaz-De|7533006
+H|Aqui|Richard McGuire|2014|12|Here|7401081
+H|Sabrina|Nick Drnaso|2018|16|Sabrina|8502530
+H|Minha Coisa Favorita É Monstro|Emil Ferris|2017|16|My Favorite Thing Is Monsters|8263418
+H|O Soldador Subaquático|Jeff Lemire|2012|14|The Underwater Welder|7456321
+H|Monstress|Marjorie Liu|2015|18|Monstress|8746080
+H|Deadly Class|Rick Remender|2014|18|Deadly Class|7866728
+H|Low|Rick Remender|2014|16|Low|11368837
+H|Black Science|Rick Remender|2013|16|Black Science|7865727
+H|The Wicked + The Divine|Kieron Gillen|2014|16|The Wicked + The Divine|12154751
+H|Bitch Planet|Kelly Sue DeConnick|2014|18|Bitch Planet|7397111
+H|Pretty Deadly|Kelly Sue DeConnick|2013|16|Pretty Deadly|7865725
+H|East of West|Jonathan Hickman|2013|16|East of West|12750523
+H|Criminal|Ed Brubaker|2006|18|Criminal|1464857
+H|Fatale|Ed Brubaker|2012|18|Fatale|7784324
+H|The Fade Out|Ed Brubaker|2014|18|The Fade Out|8890988
+H|Kill or Be Killed|Ed Brubaker|2016|18|Kill or Be Killed|14321288
+H|Alguma Coisa Está Matando as Crianças|James Tynion IV|2019|18|Something Is Killing the Children|12705637
+H|O Departamento da Verdade|James Tynion IV|2020|16|The Department of Truth|10833148
+H|A Bela Casa do Lago|James Tynion IV|2021|16|The Nice House on the Lake|12705638
+H|Gideon Falls|Jeff Lemire|2018|16|Gideon Falls|10488823
+H|Outcast|Robert Kirkman|2014|18|Outcast|12247778
+H|Spawn|Todd McFarlane|1992|16|Spawn|7770912
+H|Astro City|Kurt Busiek|1995|12|Astro City|934840
+H|Promethea|Alan Moore|1999|16|Promethea|798493
+H|Tom Strong|Alan Moore|1999|12|Tom Strong|882821
+H|Miracleman|Alan Moore|1982|18|Miracleman|9106434
+H|Lumberjanes|Noelle Stevenson|2014|10|Lumberjanes|7368687
+H|Giant Days|John Allison|2015|14|Giant Days|9395952
+H|Seconds|Bryan Lee O'Malley|2014|14|Seconds|8993851
+H|Snotgirl|Bryan Lee O'Malley|2016|16|Snotgirl|9247144
+H|Little Nemo|Winsor McCay|1905|L|Little Nemo in Slumberland|2128600
+H|Krazy Kat|George Herriman|1913|L|Krazy Kat|10866765
+H|Popeye|E. C. Segar|1929|L|Popeye|12619857
+H|Dilbert|Scott Adams|1989|10|Dilbert|497392
+H|Zits|Jerry Scott|1997|10|Zits|873606
+H|Mutts|Patrick McDonnell|1994|L|Mutts|12335145
+H|Hägar, o Horrível|Dik Browne|1973|L|Hagar the Horrible|6886621
+H|Recruta Zero|Mort Walker|1950|L|Beetle Bailey|793564
+H|O Corvo|James O'Barr|1989|18|The Crow|672610
+H|O Máskara|John Arcudi|1991|18|The Mask|924660
+H|Star Wars: Império do Mal|Tom Veitch|1991|12|Star Wars: Dark Empire|9833301
+H|Darth Vader|Kieron Gillen|2015|12|Star Wars: Darth Vader|13956821
+H|O Chinês Americano|Gene Luen Yang|2006|12|American Born Chinese|10134498
+H|Boxers|Gene Luen Yang|2013|14|Boxers|7411146
+H|Superman Esmaga a Klan|Gene Luen Yang|2020|10|Superman Smashes the Klan|15270250
+H|Irmãs|Raina Telgemeier|2014|10|Sisters|7370154
+H|Drama|Raina Telgemeier|2012|12|Drama|12360868
+H|Fantasmas|Raina Telgemeier|2016|10|Ghosts|7888940
+H|Coragem|Raina Telgemeier|2019|10|Guts|8788696
+H|Roller Girl|Victoria Jamieson|2015|10|Roller Girl|11327078
+H|New Kid|Jerry Craft|2019|10|New Kid|12355597
+H|El Deafo|Cece Bell|2014|10|El Deafo|7337268
+H|O Príncipe e a Costureira|Jen Wang|2018|10|The Prince and the Dressmaker|8765380
+H|Laura Dean Vive Terminando Comigo|Mariko Tamaki|2019|14|Laura Dean Keeps Breaking Up with Me|12293430
+H|Aquele Verão|Mariko Tamaki|2014|14|This One Summer|15162174
+H|Spinning|Tillie Walden|2017|14|Spinning|12354379
+H|On a Sunbeam|Tillie Walden|2018|14|On a Sunbeam|9254455
+H|Você É Minha Mãe?|Alison Bechdel|2012|16|Are You My Mother|7246401
+H|Mundo Fantasma|Daniel Clowes|1997|16|Ghost World|791370
+H|Patience|Daniel Clowes|2016|18|Patience|12514768
+H|Wilson|Daniel Clowes|2010|16|Wilson|6392248
+H|David Boring|Daniel Clowes|2000|18|David Boring|139070
+H|Jimmy Corrigan|Chris Ware|2000|16|Jimmy Corrigan|873630
+M|Hell's Paradise|Yuji Kaku|2018|18|Hell's Paradise: Jigokuraku|10509811
+M|Lobo Solitário|Kazuo Koike|1970|18|Lone Wolf and Cub|10534224
+M|Crying Freeman|Kazuo Koike|1986|18|Crying Freeman|869453
+M|Natsume's Book of Friends|Yuki Midorikawa|2005|10|Natsume's Book of Friends|6948451
+M|Sword Art Online: Aincrad|Reki Kawahara|2010|14|Sword Art Online Aincrad|8220584
+M|Chi's Sweet Home|Kanata Konami|2004|L|Chi's Sweet Home|6452797
+M|A Bride's Story|Kaoru Mori|2008|14|Bride's Story|7829100
+M|The Rising of the Shield Hero|Aneko Yusagi|2014|14|Rising of the Shield Hero|8778453
+M|Zatch Bell!|Makoto Raiku|2001|10|Zatch Bell|14061876
+M|Witch Hat Atelier|Kamome Shirahama|2016|12|Witch Hat Atelier|8793296
+M|Dorohedoro|Q Hayashida|2000|18|Dorohedoro|11898369
+M|O Verão em que Hikaru Morreu|Mokumokuren|2021|16|The Summer Hikaru Died|15144813
+H|Batman: O Cavaleiro das Trevas 2|Frank Miller|2001|14|Dark Knight Strikes Again|798734
+H|Batman: Vitória Sombria|Jeph Loeb|1999|14|Dark Victory|14566111
+H|Batman: Ego|Darwyn Cooke|2000|14|Batman Ego|12723929
+H|Liga da Justiça: Origem|Geoff Johns|2011|12|Justice League|12297587
+H|Hellblazer: Hábitos Perigosos|Garth Ennis|1991|18|Dangerous Habits|12665868
+H|Homem-Aranha: Azul|Jeph Loeb|2002|12|Spider-Man Blue|535727
+H|Homem-Aranha: A Última Caçada de Kraven|J. M. DeMatteis|1987|14|Kraven's Last Hunt|12794300
+H|Homem de Ferro: O Demônio na Garrafa|David Michelinie|1979|12|Demon in a Bottle|7761647
+H|Thor: A Deusa do Trovão|Jason Aaron|2014|12|Goddess of Thunder|8476371
+H|Surpreendentes X-Men|Joss Whedon|2004|12|Astonishing X-Men|13704586
+H|Novos X-Men|Grant Morrison|2001|14|New X-Men|6762539
+H|X-Men: A Era do Apocalipse|Scott Lobdell|1995|12|Age of Apocalypse|12414150
+H|Deadpool|Daniel Way|2008|16|Deadpool|8831611
+H|Ms. Marvel|G. Willow Wilson|2014|10|Ms. Marvel|12247771
+H|Gavião Arqueiro|Matt Fraction|2012|12|Hawkeye|10867142
+H|O Justiceiro|Garth Ennis|2000|18|Punisher|14206723
+H|1602|Neil Gaiman|2003|12|1602|7250987
+H|A Diferença Invisível|Julie Dachez|2016|12|Différence invisible|10845931
+H|O Gato do Rabino|Joann Sfar|2002|14|Rabbi's Cat|226917
+H|Epiléptico|David B.|1996|16|Epileptic|226943
+H|Amulet: O Guardião da Pedra|Kazu Kibuishi|2008|10|Stonekeeper|2420582
+H|Homem-Cão|Dav Pilkey|2016|L|Dog Man|7894142
+H|Black Hammer|Jeff Lemire|2016|14|Black Hammer|15120639
+H|Usagi Yojimbo|Stan Sakai|1984|12|Usagi Yojimbo|8987819
+H|Bidu: Caminhos|Eduardo Damasceno|2014|L|Bidu|10835475
+H|Os Smurfs|Peyo|1958|L|Smurfs|6466472
+H|Valérian|Pierre Christin|1967|12|City of Shifting Waters|7756861
+H|Cavaleiro da Lua: Lunático|Jeff Lemire|2016|16|Moon Knight|12731205

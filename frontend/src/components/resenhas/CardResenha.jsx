@@ -7,10 +7,10 @@
 // * Curtir a resenha (coração com contador)
 // * Autor edita/apaga; equipe pode moderar
 // =====================================================================
+import Avatar from '../ui/Avatar.jsx';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { formatarData } from '../../utils/formatar.js';
-import Avela from '../avela/Avela.jsx';
 import CapaLivro from '../livros/CapaLivro.jsx';
 import { Estrelas } from '../livros/Estrelas.jsx';
 import BotaoCurtir, { Coracao } from '../ui/BotaoCurtir.jsx';
@@ -59,7 +59,7 @@ export default function CardResenha({
         <div className="card-resenha__cabeca">
           {!mostrarLivro && (
             <Link to={`/leitores/${resenha.usuario_id}`} className="avatar-redondo" aria-label={`Perfil de ${resenha.autor?.nome}`}>
-              <Avela tamanho={40} variante={resenha.autor?.avatar_avela} somenteRosto decorativo />
+              <Avatar nome={resenha.autor?.nome} tamanho={40} />
             </Link>
           )}
           <div className="card-resenha__quem">
@@ -122,8 +122,7 @@ export default function CardResenha({
               {textoVisivel}
             </p>
             <div className="card-resenha__aviso">
-              <Avela tamanho={56} expressao="preocupado" variante={resenha.autor?.avatar_avela} somenteRosto decorativo />
-              <span>Esta resenha contém spoiler!</span>
+              <span>Esta resenha conta partes da história.</span>
               <button type="button" className="botao botao--fantasma botao--p" onClick={() => setRevelado(true)}>
                 Mostrar spoiler
               </button>

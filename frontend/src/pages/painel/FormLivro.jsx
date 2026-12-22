@@ -7,7 +7,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useToast } from '../../contexts/ToastContext.jsx';
 import { livrosApi } from '../../services/api.js';
 import { enviarCapa } from '../../services/capas.js';
-import { CLASSIFICACOES, GENEROS_SUGERIDOS, STATUS, TEMATICAS_SUGERIDAS } from '../../utils/constantes.js';
+import { CLASSIFICACOES, GENEROS_SUGERIDOS, TEMATICAS_SUGERIDAS } from '../../utils/constantes.js';
 import TelaCarregamento from '../../components/avela/TelaCarregamento.jsx';
 import CapaLivro from '../../components/livros/CapaLivro.jsx';
 import Campo from '../../components/ui/Campo.jsx';
@@ -19,12 +19,13 @@ const LIVRO_VAZIO = {
   genero: '',
   tematica: '',
   classificacao_etaria: 'L',
-  status_disponibilidade: 'disponivel',
   ano_publicacao: '',
   descricao: '',
   sinopse: '',
   capa_url: '',
   link_leitura: '',
+  total_volumes: '',
+  serie_em_andamento: false,
 };
 
 // Validação rápida no navegador (o back-end valida de novo — RNF09)
@@ -155,23 +156,27 @@ export default function FormLivro() {
             ))}
           </datalist>
 
+          <Campo rotulo="Classificação etária" erro={erros.classificacao_etaria} obrigatorio>
+            <select value={livro.classificacao_etaria} onChange={mudar('classificacao_etaria')}>
+              {CLASSIFICACOES.map((c) => (
+                <option key={c.valor} value={c.valor}>
+                  {c.rotulo}
+                </option>
+              ))}
+            </select>
+          </Campo>
+
           <div className="grade-2">
-            <Campo rotulo="Classificação etária" erro={erros.classificacao_etaria} obrigatorio>
-              <select value={livro.classificacao_etaria} onChange={mudar('classificacao_etaria')}>
-                {CLASSIFICACOES.map((c) => (
-                  <option key={c.valor} value={c.valor}>
-                    {c.rotulo}
-                  </option>
-                ))}
-              </select>
+            <Campo rotulo="Total de volumes" dica="Só para séries. Vazio se for obra única" erro={erros.total_volumes}>
+              <input type="number" inputMode="numeric" min="2" max="999" value={livro.total_volumes} onChange={mudar('total_volumes')} />
             </Campo>
-            <Campo rotulo="Situação do exemplar" erro={erros.status_disponibilidade} obrigatorio>
-              <select value={livro.status_disponibilidade} onChange={mudar('status_disponibilidade')}>
-                {STATUS.map((s) => (
-                  <option key={s.valor} value={s.valor}>
-                    {s.rotulo}
-                  </option>
-                ))}
+            <Campo rotulo="A série ainda recebe volumes?">
+              <select
+                value={livro.serie_em_andamento ? 'sim' : 'nao'}
+                onChange={(e) => setLivro((l) => ({ ...l, serie_em_andamento: e.target.value === 'sim' }))}
+              >
+                <option value="nao">Não</option>
+                <option value="sim">Sim</option>
               </select>
             </Campo>
           </div>

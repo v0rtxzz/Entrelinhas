@@ -8,21 +8,22 @@ import { useAuth } from '../contexts/AuthContext.jsx';
 import ContinuarLendo from '../components/leitor/ContinuarLendo.jsx';
 import PrateleirasColecoes from '../components/colecoes/PrateleirasColecoes.jsx';
 import { useToast } from '../contexts/ToastContext.jsx';
-import { useDebounce } from '../hooks/useDebounce.js';
 import { livrosApi } from '../services/api.js';
-import { plural, primeiroNome } from '../utils/formatar.js';
-import Avela from '../components/avela/Avela.jsx';
+import { TIPOS } from '../utils/constantes.js';
+import { plural } from '../utils/formatar.js';
 import EstadoVazio from '../components/avela/EstadoVazio.jsx';
 import TelaCarregamento from '../components/avela/TelaCarregamento.jsx';
+import CapaLivro from '../components/livros/CapaLivro.jsx';
 import CardLivro from '../components/livros/CardLivro.jsx';
 import Filtros from '../components/livros/Filtros.jsx';
 import Paginacao from '../components/ui/Paginacao.jsx';
-import IconeAvela from '../components/avela/IconeAvela.jsx';
 
 // Filtros que ficam guardados na URL
-const CAMPOS_FILTRO = ['busca', 'autor', 'genero', 'tematica', 'classificacao', 'ano', 'status', 'leitura', 'ordem', 'pagina'];
+const CAMPOS_FILTRO = ['busca', 'autor', 'genero', 'tematica', 'classificacao', 'ano', 'leitura', 'ordem', 'pagina'];
 
-export default function Acervo() {
+export default function Acervo({ tipo = 'livro' }) {
+  const aba = TIPOS[tipo];
+  const ehLivro = tipo === 'livro';
   const { perfil } = useAuth();
   const { avisar } = useToast();
   const [params, setParams] = useSearchParams();
@@ -32,10 +33,6 @@ export default function Acervo() {
   const [primeiraCarga, setPrimeiraCarga] = useState(true);
   const [opcoes, setOpcoes] = useState({ autores: [], generos: [], tematicas: [], anos: [] });
   const [destaques, setDestaques] = useState([]);
-
-  // A busca por texto espera o usuário parar de digitar
-  const [buscaDigitada, setBuscaDigitada] = useState(params.get('busca') || '');
-  const buscaAtrasada = useDebounce(buscaDigitada, 400);
 
   const filtros = Object.fromEntries(CAMPOS_FILTRO.map((c) => [c, params.get(c) || '']));
   const temFiltroAtivo = CAMPOS_FILTRO.some((c) => c !== 'ordem' && c !== 'pagina' && filtros[c]);
@@ -55,29 +52,21 @@ export default function Acervo() {
   }
 
   function aoMudarFiltro(campo, valor) {
-    if (campo === 'busca') setBuscaDigitada(valor);
-    else atualizarParametro(campo, valor);
+    atualizarParametro(campo, valor);
   }
 
   function limparFiltros() {
-    setBuscaDigitada('');
     setParams(filtros.ordem ? { ordem: filtros.ordem } : {});
   }
 
-  // Busca digitada -> URL
-  useEffect(() => {
-    if (buscaAtrasada !== (params.get('busca') || '')) atualizarParametro('busca', buscaAtrasada.trim());
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [buscaAtrasada]);
-
   // Carrega opções dos filtros e destaques uma vez
   useEffect(() => {
-    livrosApi.opcoesFiltro().then(setOpcoes).catch(() => {});
+    livrosApi.opcoesFiltro(tipo).then(setOpcoes).catch(() => {});
     livrosApi
       .destaques(6)
       .then((r) => setDestaques(r.livros))
       .catch(() => {});
-  }, []);
+  }, [tipo]);
 
   // Sempre que os filtros da URL mudam, busca os livros
   const ultimaRequisicao = useRef(0);
@@ -87,7 +76,7 @@ export default function Acervo() {
     const parametros = Object.fromEntries(new URLSearchParams(chaveFiltros));
 
     livrosApi
-      .listar(parametros)
+      .listar({ ...parametros, tipo })
       .then((r) => id === ultimaRequisicao.current && setResultado(r))
       .catch((erro) => id === ultimaRequisicao.current && avisar(erro.message, 'erro'))
       .finally(() => {
@@ -96,88 +85,69 @@ export default function Acervo() {
           setPrimeiraCarga(false);
         }
       });
-  }, [chaveFiltros, avisar]);
+  }, [chaveFiltros, avisar, tipo]);
 
-  // Busca e atalhos do topo: levam direto para a lista do acervo
-  const [buscaTopo, setBuscaTopo] = useState('');
-  const irParaAcervo = () =>
-    requestAnimationFrame(() => document.getElementById('titulo-acervo')?.scrollIntoView({ behavior: 'smooth' }));
-  function buscarDoTopo(e) {
-    e.preventDefault();
-    setBuscaDigitada(buscaTopo);
-    irParaAcervo();
-  }
-  function verGratis() {
-    atualizarParametro('leitura', '1');
-    irParaAcervo();
-  }
+  // Faixas da página inicial: clássicos para ler agora e novidades com capa
+  const [classicos, setClassicos] = useState([]);
+  const [novos, setNovos] = useState([]);
+  useEffect(() => {
+    if (!ehLivro) return;
+    const comCapa = (r) => r.livros.filter((l) => l.capa_url);
+    livrosApi
+      .listar({ tipo, leitura: '1', ordem: 'nota', porPagina: 24 })
+      .then((r) => setClassicos(comCapa(r).slice(0, 6)))
+      .catch(() => {});
+    livrosApi
+      .listar({ tipo, ordem: 'recentes', porPagina: 24 })
+      .then((r) => setNovos(comCapa(r).slice(0, 10)))
+      .catch(() => {});
+  }, [ehLivro, tipo]);
 
-  const mostrarDestaques = destaques.length > 0 && !temFiltroAtivo && !filtros.pagina;
+  const naVitrine = ehLivro && !temFiltroAtivo && !filtros.pagina;
+  const mostrarDestaques = naVitrine && destaques.length > 0;
 
   return (
     <>
-      {/* --------- Boas-vindas --------- */}
-      <section className="hero">
-        <div className="container hero__conteudo">
+      {/* --------- Abertura --------- */}
+      {naVitrine && !perfil && (
+        <section className="abertura container">
           <div>
-            <p className="hero__saudacao">{perfil ? `Olá, ${primeiroNome(perfil.nome)}!` : 'Bem-vindo(a)!'}</p>
-            <h1>
-              Leia clássicos <em>de graça</em> e organize suas leituras
-            </h1>
-            <p className="hero__texto">
-              Muitos livros dá para ler aqui mesmo, no site. Use as coleções prontas para o vestibular e para estudar, e
-              marque o que você já leu.
+            <h1>Tudo o que você já leu, e o que ainda vai ler.</h1>
+            <p>
+              Dê nota, escreva o que achou e guarde sua lista. Clássicos em domínio público você lê aqui, completos. Nos
+              outros, envie o seu PDF ou EPUB e leia só na sua conta.
             </p>
-            <form className="hero__busca" role="search" onSubmit={buscarDoTopo}>
-              <label htmlFor="busca-topo" className="sr-only">
-                Buscar livro ou autor
-              </label>
-              <input
-                id="busca-topo"
-                type="search"
-                placeholder="Buscar livro ou autor"
-                value={buscaTopo}
-                onChange={(e) => setBuscaTopo(e.target.value)}
-              />
-              <button type="submit" className="botao botao--primario">
-                Buscar
-              </button>
-            </form>
-            <div className="hero__atalhos">
-              <button type="button" className="botao botao--caramelo" onClick={verGratis}>
-                Ver livros para ler grátis
-              </button>
-              <Link to="/colecoes" className="botao botao--fantasma">
-                Coleções prontas
+            <div className="abertura__botoes">
+              <Link to="/cadastrar" className="botao botao--primario">
+                Criar conta grátis
+              </Link>
+              <Link to="/?leitura=1" className="botao botao--fantasma">
+                Ver clássicos
               </Link>
             </div>
-            {!perfil && (
-              <p className="hero__conta">
-                <Link to="/cadastrar">Crie uma conta grátis</Link> para salvar onde parou, dar notas e montar suas
-                listas.
-              </p>
-            )}
           </div>
-          <div className="hero__ilustracao" aria-hidden="true">
-            <span className="hero__planta hero__planta--1" />
-            <span className="hero__planta hero__planta--2" />
-            <Avela tamanho={190} variante="leitor" decorativo />
+          <div className="abertura__capas">
+            {novos.slice(0, 4).map((livro) => (
+              <Link key={livro.id} to={`/livros/${livro.id}`} aria-label={livro.titulo}>
+                <CapaLivro livro={livro} />
+              </Link>
+            ))}
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <div className="container">
         {/* --------- RF39: livros começados no leitor --------- */}
-        {perfil && !temFiltroAtivo && !filtros.pagina && <ContinuarLendo />}
+        {ehLivro && perfil && !temFiltroAtivo && !filtros.pagina && <ContinuarLendo />}
 
-        {/* --------- RF42: coleções prontas (ENEM, FUVEST, trilhas...) --------- */}
-        {!temFiltroAtivo && !filtros.pagina && <PrateleirasColecoes />}
+        {naVitrine && <Faixa titulo="Para ler agora, de graça" livros={classicos} link="/?leitura=1" />}
+        {naVitrine && <Faixa titulo="Novos no catálogo" livros={novos.slice(perfil ? 0 : 4, perfil ? 6 : 10)} link="/?ordem=recentes" />}
 
         {/* --------- RF30: Ranking de destaques --------- */}
         {mostrarDestaques && (
           <section className="destaques" aria-labelledby="titulo-destaques">
             <h2 id="titulo-destaques" className="titulo-secao">
-              <IconeAvela variante="laco" /> Os queridinhos da turma
+              Mais bem avaliados
             </h2>
             <div className="trilho-livros">
               {destaques.map((livro, i) => (
@@ -187,18 +157,28 @@ export default function Acervo() {
           </section>
         )}
 
+        {/* --------- RF42: coleções prontas (ENEM, FUVEST, trilhas...) --------- */}
+        {naVitrine && <PrateleirasColecoes />}
+
         {/* --------- Acervo com filtros --------- */}
         <section aria-labelledby="titulo-acervo">
-          <h2 id="titulo-acervo" className="titulo-secao">
-            Todos os livros
-          </h2>
+          {ehLivro ? (
+            <h2 id="titulo-acervo" className="titulo-secao">
+              {aba.titulo}
+            </h2>
+          ) : (
+            <h1 id="titulo-acervo" className="titulo-secao">
+              {aba.titulo}
+            </h1>
+          )}
 
           <Filtros
-            filtros={{ ...filtros, buscaDigitada }}
+            filtros={{ ...filtros }}
             opcoes={opcoes}
             aoMudar={aoMudarFiltro}
             aoLimpar={limparFiltros}
             temFiltroAtivo={temFiltroAtivo}
+            soLivros={ehLivro}
           />
 
           {primeiraCarga ? (
@@ -206,9 +186,21 @@ export default function Acervo() {
           ) : resultado.livros.length === 0 ? (
             // RF22 — estado vazio personalizado
             <EstadoVazio
-              titulo="Hmm… o Avelã não encontrou nenhum livro"
-              mensagem="Tente outra palavra ou tire alguns filtros para ampliar a busca."
+              titulo="Não encontramos nada aqui"
+              mensagem="Tente outra palavra, tire alguns filtros ou procure nas outras abas: Livros, Mangás e HQs."
             >
+              {filtros.busca &&
+                Object.entries(TIPOS)
+                  .filter(([chave]) => chave !== tipo)
+                  .map(([chave, t]) => (
+                    <Link
+                      key={chave}
+                      className="botao botao--fantasma"
+                      to={{ pathname: t.rota, search: `?busca=${encodeURIComponent(filtros.busca)}` }}
+                    >
+                      Procurar em {t.rotulo}
+                    </Link>
+                  ))}
               {temFiltroAtivo && (
                 <button type="button" className="botao botao--primario" onClick={limparFiltros}>
                   Limpar filtros
@@ -218,7 +210,7 @@ export default function Acervo() {
           ) : (
             <>
               <p className="texto-suave resultado-contagem" aria-live="polite">
-                {plural(resultado.total, 'livro encontrado', 'livros encontrados')}
+                {plural(resultado.total, aba.um, aba.varios)}
               </p>
               <div className={`grade-livros ${carregando ? 'grade-livros--atualizando' : ''}`}>
                 {resultado.livros.map((livro) => (
@@ -238,5 +230,23 @@ export default function Acervo() {
         </section>
       </div>
     </>
+  );
+}
+
+/** Uma linha de seis capas com o link para a lista completa. */
+function Faixa({ titulo, livros, link }) {
+  if (!livros.length) return null;
+  return (
+    <section className="faixa">
+      <div className="faixa__cabeca">
+        <h2>{titulo}</h2>
+        <Link to={link}>Ver todos</Link>
+      </div>
+      <div className="grade-livros grade-livros--faixa">
+        {livros.map((livro) => (
+          <CardLivro key={livro.id} livro={livro} />
+        ))}
+      </div>
+    </section>
   );
 }

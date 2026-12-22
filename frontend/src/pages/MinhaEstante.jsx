@@ -12,7 +12,6 @@ import CapaLivro from '../components/livros/CapaLivro.jsx';
 import CardColecao from '../components/colecoes/CardColecao.jsx';
 import FormMeuLivro from '../components/estante/FormMeuLivro.jsx';
 import TelaCarregamento from '../components/avela/TelaCarregamento.jsx';
-import IconeAvela from '../components/avela/IconeAvela.jsx';
 
 export default function MinhaEstante() {
   const navegar = useNavigate();
@@ -85,10 +84,10 @@ export default function MinhaEstante() {
       etapa('Guardando o arquivo…');
       try {
         await pessoaisApi.enviar(livro.id, { ...texto, livro_id: livro.id });
-      } catch {
+      } catch (falha) {
         // não deixa um livro "pela metade" (criado sem o arquivo que a pessoa escolheu)
         await meusLivrosApi.excluir(livro.id).catch(() => {});
-        throw new Error('Não foi possível guardar o arquivo, então o livro não foi criado. Tente de novo.');
+        throw new Error(`O livro não foi criado. ${falha.message || 'Não foi possível guardar o arquivo. Tente de novo.'}`);
       }
     }
     avisar(texto ? 'Livro na estante e pronto para ler!' : 'Livro na estante! Envie o arquivo quando quiser.');
@@ -150,7 +149,7 @@ export default function MinhaEstante() {
 
       <section aria-labelledby="titulo-meus">
         <h2 id="titulo-meus" className="titulo-secao">
-          <IconeAvela variante="leitor" /> Meus livros <small className="estante__conta">{meus.length}</small>
+          Meus livros <small className="estante__conta">{meus.length}</small>
         </h2>
         {!meus.length && !adicionando && (
           <p className="estante__vazio">
@@ -184,7 +183,7 @@ export default function MinhaEstante() {
                   <div className="estante__acoes">
                     {comArquivo.has(l.id) ? (
                       <Link to={`/ler/${l.id}`} className="botao botao--primario botao--p">
-                        📖 Ler
+                        Ler
                       </Link>
                     ) : (
                       <Link to={`/livros/${l.id}`} className="botao botao--caramelo botao--p">
@@ -208,7 +207,7 @@ export default function MinhaEstante() {
       {doAcervo.length > 0 && (
         <section aria-labelledby="titulo-arquivos">
           <h2 id="titulo-arquivos" className="titulo-secao">
-            <IconeAvela variante="cachecol" /> Livros do acervo com o meu arquivo <small className="estante__conta">{doAcervo.length}</small>
+            Livros do acervo com o meu arquivo <small className="estante__conta">{doAcervo.length}</small>
           </h2>
           <ul className="estante__lista">
             {doAcervo.map((l) => (
@@ -223,7 +222,7 @@ export default function MinhaEstante() {
                   {l.autor && <small>{l.autor}</small>}
                   <div className="estante__acoes">
                     <Link to={`/ler/${l.id}`} className="botao botao--primario botao--p">
-                      📖 Ler
+                      Ler
                     </Link>
                   </div>
                 </div>
@@ -236,7 +235,7 @@ export default function MinhaEstante() {
       <section aria-labelledby="titulo-minhas-colecoes">
         <div className="prateleiras__topo">
           <h2 id="titulo-minhas-colecoes" className="titulo-secao">
-            <IconeAvela variante="laco" /> Minhas coleções
+            Minhas coleções
           </h2>
           <Link to="/colecoes?categoria=pessoal" className="prateleiras__ver-todas">
             {colecoes.length ? 'Ver todas →' : 'Criar a primeira →'}

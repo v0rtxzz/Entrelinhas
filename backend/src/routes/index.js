@@ -23,6 +23,7 @@ import * as leituras from '../controllers/leiturasController.js';
 import * as usuarios from '../controllers/usuariosController.js';
 import * as leitor from '../controllers/leitorController.js';
 import * as colecoes from '../controllers/colecoesController.js';
+import * as volumes from '../controllers/volumesController.js';
 import * as meusLivros from '../controllers/meusLivrosController.js';
 
 const rotas = Router();
@@ -60,6 +61,9 @@ rotas.delete('/livros/:id/leituras', autenticar, leituras.desmarcar); //      �
 rotas.get('/leituras/minhas', autenticar, leituras.minhas); //                🔑 RF32
 rotas.put('/leituras/:id', autenticar, leituras.editar); //                   🔑 RF32
 rotas.delete('/leituras/:id', autenticar, leituras.excluir); //               🔑 RF32
+
+// ---------- Volumes das séries (mangás e HQs) ----------
+rotas.put('/livros/:id/volumes', autenticar, volumes.marcar); // login: { de, ate, lido }
 
 // ---------- Leitor dentro do site ----------
 rotas.get('/livros/:id/leitura', autenticarOpcional, leitor.abrir); //        🌐 RF38 (+ progresso/grifos se logado)

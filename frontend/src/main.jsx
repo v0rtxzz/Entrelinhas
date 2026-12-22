@@ -9,6 +9,16 @@ import { ToastProvider } from './contexts/ToastContext.jsx';
 import { MarcasProvider } from './contexts/MarcasContext.jsx';
 import './styles/index.css';
 
+// Quem estava com o site aberto quando saiu uma versão nova pode pedir uma tela
+// que não existe mais no servidor: recarrega a página, no máximo uma vez por minuto.
+window.addEventListener('vite:preloadError', (evento) => {
+  const ultima = Number(sessionStorage.getItem('entrelinhas-recarregou') || 0);
+  if (Date.now() - ultima < 60000) return;
+  evento.preventDefault();
+  sessionStorage.setItem('entrelinhas-recarregou', String(Date.now()));
+  window.location.reload();
+});
+
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <BrowserRouter>

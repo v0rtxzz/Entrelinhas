@@ -1,7 +1,7 @@
 // =====================================================================
 // PERFIL PÚBLICO DE LEITOR — /leitores/:id no site (RF35, RF37)
 // Só dados públicos: nome, avatar, top 4, números e resenhas.
-// Nunca e-mail, turma ou cargo.
+// Nunca e-mail ou cargo.
 // =====================================================================
 import { supabasePublico } from '../config/supabase.js';
 import { naoEncontrado, verificar } from '../utils/ErroApi.js';

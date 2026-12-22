@@ -12,7 +12,6 @@ import { useAuth } from '../../contexts/AuthContext.jsx';
 import { useMarcas } from '../../contexts/MarcasContext.jsx';
 import { useToast } from '../../contexts/ToastContext.jsx';
 import { resenhasApi } from '../../services/api.js';
-import Avela from '../avela/Avela.jsx';
 import EstadoVazio from '../avela/EstadoVazio.jsx';
 import ModalConfirmar from '../ui/ModalConfirmar.jsx';
 import CardResenha from './CardResenha.jsx';
@@ -110,8 +109,7 @@ export default function SecaoResenhas({ livroId, minhaNota, aoEscrever }) {
 
       {logado ? (
         <div className="cartao convite-resenha">
-          <Avela tamanho={56} variante={perfil?.avatar_avela} somenteRosto decorativo />
-          <p>O que você achou deste livro? Registre sua leitura e conte para a turma.</p>
+          <p>O que você achou deste livro? Registre a leitura e escreva sua resenha.</p>
           <button type="button" className="botao botao--primario" onClick={aoEscrever}>
             Escrever resenha
           </button>

@@ -3,7 +3,6 @@
 //   <ModalConfirmar aberto={...} titulo="Excluir livro?" mensagem="..."
 //     textoConfirmar="Excluir" perigo aoConfirmar={...} aoCancelar={...} />
 import { useEffect, useRef } from 'react';
-import Avela from '../avela/Avela.jsx';
 
 export default function ModalConfirmar({
   aberto,
@@ -27,7 +26,6 @@ export default function ModalConfirmar({
 
   return (
     <dialog ref={dialogo} className="modal" onCancel={aoCancelar} aria-labelledby="modal-titulo">
-      <Avela tamanho={84} expressao={perigo ? 'preocupado' : 'pensativo'} decorativo />
       <h2 id="modal-titulo">{titulo}</h2>
       {mensagem && <p>{mensagem}</p>}
       <div className="modal__acoes">

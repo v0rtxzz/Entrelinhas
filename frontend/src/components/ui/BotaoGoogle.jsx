@@ -82,7 +82,7 @@ export default function BotaoGoogle({ texto = 'Continuar com Google', aoErro }) 
           type: 'standard',
           theme: 'outline',
           size: 'large',
-          shape: 'pill',
+          shape: 'rectangular',
           text: cadastro ? 'signup_with' : 'signin_with',
           logo_alignment: 'center',
           locale: 'pt-BR',

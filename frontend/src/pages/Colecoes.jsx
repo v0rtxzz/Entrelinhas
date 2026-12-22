@@ -12,7 +12,6 @@ import CardColecao from '../components/colecoes/CardColecao.jsx';
 import FormColecao from '../components/colecoes/FormColecao.jsx';
 import TelaCarregamento from '../components/avela/TelaCarregamento.jsx';
 import EstadoVazio from '../components/avela/EstadoVazio.jsx';
-import IconeAvela, { AvelaSentado } from '../components/avela/IconeAvela.jsx';
 
 export default function Colecoes() {
   const [parametros, setParametros] = useSearchParams();
@@ -102,12 +101,11 @@ export default function Colecoes() {
               className={`aba ${categoria === c.id ? 'ativa' : ''}`}
               onClick={() => setParametros({ categoria: c.id }, { replace: true })}
             >
-              <IconeAvela variante={c.variante} tamanho={20} /> {c.nome}
+              {c.nome}
             </button>
           ))}
         </nav>
-        <label className="colecoes__busca tem-avela">
-          <AvelaSentado tamanho={46} />
+        <label className="colecoes__busca">
           <input
           type="search"
           placeholder="Buscar coleção, livro ou autor…"
@@ -132,7 +130,7 @@ export default function Colecoes() {
       {grupos.map((g) => (
         <section key={g.id} className="colecoes__grupo" aria-labelledby={`cat-${g.id}`}>
           <h2 id={`cat-${g.id}`} className="titulo-secao">
-            <IconeAvela variante={g.variante} /> {g.nome}
+            {g.nome}
           </h2>
           <p className="colecoes__resumo">{g.resumo}</p>
           <div className="grade-colecoes">

@@ -5,12 +5,13 @@ export default function Rodape() {
   return (
     <footer className="rodape">
       <div className="container rodape__conteudo">
-        <Logo claro />
+        <Logo />
         <p>
-          Biblioteca digital Entrelinhas · Feito com carinho pela equipe Entrelinhas.
+          Dados e capas de parte do catálogo:{' '}
+          <a href="https://openlibrary.org" target="_blank" rel="noopener noreferrer">Open Library</a>.
         </p>
         <p>
-          <Link to="/privacidade" style={{ color: 'inherit' }}>Privacidade e termos de uso</Link>
+          <Link to="/privacidade">Privacidade e termos de uso</Link>
         </p>
       </div>
     </footer>

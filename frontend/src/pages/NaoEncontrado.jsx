@@ -6,7 +6,7 @@ export default function NaoEncontrado() {
     <div className="container">
       <EstadoVazio
         titulo="Essa página se perdeu entre as linhas…"
-        mensagem="O Avelã procurou em todas as estantes e não encontrou o endereço."
+        mensagem="Esse endereço não existe. Confira o link ou volte ao início."
         expressao="preocupado"
         variante="classico"
       >
