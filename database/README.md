@@ -23,6 +23,7 @@ Cole **`setup_completo.sql`** no **SQL Editor** do Supabase → **Run**. Pronto.
 | `migrations/14_paginas_originais.sql` | O bucket `pessoais` guarda também o PDF, para o leitor mostrar as páginas originais (50 MB por arquivo; 100 MB por conta) |
 | `migrations/15_foto_e_fundo_do_perfil.sql` | Foto e fundo do perfil: colunas em `perfis`, bucket público `perfis` (cada conta só mexe na própria pasta), `denuncias_perfil` e a remoção pela equipe |
 | `migrations/16_arquivo_por_volume.sql` | Nas séries, o arquivo enviado, o ponto da leitura e os grifos são de cada volume (`volume` em `progresso_leitura` e `grifos`; 0 = obra única) |
+| `migrations/17_luz_do_fundo.sql` | O fundo do perfil pode ser escurecido ou clareado (`perfis.fundo_luz`, de -80 a 80; 0 = original) |
 | `setup_completo.sql` | Os arquivos acima juntos, na ordem |
 | `seeds/livros_exemplo.sql` | 12 livros de exemplo + leituras, notas e resenhas de exemplo (uma com spoiler) usando as contas que já existem (opcional) |
 | `seeds/classicos_dominio_publico.sql` | 87 clássicos em domínio público com link de leitura na Wikisource (já inclui a migration 06) |
