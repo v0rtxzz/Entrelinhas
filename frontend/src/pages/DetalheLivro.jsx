@@ -235,7 +235,7 @@ export default function DetalheLivro() {
           <section className="leitura-livro" aria-label="Ler este livro">
             {livro.arquivo_texto ? (
               <>
-                <h2>Texto completo no site</h2>
+                <h2>{livro.genero === 'HQ' ? 'Leia a HQ aqui no site' : 'Texto completo no site'}</h2>
                 <p>Obra em domínio público. O leitor lembra a página em que você parou.</p>
                 <Link to={`/ler/${livro.id}`} className="botao botao--primario">
                   Ler agora

@@ -525,39 +525,55 @@ select c.id, l.id, v.posicao, v.secao from (values
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'turma-da-monica') c;
 
--- HQs brasileiras (21)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('hqs-brasileiras', 'HQs brasileiras', 'Quadrinhos feitos por brasileiros: da resistência de Palmares ao cotidiano de hoje, passando pelos gibis de infância.', 'quadrinhos', 112, true)
+-- HQs para ler aqui (4)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('hqs-para-ler-aqui', 'HQs para ler aqui', 'Os quadrinhos que abriram caminho para todos os outros. Já são de domínio público e abrem aqui no site, sem pagar nada.', 'quadrinhos', 112, true)
+  on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
+delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'hqs-para-ler-aqui');
+insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
+select c.id, l.id, v.posicao, v.secao from (values
+  ('DP-HQ-0001', 0, null),
+  ('DP-HQ-0002', 1, null),
+  ('DP-HQ-0003', 2, null),
+  ('OL-H-C2128600', 3, null)
+) v(codigo, posicao, secao)
+join public.livros l on l.codigo_acervo = v.codigo
+cross join (select id from public.colecoes where slug = 'hqs-para-ler-aqui') c;
+
+-- HQs brasileiras (23)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('hqs-brasileiras', 'HQs brasileiras', 'Quadrinhos feitos por brasileiros: da resistência de Palmares ao cotidiano de hoje, passando pelos gibis de infância.', 'quadrinhos', 113, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'hqs-brasileiras');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
 select c.id, l.id, v.posicao, v.secao from (values
-  ('OL-H-OL24343941W', 0, 'Graphic novels'),
-  ('OL-H-OL21191943W', 1, 'Graphic novels'),
-  ('OL-H-OL19725747W', 2, 'Graphic novels'),
-  ('OL-H-C12554062', 3, 'Graphic novels'),
-  ('OL-H-OL24344876W', 4, 'Graphic novels'),
-  ('OL-H-OL17318275W', 5, 'Graphic novels'),
-  ('OL-H-C869460', 6, 'Graphic novels'),
-  ('OL-H-C12369801', 7, 'Graphic novels'),
-  ('OL-H-C10835504', 8, 'Graphic novels'),
-  ('OL-H-C11455712', 9, 'Graphic novels'),
-  ('OL-H-OL1731328W', 10, 'Para todas as idades'),
-  ('OL-H-OL26415098W', 11, 'Para todas as idades'),
-  ('OL-H-C7388197', 12, 'Para todas as idades'),
-  ('OL-H-OL46111735W', 13, 'Para todas as idades'),
-  ('OL-H-C15266771', 14, 'Para todas as idades'),
-  ('OL-H-OL16994971W', 15, 'Para todas as idades'),
-  ('OL-H-OL24351549W', 16, 'Para todas as idades'),
-  ('OL-H-OL24515533W', 17, 'Para todas as idades'),
-  ('OL-H-C10836102', 18, 'Para todas as idades'),
-  ('OL-H-C10835475', 19, 'Para todas as idades'),
-  ('OL-H-C10837885', 20, 'Para todas as idades')
+  ('DP-HQ-0002', 0, 'As primeiras'),
+  ('DP-HQ-0003', 1, 'As primeiras'),
+  ('OL-H-OL24343941W', 2, 'Graphic novels'),
+  ('OL-H-OL21191943W', 3, 'Graphic novels'),
+  ('OL-H-OL19725747W', 4, 'Graphic novels'),
+  ('OL-H-C12554062', 5, 'Graphic novels'),
+  ('OL-H-OL24344876W', 6, 'Graphic novels'),
+  ('OL-H-OL17318275W', 7, 'Graphic novels'),
+  ('OL-H-C869460', 8, 'Graphic novels'),
+  ('OL-H-C12369801', 9, 'Graphic novels'),
+  ('OL-H-C10835504', 10, 'Graphic novels'),
+  ('OL-H-C11455712', 11, 'Graphic novels'),
+  ('OL-H-OL1731328W', 12, 'Para todas as idades'),
+  ('OL-H-OL26415098W', 13, 'Para todas as idades'),
+  ('OL-H-C7388197', 14, 'Para todas as idades'),
+  ('OL-H-OL46111735W', 15, 'Para todas as idades'),
+  ('OL-H-C15266771', 16, 'Para todas as idades'),
+  ('OL-H-OL16994971W', 17, 'Para todas as idades'),
+  ('OL-H-OL24351549W', 18, 'Para todas as idades'),
+  ('OL-H-OL24515533W', 19, 'Para todas as idades'),
+  ('OL-H-C10836102', 20, 'Para todas as idades'),
+  ('OL-H-C10835475', 21, 'Para todas as idades'),
+  ('OL-H-C10837885', 22, 'Para todas as idades')
 ) v(codigo, posicao, secao)
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'hqs-brasileiras') c;
 
 -- Tirinhas e humor (13)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('tirinhas', 'Tirinhas e humor', 'Calvin, Mafalda, Garfield, Snoopy e outros personagens que nasceram nas páginas dos jornais.', 'quadrinhos', 113, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('tirinhas', 'Tirinhas e humor', 'Calvin, Mafalda, Garfield, Snoopy e outros personagens que nasceram nas páginas dos jornais.', 'quadrinhos', 114, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'tirinhas');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -580,7 +596,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'tirinhas') c;
 
 -- Astérix, Tintim e os clássicos franco-belgas (10)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('asterix-e-tintim', 'Astérix, Tintim e os clássicos franco-belgas', 'Gauleses, repórteres, caubóis e viajantes do espaço: a escola de quadrinhos da França e da Bélgica.', 'quadrinhos', 114, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('asterix-e-tintim', 'Astérix, Tintim e os clássicos franco-belgas', 'Gauleses, repórteres, caubóis e viajantes do espaço: a escola de quadrinhos da França e da Bélgica.', 'quadrinhos', 115, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'asterix-e-tintim');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -599,8 +615,8 @@ select c.id, l.id, v.posicao, v.secao from (values
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'asterix-e-tintim') c;
 
--- HQs da Europa (37)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('hqs-europeias', 'HQs da Europa', 'França, Itália, Espanha e Reino Unido: aventura, ficção científica e histórias de vida.', 'quadrinhos', 115, true)
+-- HQs da Europa (38)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('hqs-europeias', 'HQs da Europa', 'França, Itália, Espanha e Reino Unido: aventura, ficção científica e histórias de vida.', 'quadrinhos', 116, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'hqs-europeias');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -641,13 +657,14 @@ select c.id, l.id, v.posicao, v.secao from (values
   ('OL-H-C749210', 33, 'Reino Unido'),
   ('OL-H-C138728', 34, 'Reino Unido'),
   ('OL-OL17616846W', 35, 'Reino Unido'),
-  ('OL-H-C12465478', 36, 'Reino Unido')
+  ('OL-H-C12465478', 36, 'Reino Unido'),
+  ('DP-HQ-0001', 37, 'Reino Unido')
 ) v(codigo, posicao, secao)
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'hqs-europeias') c;
 
 -- HQs argentinas (4)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('hqs-argentinas', 'HQs argentinas', 'Da Mafalda ao Eternauta: humor e ficção científica dos nossos vizinhos.', 'quadrinhos', 116, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('hqs-argentinas', 'HQs argentinas', 'Da Mafalda ao Eternauta: humor e ficção científica dos nossos vizinhos.', 'quadrinhos', 117, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'hqs-argentinas');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -661,7 +678,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'hqs-argentinas') c;
 
 -- Vertigo e o lado adulto da DC (22)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('vertigo', 'Vertigo e o lado adulto da DC', 'Fábulas, magia, guerra e fim do mundo: séries que saíram pelo selo Vertigo ou abriram caminho para ele.', 'quadrinhos', 117, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('vertigo', 'Vertigo e o lado adulto da DC', 'Fábulas, magia, guerra e fim do mundo: séries que saíram pelo selo Vertigo ou abriram caminho para ele.', 'quadrinhos', 118, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'vertigo');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -693,7 +710,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'vertigo') c;
 
 -- Alan Moore (11)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('alan-moore', 'Alan Moore', 'O roteirista inglês que mudou o que se esperava de uma história em quadrinhos.', 'quadrinhos', 118, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('alan-moore', 'Alan Moore', 'O roteirista inglês que mudou o que se esperava de uma história em quadrinhos.', 'quadrinhos', 119, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'alan-moore');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -714,7 +731,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'alan-moore') c;
 
 -- Frank Miller (8)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('frank-miller', 'Frank Miller', 'Sombra, chuva e violência: o autor que redefiniu o Batman e o Demolidor.', 'quadrinhos', 119, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('frank-miller', 'Frank Miller', 'Sombra, chuva e violência: o autor que redefiniu o Batman e o Demolidor.', 'quadrinhos', 120, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'frank-miller');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -732,7 +749,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'frank-miller') c;
 
 -- Jeff Lemire (7)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('jeff-lemire', 'Jeff Lemire', 'Do interior do Canadá ao espaço: famílias quebradas, solidão e ficção científica.', 'quadrinhos', 120, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('jeff-lemire', 'Jeff Lemire', 'Do interior do Canadá ao espaço: famílias quebradas, solidão e ficção científica.', 'quadrinhos', 121, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'jeff-lemire');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -749,7 +766,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'jeff-lemire') c;
 
 -- Star Wars em ordem cronológica (21)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('star-wars', 'Star Wars em ordem cronológica', 'Da Alta República à queda do Império e além, na ordem em que a história acontece.', 'ordem-livros', 121, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('star-wars', 'Star Wars em ordem cronológica', 'Da Alta República à queda do Império e além, na ordem em que a história acontece.', 'ordem-livros', 122, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'star-wars');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -780,7 +797,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'star-wars') c;
 
 -- Ficção científica em HQ (19)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('hqs-ficcao-cientifica', 'Ficção científica em HQ', 'Viagens no tempo, robôs, naves e futuros que deram errado.', 'quadrinhos', 122, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('hqs-ficcao-cientifica', 'Ficção científica em HQ', 'Viagens no tempo, robôs, naves e futuros que deram errado.', 'quadrinhos', 123, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'hqs-ficcao-cientifica');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -809,7 +826,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'hqs-ficcao-cientifica') c;
 
 -- Fantasia e aventura em HQ (17)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('hqs-fantasia', 'Fantasia e aventura em HQ', 'Espadas, deuses, dragões e mundos inventados.', 'quadrinhos', 123, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('hqs-fantasia', 'Fantasia e aventura em HQ', 'Espadas, deuses, dragões e mundos inventados.', 'quadrinhos', 124, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'hqs-fantasia');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -836,7 +853,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'hqs-fantasia') c;
 
 -- Terror, crime e mistério em HQ (26)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('hqs-terror-e-crime', 'Terror, crime e mistério em HQ', 'Detetives, cidades malditas, monstros e conspirações.', 'quadrinhos', 124, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('hqs-terror-e-crime', 'Terror, crime e mistério em HQ', 'Detetives, cidades malditas, monstros e conspirações.', 'quadrinhos', 125, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'hqs-terror-e-crime');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -872,7 +889,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'hqs-terror-e-crime') c;
 
 -- Faroeste em HQ (5)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('hqs-faroeste', 'Faroeste em HQ', 'Duelos, poeira e estrada: do faroeste clássico ao fantástico.', 'quadrinhos', 125, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('hqs-faroeste', 'Faroeste em HQ', 'Duelos, poeira e estrada: do faroeste clássico ao fantástico.', 'quadrinhos', 126, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'hqs-faroeste');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -887,7 +904,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'hqs-faroeste') c;
 
 -- Memórias e reportagens em HQ (31)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('hqs-vida-real', 'Memórias e reportagens em HQ', 'Histórias reais desenhadas: guerras, prisões, doenças, famílias e viagens.', 'quadrinhos', 126, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('hqs-vida-real', 'Memórias e reportagens em HQ', 'Histórias reais desenhadas: guerras, prisões, doenças, famílias e viagens.', 'quadrinhos', 127, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'hqs-vida-real');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -928,7 +945,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'hqs-vida-real') c;
 
 -- HQs para jovens leitores (27)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('hqs-jovens', 'HQs para jovens leitores', 'Escola, amizade, primeiro amor e aventura, para quem está começando nos quadrinhos.', 'quadrinhos', 127, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('hqs-jovens', 'HQs para jovens leitores', 'Escola, amizade, primeiro amor e aventura, para quem está começando nos quadrinhos.', 'quadrinhos', 128, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'hqs-jovens');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -965,7 +982,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'hqs-jovens') c;
 
 -- Graphic novels autorais (25)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('graphic-novels', 'Graphic novels autorais', 'Livros em quadrinhos sobre gente comum, memória, cidades e solidão, de autores com voz própria.', 'quadrinhos', 128, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('graphic-novels', 'Graphic novels autorais', 'Livros em quadrinhos sobre gente comum, memória, cidades e solidão, de autores com voz própria.', 'quadrinhos', 129, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'graphic-novels');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -1000,7 +1017,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'graphic-novels') c;
 
 -- Sucessos da Shonen Jump (51)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('shonen-jump', 'Sucessos da Shonen Jump', 'Séries que saíram na revista mais famosa do Japão, da era de Dragon Ball à de Jujutsu Kaisen.', 'mangas', 129, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('shonen-jump', 'Sucessos da Shonen Jump', 'Séries que saíram na revista mais famosa do Japão, da era de Dragon Ball à de Jujutsu Kaisen.', 'mangas', 130, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'shonen-jump');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -1061,7 +1078,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'shonen-jump') c;
 
 -- Ação e batalhas (47)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('mangas-de-acao', 'Ação e batalhas', 'Lutas, poderes e equipes improváveis, de séries que saíram em outras revistas.', 'mangas', 130, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('mangas-de-acao', 'Ação e batalhas', 'Lutas, poderes e equipes improváveis, de séries que saíram em outras revistas.', 'mangas', 131, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'mangas-de-acao');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -1118,7 +1135,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'mangas-de-acao') c;
 
 -- Dragon Ball e Akira Toriyama (4)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('dragon-ball', 'Dragon Ball e Akira Toriyama', 'Goku, a robô Arale e o deserto de Sand Land: os mundos de Akira Toriyama.', 'mangas', 131, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('dragon-ball', 'Dragon Ball e Akira Toriyama', 'Goku, a robô Arale e o deserto de Sand Land: os mundos de Akira Toriyama.', 'mangas', 132, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'dragon-ball');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -1132,7 +1149,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'dragon-ball') c;
 
 -- Fantasia e outros mundos (40)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('mangas-de-fantasia', 'Fantasia e outros mundos', 'Masmorras, magia, deuses e gente comum que acorda em outro mundo.', 'mangas', 132, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('mangas-de-fantasia', 'Fantasia e outros mundos', 'Masmorras, magia, deuses e gente comum que acorda em outro mundo.', 'mangas', 133, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'mangas-de-fantasia');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -1182,7 +1199,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'mangas-de-fantasia') c;
 
 -- Ficção científica e robôs (29)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('mangas-de-ficcao-cientifica', 'Ficção científica e robôs', 'Do primeiro robô de Tezuka à Neo-Tóquio de Akira: máquinas, espaço e futuro.', 'mangas', 133, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('mangas-de-ficcao-cientifica', 'Ficção científica e robôs', 'Do primeiro robô de Tezuka à Neo-Tóquio de Akira: máquinas, espaço e futuro.', 'mangas', 134, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'mangas-de-ficcao-cientifica');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -1221,7 +1238,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'mangas-de-ficcao-cientifica') c;
 
 -- Junji Ito e o terror japonês (19)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('junji-ito-e-terror', 'Junji Ito e o terror japonês', 'Espirais, fantasmas e pesadelos: mangás para ler com a luz acesa.', 'mangas', 134, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('junji-ito-e-terror', 'Junji Ito e o terror japonês', 'Espirais, fantasmas e pesadelos: mangás para ler com a luz acesa.', 'mangas', 135, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'junji-ito-e-terror');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -1250,7 +1267,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'junji-ito-e-terror') c;
 
 -- Suspense e mistério (19)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('mangas-de-suspense', 'Suspense e mistério', 'Assassinos, conspirações e jogos mentais que prendem até o último capítulo.', 'mangas', 135, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('mangas-de-suspense', 'Suspense e mistério', 'Assassinos, conspirações e jogos mentais que prendem até o último capítulo.', 'mangas', 136, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'mangas-de-suspense');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -1279,7 +1296,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'mangas-de-suspense') c;
 
 -- Romance (41)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('mangas-de-romance', 'Romance', 'Primeiros amores, triângulos e comédias românticas.', 'mangas', 136, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('mangas-de-romance', 'Romance', 'Primeiros amores, triângulos e comédias românticas.', 'mangas', 137, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'mangas-de-romance');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -1330,7 +1347,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'mangas-de-romance') c;
 
 -- Garotas mágicas (5)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('garotas-magicas', 'Garotas mágicas', 'Transformações, cartas e amizade: as heroínas que marcaram os anos 90 e as que vieram depois.', 'mangas', 137, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('garotas-magicas', 'Garotas mágicas', 'Transformações, cartas e amizade: as heroínas que marcaram os anos 90 e as que vieram depois.', 'mangas', 138, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'garotas-magicas');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -1345,7 +1362,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'garotas-magicas') c;
 
 -- Esporte e competição (17)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('mangas-de-esporte', 'Esporte e competição', 'Quadra, campo, tatame e tabuleiro: treino, derrota e revanche.', 'mangas', 138, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('mangas-de-esporte', 'Esporte e competição', 'Quadra, campo, tatame e tabuleiro: treino, derrota e revanche.', 'mangas', 139, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'mangas-de-esporte');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -1372,7 +1389,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'mangas-de-esporte') c;
 
 -- Cotidiano e comédia (24)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('mangas-do-cotidiano', 'Cotidiano e comédia', 'Histórias leves sobre escola, comida, trabalho, arte e família.', 'mangas', 139, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('mangas-do-cotidiano', 'Cotidiano e comédia', 'Histórias leves sobre escola, comida, trabalho, arte e família.', 'mangas', 140, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'mangas-do-cotidiano');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -1406,7 +1423,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'mangas-do-cotidiano') c;
 
 -- Samurais e história (18)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('mangas-historicos', 'Samurais e história', 'Do Japão feudal à Segunda Guerra, com passagens pela China, pela Ásia Central e pela Inglaterra.', 'mangas', 140, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('mangas-historicos', 'Samurais e história', 'Do Japão feudal à Segunda Guerra, com passagens pela China, pela Ásia Central e pela Inglaterra.', 'mangas', 141, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'mangas-historicos');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -1434,7 +1451,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'mangas-historicos') c;
 
 -- CLAMP (9)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('clamp', 'CLAMP', 'O quarteto de autoras de Sakura, Chobits e Tsubasa, com histórias que se cruzam entre si.', 'mangas', 141, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('clamp', 'CLAMP', 'O quarteto de autoras de Sakura, Chobits e Tsubasa, com histórias que se cruzam entre si.', 'mangas', 142, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'clamp');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -1453,7 +1470,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'clamp') c;
 
 -- Osamu Tezuka (11)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('osamu-tezuka', 'Osamu Tezuka', 'O autor que deu forma ao mangá moderno, do menino robô às histórias para adultos.', 'mangas', 142, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('osamu-tezuka', 'Osamu Tezuka', 'O autor que deu forma ao mangá moderno, do menino robô às histórias para adultos.', 'mangas', 143, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'osamu-tezuka');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -1474,7 +1491,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'osamu-tezuka') c;
 
 -- Naoki Urasawa (6)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('naoki-urasawa', 'Naoki Urasawa', 'Suspense de fôlego longo, com personagens que ninguém esquece.', 'mangas', 143, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('naoki-urasawa', 'Naoki Urasawa', 'Suspense de fôlego longo, com personagens que ninguém esquece.', 'mangas', 144, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'naoki-urasawa');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -1490,7 +1507,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'naoki-urasawa') c;
 
 -- Rumiko Takahashi (5)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('rumiko-takahashi', 'Rumiko Takahashi', 'Comédia, romance e folclore pela autora de Inuyasha e Ranma.', 'mangas', 144, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('rumiko-takahashi', 'Rumiko Takahashi', 'Comédia, romance e folclore pela autora de Inuyasha e Ranma.', 'mangas', 145, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'rumiko-takahashi');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -1505,7 +1522,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'rumiko-takahashi') c;
 
 -- Mestres do mangá (26)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('mestres-do-manga', 'Mestres do mangá', 'Autores com obra própria reconhecível, reunidos por nome.', 'mangas', 145, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('mestres-do-manga', 'Mestres do mangá', 'Autores com obra própria reconhecível, reunidos por nome.', 'mangas', 146, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'mestres-do-manga');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -1541,7 +1558,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'mestres-do-manga') c;
 
 -- Harry Potter e o mundo bruxo (11)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('harry-potter', 'Harry Potter e o mundo bruxo', 'Os sete livros na ordem, a peça e os livros da biblioteca de Hogwarts.', 'ordem-livros', 146, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('harry-potter', 'Harry Potter e o mundo bruxo', 'Os sete livros na ordem, a peça e os livros da biblioteca de Hogwarts.', 'ordem-livros', 147, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'harry-potter');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -1562,7 +1579,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'harry-potter') c;
 
 -- Percy Jackson e os mundos de Rick Riordan (27)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('percy-jackson', 'Percy Jackson e os mundos de Rick Riordan', 'Deuses gregos, romanos, egípcios e nórdicos soltos no mundo de hoje, com cada série na ordem.', 'ordem-livros', 147, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('percy-jackson', 'Percy Jackson e os mundos de Rick Riordan', 'Deuses gregos, romanos, egípcios e nórdicos soltos no mundo de hoje, com cada série na ordem.', 'ordem-livros', 148, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'percy-jackson');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -1598,8 +1615,8 @@ select c.id, l.id, v.posicao, v.secao from (values
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'percy-jackson') c;
 
--- Tolkien e a Terra-média (11)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('terra-media', 'Tolkien e a Terra-média', 'Da criação do mundo à queda de Sauron, na ordem em que a história acontece. Para começar, muita gente prefere O Hobbit.', 'ordem-livros', 148, true)
+-- Tolkien e a Terra-média (12)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('terra-media', 'Tolkien e a Terra-média', 'Da criação do mundo à queda de Sauron, na ordem em que a história acontece. Para começar, muita gente prefere O Hobbit.', 'ordem-livros', 149, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'terra-media');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -1614,13 +1631,14 @@ select c.id, l.id, v.posicao, v.secao from (values
   ('OL-OL27479W', 7, 'A Terceira Era'),
   ('OL-OL27455W', 8, 'A Terceira Era'),
   ('OL-OL27448W', 9, 'Outras edições e textos'),
-  ('OL-OL27512W', 10, 'Outras edições e textos')
+  ('OL-OL27512W', 10, 'Outras edições e textos'),
+  ('OL-OL27503W', 11, 'Outras edições e textos')
 ) v(codigo, posicao, secao)
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'terra-media') c;
 
 -- Duna (7)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('duna', 'Duna', 'A saga de Arrakis na ordem em que a história acontece. Se for a sua primeira vez, comece por Duna.', 'ordem-livros', 149, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('duna', 'Duna', 'A saga de Arrakis na ordem em que a história acontece. Se for a sua primeira vez, comece por Duna.', 'ordem-livros', 150, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'duna');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -1637,7 +1655,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'duna') c;
 
 -- Jogos Vorazes (4)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('jogos-vorazes', 'Jogos Vorazes', 'Panem na ordem em que a história acontece, da juventude de Snow à revolta.', 'ordem-livros', 150, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('jogos-vorazes', 'Jogos Vorazes', 'Panem na ordem em que a história acontece, da juventude de Snow à revolta.', 'ordem-livros', 151, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'jogos-vorazes');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -1651,7 +1669,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'jogos-vorazes') c;
 
 -- O Guia do Mochileiro das Galáxias (6)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('mochileiro-das-galaxias', 'O Guia do Mochileiro das Galáxias', 'A trilogia de seis livros: cinco de Douglas Adams e o que Eoin Colfer escreveu depois.', 'sagas', 151, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('mochileiro-das-galaxias', 'O Guia do Mochileiro das Galáxias', 'A trilogia de seis livros: cinco de Douglas Adams e o que Eoin Colfer escreveu depois.', 'sagas', 152, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'mochileiro-das-galaxias');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -1667,7 +1685,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'mochileiro-das-galaxias') c;
 
 -- A Torre Negra (8)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('torre-negra', 'A Torre Negra', 'O pistoleiro Roland atrás do homem de preto, na saga mais longa de Stephen King.', 'ordem-livros', 152, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('torre-negra', 'A Torre Negra', 'O pistoleiro Roland atrás do homem de preto, na saga mais longa de Stephen King.', 'ordem-livros', 153, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'torre-negra');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -1684,8 +1702,8 @@ select c.id, l.id, v.posicao, v.secao from (values
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'torre-negra') c;
 
--- Terry Pratchett e o Discworld (8)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('discworld', 'Terry Pratchett e o Discworld', 'Um mundo em forma de disco, bruxas teimosas e a Morte com senso de humor.', 'sagas', 153, true)
+-- Terry Pratchett e o Discworld (9)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('discworld', 'Terry Pratchett e o Discworld', 'Um mundo em forma de disco, bruxas teimosas e a Morte com senso de humor.', 'sagas', 154, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'discworld');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -1694,16 +1712,17 @@ select c.id, l.id, v.posicao, v.secao from (values
   ('OL-OL453680W', 1, null),
   ('OL-OL453670W', 2, null),
   ('OL-OL453658W', 3, null),
-  ('OL-OL453936W', 4, null),
-  ('OL-OL453697W', 5, null),
-  ('OL-OL453748W', 6, null),
-  ('OL-OL453885W', 7, null)
+  ('OL-OL453661W', 4, null),
+  ('OL-OL453936W', 5, null),
+  ('OL-OL453697W', 6, null),
+  ('OL-OL453748W', 7, null),
+  ('OL-OL453885W', 8, null)
 ) v(codigo, posicao, secao)
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'discworld') c;
 
--- Vampiros e lobisomens (23)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('vampiros-e-lobisomens', 'Vampiros e lobisomens', 'Crepúsculo, Diários do Vampiro e outras séries de sangue, presas e lua cheia.', 'sagas', 154, true)
+-- Vampiros e lobisomens (24)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('vampiros-e-lobisomens', 'Vampiros e lobisomens', 'Crepúsculo, Diários do Vampiro e outras séries de sangue, presas e lua cheia.', 'sagas', 155, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'vampiros-e-lobisomens');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -1711,32 +1730,33 @@ select c.id, l.id, v.posicao, v.secao from (values
   ('OL-OL5720023W', 0, 'Crepúsculo'),
   ('OL-OL5720027W', 1, 'Crepúsculo'),
   ('OL-OL5720022W', 2, 'Crepúsculo'),
-  ('OL-OL277730W', 3, 'Diários do Vampiro'),
-  ('OL-OL4444230W', 4, 'Diários do Vampiro'),
-  ('OL-OL4444210W', 5, 'Diários do Vampiro'),
-  ('OL-OL14982396W', 6, 'Diários do Vampiro'),
-  ('OL-OL15621360W', 7, 'Diários do Vampiro'),
-  ('OL-OL16099563W', 8, 'Diários do Vampiro'),
-  ('OL-OL5682781W', 9, 'Mercy Thompson'),
-  ('OL-OL5682778W', 10, 'Mercy Thompson'),
-  ('OL-OL5682786W', 11, 'Mercy Thompson'),
-  ('OL-OL14906097W', 12, 'Mercy Thompson'),
-  ('OL-OL15672855W', 13, 'Mercy Thompson'),
-  ('OL-OL19754723W', 14, 'Outros vampiros'),
-  ('OL-OL24210358W', 15, 'Outros vampiros'),
-  ('OL-OL77819W', 16, 'Outros vampiros'),
-  ('OL-OL20148554W', 17, 'Outros vampiros'),
-  ('OL-OL81632W', 18, 'Outros vampiros'),
-  ('OL-OL3521974W', 19, 'Outros vampiros'),
-  ('OL-OL85892W', 20, 'Outros vampiros'),
-  ('OL-OL2895536W', 21, 'Outros vampiros'),
-  ('OL-OL77826W', 22, 'Outros vampiros')
+  ('OL-OL15166934W', 3, 'Crepúsculo'),
+  ('OL-OL277730W', 4, 'Diários do Vampiro'),
+  ('OL-OL4444230W', 5, 'Diários do Vampiro'),
+  ('OL-OL4444210W', 6, 'Diários do Vampiro'),
+  ('OL-OL14982396W', 7, 'Diários do Vampiro'),
+  ('OL-OL15621360W', 8, 'Diários do Vampiro'),
+  ('OL-OL16099563W', 9, 'Diários do Vampiro'),
+  ('OL-OL5682781W', 10, 'Mercy Thompson'),
+  ('OL-OL5682778W', 11, 'Mercy Thompson'),
+  ('OL-OL5682786W', 12, 'Mercy Thompson'),
+  ('OL-OL14906097W', 13, 'Mercy Thompson'),
+  ('OL-OL15672855W', 14, 'Mercy Thompson'),
+  ('OL-OL19754723W', 15, 'Outros vampiros'),
+  ('OL-OL24210358W', 16, 'Outros vampiros'),
+  ('OL-OL77819W', 17, 'Outros vampiros'),
+  ('OL-OL20148554W', 18, 'Outros vampiros'),
+  ('OL-OL81632W', 19, 'Outros vampiros'),
+  ('OL-OL3521974W', 20, 'Outros vampiros'),
+  ('OL-OL85892W', 21, 'Outros vampiros'),
+  ('OL-OL2895536W', 22, 'Outros vampiros'),
+  ('OL-OL77826W', 23, 'Outros vampiros')
 ) v(codigo, posicao, secao)
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'vampiros-e-lobisomens') c;
 
--- Outras sagas de fantasia (66)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('sagas-de-fantasia', 'Outras sagas de fantasia', 'Séries para quem quer morar num mundo inventado por muitos livros.', 'sagas', 155, true)
+-- Outras sagas de fantasia (68)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('sagas-de-fantasia', 'Outras sagas de fantasia', 'Séries para quem quer morar num mundo inventado por muitos livros.', 'sagas', 156, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'sagas-de-fantasia');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -1768,51 +1788,53 @@ select c.id, l.id, v.posicao, v.secao from (values
   ('OL-OL8479869W', 24, 'A Crônica do Matador do Rei'),
   ('OL-OL5819895W', 25, 'Ciclo A Herança'),
   ('OL-OL5819886W', 26, 'Ciclo A Herança'),
-  ('OL-OL59801W', 27, 'Terramar'),
-  ('OL-OL59812W', 28, 'Terramar'),
-  ('OL-OL59798W', 29, 'Terramar'),
-  ('OL-OL554711W', 30, 'Mago'),
-  ('OL-OL554678W', 31, 'Mago'),
-  ('OL-OL554688W', 32, 'Mago'),
-  ('OL-OL5725956W', 33, 'Artemis Fowl'),
-  ('OL-OL5725964W', 34, 'Artemis Fowl'),
-  ('OL-OL5725977W', 35, 'Artemis Fowl'),
-  ('OL-OL16151508W', 36, 'As crianças peculiares'),
-  ('OL-OL19755108W', 37, 'As crianças peculiares'),
-  ('OL-OL20637387W', 38, 'As crianças peculiares'),
-  ('OL-OL19622246W', 39, 'As crianças peculiares'),
-  ('OL-OL13691568W', 40, 'Beautiful Creatures'),
-  ('OL-OL15399863W', 41, 'Beautiful Creatures'),
-  ('OL-OL16482203W', 42, 'Beautiful Creatures'),
-  ('OL-OL19075624W', 43, 'Crônicas da Quase-Noite'),
-  ('OL-OL20913736W', 44, 'Crônicas da Quase-Noite'),
-  ('OL-OL257943W', 45, 'As Crônicas de Gelo e Fogo'),
-  ('OL-OL257939W', 46, 'As Crônicas de Gelo e Fogo'),
-  ('OL-OL257914W', 47, 'As Crônicas de Gelo e Fogo'),
-  ('OL-OL257948W', 48, 'As Crônicas de Gelo e Fogo'),
-  ('OL-OL1955906W', 49, 'As Crônicas de Gelo e Fogo'),
-  ('OL-OL17553509W', 50, 'As Crônicas de Gelo e Fogo'),
-  ('OL-OL18016709W', 51, 'As Crônicas de Gelo e Fogo'),
-  ('OL-OL16607146W', 52, 'Trono de Vidro'),
-  ('OL-OL16809980W', 53, 'Trono de Vidro'),
-  ('OL-OL17718538W', 54, 'Trono de Vidro'),
-  ('OL-OL17625829W', 55, 'Trono de Vidro'),
-  ('OL-OL17352669W', 56, 'Corte de Espinhos e Rosas'),
-  ('OL-OL17860744W', 57, 'Corte de Espinhos e Rosas'),
-  ('OL-OL19655889W', 58, 'Corte de Espinhos e Rosas'),
-  ('OL-OL21726006W', 59, 'Os Instrumentos Mortais'),
-  ('OL-OL18154960W', 60, 'Os Instrumentos Mortais'),
-  ('OL-OL21716833W', 61, 'Os Instrumentos Mortais'),
-  ('OL-OL2577482W', 62, 'The Witcher'),
-  ('OL-OL2577486W', 63, 'The Witcher'),
-  ('OL-OL28996W', 64, 'Outros mundos'),
-  ('OL-OL17715454W', 65, 'Outros mundos')
+  ('OL-OL5819884W', 27, 'Ciclo A Herança'),
+  ('OL-OL16175854W', 28, 'Ciclo A Herança'),
+  ('OL-OL59801W', 29, 'Terramar'),
+  ('OL-OL59812W', 30, 'Terramar'),
+  ('OL-OL59798W', 31, 'Terramar'),
+  ('OL-OL554711W', 32, 'Mago'),
+  ('OL-OL554678W', 33, 'Mago'),
+  ('OL-OL554688W', 34, 'Mago'),
+  ('OL-OL5725956W', 35, 'Artemis Fowl'),
+  ('OL-OL5725964W', 36, 'Artemis Fowl'),
+  ('OL-OL5725977W', 37, 'Artemis Fowl'),
+  ('OL-OL16151508W', 38, 'As crianças peculiares'),
+  ('OL-OL19755108W', 39, 'As crianças peculiares'),
+  ('OL-OL20637387W', 40, 'As crianças peculiares'),
+  ('OL-OL19622246W', 41, 'As crianças peculiares'),
+  ('OL-OL13691568W', 42, 'Beautiful Creatures'),
+  ('OL-OL15399863W', 43, 'Beautiful Creatures'),
+  ('OL-OL16482203W', 44, 'Beautiful Creatures'),
+  ('OL-OL19075624W', 45, 'Crônicas da Quase-Noite'),
+  ('OL-OL20913736W', 46, 'Crônicas da Quase-Noite'),
+  ('OL-OL257943W', 47, 'As Crônicas de Gelo e Fogo'),
+  ('OL-OL257939W', 48, 'As Crônicas de Gelo e Fogo'),
+  ('OL-OL257914W', 49, 'As Crônicas de Gelo e Fogo'),
+  ('OL-OL257948W', 50, 'As Crônicas de Gelo e Fogo'),
+  ('OL-OL1955906W', 51, 'As Crônicas de Gelo e Fogo'),
+  ('OL-OL17553509W', 52, 'As Crônicas de Gelo e Fogo'),
+  ('OL-OL18016709W', 53, 'As Crônicas de Gelo e Fogo'),
+  ('OL-OL16607146W', 54, 'Trono de Vidro'),
+  ('OL-OL16809980W', 55, 'Trono de Vidro'),
+  ('OL-OL17718538W', 56, 'Trono de Vidro'),
+  ('OL-OL17625829W', 57, 'Trono de Vidro'),
+  ('OL-OL17352669W', 58, 'Corte de Espinhos e Rosas'),
+  ('OL-OL17860744W', 59, 'Corte de Espinhos e Rosas'),
+  ('OL-OL19655889W', 60, 'Corte de Espinhos e Rosas'),
+  ('OL-OL21726006W', 61, 'Os Instrumentos Mortais'),
+  ('OL-OL18154960W', 62, 'Os Instrumentos Mortais'),
+  ('OL-OL21716833W', 63, 'Os Instrumentos Mortais'),
+  ('OL-OL2577482W', 64, 'The Witcher'),
+  ('OL-OL2577486W', 65, 'The Witcher'),
+  ('OL-OL28996W', 66, 'Outros mundos'),
+  ('OL-OL17715454W', 67, 'Outros mundos')
 ) v(codigo, posicao, secao)
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'sagas-de-fantasia') c;
 
 -- Séries para rir e dar susto (38)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('series-infantis', 'Séries para rir e dar susto', 'Diário de um Banana, Goosebumps, Capitão Cueca e outras séries que fazem criança pedir o próximo.', 'sagas', 156, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('series-infantis', 'Séries para rir e dar susto', 'Diário de um Banana, Goosebumps, Capitão Cueca e outras séries que fazem criança pedir o próximo.', 'sagas', 157, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'series-infantis');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -1860,7 +1882,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'series-infantis') c;
 
 -- Livros de jogos, filmes e séries (10)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('jogos-e-telas', 'Livros de jogos, filmes e séries', 'Histórias que nasceram no videogame, no cinema, na TV ou na mesa de RPG.', 'sagas', 157, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('jogos-e-telas', 'Livros de jogos, filmes e séries', 'Histórias que nasceram no videogame, no cinema, na TV ou na mesa de RPG.', 'sagas', 158, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'jogos-e-telas');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -1880,7 +1902,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'jogos-e-telas') c;
 
 -- Stephen King (39)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('stephen-king', 'Stephen King', 'Terror, suspense e nostalgia: do primeiro romance, Carrie, aos casos de Holly Gibney.', 'autores', 158, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('stephen-king', 'Stephen King', 'Terror, suspense e nostalgia: do primeiro romance, Carrie, aos casos de Holly Gibney.', 'autores', 159, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'stephen-king');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -1929,7 +1951,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'stephen-king') c;
 
 -- Agatha Christie (15)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('agatha-christie', 'Agatha Christie', 'A rainha do crime: venenos, mansões e o detetive Hercule Poirot.', 'autores', 159, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('agatha-christie', 'Agatha Christie', 'A rainha do crime: venenos, mansões e o detetive Hercule Poirot.', 'autores', 160, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'agatha-christie');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -1954,7 +1976,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'agatha-christie') c;
 
 -- Sherlock Holmes (8)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('sherlock-holmes', 'Sherlock Holmes', 'O detetive da Baker Street nos livros de Arthur Conan Doyle.', 'autores', 160, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('sherlock-holmes', 'Sherlock Holmes', 'O detetive da Baker Street nos livros de Arthur Conan Doyle.', 'autores', 161, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'sherlock-holmes');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -1972,7 +1994,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'sherlock-holmes') c;
 
 -- Isaac Asimov (22)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('isaac-asimov', 'Isaac Asimov', 'Fundação, robôs e império: a história do futuro em ordem de série.', 'autores', 161, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('isaac-asimov', 'Isaac Asimov', 'Fundação, robôs e império: a história do futuro em ordem de série.', 'autores', 162, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'isaac-asimov');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -2004,7 +2026,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'isaac-asimov') c;
 
 -- Neil Gaiman (16)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('neil-gaiman', 'Neil Gaiman', 'Deuses, sonhos e portas secretas, em livros e em quadrinhos.', 'autores', 162, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('neil-gaiman', 'Neil Gaiman', 'Deuses, sonhos e portas secretas, em livros e em quadrinhos.', 'autores', 163, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'neil-gaiman');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -2030,7 +2052,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'neil-gaiman') c;
 
 -- Clarice Lispector (11)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('clarice-lispector', 'Clarice Lispector', 'Romances e contos sobre o instante em que tudo muda por dentro.', 'autores', 163, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('clarice-lispector', 'Clarice Lispector', 'Romances e contos sobre o instante em que tudo muda por dentro.', 'autores', 164, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'clarice-lispector');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -2051,7 +2073,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'clarice-lispector') c;
 
 -- Jorge Amado (7)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('jorge-amado', 'Jorge Amado', 'A Bahia de pescadores, meninos de rua, cozinheiras e santos.', 'autores', 164, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('jorge-amado', 'Jorge Amado', 'A Bahia de pescadores, meninos de rua, cozinheiras e santos.', 'autores', 165, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'jorge-amado');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -2067,8 +2089,8 @@ select c.id, l.id, v.posicao, v.secao from (values
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'jorge-amado') c;
 
--- Paulo Coelho (10)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('paulo-coelho', 'Paulo Coelho', 'Peregrinações, sinais e escolhas, do autor de O Alquimista.', 'autores', 165, true)
+-- Paulo Coelho (12)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('paulo-coelho', 'Paulo Coelho', 'Peregrinações, sinais e escolhas, do autor de O Alquimista.', 'autores', 166, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'paulo-coelho');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -2078,17 +2100,19 @@ select c.id, l.id, v.posicao, v.secao from (values
   ('OL-OL796480W', 2, null),
   ('OL-OL796473W', 3, null),
   ('OL-OL796580W', 4, null),
-  ('OL-OL796598W', 5, null),
-  ('OL-OL796581W', 6, null),
-  ('OL-OL796514W', 7, null),
-  ('OL-OL29317160W', 8, null),
-  ('OL-OL796582W', 9, null)
+  ('OL-OL796533W', 5, null),
+  ('OL-OL796598W', 6, null),
+  ('OL-OL796581W', 7, null),
+  ('OL-OL796514W', 8, null),
+  ('OL-OL24396402W', 9, null),
+  ('OL-OL29317160W', 10, null),
+  ('OL-OL796582W', 11, null)
 ) v(codigo, posicao, secao)
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'paulo-coelho') c;
 
 -- Gabriel García Márquez (5)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('gabriel-garcia-marquez', 'Gabriel García Márquez', 'Macondo e outros lugares onde o impossível é contado com naturalidade.', 'autores', 166, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('gabriel-garcia-marquez', 'Gabriel García Márquez', 'Macondo e outros lugares onde o impossível é contado com naturalidade.', 'autores', 167, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'gabriel-garcia-marquez');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -2103,7 +2127,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'gabriel-garcia-marquez') c;
 
 -- Mario Vargas Llosa (10)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('mario-vargas-llosa', 'Mario Vargas Llosa', 'O Peru, o poder e o desejo nos romances do Nobel de 2010.', 'autores', 167, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('mario-vargas-llosa', 'Mario Vargas Llosa', 'O Peru, o poder e o desejo nos romances do Nobel de 2010.', 'autores', 168, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'mario-vargas-llosa');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -2123,7 +2147,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'mario-vargas-llosa') c;
 
 -- Isabel Allende (5)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('isabel-allende', 'Isabel Allende', 'Famílias, fantasmas e a história do Chile.', 'autores', 168, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('isabel-allende', 'Isabel Allende', 'Famílias, fantasmas e a história do Chile.', 'autores', 169, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'isabel-allende');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -2138,7 +2162,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'isabel-allende') c;
 
 -- José Saramago (6)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('jose-saramago', 'José Saramago', 'O Nobel português e as suas perguntas: e se todo mundo ficasse cego?', 'autores', 169, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('jose-saramago', 'José Saramago', 'O Nobel português e as suas perguntas: e se todo mundo ficasse cego?', 'autores', 170, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'jose-saramago');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -2154,7 +2178,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'jose-saramago') c;
 
 -- Jane Austen (7)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('jane-austen', 'Jane Austen', 'Casamento, dinheiro e ironia na Inglaterra de 1800.', 'autores', 170, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('jane-austen', 'Jane Austen', 'Casamento, dinheiro e ironia na Inglaterra de 1800.', 'autores', 171, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'jane-austen');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -2171,7 +2195,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'jane-austen') c;
 
 -- Virginia Woolf (8)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('virginia-woolf', 'Virginia Woolf', 'O tempo e a consciência em romances que renovaram a prosa inglesa.', 'autores', 171, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('virginia-woolf', 'Virginia Woolf', 'O tempo e a consciência em romances que renovaram a prosa inglesa.', 'autores', 172, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'virginia-woolf');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -2189,7 +2213,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'virginia-woolf') c;
 
 -- Margaret Atwood (6)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('margaret-atwood', 'Margaret Atwood', 'Gilead, mitos revistos e futuros possíveis demais.', 'autores', 172, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('margaret-atwood', 'Margaret Atwood', 'Gilead, mitos revistos e futuros possíveis demais.', 'autores', 173, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'margaret-atwood');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -2205,7 +2229,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'margaret-atwood') c;
 
 -- Dan Brown (7)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('dan-brown', 'Dan Brown', 'Códigos, sociedades secretas e um professor que nunca dorme.', 'autores', 173, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('dan-brown', 'Dan Brown', 'Códigos, sociedades secretas e um professor que nunca dorme.', 'autores', 174, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'dan-brown');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -2222,7 +2246,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'dan-brown') c;
 
 -- Freida McFadden (7)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('freida-mcfadden', 'Freida McFadden', 'Suspense doméstico para ler numa sentada.', 'autores', 174, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('freida-mcfadden', 'Freida McFadden', 'Suspense doméstico para ler numa sentada.', 'autores', 175, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'freida-mcfadden');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -2239,7 +2263,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'freida-mcfadden') c;
 
 -- Harlan Coben (9)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('harlan-coben', 'Harlan Coben', 'Gente comum, segredos antigos e uma reviravolta por capítulo.', 'autores', 175, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('harlan-coben', 'Harlan Coben', 'Gente comum, segredos antigos e uma reviravolta por capítulo.', 'autores', 176, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'harlan-coben');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -2258,7 +2282,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'harlan-coben') c;
 
 -- Patricia Cornwell (7)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('patricia-cornwell', 'Patricia Cornwell', 'A legista Kay Scarpetta e os casos que só o corpo da vítima explica.', 'autores', 176, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('patricia-cornwell', 'Patricia Cornwell', 'A legista Kay Scarpetta e os casos que só o corpo da vítima explica.', 'autores', 177, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'patricia-cornwell');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -2275,7 +2299,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'patricia-cornwell') c;
 
 -- Comissário Maigret, de Georges Simenon (6)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('georges-simenon', 'Comissário Maigret, de Georges Simenon', 'O comissário de cachimbo que entende o criminoso antes de prendê-lo.', 'autores', 177, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('georges-simenon', 'Comissário Maigret, de Georges Simenon', 'O comissário de cachimbo que entende o criminoso antes de prendê-lo.', 'autores', 178, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'georges-simenon');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -2291,7 +2315,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'georges-simenon') c;
 
 -- John Grisham (6)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('john-grisham', 'John Grisham', 'Advogados, júris e dinheiro sujo.', 'autores', 178, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('john-grisham', 'John Grisham', 'Advogados, júris e dinheiro sujo.', 'autores', 179, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'john-grisham');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -2307,7 +2331,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'john-grisham') c;
 
 -- Nicholas Sparks (8)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('nicholas-sparks', 'Nicholas Sparks', 'Cartas, cidades pequenas e finais que pedem lenço.', 'autores', 179, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('nicholas-sparks', 'Nicholas Sparks', 'Cartas, cidades pequenas e finais que pedem lenço.', 'autores', 180, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'nicholas-sparks');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -2325,7 +2349,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'nicholas-sparks') c;
 
 -- Nora Roberts (6)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('nora-roberts', 'Nora Roberts', 'Romance com suspense, família e recomeço.', 'autores', 180, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('nora-roberts', 'Nora Roberts', 'Romance com suspense, família e recomeço.', 'autores', 181, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'nora-roberts');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -2341,7 +2365,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'nora-roberts') c;
 
 -- John Green (4)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('john-green', 'John Green', 'Adolescentes que pensam demais, se apaixonam e pegam a estrada.', 'autores', 181, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('john-green', 'John Green', 'Adolescentes que pensam demais, se apaixonam e pegam a estrada.', 'autores', 182, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'john-green');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -2355,7 +2379,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'john-green') c;
 
 -- Philip K. Dick (7)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('philip-k-dick', 'Philip K. Dick', 'O que é real? As histórias que inspiraram Blade Runner e O Homem do Castelo Alto.', 'autores', 182, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('philip-k-dick', 'Philip K. Dick', 'O que é real? As histórias que inspiraram Blade Runner e O Homem do Castelo Alto.', 'autores', 183, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'philip-k-dick');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -2372,7 +2396,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'philip-k-dick') c;
 
 -- William Gibson (8)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('william-gibson', 'William Gibson', 'O inventor do ciberespaço, de Neuromancer aos futuros de Agência.', 'autores', 183, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('william-gibson', 'William Gibson', 'O inventor do ciberespaço, de Neuromancer aos futuros de Agência.', 'autores', 184, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'william-gibson');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -2389,25 +2413,26 @@ select c.id, l.id, v.posicao, v.secao from (values
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'william-gibson') c;
 
--- Arthur C. Clarke (7)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('arthur-c-clarke', 'Arthur C. Clarke', 'Da Odisseia no Espaço ao fim da infância da humanidade.', 'autores', 184, true)
+-- Arthur C. Clarke (8)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('arthur-c-clarke', 'Arthur C. Clarke', 'Da Odisseia no Espaço ao fim da infância da humanidade.', 'autores', 185, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'arthur-c-clarke');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
 select c.id, l.id, v.posicao, v.secao from (values
   ('OL-OL17365W', 0, null),
   ('OL-OL17391W', 1, null),
-  ('OL-OL17409W', 2, null),
-  ('OL-OL17415W', 3, null),
-  ('OL-OL17400W', 4, null),
-  ('OL-OL17402W', 5, null),
-  ('OL-OL17417W', 6, null)
+  ('OL-OL17408W', 2, null),
+  ('OL-OL17409W', 3, null),
+  ('OL-OL17415W', 4, null),
+  ('OL-OL17400W', 5, null),
+  ('OL-OL17402W', 6, null),
+  ('OL-OL17417W', 7, null)
 ) v(codigo, posicao, secao)
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'arthur-c-clarke') c;
 
 -- Ursula K. Le Guin (7)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('ursula-k-le-guin', 'Ursula K. Le Guin', 'Antropologia de outros planetas e a magia de Terramar.', 'autores', 185, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('ursula-k-le-guin', 'Ursula K. Le Guin', 'Antropologia de outros planetas e a magia de Terramar.', 'autores', 186, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'ursula-k-le-guin');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -2424,7 +2449,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'ursula-k-le-guin') c;
 
 -- Brandon Sanderson (10)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('brandon-sanderson', 'Brandon Sanderson', 'Sistemas de magia, reviravoltas e naves, separados por série.', 'autores', 186, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('brandon-sanderson', 'Brandon Sanderson', 'Sistemas de magia, reviravoltas e naves, separados por série.', 'autores', 187, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'brandon-sanderson');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -2444,7 +2469,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'brandon-sanderson') c;
 
 -- Michael Crichton (5)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('michael-crichton', 'Michael Crichton', 'Ciência de ponta que sai do controle, com ou sem dinossauros.', 'autores', 187, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('michael-crichton', 'Michael Crichton', 'Ciência de ponta que sai do controle, com ou sem dinossauros.', 'autores', 188, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'michael-crichton');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -2458,8 +2483,8 @@ select c.id, l.id, v.posicao, v.secao from (values
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'michael-crichton') c;
 
--- Júlio Verne (5)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('julio-verne', 'Júlio Verne', 'Ao fundo do mar, ao centro da Terra e em volta do mundo.', 'autores', 188, true)
+-- Júlio Verne (12)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('julio-verne', 'Júlio Verne', 'Ao fundo do mar, ao centro da Terra e em volta do mundo.', 'autores', 189, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'julio-verne');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -2467,14 +2492,21 @@ select c.id, l.id, v.posicao, v.secao from (values
   ('ENT-0008', 0, null),
   ('OL-OL1099513W', 1, null),
   ('ENT-0012', 2, null),
-  ('OL-OL1099915W', 3, null),
-  ('OL-OL35120170W', 4, null)
+  ('OL-OL20940863W', 3, null),
+  ('OL-OL1099915W', 4, null),
+  ('OL-OL1100020W', 5, null),
+  ('OL-OL35120170W', 6, null),
+  ('OL-OL24203947W', 7, null),
+  ('OL-OL1099995W', 8, null),
+  ('OL-OL1099976W', 9, null),
+  ('OL-OL1099693W', 10, null),
+  ('OL-OL1100004W', 11, null)
 ) v(codigo, posicao, secao)
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'julio-verne') c;
 
 -- Kurt Vonnegut (4)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('kurt-vonnegut', 'Kurt Vonnegut', 'Humor triste contra a guerra e a estupidez.', 'autores', 189, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('kurt-vonnegut', 'Kurt Vonnegut', 'Humor triste contra a guerra e a estupidez.', 'autores', 190, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'kurt-vonnegut');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -2488,7 +2520,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'kurt-vonnegut') c;
 
 -- Roald Dahl (7)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('roald-dahl', 'Roald Dahl', 'Chocolate, gigantes e bruxas: crianças espertas contra adultos horríveis.', 'autores', 190, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('roald-dahl', 'Roald Dahl', 'Chocolate, gigantes e bruxas: crianças espertas contra adultos horríveis.', 'autores', 191, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'roald-dahl');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -2505,7 +2537,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'roald-dahl') c;
 
 -- Carl Sagan (10)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('carl-sagan', 'Carl Sagan', 'O astrônomo que ensinou milhões de pessoas a olhar para cima.', 'autores', 191, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('carl-sagan', 'Carl Sagan', 'O astrônomo que ensinou milhões de pessoas a olhar para cima.', 'autores', 192, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'carl-sagan');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -2525,7 +2557,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'carl-sagan') c;
 
 -- Oliver Sacks (5)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('oliver-sacks', 'Oliver Sacks', 'Casos clínicos contados como histórias humanas.', 'autores', 192, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('oliver-sacks', 'Oliver Sacks', 'Casos clínicos contados como histórias humanas.', 'autores', 193, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'oliver-sacks');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -2539,8 +2571,8 @@ select c.id, l.id, v.posicao, v.secao from (values
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'oliver-sacks') c;
 
--- Suspense e policial (192)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('suspense-e-policial', 'Suspense e policial', 'Detetives, assassinos, espiões e tribunais, dos clássicos aos lançamentos.', 'generos', 193, true)
+-- Suspense e policial (201)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('suspense-e-policial', 'Suspense e policial', 'Detetives, assassinos, espiões e tribunais, dos clássicos aos lançamentos.', 'generos', 194, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'suspense-e-policial');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -2673,76 +2705,85 @@ select c.id, l.id, v.posicao, v.secao from (values
   ('OL-OL17362473W', 125, 'Espionagem, conspiração e tribunal'),
   ('OL-OL40875W', 126, 'Mais suspense'),
   ('OL-OL13537898W', 127, 'Mais suspense'),
-  ('OL-OL106075W', 128, 'Mais suspense'),
-  ('OL-OL5591827W', 129, 'Mais suspense'),
-  ('OL-OL36633W', 130, 'Mais suspense'),
-  ('OL-OL3295516W', 131, 'Mais suspense'),
-  ('OL-OL85753W', 132, 'Mais suspense'),
-  ('OL-OL2446116W', 133, 'Mais suspense'),
-  ('OL-OL149171W', 134, 'Mais suspense'),
-  ('OL-OL1807144W', 135, 'Mais suspense'),
-  ('OL-OL46913W', 136, 'Mais suspense'),
-  ('OL-OL8996439W', 137, 'Mais suspense'),
-  ('OL-OL263301W', 138, 'Mais suspense'),
-  ('OL-OL46881W', 139, 'Mais suspense'),
-  ('OL-OL12989W', 140, 'Mais suspense'),
-  ('OL-OL50450W', 141, 'Mais suspense'),
-  ('OL-OL3754941W', 142, 'Mais suspense'),
-  ('OL-OL46876W', 143, 'Mais suspense'),
-  ('OL-OL553752W', 144, 'Mais suspense'),
-  ('OL-OL76984W', 145, 'Mais suspense'),
-  ('OL-OL81629W', 146, 'Mais suspense'),
-  ('OL-OL81609W', 147, 'Mais suspense'),
-  ('OL-OL41243W', 148, 'Mais suspense'),
-  ('OL-OL111471W', 149, 'Mais suspense'),
-  ('OL-OL32195W', 150, 'Mais suspense'),
-  ('OL-OL15673515W', 151, 'Mais suspense'),
-  ('OL-OL81596W', 152, 'Mais suspense'),
-  ('OL-OL278437W', 153, 'Mais suspense'),
-  ('OL-OL1902467W', 154, 'Mais suspense'),
-  ('OL-OL22914W', 155, 'Mais suspense'),
-  ('OL-OL167160W', 156, 'Mais suspense'),
-  ('OL-OL1902472W', 157, 'Mais suspense'),
-  ('OL-OL15014715W', 158, 'Mais suspense'),
-  ('OL-OL5962664W', 159, 'Mais suspense'),
-  ('OL-OL6036830W', 160, 'Mais suspense'),
-  ('OL-OL111472W', 161, 'Mais suspense'),
-  ('OL-OL1914078W', 162, 'Mais suspense'),
-  ('OL-OL1909144W', 163, 'Mais suspense'),
-  ('OL-OL1807045W', 164, 'Mais suspense'),
-  ('OL-OL119430W', 165, 'Mais suspense'),
-  ('OL-OL276726W', 166, 'Mais suspense'),
-  ('OL-OL3475315W', 167, 'Mais suspense'),
-  ('OL-OL41251W', 168, 'Mais suspense'),
-  ('OL-OL15119838W', 169, 'Mais suspense'),
-  ('OL-OL14917748W', 170, 'Mais suspense'),
-  ('OL-OL17351965W', 171, 'Mais suspense'),
-  ('OL-OL16151508W', 172, 'Mais suspense'),
-  ('OL-OL16803046W', 173, 'Mais suspense'),
-  ('OL-OL16802476W', 174, 'Mais suspense'),
-  ('OL-OL16806416W', 175, 'Mais suspense'),
-  ('OL-OL16810597W', 176, 'Mais suspense'),
-  ('OL-OL17268007W', 177, 'Mais suspense'),
-  ('OL-OL17268037W', 178, 'Mais suspense'),
-  ('OL-OL19669891W', 179, 'Mais suspense'),
-  ('OL-OL17358795W', 180, 'Mais suspense'),
-  ('OL-OL20036652W', 181, 'Mais suspense'),
-  ('OL-OL20022567W', 182, 'Mais suspense'),
-  ('OL-OL19333591W', 183, 'Mais suspense'),
-  ('OL-OL19330477W', 184, 'Mais suspense'),
-  ('OL-OL17937105W', 185, 'Mais suspense'),
-  ('OL-OL21693958W', 186, 'Mais suspense'),
-  ('OL-OL20663157W', 187, 'Mais suspense'),
-  ('OL-OL20650641W', 188, 'Mais suspense'),
-  ('OL-OL24229351W', 189, 'Mais suspense'),
-  ('OL-OL36213841W', 190, 'Mais suspense'),
-  ('OL-OL34057778W', 191, 'Mais suspense')
+  ('OL-OL76487W', 128, 'Mais suspense'),
+  ('OL-OL106075W', 129, 'Mais suspense'),
+  ('OL-OL5591827W', 130, 'Mais suspense'),
+  ('OL-OL36633W', 131, 'Mais suspense'),
+  ('OL-OL3295516W', 132, 'Mais suspense'),
+  ('OL-OL85753W', 133, 'Mais suspense'),
+  ('OL-OL2446116W', 134, 'Mais suspense'),
+  ('OL-OL85745W', 135, 'Mais suspense'),
+  ('OL-OL15008W', 136, 'Mais suspense'),
+  ('OL-OL15028W', 137, 'Mais suspense'),
+  ('OL-OL149171W', 138, 'Mais suspense'),
+  ('OL-OL1807144W', 139, 'Mais suspense'),
+  ('OL-OL134834W', 140, 'Mais suspense'),
+  ('OL-OL46913W', 141, 'Mais suspense'),
+  ('OL-OL8996439W', 142, 'Mais suspense'),
+  ('OL-OL1673260W', 143, 'Mais suspense'),
+  ('OL-OL263301W', 144, 'Mais suspense'),
+  ('OL-OL46881W', 145, 'Mais suspense'),
+  ('OL-OL4321141W', 146, 'Mais suspense'),
+  ('OL-OL12989W', 147, 'Mais suspense'),
+  ('OL-OL50450W', 148, 'Mais suspense'),
+  ('OL-OL3754941W', 149, 'Mais suspense'),
+  ('OL-OL46876W', 150, 'Mais suspense'),
+  ('OL-OL553752W', 151, 'Mais suspense'),
+  ('OL-OL76984W', 152, 'Mais suspense'),
+  ('OL-OL81629W', 153, 'Mais suspense'),
+  ('OL-OL81609W', 154, 'Mais suspense'),
+  ('OL-OL41243W', 155, 'Mais suspense'),
+  ('OL-OL111471W', 156, 'Mais suspense'),
+  ('OL-OL32195W', 157, 'Mais suspense'),
+  ('OL-OL15673515W', 158, 'Mais suspense'),
+  ('OL-OL81596W', 159, 'Mais suspense'),
+  ('OL-OL278437W', 160, 'Mais suspense'),
+  ('OL-OL1902467W', 161, 'Mais suspense'),
+  ('OL-OL22914W', 162, 'Mais suspense'),
+  ('OL-OL167160W', 163, 'Mais suspense'),
+  ('OL-OL1902472W', 164, 'Mais suspense'),
+  ('OL-OL15014715W', 165, 'Mais suspense'),
+  ('OL-OL5962664W', 166, 'Mais suspense'),
+  ('OL-OL6036830W', 167, 'Mais suspense'),
+  ('OL-OL111472W', 168, 'Mais suspense'),
+  ('OL-OL1914078W', 169, 'Mais suspense'),
+  ('OL-OL3968346W', 170, 'Mais suspense'),
+  ('OL-OL1909144W', 171, 'Mais suspense'),
+  ('OL-OL1807045W', 172, 'Mais suspense'),
+  ('OL-OL119430W', 173, 'Mais suspense'),
+  ('OL-OL276726W', 174, 'Mais suspense'),
+  ('OL-OL3475315W', 175, 'Mais suspense'),
+  ('OL-OL15165640W', 176, 'Mais suspense'),
+  ('OL-OL41251W', 177, 'Mais suspense'),
+  ('OL-OL15119838W', 178, 'Mais suspense'),
+  ('OL-OL14917748W', 179, 'Mais suspense'),
+  ('OL-OL17351965W', 180, 'Mais suspense'),
+  ('OL-OL16151508W', 181, 'Mais suspense'),
+  ('OL-OL16803046W', 182, 'Mais suspense'),
+  ('OL-OL16802476W', 183, 'Mais suspense'),
+  ('OL-OL16806416W', 184, 'Mais suspense'),
+  ('OL-OL16810597W', 185, 'Mais suspense'),
+  ('OL-OL17268007W', 186, 'Mais suspense'),
+  ('OL-OL17268037W', 187, 'Mais suspense'),
+  ('OL-OL19669891W', 188, 'Mais suspense'),
+  ('OL-OL17358795W', 189, 'Mais suspense'),
+  ('OL-OL20036652W', 190, 'Mais suspense'),
+  ('OL-OL20022567W', 191, 'Mais suspense'),
+  ('OL-OL19333591W', 192, 'Mais suspense'),
+  ('OL-OL19330477W', 193, 'Mais suspense'),
+  ('OL-OL17937105W', 194, 'Mais suspense'),
+  ('OL-OL21693958W', 195, 'Mais suspense'),
+  ('OL-OL20663157W', 196, 'Mais suspense'),
+  ('OL-OL20650641W', 197, 'Mais suspense'),
+  ('OL-OL24229351W', 198, 'Mais suspense'),
+  ('OL-OL36213841W', 199, 'Mais suspense'),
+  ('OL-OL34057778W', 200, 'Mais suspense')
 ) v(codigo, posicao, secao)
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'suspense-e-policial') c;
 
--- Terror (70)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('terror', 'Terror', 'Casas assombradas, vampiros, possessões e medo de verdade.', 'generos', 194, true)
+-- Terror (77)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('terror', 'Terror', 'Casas assombradas, vampiros, possessões e medo de verdade.', 'generos', 195, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'terror');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -2761,68 +2802,75 @@ select c.id, l.id, v.posicao, v.secao from (values
   ('OL-OL2895536W', 11, 'Clássicos do medo'),
   ('OL-OL8127201W', 12, 'Clássicos do medo'),
   ('OL-OL3171087W', 13, 'Clássicos do medo'),
-  ('OL-OL17857318W', 14, 'Terror de hoje'),
-  ('OL-OL24320550W', 15, 'Terror de hoje'),
-  ('OL-OL16802476W', 16, 'Terror de hoje'),
-  ('OL-OL32195W', 17, 'Terror de hoje'),
-  ('OL-OL17638650W', 18, 'Terror de hoje'),
-  ('OL-OL19333591W', 19, 'Terror de hoje'),
-  ('OL-OL27963469W', 20, 'Terror de hoje'),
-  ('OL-OL77826W', 21, 'Terror de hoje'),
-  ('OL-OL81626W', 22, 'Stephen King'),
-  ('OL-OL81633W', 23, 'Stephen King'),
-  ('OL-OL81613W', 24, 'Stephen King'),
-  ('OL-OL81631W', 25, 'Stephen King'),
-  ('OL-OL81632W', 26, 'Stephen King'),
-  ('OL-OL81634W', 27, 'Stephen King'),
-  ('OL-OL81618W', 28, 'Stephen King'),
-  ('OL-OL9973101W', 29, 'Stephen King'),
-  ('OL-OL81630W', 30, 'Stephen King'),
-  ('OL-OL81610W', 31, 'Stephen King'),
-  ('OL-OL81619W', 32, 'Stephen King'),
-  ('OL-OL149210W', 33, 'Stephen King'),
-  ('OL-OL81599W', 34, 'Stephen King'),
-  ('OL-OL81607W', 35, 'Stephen King'),
-  ('OL-OL81614W', 36, 'Stephen King'),
-  ('OL-OL81611W', 37, 'Stephen King'),
-  ('OL-OL81597W', 38, 'Stephen King'),
-  ('OL-OL81584W', 39, 'Stephen King'),
-  ('OL-OL81588W', 40, 'Stephen King'),
-  ('OL-OL16806877W', 41, 'Stephen King'),
-  ('OL-OL20126932W', 42, 'Stephen King'),
-  ('OL-OL679358W', 43, 'Para os mais novos'),
-  ('OL-OL72428W', 44, 'Para os mais novos'),
-  ('OL-OL72431W', 45, 'Para os mais novos'),
-  ('OL-OL72362W', 46, 'Para os mais novos'),
-  ('OL-OL72229W', 47, 'Para os mais novos'),
-  ('OL-OL72273W', 48, 'Para os mais novos'),
-  ('OL-OL15094235W', 49, 'Para os mais novos'),
-  ('OL-OL183675W', 50, 'Mais terror'),
-  ('OL-OL273550W', 51, 'Mais terror'),
-  ('OL-OL41059W', 52, 'Mais terror'),
-  ('OL-OL27299426W', 53, 'Mais terror'),
-  ('OL-OL872225W', 54, 'Mais terror'),
-  ('OL-OL28319W', 55, 'Mais terror'),
-  ('OL-OL4444230W', 56, 'Mais terror'),
-  ('OL-OL277730W', 57, 'Mais terror'),
-  ('OL-OL4444210W', 58, 'Mais terror'),
-  ('OL-OL77819W', 59, 'Mais terror'),
-  ('OL-OL8955527W', 60, 'Mais terror'),
-  ('OL-OL15621360W', 61, 'Mais terror'),
-  ('OL-OL14982396W', 62, 'Mais terror'),
-  ('OL-OL16099563W', 63, 'Mais terror'),
-  ('OL-OL19330481W', 64, 'Mais terror'),
-  ('OL-OL17793648W', 65, 'Mais terror'),
-  ('OL-OL20148554W', 66, 'Mais terror'),
-  ('OL-OL19754723W', 67, 'Mais terror'),
-  ('OL-OL43304946W', 68, 'Mais terror'),
-  ('OL-OL44200690W', 69, 'Mais terror')
+  ('OL-OL41078W', 14, 'Clássicos do medo'),
+  ('OL-OL41068W', 15, 'Clássicos do medo'),
+  ('OL-OL41050W', 16, 'Clássicos do medo'),
+  ('OL-OL695211W', 17, 'Clássicos do medo'),
+  ('OL-OL3388961W', 18, 'Clássicos do medo'),
+  ('OL-OL2772007W', 19, 'Clássicos do medo'),
+  ('OL-OL17857318W', 20, 'Terror de hoje'),
+  ('OL-OL24320550W', 21, 'Terror de hoje'),
+  ('OL-OL16802476W', 22, 'Terror de hoje'),
+  ('OL-OL32195W', 23, 'Terror de hoje'),
+  ('OL-OL17638650W', 24, 'Terror de hoje'),
+  ('OL-OL19333591W', 25, 'Terror de hoje'),
+  ('OL-OL27963469W', 26, 'Terror de hoje'),
+  ('OL-OL77826W', 27, 'Terror de hoje'),
+  ('OL-OL5969057W', 28, 'Terror de hoje'),
+  ('OL-OL81626W', 29, 'Stephen King'),
+  ('OL-OL81633W', 30, 'Stephen King'),
+  ('OL-OL81613W', 31, 'Stephen King'),
+  ('OL-OL81631W', 32, 'Stephen King'),
+  ('OL-OL81632W', 33, 'Stephen King'),
+  ('OL-OL81634W', 34, 'Stephen King'),
+  ('OL-OL81618W', 35, 'Stephen King'),
+  ('OL-OL9973101W', 36, 'Stephen King'),
+  ('OL-OL81630W', 37, 'Stephen King'),
+  ('OL-OL81610W', 38, 'Stephen King'),
+  ('OL-OL81619W', 39, 'Stephen King'),
+  ('OL-OL149210W', 40, 'Stephen King'),
+  ('OL-OL81599W', 41, 'Stephen King'),
+  ('OL-OL81607W', 42, 'Stephen King'),
+  ('OL-OL81614W', 43, 'Stephen King'),
+  ('OL-OL81611W', 44, 'Stephen King'),
+  ('OL-OL81597W', 45, 'Stephen King'),
+  ('OL-OL81584W', 46, 'Stephen King'),
+  ('OL-OL81588W', 47, 'Stephen King'),
+  ('OL-OL16806877W', 48, 'Stephen King'),
+  ('OL-OL20126932W', 49, 'Stephen King'),
+  ('OL-OL679358W', 50, 'Para os mais novos'),
+  ('OL-OL72428W', 51, 'Para os mais novos'),
+  ('OL-OL72431W', 52, 'Para os mais novos'),
+  ('OL-OL72362W', 53, 'Para os mais novos'),
+  ('OL-OL72229W', 54, 'Para os mais novos'),
+  ('OL-OL72273W', 55, 'Para os mais novos'),
+  ('OL-OL15094235W', 56, 'Para os mais novos'),
+  ('OL-OL183675W', 57, 'Mais terror'),
+  ('OL-OL273550W', 58, 'Mais terror'),
+  ('OL-OL41059W', 59, 'Mais terror'),
+  ('OL-OL27299426W', 60, 'Mais terror'),
+  ('OL-OL872225W', 61, 'Mais terror'),
+  ('OL-OL28319W', 62, 'Mais terror'),
+  ('OL-OL4444230W', 63, 'Mais terror'),
+  ('OL-OL277730W', 64, 'Mais terror'),
+  ('OL-OL4444210W', 65, 'Mais terror'),
+  ('OL-OL77819W', 66, 'Mais terror'),
+  ('OL-OL8955527W', 67, 'Mais terror'),
+  ('OL-OL15621360W', 68, 'Mais terror'),
+  ('OL-OL14982396W', 69, 'Mais terror'),
+  ('OL-OL16099563W', 70, 'Mais terror'),
+  ('OL-OL19330481W', 71, 'Mais terror'),
+  ('OL-OL17793648W', 72, 'Mais terror'),
+  ('OL-OL20148554W', 73, 'Mais terror'),
+  ('OL-OL19754723W', 74, 'Mais terror'),
+  ('OL-OL43304946W', 75, 'Mais terror'),
+  ('OL-OL44200690W', 76, 'Mais terror')
 ) v(codigo, posicao, secao)
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'terror') c;
 
--- Ficção científica (181)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('ficcao-cientifica', 'Ficção científica', 'Futuros, máquinas, outros planetas e o que eles dizem sobre nós.', 'generos', 195, true)
+-- Ficção científica (194)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('ficcao-cientifica', 'Ficção científica', 'Futuros, máquinas, outros planetas e o que eles dizem sobre nós.', 'generos', 196, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'ficcao-cientifica');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -2845,175 +2893,188 @@ select c.id, l.id, v.posicao, v.secao from (values
   ('OL-OL35623W', 15, 'Distopias e fim do mundo'),
   ('OL-OL17202418W', 16, 'Distopias e fim do mundo'),
   ('OL-OL59038W', 17, 'Distopias e fim do mundo'),
-  ('OL-OL893414W', 18, 'Espaço e outros planetas'),
-  ('OL-OL17091839W', 19, 'Espaço e outros planetas'),
-  ('OL-OL21745884W', 20, 'Espaço e outros planetas'),
-  ('OL-OL49488W', 21, 'Espaço e outros planetas'),
-  ('OL-OL109524W', 22, 'Espaço e outros planetas'),
-  ('OL-OL1963268W', 23, 'Espaço e outros planetas'),
-  ('OL-OL1963251W', 24, 'Espaço e outros planetas'),
-  ('OL-OL1963279W', 25, 'Espaço e outros planetas'),
-  ('OL-OL17716925W', 26, 'Espaço e outros planetas'),
-  ('OL-OL17062644W', 27, 'Espaço e outros planetas'),
-  ('OL-OL17358701W', 28, 'Espaço e outros planetas'),
-  ('OL-OL271163W', 29, 'Espaço e outros planetas'),
-  ('OL-OL59740W', 30, 'Espaço e outros planetas'),
-  ('OL-OL46515196W', 31, 'Espaço e outros planetas'),
-  ('OL-OL17417W', 32, 'Espaço e outros planetas'),
-  ('OL-OL103134W', 33, 'Espaço e outros planetas'),
-  ('OL-OL7967812W', 34, 'Espaço e outros planetas'),
-  ('OL-OL5734645W', 35, 'Espaço e outros planetas'),
-  ('OL-OL5734646W', 36, 'Espaço e outros planetas'),
-  ('OL-OL24337701W', 37, 'Espaço e outros planetas'),
-  ('OL-OL17914663W', 38, 'Espaço e outros planetas'),
-  ('OL-OL19747311W', 39, 'Espaço e outros planetas'),
-  ('OL-OL19753589W', 40, 'Espaço e outros planetas'),
-  ('OL-OL19763338W', 41, 'Espaço e outros planetas'),
-  ('OL-OL1319418W', 42, 'Espaço e outros planetas'),
-  ('OL-OL27258W', 43, 'Realidade virtual e ciberespaço'),
-  ('OL-OL15936512W', 44, 'Realidade virtual e ciberespaço'),
-  ('OL-OL20907281W', 45, 'Realidade virtual e ciberespaço'),
-  ('OL-OL38501W', 46, 'Realidade virtual e ciberespaço'),
-  ('OL-OL29914687W', 47, 'Realidade virtual e ciberespaço'),
-  ('OL-OL5735363W', 48, 'Para jovens'),
-  ('OL-OL15719630W', 49, 'Para jovens'),
-  ('OL-OL16820266W', 50, 'Para jovens'),
-  ('OL-OL17876096W', 51, 'Para jovens'),
-  ('OL-OL17852712W', 52, 'Para jovens'),
-  ('OL-OL18191919W', 53, 'Para jovens'),
-  ('OL-OL19075470W', 54, 'Para jovens'),
-  ('OL-OL17615005W', 55, 'Para jovens'),
-  ('OL-OL17076473W', 56, 'Para jovens'),
-  ('ENT-0005', 57, 'Clássicos'),
-  ('OL-OL52266W', 58, 'Clássicos'),
-  ('OL-OL515754W', 59, 'Clássicos'),
-  ('OL-OL44105249W', 60, 'Clássicos'),
-  ('OL-OL24156W', 61, 'Clássicos'),
-  ('OL-OL46172W', 62, 'Clássicos'),
-  ('OL-OL46299W', 63, 'Clássicos'),
-  ('OL-OL46125W', 64, 'Clássicos'),
-  ('OL-OL46224W', 65, 'Clássicos'),
-  ('OL-OL46309W', 66, 'Clássicos'),
-  ('OL-OL46390W', 67, 'Clássicos'),
-  ('OL-OL46302W', 68, 'Clássicos'),
-  ('OL-OL46347W', 69, 'Clássicos'),
-  ('OL-OL46241W', 70, 'Clássicos'),
-  ('OL-OL46401W', 71, 'Clássicos'),
-  ('OL-OL46398W', 72, 'Clássicos'),
-  ('OL-OL46377W', 73, 'Clássicos'),
-  ('OL-OL46178W', 74, 'Clássicos'),
-  ('OL-OL46337W', 75, 'Clássicos'),
-  ('OL-OL46375W', 76, 'Clássicos'),
-  ('OL-OL46402W', 77, 'Clássicos'),
-  ('OL-OL46399W', 78, 'Clássicos'),
-  ('OL-OL46385W', 79, 'Clássicos'),
-  ('OL-OL46108W', 80, 'Clássicos'),
-  ('OL-OL14959508W', 81, 'Clássicos'),
-  ('OL-OL46374W', 82, 'Clássicos'),
-  ('OL-OL46395W', 83, 'Clássicos'),
-  ('OL-OL17365W', 84, 'Clássicos'),
-  ('OL-OL17391W', 85, 'Clássicos'),
-  ('OL-OL17409W', 86, 'Clássicos'),
-  ('OL-OL17415W', 87, 'Clássicos'),
-  ('OL-OL17400W', 88, 'Clássicos'),
-  ('OL-OL17402W', 89, 'Clássicos'),
-  ('OL-OL2172356W', 90, 'Clássicos'),
-  ('OL-OL2172403W', 91, 'Clássicos'),
-  ('OL-OL2172454W', 92, 'Clássicos'),
-  ('OL-OL2172523W', 93, 'Clássicos'),
-  ('OL-OL2172402W', 94, 'Clássicos'),
-  ('OL-OL2172519W', 95, 'Clássicos'),
-  ('OL-OL2172352W', 96, 'Clássicos'),
-  ('OL-OL98459W', 97, 'Clássicos'),
-  ('OL-OL98471W', 98, 'Clássicos'),
-  ('OL-OL98485W', 99, 'Clássicos'),
-  ('OL-OL98454W', 100, 'Clássicos'),
-  ('OL-OL59800W', 101, 'Clássicos'),
-  ('OL-OL59863W', 102, 'Clássicos'),
-  ('OL-OL59798W', 103, 'Clássicos'),
-  ('OL-OL59801W', 104, 'Clássicos'),
-  ('OL-OL59797W', 105, 'Clássicos'),
-  ('OL-OL59834W', 106, 'Clássicos'),
-  ('OL-OL59812W', 107, 'Clássicos'),
-  ('OL-OL2163649W', 108, 'Clássicos'),
-  ('OL-OL2163655W', 109, 'Clássicos'),
-  ('OL-OL2163623W', 110, 'Clássicos'),
-  ('OL-OL2163719W', 111, 'Clássicos'),
-  ('OL-OL2163638W', 112, 'Clássicos'),
-  ('OL-OL5725953W', 113, 'Clássicos'),
-  ('OL-OL16450971W', 114, 'Clássicos'),
-  ('OL-OL893461W', 115, 'Clássicos'),
-  ('OL-OL893516W', 116, 'Clássicos'),
-  ('OL-OL893515W', 117, 'Clássicos'),
-  ('OL-OL893502W', 118, 'Clássicos'),
-  ('OL-OL893508W', 119, 'Clássicos'),
-  ('ENT-0008', 120, 'Mais ficção científica'),
-  ('OL-OL118388W', 121, 'Mais ficção científica'),
-  ('OL-OL52195W', 122, 'Mais ficção científica'),
-  ('OL-OL1265023W', 123, 'Mais ficção científica'),
-  ('OL-OL56834W', 124, 'Mais ficção científica'),
-  ('OL-OL13992W', 125, 'Mais ficção científica'),
-  ('OL-OL102561W', 126, 'Mais ficção científica'),
-  ('OL-OL46917W', 127, 'Mais ficção científica'),
-  ('OL-OL84116W', 128, 'Mais ficção científica'),
-  ('OL-OL5354800W', 129, 'Mais ficção científica'),
-  ('OL-OL2950903W', 130, 'Mais ficção científica'),
-  ('OL-OL27256W', 131, 'Mais ficção científica'),
-  ('OL-OL49580W', 132, 'Mais ficção científica'),
-  ('OL-OL1955929W', 133, 'Mais ficção científica'),
-  ('OL-OL14871974W', 134, 'Mais ficção científica'),
-  ('OL-OL27252W', 135, 'Mais ficção científica'),
-  ('OL-OL3093029W', 136, 'Mais ficção científica'),
-  ('OL-OL102605W', 137, 'Mais ficção científica'),
-  ('OL-OL35621W', 138, 'Mais ficção científica'),
-  ('OL-OL27255W', 139, 'Mais ficção científica'),
-  ('OL-OL5804777W', 140, 'Mais ficção científica'),
-  ('OL-C10885187', 141, 'Mais ficção científica'),
-  ('OL-OL16314245W', 142, 'Mais ficção científica'),
-  ('OL-OL5843809W', 143, 'Mais ficção científica'),
-  ('OL-OL5735360W', 144, 'Mais ficção científica'),
-  ('OL-OL6027236W', 145, 'Mais ficção científica'),
-  ('OL-OL14908941W', 146, 'Mais ficção científica'),
-  ('OL-OL15395372W', 147, 'Mais ficção científica'),
-  ('OL-OL15414803W', 148, 'Mais ficção científica'),
-  ('OL-OL16099103W', 149, 'Mais ficção científica'),
-  ('OL-OL16002468W', 150, 'Mais ficção científica'),
-  ('OL-OL16325201W', 151, 'Mais ficção científica'),
-  ('OL-OL16576791W', 152, 'Mais ficção científica'),
-  ('OL-OL17081053W', 153, 'Mais ficção científica'),
-  ('OL-OL16808471W', 154, 'Mais ficção científica'),
-  ('OL-OL19090047W', 155, 'Mais ficção científica'),
-  ('OL-OL17453058W', 156, 'Mais ficção científica'),
-  ('OL-OL20760166W', 157, 'Mais ficção científica'),
-  ('OL-OL17615042W', 158, 'Mais ficção científica'),
-  ('OL-OL17867847W', 159, 'Mais ficção científica'),
-  ('OL-OL20131501W', 160, 'Mais ficção científica'),
-  ('OL-OL19369714W', 161, 'Mais ficção científica'),
-  ('OL-OL20001829W', 162, 'Mais ficção científica'),
-  ('OL-OL29402358W', 163, 'Mais ficção científica'),
-  ('OL-OL17897265W', 164, 'Mais ficção científica'),
-  ('OL-OL17843491W', 165, 'Mais ficção científica'),
-  ('OL-C8084626', 166, 'Mais ficção científica'),
-  ('OL-OL17340195W', 167, 'Mais ficção científica'),
-  ('OL-OL17837968W', 168, 'Mais ficção científica'),
-  ('OL-OL17937993W', 169, 'Mais ficção científica'),
-  ('OL-C8571199', 170, 'Mais ficção científica'),
-  ('OL-OL19627215W', 171, 'Mais ficção científica'),
-  ('OL-OL19324556W', 172, 'Mais ficção científica'),
-  ('OL-OL19649739W', 173, 'Mais ficção científica'),
-  ('OL-OL20883297W', 174, 'Mais ficção científica'),
-  ('OL-OL20077655W', 175, 'Mais ficção científica'),
-  ('OL-OL19859295W', 176, 'Mais ficção científica'),
-  ('OL-OL20716197W', 177, 'Mais ficção científica'),
-  ('OL-OL20639851W', 178, 'Mais ficção científica'),
-  ('OL-OL22561871W', 179, 'Mais ficção científica'),
-  ('OL-OL24228313W', 180, 'Mais ficção científica')
+  ('OL-OL731737W', 18, 'Distopias e fim do mundo'),
+  ('OL-OL51145W', 19, 'Distopias e fim do mundo'),
+  ('OL-OL74485W', 20, 'Distopias e fim do mundo'),
+  ('OL-OL450124W', 21, 'Distopias e fim do mundo'),
+  ('OL-OL575639W', 22, 'Distopias e fim do mundo'),
+  ('OL-OL893414W', 23, 'Espaço e outros planetas'),
+  ('OL-OL17091839W', 24, 'Espaço e outros planetas'),
+  ('OL-OL21745884W', 25, 'Espaço e outros planetas'),
+  ('OL-OL49488W', 26, 'Espaço e outros planetas'),
+  ('OL-OL109524W', 27, 'Espaço e outros planetas'),
+  ('OL-OL1963268W', 28, 'Espaço e outros planetas'),
+  ('OL-OL1963251W', 29, 'Espaço e outros planetas'),
+  ('OL-OL1963279W', 30, 'Espaço e outros planetas'),
+  ('OL-OL17716925W', 31, 'Espaço e outros planetas'),
+  ('OL-OL17062644W', 32, 'Espaço e outros planetas'),
+  ('OL-OL17358701W', 33, 'Espaço e outros planetas'),
+  ('OL-OL271163W', 34, 'Espaço e outros planetas'),
+  ('OL-OL59740W', 35, 'Espaço e outros planetas'),
+  ('OL-OL46515196W', 36, 'Espaço e outros planetas'),
+  ('OL-OL17417W', 37, 'Espaço e outros planetas'),
+  ('OL-OL103134W', 38, 'Espaço e outros planetas'),
+  ('OL-OL7967812W', 39, 'Espaço e outros planetas'),
+  ('OL-OL5734645W', 40, 'Espaço e outros planetas'),
+  ('OL-OL5734646W', 41, 'Espaço e outros planetas'),
+  ('OL-OL24337701W', 42, 'Espaço e outros planetas'),
+  ('OL-OL17914663W', 43, 'Espaço e outros planetas'),
+  ('OL-OL19747311W', 44, 'Espaço e outros planetas'),
+  ('OL-OL19753589W', 45, 'Espaço e outros planetas'),
+  ('OL-OL19763338W', 46, 'Espaço e outros planetas'),
+  ('OL-OL1319418W', 47, 'Espaço e outros planetas'),
+  ('OL-OL27258W', 48, 'Realidade virtual e ciberespaço'),
+  ('OL-OL15936512W', 49, 'Realidade virtual e ciberespaço'),
+  ('OL-OL20907281W', 50, 'Realidade virtual e ciberespaço'),
+  ('OL-OL38501W', 51, 'Realidade virtual e ciberespaço'),
+  ('OL-OL29914687W', 52, 'Realidade virtual e ciberespaço'),
+  ('OL-OL5735363W', 53, 'Para jovens'),
+  ('OL-OL15719630W', 54, 'Para jovens'),
+  ('OL-OL16820266W', 55, 'Para jovens'),
+  ('OL-OL17876096W', 56, 'Para jovens'),
+  ('OL-OL17852712W', 57, 'Para jovens'),
+  ('OL-OL18191919W', 58, 'Para jovens'),
+  ('OL-OL19075470W', 59, 'Para jovens'),
+  ('OL-OL17615005W', 60, 'Para jovens'),
+  ('OL-OL17076473W', 61, 'Para jovens'),
+  ('OL-OL5826881W', 62, 'Para jovens'),
+  ('OL-OL17799557W', 63, 'Para jovens'),
+  ('OL-OL17394009W', 64, 'Para jovens'),
+  ('ENT-0005', 65, 'Clássicos'),
+  ('OL-OL52266W', 66, 'Clássicos'),
+  ('OL-OL515754W', 67, 'Clássicos'),
+  ('OL-OL44105249W', 68, 'Clássicos'),
+  ('OL-OL24156W', 69, 'Clássicos'),
+  ('OL-OL46172W', 70, 'Clássicos'),
+  ('OL-OL46299W', 71, 'Clássicos'),
+  ('OL-OL46125W', 72, 'Clássicos'),
+  ('OL-OL46224W', 73, 'Clássicos'),
+  ('OL-OL46309W', 74, 'Clássicos'),
+  ('OL-OL46390W', 75, 'Clássicos'),
+  ('OL-OL46302W', 76, 'Clássicos'),
+  ('OL-OL46347W', 77, 'Clássicos'),
+  ('OL-OL46241W', 78, 'Clássicos'),
+  ('OL-OL46401W', 79, 'Clássicos'),
+  ('OL-OL46398W', 80, 'Clássicos'),
+  ('OL-OL46377W', 81, 'Clássicos'),
+  ('OL-OL46178W', 82, 'Clássicos'),
+  ('OL-OL46337W', 83, 'Clássicos'),
+  ('OL-OL46375W', 84, 'Clássicos'),
+  ('OL-OL46402W', 85, 'Clássicos'),
+  ('OL-OL46399W', 86, 'Clássicos'),
+  ('OL-OL46385W', 87, 'Clássicos'),
+  ('OL-OL46108W', 88, 'Clássicos'),
+  ('OL-OL14959508W', 89, 'Clássicos'),
+  ('OL-OL46374W', 90, 'Clássicos'),
+  ('OL-OL46395W', 91, 'Clássicos'),
+  ('OL-OL17365W', 92, 'Clássicos'),
+  ('OL-OL17391W', 93, 'Clássicos'),
+  ('OL-OL17408W', 94, 'Clássicos'),
+  ('OL-OL17409W', 95, 'Clássicos'),
+  ('OL-OL17415W', 96, 'Clássicos'),
+  ('OL-OL17400W', 97, 'Clássicos'),
+  ('OL-OL17402W', 98, 'Clássicos'),
+  ('OL-OL2172356W', 99, 'Clássicos'),
+  ('OL-OL2172403W', 100, 'Clássicos'),
+  ('OL-OL2172454W', 101, 'Clássicos'),
+  ('OL-OL2172523W', 102, 'Clássicos'),
+  ('OL-OL2172402W', 103, 'Clássicos'),
+  ('OL-OL2172519W', 104, 'Clássicos'),
+  ('OL-OL2172352W', 105, 'Clássicos'),
+  ('OL-OL98459W', 106, 'Clássicos'),
+  ('OL-OL98471W', 107, 'Clássicos'),
+  ('OL-OL98485W', 108, 'Clássicos'),
+  ('OL-OL98454W', 109, 'Clássicos'),
+  ('OL-OL59800W', 110, 'Clássicos'),
+  ('OL-OL59863W', 111, 'Clássicos'),
+  ('OL-OL59798W', 112, 'Clássicos'),
+  ('OL-OL59801W', 113, 'Clássicos'),
+  ('OL-OL59797W', 114, 'Clássicos'),
+  ('OL-OL59834W', 115, 'Clássicos'),
+  ('OL-OL59812W', 116, 'Clássicos'),
+  ('OL-OL2163649W', 117, 'Clássicos'),
+  ('OL-OL2163655W', 118, 'Clássicos'),
+  ('OL-OL2163623W', 119, 'Clássicos'),
+  ('OL-OL2163719W', 120, 'Clássicos'),
+  ('OL-OL2163638W', 121, 'Clássicos'),
+  ('OL-OL5725953W', 122, 'Clássicos'),
+  ('OL-OL16450971W', 123, 'Clássicos'),
+  ('OL-OL893461W', 124, 'Clássicos'),
+  ('OL-OL893516W', 125, 'Clássicos'),
+  ('OL-OL893515W', 126, 'Clássicos'),
+  ('OL-OL893502W', 127, 'Clássicos'),
+  ('OL-OL893508W', 128, 'Clássicos'),
+  ('OL-OL1100020W', 129, 'Clássicos'),
+  ('OL-OL103128W', 130, 'Clássicos'),
+  ('OL-OL71166W', 131, 'Clássicos'),
+  ('OL-OL74497W', 132, 'Clássicos'),
+  ('ENT-0008', 133, 'Mais ficção científica'),
+  ('OL-OL118388W', 134, 'Mais ficção científica'),
+  ('OL-OL52195W', 135, 'Mais ficção científica'),
+  ('OL-OL1265023W', 136, 'Mais ficção científica'),
+  ('OL-OL56834W', 137, 'Mais ficção científica'),
+  ('OL-OL13992W', 138, 'Mais ficção científica'),
+  ('OL-OL102561W', 139, 'Mais ficção científica'),
+  ('OL-OL46917W', 140, 'Mais ficção científica'),
+  ('OL-OL84116W', 141, 'Mais ficção científica'),
+  ('OL-OL5354800W', 142, 'Mais ficção científica'),
+  ('OL-OL2950903W', 143, 'Mais ficção científica'),
+  ('OL-OL27256W', 144, 'Mais ficção científica'),
+  ('OL-OL49580W', 145, 'Mais ficção científica'),
+  ('OL-OL1955929W', 146, 'Mais ficção científica'),
+  ('OL-OL14871974W', 147, 'Mais ficção científica'),
+  ('OL-OL27252W', 148, 'Mais ficção científica'),
+  ('OL-OL3093029W', 149, 'Mais ficção científica'),
+  ('OL-OL102605W', 150, 'Mais ficção científica'),
+  ('OL-OL35621W', 151, 'Mais ficção científica'),
+  ('OL-OL27255W', 152, 'Mais ficção científica'),
+  ('OL-OL5804777W', 153, 'Mais ficção científica'),
+  ('OL-C10885187', 154, 'Mais ficção científica'),
+  ('OL-OL16314245W', 155, 'Mais ficção científica'),
+  ('OL-OL5843809W', 156, 'Mais ficção científica'),
+  ('OL-OL5735360W', 157, 'Mais ficção científica'),
+  ('OL-OL6027236W', 158, 'Mais ficção científica'),
+  ('OL-OL14908941W', 159, 'Mais ficção científica'),
+  ('OL-OL15395372W', 160, 'Mais ficção científica'),
+  ('OL-OL15414803W', 161, 'Mais ficção científica'),
+  ('OL-OL16099103W', 162, 'Mais ficção científica'),
+  ('OL-OL16002468W', 163, 'Mais ficção científica'),
+  ('OL-OL16325201W', 164, 'Mais ficção científica'),
+  ('OL-OL16576791W', 165, 'Mais ficção científica'),
+  ('OL-OL17081053W', 166, 'Mais ficção científica'),
+  ('OL-OL16808471W', 167, 'Mais ficção científica'),
+  ('OL-OL19090047W', 168, 'Mais ficção científica'),
+  ('OL-OL17453058W', 169, 'Mais ficção científica'),
+  ('OL-OL20760166W', 170, 'Mais ficção científica'),
+  ('OL-OL17615042W', 171, 'Mais ficção científica'),
+  ('OL-OL17867847W', 172, 'Mais ficção científica'),
+  ('OL-OL20131501W', 173, 'Mais ficção científica'),
+  ('OL-OL19369714W', 174, 'Mais ficção científica'),
+  ('OL-OL20001829W', 175, 'Mais ficção científica'),
+  ('OL-OL29402358W', 176, 'Mais ficção científica'),
+  ('OL-OL17897265W', 177, 'Mais ficção científica'),
+  ('OL-OL17843491W', 178, 'Mais ficção científica'),
+  ('OL-C8084626', 179, 'Mais ficção científica'),
+  ('OL-OL17340195W', 180, 'Mais ficção científica'),
+  ('OL-OL17837968W', 181, 'Mais ficção científica'),
+  ('OL-OL17937993W', 182, 'Mais ficção científica'),
+  ('OL-C8571199', 183, 'Mais ficção científica'),
+  ('OL-OL19627215W', 184, 'Mais ficção científica'),
+  ('OL-OL19324556W', 185, 'Mais ficção científica'),
+  ('OL-OL19649739W', 186, 'Mais ficção científica'),
+  ('OL-OL20883297W', 187, 'Mais ficção científica'),
+  ('OL-OL20077655W', 188, 'Mais ficção científica'),
+  ('OL-OL19859295W', 189, 'Mais ficção científica'),
+  ('OL-OL20716197W', 190, 'Mais ficção científica'),
+  ('OL-OL20639851W', 191, 'Mais ficção científica'),
+  ('OL-OL22561871W', 192, 'Mais ficção científica'),
+  ('OL-OL24228313W', 193, 'Mais ficção científica')
 ) v(codigo, posicao, secao)
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'ficcao-cientifica') c;
 
--- Fantasia (238)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('fantasia', 'Fantasia', 'Magia, mitos e mundos paralelos, além das grandes sagas.', 'generos', 196, true)
+-- Fantasia (247)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('fantasia', 'Fantasia', 'Magia, mitos e mundos paralelos, além das grandes sagas.', 'generos', 197, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'fantasia');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -3049,219 +3110,228 @@ select c.id, l.id, v.posicao, v.secao from (values
   ('OL-OL27479W', 28, 'Para entrar em outro mundo'),
   ('OL-OL27455W', 29, 'Para entrar em outro mundo'),
   ('OL-OL46905835W', 30, 'Para entrar em outro mundo'),
-  ('OL-OL82563W', 31, 'Hogwarts'),
-  ('OL-OL82537W', 32, 'Hogwarts'),
-  ('OL-OL82536W', 33, 'Hogwarts'),
-  ('OL-OL82560W', 34, 'Hogwarts'),
-  ('OL-OL82548W', 35, 'Hogwarts'),
-  ('OL-OL82565W', 36, 'Hogwarts'),
-  ('OL-OL82586W', 37, 'Hogwarts'),
-  ('OL-OL17360811W', 38, 'Hogwarts'),
-  ('OL-OL17597666W', 39, 'Hogwarts'),
-  ('OL-OL18011053W', 40, 'Hogwarts'),
-  ('OL-OL13716951W', 41, 'Hogwarts'),
-  ('OL-OL27495W', 42, 'Terra-média'),
-  ('OL-OL17755218W', 43, 'Terra-média'),
-  ('OL-OL27471W', 44, 'Terra-média'),
-  ('OL-OL8997784W', 45, 'Terra-média'),
-  ('OL-OL27466W', 46, 'Terra-média'),
-  ('OL-OL27513W', 47, 'Terra-média'),
-  ('OL-OL27448W', 48, 'Terra-média'),
-  ('OL-OL27512W', 49, 'Terra-média'),
-  ('OL-OL492658W', 50, 'Deuses entre nós'),
-  ('OL-OL492646W', 51, 'Deuses entre nós'),
-  ('OL-OL492647W', 52, 'Deuses entre nós'),
-  ('OL-OL492640W', 53, 'Deuses entre nós'),
-  ('OL-OL15270622W', 54, 'Deuses entre nós'),
-  ('OL-OL17054790W', 55, 'Deuses entre nós'),
-  ('OL-OL15401200W', 56, 'Deuses entre nós'),
-  ('OL-OL15980243W', 57, 'Deuses entre nós'),
-  ('OL-OL16664287W', 58, 'Deuses entre nós'),
-  ('OL-OL16807730W', 59, 'Deuses entre nós'),
-  ('OL-OL17059943W', 60, 'Deuses entre nós'),
-  ('OL-OL34025404W', 61, 'Deuses entre nós'),
-  ('OL-OL17364743W', 62, 'Deuses entre nós'),
-  ('OL-OL17710050W', 63, 'Deuses entre nós'),
-  ('OL-OL17868260W', 64, 'Deuses entre nós'),
-  ('OL-OL20140593W', 65, 'Deuses entre nós'),
-  ('OL-OL20780974W', 66, 'Deuses entre nós'),
-  ('OL-OL28868481W', 67, 'Deuses entre nós'),
-  ('OL-OL20218895W', 68, 'Deuses entre nós'),
-  ('OL-OL15183119W', 69, 'Deuses entre nós'),
-  ('OL-OL15946464W', 70, 'Deuses entre nós'),
-  ('OL-OL16571997W', 71, 'Deuses entre nós'),
-  ('OL-OL17181541W', 72, 'Deuses entre nós'),
-  ('OL-OL17634924W', 73, 'Deuses entre nós'),
-  ('OL-OL17817705W', 74, 'Deuses entre nós'),
-  ('OL-OL17932982W', 75, 'Deuses entre nós'),
-  ('OL-OL492645W', 76, 'Deuses entre nós'),
-  ('OL-OL453657W', 77, 'Discworld'),
-  ('OL-OL453680W', 78, 'Discworld'),
-  ('OL-OL453670W', 79, 'Discworld'),
-  ('OL-OL453658W', 80, 'Discworld'),
-  ('OL-OL453697W', 81, 'Discworld'),
-  ('OL-OL453748W', 82, 'Discworld'),
-  ('OL-OL453885W', 83, 'Discworld'),
-  ('OL-OL81628W', 84, 'A Torre Negra'),
-  ('OL-OL81616W', 85, 'A Torre Negra'),
-  ('OL-OL81625W', 86, 'A Torre Negra'),
-  ('OL-OL81615W', 87, 'A Torre Negra'),
-  ('OL-OL16451416W', 88, 'A Torre Negra'),
-  ('OL-OL81594W', 89, 'A Torre Negra'),
-  ('OL-OL149200W', 90, 'A Torre Negra'),
-  ('OL-OL81600W', 91, 'A Torre Negra'),
-  ('OL-OL17356883W', 92, 'Outras sagas'),
-  ('OL-OL17356842W', 93, 'Outras sagas'),
-  ('OL-OL20148038W', 94, 'Outras sagas'),
-  ('OL-OL24172568W', 95, 'Outras sagas'),
-  ('OL-OL15520718W', 96, 'Outras sagas'),
-  ('OL-OL16212228W', 97, 'Outras sagas'),
-  ('OL-OL19649044W', 98, 'Outras sagas'),
-  ('OL-OL16607165W', 99, 'Outras sagas'),
-  ('OL-OL16239519W', 100, 'Outras sagas'),
-  ('OL-OL17332479W', 101, 'Outras sagas'),
-  ('OL-OL19070821W', 102, 'Outras sagas'),
-  ('OL-OL21710664W', 103, 'Outras sagas'),
-  ('OL-OL5738148W', 104, 'Outras sagas'),
-  ('OL-OL15358691W', 105, 'Outras sagas'),
-  ('OL-OL16813053W', 106, 'Outras sagas'),
-  ('OL-OL20842226W', 107, 'Outras sagas'),
-  ('OL-OL17834026W', 108, 'Outras sagas'),
-  ('OL-OL17363125W', 109, 'Outras sagas'),
-  ('OL-OL17842279W', 110, 'Outras sagas'),
-  ('OL-OL17881901W', 111, 'Outras sagas'),
-  ('OL-OL28988W', 112, 'Outras sagas'),
-  ('OL-OL29020W', 113, 'Outras sagas'),
-  ('OL-OL17827992W', 114, 'Outras sagas'),
-  ('OL-OL8479869W', 115, 'Outras sagas'),
-  ('OL-OL5819895W', 116, 'Outras sagas'),
-  ('OL-OL5819886W', 117, 'Outras sagas'),
-  ('OL-OL59801W', 118, 'Outras sagas'),
-  ('OL-OL59812W', 119, 'Outras sagas'),
-  ('OL-OL554711W', 120, 'Outras sagas'),
-  ('OL-OL554678W', 121, 'Outras sagas'),
-  ('OL-OL554688W', 122, 'Outras sagas'),
-  ('OL-OL5725956W', 123, 'Outras sagas'),
-  ('OL-OL5725964W', 124, 'Outras sagas'),
-  ('OL-OL5725977W', 125, 'Outras sagas'),
-  ('OL-OL16151508W', 126, 'Outras sagas'),
-  ('OL-OL19755108W', 127, 'Outras sagas'),
-  ('OL-OL20637387W', 128, 'Outras sagas'),
-  ('OL-OL19622246W', 129, 'Outras sagas'),
-  ('OL-OL13691568W', 130, 'Outras sagas'),
-  ('OL-OL15399863W', 131, 'Outras sagas'),
-  ('OL-OL16482203W', 132, 'Outras sagas'),
-  ('OL-OL19075624W', 133, 'Outras sagas'),
-  ('OL-OL20913736W', 134, 'Outras sagas'),
-  ('OL-OL257943W', 135, 'Outras sagas'),
-  ('OL-OL257939W', 136, 'Outras sagas'),
-  ('OL-OL257914W', 137, 'Outras sagas'),
-  ('OL-OL257948W', 138, 'Outras sagas'),
-  ('OL-OL1955906W', 139, 'Outras sagas'),
-  ('OL-OL17553509W', 140, 'Outras sagas'),
-  ('OL-OL18016709W', 141, 'Outras sagas'),
-  ('OL-OL16607146W', 142, 'Outras sagas'),
-  ('OL-OL16809980W', 143, 'Outras sagas'),
-  ('OL-OL17718538W', 144, 'Outras sagas'),
-  ('OL-OL17625829W', 145, 'Outras sagas'),
-  ('OL-OL17352669W', 146, 'Outras sagas'),
-  ('OL-OL17860744W', 147, 'Outras sagas'),
-  ('OL-OL19655889W', 148, 'Outras sagas'),
-  ('OL-OL21726006W', 149, 'Outras sagas'),
-  ('OL-OL18154960W', 150, 'Outras sagas'),
-  ('OL-OL21716833W', 151, 'Outras sagas'),
-  ('OL-OL2577482W', 152, 'Outras sagas'),
-  ('OL-OL2577486W', 153, 'Outras sagas'),
-  ('OL-OL28996W', 154, 'Outras sagas'),
-  ('OL-OL17715454W', 155, 'Outras sagas'),
-  ('OL-OL15450151W', 156, 'Mais fantasia'),
-  ('OL-OL3593545W', 157, 'Mais fantasia'),
-  ('OL-OL5413630W', 158, 'Mais fantasia'),
-  ('ENT-0007', 159, 'Mais fantasia'),
-  ('OL-OL151381W', 160, 'Mais fantasia'),
-  ('OL-OL99541W', 161, 'Mais fantasia'),
-  ('OL-OL83871W', 162, 'Mais fantasia'),
-  ('OL-OL39360W', 163, 'Mais fantasia'),
-  ('OL-OL262141W', 164, 'Mais fantasia'),
-  ('OL-OL1737453W', 165, 'Mais fantasia'),
-  ('OL-OL3384310W', 166, 'Mais fantasia'),
-  ('OL-OL46720152W', 167, 'Mais fantasia'),
-  ('OL-OL2096536W', 168, 'Mais fantasia'),
-  ('OL-OL2271626W', 169, 'Mais fantasia'),
-  ('OL-OL16804939W', 170, 'Mais fantasia'),
-  ('OL-OL73385W', 171, 'Mais fantasia'),
-  ('OL-OL46873W', 172, 'Mais fantasia'),
-  ('OL-OL60091W', 173, 'Mais fantasia'),
-  ('OL-OL60106W', 174, 'Mais fantasia'),
-  ('OL-OL45886W', 175, 'Mais fantasia'),
-  ('OL-OL5683593W', 176, 'Mais fantasia'),
-  ('OL-OL1923074W', 177, 'Mais fantasia'),
-  ('OL-OL7924135W', 178, 'Mais fantasia'),
-  ('OL-OL796480W', 179, 'Mais fantasia'),
-  ('OL-OL457172W', 180, 'Mais fantasia'),
-  ('OL-OL7924103W', 181, 'Mais fantasia'),
-  ('OL-OL73339W', 182, 'Mais fantasia'),
-  ('OL-OL29013W', 183, 'Mais fantasia'),
-  ('OL-OL48905W', 184, 'Mais fantasia'),
-  ('OL-OL2707183W', 185, 'Mais fantasia'),
-  ('OL-OL2577481W', 186, 'Mais fantasia'),
-  ('OL-OL8116429W', 187, 'Mais fantasia'),
-  ('OL-OL679333W', 188, 'Mais fantasia'),
-  ('OL-OL2707184W', 189, 'Mais fantasia'),
-  ('OL-OL5612469W', 190, 'Mais fantasia'),
-  ('OL-OL71868W', 191, 'Mais fantasia'),
-  ('OL-OL14920182W', 192, 'Mais fantasia'),
-  ('OL-OL5734770W', 193, 'Mais fantasia'),
-  ('OL-OL43499026W', 194, 'Mais fantasia'),
-  ('OL-OL20406W', 195, 'Mais fantasia'),
-  ('OL-OL85675W', 196, 'Mais fantasia'),
-  ('OL-OL1905349W', 197, 'Mais fantasia'),
-  ('OL-OL7988545W', 198, 'Mais fantasia'),
-  ('OL-OL675737W', 199, 'Mais fantasia'),
-  ('OL-OL5720023W', 200, 'Mais fantasia'),
-  ('OL-OL5682781W', 201, 'Mais fantasia'),
-  ('OL-OL5720027W', 202, 'Mais fantasia'),
-  ('OL-OL278290W', 203, 'Mais fantasia'),
-  ('OL-OL5846671W', 204, 'Mais fantasia'),
-  ('OL-OL16482797W', 205, 'Mais fantasia'),
-  ('OL-OL5738150W', 206, 'Mais fantasia'),
-  ('OL-OL3521974W', 207, 'Mais fantasia'),
-  ('OL-OL5720022W', 208, 'Mais fantasia'),
-  ('OL-OL5682778W', 209, 'Mais fantasia'),
-  ('OL-OL5738154W', 210, 'Mais fantasia'),
-  ('OL-OL679348W', 211, 'Mais fantasia'),
-  ('OL-OL5682786W', 212, 'Mais fantasia'),
-  ('OL-OL15367649W', 213, 'Mais fantasia'),
-  ('OL-OL16653954W', 214, 'Mais fantasia'),
-  ('OL-OL13731150W', 215, 'Mais fantasia'),
-  ('OL-OL24326568W', 216, 'Mais fantasia'),
-  ('OL-OL15672855W', 217, 'Mais fantasia'),
-  ('OL-OL19086316W', 218, 'Mais fantasia'),
-  ('OL-OL16804661W', 219, 'Mais fantasia'),
-  ('OL-OL21102858W', 220, 'Mais fantasia'),
-  ('OL-OL20000175W', 221, 'Mais fantasia'),
-  ('OL-OL17332803W', 222, 'Mais fantasia'),
-  ('OL-OL17356063W', 223, 'Mais fantasia'),
-  ('OL-OL17619634W', 224, 'Mais fantasia'),
-  ('OL-OL19860497W', 225, 'Mais fantasia'),
-  ('OL-OL20651342W', 226, 'Mais fantasia'),
-  ('OL-OL24210358W', 227, 'Mais fantasia'),
-  ('OL-OL20197660W', 228, 'Mais fantasia'),
-  ('OL-OL20112278W', 229, 'Mais fantasia'),
-  ('OL-OL20760219W', 230, 'Mais fantasia'),
-  ('OL-OL21676651W', 231, 'Mais fantasia'),
-  ('OL-OL24848193W', 232, 'Mais fantasia'),
-  ('OL-OL21101115W', 233, 'Mais fantasia'),
-  ('OL-OL34840408W', 234, 'Mais fantasia'),
-  ('OL-OL34774028W', 235, 'Mais fantasia'),
-  ('OL-OL42487406W', 236, 'Mais fantasia'),
-  ('OL-OL42397860W', 237, 'Mais fantasia')
+  ('OL-OL71132W', 31, 'Para entrar em outro mundo'),
+  ('OL-OL15449W', 32, 'Para entrar em outro mundo'),
+  ('OL-OL18396W', 33, 'Para entrar em outro mundo'),
+  ('OL-OL18415W', 34, 'Para entrar em outro mundo'),
+  ('OL-OL82563W', 35, 'Hogwarts'),
+  ('OL-OL82537W', 36, 'Hogwarts'),
+  ('OL-OL82536W', 37, 'Hogwarts'),
+  ('OL-OL82560W', 38, 'Hogwarts'),
+  ('OL-OL82548W', 39, 'Hogwarts'),
+  ('OL-OL82565W', 40, 'Hogwarts'),
+  ('OL-OL82586W', 41, 'Hogwarts'),
+  ('OL-OL17360811W', 42, 'Hogwarts'),
+  ('OL-OL17597666W', 43, 'Hogwarts'),
+  ('OL-OL18011053W', 44, 'Hogwarts'),
+  ('OL-OL13716951W', 45, 'Hogwarts'),
+  ('OL-OL27495W', 46, 'Terra-média'),
+  ('OL-OL17755218W', 47, 'Terra-média'),
+  ('OL-OL27471W', 48, 'Terra-média'),
+  ('OL-OL8997784W', 49, 'Terra-média'),
+  ('OL-OL27466W', 50, 'Terra-média'),
+  ('OL-OL27513W', 51, 'Terra-média'),
+  ('OL-OL27448W', 52, 'Terra-média'),
+  ('OL-OL27512W', 53, 'Terra-média'),
+  ('OL-OL27503W', 54, 'Terra-média'),
+  ('OL-OL492658W', 55, 'Deuses entre nós'),
+  ('OL-OL492646W', 56, 'Deuses entre nós'),
+  ('OL-OL492647W', 57, 'Deuses entre nós'),
+  ('OL-OL492640W', 58, 'Deuses entre nós'),
+  ('OL-OL15270622W', 59, 'Deuses entre nós'),
+  ('OL-OL17054790W', 60, 'Deuses entre nós'),
+  ('OL-OL15401200W', 61, 'Deuses entre nós'),
+  ('OL-OL15980243W', 62, 'Deuses entre nós'),
+  ('OL-OL16664287W', 63, 'Deuses entre nós'),
+  ('OL-OL16807730W', 64, 'Deuses entre nós'),
+  ('OL-OL17059943W', 65, 'Deuses entre nós'),
+  ('OL-OL34025404W', 66, 'Deuses entre nós'),
+  ('OL-OL17364743W', 67, 'Deuses entre nós'),
+  ('OL-OL17710050W', 68, 'Deuses entre nós'),
+  ('OL-OL17868260W', 69, 'Deuses entre nós'),
+  ('OL-OL20140593W', 70, 'Deuses entre nós'),
+  ('OL-OL20780974W', 71, 'Deuses entre nós'),
+  ('OL-OL28868481W', 72, 'Deuses entre nós'),
+  ('OL-OL20218895W', 73, 'Deuses entre nós'),
+  ('OL-OL15183119W', 74, 'Deuses entre nós'),
+  ('OL-OL15946464W', 75, 'Deuses entre nós'),
+  ('OL-OL16571997W', 76, 'Deuses entre nós'),
+  ('OL-OL17181541W', 77, 'Deuses entre nós'),
+  ('OL-OL17634924W', 78, 'Deuses entre nós'),
+  ('OL-OL17817705W', 79, 'Deuses entre nós'),
+  ('OL-OL17932982W', 80, 'Deuses entre nós'),
+  ('OL-OL492645W', 81, 'Deuses entre nós'),
+  ('OL-OL453657W', 82, 'Discworld'),
+  ('OL-OL453680W', 83, 'Discworld'),
+  ('OL-OL453670W', 84, 'Discworld'),
+  ('OL-OL453658W', 85, 'Discworld'),
+  ('OL-OL453661W', 86, 'Discworld'),
+  ('OL-OL453697W', 87, 'Discworld'),
+  ('OL-OL453748W', 88, 'Discworld'),
+  ('OL-OL453885W', 89, 'Discworld'),
+  ('OL-OL81628W', 90, 'A Torre Negra'),
+  ('OL-OL81616W', 91, 'A Torre Negra'),
+  ('OL-OL81625W', 92, 'A Torre Negra'),
+  ('OL-OL81615W', 93, 'A Torre Negra'),
+  ('OL-OL16451416W', 94, 'A Torre Negra'),
+  ('OL-OL81594W', 95, 'A Torre Negra'),
+  ('OL-OL149200W', 96, 'A Torre Negra'),
+  ('OL-OL81600W', 97, 'A Torre Negra'),
+  ('OL-OL17356883W', 98, 'Outras sagas'),
+  ('OL-OL17356842W', 99, 'Outras sagas'),
+  ('OL-OL20148038W', 100, 'Outras sagas'),
+  ('OL-OL24172568W', 101, 'Outras sagas'),
+  ('OL-OL15520718W', 102, 'Outras sagas'),
+  ('OL-OL16212228W', 103, 'Outras sagas'),
+  ('OL-OL19649044W', 104, 'Outras sagas'),
+  ('OL-OL16607165W', 105, 'Outras sagas'),
+  ('OL-OL16239519W', 106, 'Outras sagas'),
+  ('OL-OL17332479W', 107, 'Outras sagas'),
+  ('OL-OL19070821W', 108, 'Outras sagas'),
+  ('OL-OL21710664W', 109, 'Outras sagas'),
+  ('OL-OL5738148W', 110, 'Outras sagas'),
+  ('OL-OL15358691W', 111, 'Outras sagas'),
+  ('OL-OL16813053W', 112, 'Outras sagas'),
+  ('OL-OL20842226W', 113, 'Outras sagas'),
+  ('OL-OL17834026W', 114, 'Outras sagas'),
+  ('OL-OL17363125W', 115, 'Outras sagas'),
+  ('OL-OL17842279W', 116, 'Outras sagas'),
+  ('OL-OL17881901W', 117, 'Outras sagas'),
+  ('OL-OL28988W', 118, 'Outras sagas'),
+  ('OL-OL29020W', 119, 'Outras sagas'),
+  ('OL-OL17827992W', 120, 'Outras sagas'),
+  ('OL-OL8479869W', 121, 'Outras sagas'),
+  ('OL-OL5819895W', 122, 'Outras sagas'),
+  ('OL-OL5819886W', 123, 'Outras sagas'),
+  ('OL-OL5819884W', 124, 'Outras sagas'),
+  ('OL-OL16175854W', 125, 'Outras sagas'),
+  ('OL-OL59801W', 126, 'Outras sagas'),
+  ('OL-OL59812W', 127, 'Outras sagas'),
+  ('OL-OL554711W', 128, 'Outras sagas'),
+  ('OL-OL554678W', 129, 'Outras sagas'),
+  ('OL-OL554688W', 130, 'Outras sagas'),
+  ('OL-OL5725956W', 131, 'Outras sagas'),
+  ('OL-OL5725964W', 132, 'Outras sagas'),
+  ('OL-OL5725977W', 133, 'Outras sagas'),
+  ('OL-OL16151508W', 134, 'Outras sagas'),
+  ('OL-OL19755108W', 135, 'Outras sagas'),
+  ('OL-OL20637387W', 136, 'Outras sagas'),
+  ('OL-OL19622246W', 137, 'Outras sagas'),
+  ('OL-OL13691568W', 138, 'Outras sagas'),
+  ('OL-OL15399863W', 139, 'Outras sagas'),
+  ('OL-OL16482203W', 140, 'Outras sagas'),
+  ('OL-OL19075624W', 141, 'Outras sagas'),
+  ('OL-OL20913736W', 142, 'Outras sagas'),
+  ('OL-OL257943W', 143, 'Outras sagas'),
+  ('OL-OL257939W', 144, 'Outras sagas'),
+  ('OL-OL257914W', 145, 'Outras sagas'),
+  ('OL-OL257948W', 146, 'Outras sagas'),
+  ('OL-OL1955906W', 147, 'Outras sagas'),
+  ('OL-OL17553509W', 148, 'Outras sagas'),
+  ('OL-OL18016709W', 149, 'Outras sagas'),
+  ('OL-OL16607146W', 150, 'Outras sagas'),
+  ('OL-OL16809980W', 151, 'Outras sagas'),
+  ('OL-OL17718538W', 152, 'Outras sagas'),
+  ('OL-OL17625829W', 153, 'Outras sagas'),
+  ('OL-OL17352669W', 154, 'Outras sagas'),
+  ('OL-OL17860744W', 155, 'Outras sagas'),
+  ('OL-OL19655889W', 156, 'Outras sagas'),
+  ('OL-OL21726006W', 157, 'Outras sagas'),
+  ('OL-OL18154960W', 158, 'Outras sagas'),
+  ('OL-OL21716833W', 159, 'Outras sagas'),
+  ('OL-OL2577482W', 160, 'Outras sagas'),
+  ('OL-OL2577486W', 161, 'Outras sagas'),
+  ('OL-OL28996W', 162, 'Outras sagas'),
+  ('OL-OL17715454W', 163, 'Outras sagas'),
+  ('OL-OL15450151W', 164, 'Mais fantasia'),
+  ('OL-OL3593545W', 165, 'Mais fantasia'),
+  ('OL-OL5413630W', 166, 'Mais fantasia'),
+  ('ENT-0007', 167, 'Mais fantasia'),
+  ('OL-OL151381W', 168, 'Mais fantasia'),
+  ('OL-OL99541W', 169, 'Mais fantasia'),
+  ('OL-OL83871W', 170, 'Mais fantasia'),
+  ('OL-OL39360W', 171, 'Mais fantasia'),
+  ('OL-OL262141W', 172, 'Mais fantasia'),
+  ('OL-OL1737453W', 173, 'Mais fantasia'),
+  ('OL-OL3384310W', 174, 'Mais fantasia'),
+  ('OL-OL46720152W', 175, 'Mais fantasia'),
+  ('OL-OL2096536W', 176, 'Mais fantasia'),
+  ('OL-OL2271626W', 177, 'Mais fantasia'),
+  ('OL-OL16804939W', 178, 'Mais fantasia'),
+  ('OL-OL73385W', 179, 'Mais fantasia'),
+  ('OL-OL46873W', 180, 'Mais fantasia'),
+  ('OL-OL60091W', 181, 'Mais fantasia'),
+  ('OL-OL60106W', 182, 'Mais fantasia'),
+  ('OL-OL45886W', 183, 'Mais fantasia'),
+  ('OL-OL5683593W', 184, 'Mais fantasia'),
+  ('OL-OL1923074W', 185, 'Mais fantasia'),
+  ('OL-OL7924135W', 186, 'Mais fantasia'),
+  ('OL-OL796480W', 187, 'Mais fantasia'),
+  ('OL-OL457172W', 188, 'Mais fantasia'),
+  ('OL-OL7924103W', 189, 'Mais fantasia'),
+  ('OL-OL73339W', 190, 'Mais fantasia'),
+  ('OL-OL29013W', 191, 'Mais fantasia'),
+  ('OL-OL48905W', 192, 'Mais fantasia'),
+  ('OL-OL2707183W', 193, 'Mais fantasia'),
+  ('OL-OL2577481W', 194, 'Mais fantasia'),
+  ('OL-OL8116429W', 195, 'Mais fantasia'),
+  ('OL-OL679333W', 196, 'Mais fantasia'),
+  ('OL-OL2707184W', 197, 'Mais fantasia'),
+  ('OL-OL5612469W', 198, 'Mais fantasia'),
+  ('OL-OL71868W', 199, 'Mais fantasia'),
+  ('OL-OL14920182W', 200, 'Mais fantasia'),
+  ('OL-OL5734770W', 201, 'Mais fantasia'),
+  ('OL-OL43499026W', 202, 'Mais fantasia'),
+  ('OL-OL20406W', 203, 'Mais fantasia'),
+  ('OL-OL85675W', 204, 'Mais fantasia'),
+  ('OL-OL1905349W', 205, 'Mais fantasia'),
+  ('OL-OL7988545W', 206, 'Mais fantasia'),
+  ('OL-OL675737W', 207, 'Mais fantasia'),
+  ('OL-OL5720023W', 208, 'Mais fantasia'),
+  ('OL-OL5682781W', 209, 'Mais fantasia'),
+  ('OL-OL5720027W', 210, 'Mais fantasia'),
+  ('OL-OL278290W', 211, 'Mais fantasia'),
+  ('OL-OL5846671W', 212, 'Mais fantasia'),
+  ('OL-OL16482797W', 213, 'Mais fantasia'),
+  ('OL-OL5738150W', 214, 'Mais fantasia'),
+  ('OL-OL3521974W', 215, 'Mais fantasia'),
+  ('OL-OL5720022W', 216, 'Mais fantasia'),
+  ('OL-OL5682778W', 217, 'Mais fantasia'),
+  ('OL-OL5738154W', 218, 'Mais fantasia'),
+  ('OL-OL679348W', 219, 'Mais fantasia'),
+  ('OL-OL5682786W', 220, 'Mais fantasia'),
+  ('OL-OL15367649W', 221, 'Mais fantasia'),
+  ('OL-OL16653954W', 222, 'Mais fantasia'),
+  ('OL-OL15166934W', 223, 'Mais fantasia'),
+  ('OL-OL13731150W', 224, 'Mais fantasia'),
+  ('OL-OL24326568W', 225, 'Mais fantasia'),
+  ('OL-OL15672855W', 226, 'Mais fantasia'),
+  ('OL-OL19086316W', 227, 'Mais fantasia'),
+  ('OL-OL16804661W', 228, 'Mais fantasia'),
+  ('OL-OL21102858W', 229, 'Mais fantasia'),
+  ('OL-OL20000175W', 230, 'Mais fantasia'),
+  ('OL-OL17332803W', 231, 'Mais fantasia'),
+  ('OL-OL17356063W', 232, 'Mais fantasia'),
+  ('OL-OL17619634W', 233, 'Mais fantasia'),
+  ('OL-OL19860497W', 234, 'Mais fantasia'),
+  ('OL-OL20651342W', 235, 'Mais fantasia'),
+  ('OL-OL24210358W', 236, 'Mais fantasia'),
+  ('OL-OL20197660W', 237, 'Mais fantasia'),
+  ('OL-OL20112278W', 238, 'Mais fantasia'),
+  ('OL-OL20760219W', 239, 'Mais fantasia'),
+  ('OL-OL21676651W', 240, 'Mais fantasia'),
+  ('OL-OL24848193W', 241, 'Mais fantasia'),
+  ('OL-OL21101115W', 242, 'Mais fantasia'),
+  ('OL-OL34840408W', 243, 'Mais fantasia'),
+  ('OL-OL34774028W', 244, 'Mais fantasia'),
+  ('OL-OL42487406W', 245, 'Mais fantasia'),
+  ('OL-OL42397860W', 246, 'Mais fantasia')
 ) v(codigo, posicao, secao)
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'fantasia') c;
 
 -- Romances de amor (80)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('romances-de-amor', 'Romances de amor', 'Casais que se odeiam, reencontros, cartas e finais felizes ou nem tanto.', 'generos', 197, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('romances-de-amor', 'Romances de amor', 'Casais que se odeiam, reencontros, cartas e finais felizes ou nem tanto.', 'generos', 198, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'romances-de-amor');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -3350,8 +3420,8 @@ select c.id, l.id, v.posicao, v.secao from (values
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'romances-de-amor') c;
 
--- Para jovens leitores (54)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('jovens-leitores', 'Para jovens leitores', 'Escola, primeira vez, luto e identidade, em histórias de quem tem a sua idade.', 'generos', 198, true)
+-- Para jovens leitores (58)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('jovens-leitores', 'Para jovens leitores', 'Escola, primeira vez, luto e identidade, em histórias de quem tem a sua idade.', 'generos', 199, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'jovens-leitores');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -3392,30 +3462,34 @@ select c.id, l.id, v.posicao, v.secao from (values
   ('OL-OL29983W', 33, 'Crescer não é fácil'),
   ('OL-OL77746W', 34, 'Crescer não é fácil'),
   ('OL-OL5840870W', 35, 'Crescer não é fácil'),
-  ('OL-OL7988545W', 36, 'Aventura e fantasia'),
-  ('OL-OL15367649W', 37, 'Aventura e fantasia'),
-  ('OL-OL20406W', 38, 'Aventura e fantasia'),
-  ('OL-OL17867102W', 39, 'Aventura e fantasia'),
-  ('OL-OL14920182W', 40, 'Aventura e fantasia'),
-  ('OL-OL16804939W', 41, 'Aventura e fantasia'),
-  ('OL-OL20021510W', 42, 'Aventura e fantasia'),
-  ('OL-OL34774028W', 43, 'Aventura e fantasia'),
-  ('OL-OL42487406W', 44, 'Aventura e fantasia'),
-  ('OL-OL20651342W', 45, 'Aventura e fantasia'),
-  ('OL-OL16239519W', 46, 'Aventura e fantasia'),
-  ('OL-OL80763W', 47, 'Aventura e fantasia'),
-  ('OL-OL6027236W', 48, 'Aventura e fantasia'),
-  ('OL-OL15414803W', 49, 'Aventura e fantasia'),
-  ('OL-OL16099103W', 50, 'Aventura e fantasia'),
-  ('OL-OL16325201W', 51, 'Aventura e fantasia'),
-  ('OL-OL16808471W', 52, 'Aventura e fantasia'),
-  ('OL-OL21726006W', 53, 'Aventura e fantasia')
+  ('OL-OL875437W', 36, 'Crescer não é fácil'),
+  ('OL-OL9264548W', 37, 'Crescer não é fácil'),
+  ('OL-OL2718328W', 38, 'Crescer não é fácil'),
+  ('OL-OL77748W', 39, 'Crescer não é fácil'),
+  ('OL-OL7988545W', 40, 'Aventura e fantasia'),
+  ('OL-OL15367649W', 41, 'Aventura e fantasia'),
+  ('OL-OL20406W', 42, 'Aventura e fantasia'),
+  ('OL-OL17867102W', 43, 'Aventura e fantasia'),
+  ('OL-OL14920182W', 44, 'Aventura e fantasia'),
+  ('OL-OL16804939W', 45, 'Aventura e fantasia'),
+  ('OL-OL20021510W', 46, 'Aventura e fantasia'),
+  ('OL-OL34774028W', 47, 'Aventura e fantasia'),
+  ('OL-OL42487406W', 48, 'Aventura e fantasia'),
+  ('OL-OL20651342W', 49, 'Aventura e fantasia'),
+  ('OL-OL16239519W', 50, 'Aventura e fantasia'),
+  ('OL-OL80763W', 51, 'Aventura e fantasia'),
+  ('OL-OL6027236W', 52, 'Aventura e fantasia'),
+  ('OL-OL15414803W', 53, 'Aventura e fantasia'),
+  ('OL-OL16099103W', 54, 'Aventura e fantasia'),
+  ('OL-OL16325201W', 55, 'Aventura e fantasia'),
+  ('OL-OL16808471W', 56, 'Aventura e fantasia'),
+  ('OL-OL21726006W', 57, 'Aventura e fantasia')
 ) v(codigo, posicao, secao)
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'jovens-leitores') c;
 
--- Para crianças (113)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('infantil', 'Para crianças', 'Livros ilustrados, contos de fadas e clássicos para ler junto ou começar a ler sozinho.', 'generos', 199, true)
+-- Para crianças (126)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('infantil', 'Para crianças', 'Livros ilustrados, contos de fadas e clássicos para ler junto ou começar a ler sozinho.', 'generos', 200, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'infantil');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -3446,99 +3520,112 @@ select c.id, l.id, v.posicao, v.secao from (values
   ('OL-OL77746W', 23, 'Clássicos da infância'),
   ('OL-OL17887141W', 24, 'Clássicos da infância'),
   ('OL-OL71037W', 25, 'Clássicos da infância'),
-  ('OL-OL17081542W', 26, 'Ilustrados para os pequenos'),
-  ('OL-OL10619251W', 27, 'Ilustrados para os pequenos'),
-  ('OL-OL1938211W', 28, 'Ilustrados para os pequenos'),
-  ('OL-OL1938304W', 29, 'Ilustrados para os pequenos'),
-  ('OL-OL1938270W', 30, 'Ilustrados para os pequenos'),
-  ('OL-OL15335451W', 31, 'Ilustrados para os pequenos'),
-  ('OL-OL3368231W', 32, 'Ilustrados para os pequenos'),
-  ('OL-OL5823167W', 33, 'Ilustrados para os pequenos'),
-  ('OL-OL19663638W', 34, 'Ilustrados para os pequenos'),
-  ('OL-OL19990529W', 35, 'Ilustrados para os pequenos'),
-  ('OL-OL20637409W', 36, 'Ilustrados para os pequenos'),
-  ('OL-OL1703970W', 37, 'Ilustrados para os pequenos'),
-  ('OL-OL42759W', 38, 'Ilustrados para os pequenos'),
-  ('OL-OL9221272W', 39, 'Ilustrados para os pequenos'),
-  ('OL-OL61084W', 40, 'Ilustrados para os pequenos'),
-  ('OL-OL44162605W', 41, 'Ilustrados para os pequenos'),
-  ('OL-OL46985240W', 42, 'Ilustrados para os pequenos'),
-  ('OL-OL5759972W', 43, 'Ilustrados para os pequenos'),
-  ('OL-OL5759995W', 44, 'Ilustrados para os pequenos'),
-  ('OL-OL5759992W', 45, 'Ilustrados para os pequenos'),
-  ('OL-OL5759979W', 46, 'Ilustrados para os pequenos'),
-  ('OL-OL5759974W', 47, 'Ilustrados para os pequenos'),
-  ('OL-OL16450822W', 48, 'Ilustrados para os pequenos'),
-  ('OL-OL45846W', 49, 'Para ler sozinho'),
-  ('OL-OL34748952W', 50, 'Para ler sozinho'),
-  ('OL-OL4250550W', 51, 'Para ler sozinho'),
-  ('OL-OL18234319W', 52, 'Para ler sozinho'),
-  ('OL-OL45361W', 53, 'Para ler sozinho'),
-  ('OL-OL33244044W', 54, 'Para ler sozinho'),
-  ('OL-OL24416347W', 55, 'Para ler sozinho'),
-  ('OL-OL8210406W', 56, 'Para ler sozinho'),
-  ('OL-OL26436318W', 57, 'Para ler sozinho'),
-  ('OL-OL151406W', 58, 'Para ler sozinho'),
-  ('OL-OL15854658W', 59, 'Para ler sozinho'),
-  ('OL-OL1455042W', 60, 'Para ler sozinho'),
-  ('OL-OL19870W', 61, 'Para ler sozinho'),
-  ('OL-OL17604700W', 62, 'Para ler sozinho'),
-  ('OL-OL15706484W', 63, 'Para ler sozinho'),
-  ('OL-OL261368W', 64, 'Para ler sozinho'),
-  ('OL-OL10490647W', 65, 'Para ler sozinho'),
-  ('OL-OL261370W', 66, 'Para ler sozinho'),
-  ('OL-OL45793W', 67, 'Para ler sozinho'),
-  ('OL-OL45866W', 68, 'Para ler sozinho'),
-  ('OL-OL45885W', 69, 'Para ler sozinho'),
-  ('OL-OL464834W', 70, 'Para ler sozinho'),
-  ('OL-OL18500W', 71, 'Para ler sozinho'),
-  ('OL-OL27772W', 72, 'Para ler sozinho'),
-  ('OL-OL8115229W', 73, 'Para ler sozinho'),
-  ('OL-OL14871228W', 74, 'Para ler sozinho'),
-  ('OL-OL19340W', 75, 'Para ler sozinho'),
-  ('OL-OL27422475W', 76, 'Para ler sozinho'),
-  ('OL-OL15104144W', 77, 'Para ler sozinho'),
-  ('OL-OL469098W', 78, 'Para ler sozinho'),
-  ('OL-OL104358W', 79, 'Para ler sozinho'),
-  ('OL-OL15104047W', 80, 'Para ler sozinho'),
-  ('OL-OL17546010W', 81, 'Para ler sozinho'),
-  ('OL-OL14871259W', 82, 'Para ler sozinho'),
-  ('OL-OL8483260W', 83, 'Para ler sozinho'),
-  ('OL-OL679342W', 84, 'Para ler sozinho'),
-  ('OL-OL46862929W', 85, 'Para ler sozinho'),
-  ('OL-OL15739796W', 86, 'Para ler sozinho'),
-  ('OL-OL15176554W', 87, 'Para ler sozinho'),
-  ('OL-OL15505465W', 88, 'Para ler sozinho'),
-  ('OL-OL5682519W', 89, 'Para ler sozinho'),
-  ('OL-OL15440338W', 90, 'Para ler sozinho'),
-  ('OL-OL16224122W', 91, 'Para ler sozinho'),
-  ('OL-OL16797312W', 92, 'Para ler sozinho'),
-  ('OL-OL16142094W', 93, 'Para ler sozinho'),
-  ('OL-OL16465449W', 94, 'Para ler sozinho'),
-  ('OL-OL16814595W', 95, 'Para ler sozinho'),
-  ('OL-OL16814352W', 96, 'Para ler sozinho'),
-  ('OL-OL17834483W', 97, 'Para ler sozinho'),
-  ('OL-OL17332150W', 98, 'Para ler sozinho'),
-  ('OL-OL17267509W', 99, 'Para ler sozinho'),
-  ('OL-OL19799583W', 100, 'Para ler sozinho'),
-  ('OL-OL17351997W', 101, 'Para ler sozinho'),
-  ('OL-OL21208765W', 102, 'Para ler sozinho'),
-  ('OL-OL46186381W', 103, 'Para ler sozinho'),
-  ('OL-OL46186772W', 104, 'Para ler sozinho'),
-  ('OL-OL46186119W', 105, 'Para ler sozinho'),
-  ('OL-OL46569414W', 106, 'Para ler sozinho'),
-  ('OL-OL8119758W', 107, 'Para ler sozinho'),
-  ('OL-OL16810853W', 108, 'Para ler sozinho'),
-  ('OL-OL5714583W', 109, 'Para ler sozinho'),
-  ('OL-OL5714585W', 110, 'Para ler sozinho'),
-  ('OL-OL45878W', 111, 'Para ler sozinho'),
-  ('OL-OL45886W', 112, 'Para ler sozinho')
+  ('OL-OL2775807W', 26, 'Clássicos da infância'),
+  ('OL-OL15040856W', 27, 'Clássicos da infância'),
+  ('OL-OL108735W', 28, 'Clássicos da infância'),
+  ('OL-OL20228219W', 29, 'Clássicos da infância'),
+  ('OL-OL8347356W', 30, 'Clássicos da infância'),
+  ('OL-OL77781W', 31, 'Clássicos da infância'),
+  ('OL-OL71132W', 32, 'Clássicos da infância'),
+  ('OL-OL15449W', 33, 'Clássicos da infância'),
+  ('OL-OL18396W', 34, 'Clássicos da infância'),
+  ('OL-OL18415W', 35, 'Clássicos da infância'),
+  ('OL-OL77748W', 36, 'Clássicos da infância'),
+  ('OL-OL17081542W', 37, 'Ilustrados para os pequenos'),
+  ('OL-OL10619251W', 38, 'Ilustrados para os pequenos'),
+  ('OL-OL1938211W', 39, 'Ilustrados para os pequenos'),
+  ('OL-OL1938304W', 40, 'Ilustrados para os pequenos'),
+  ('OL-OL1938270W', 41, 'Ilustrados para os pequenos'),
+  ('OL-OL15335451W', 42, 'Ilustrados para os pequenos'),
+  ('OL-OL3368231W', 43, 'Ilustrados para os pequenos'),
+  ('OL-OL5823167W', 44, 'Ilustrados para os pequenos'),
+  ('OL-OL19663638W', 45, 'Ilustrados para os pequenos'),
+  ('OL-OL19990529W', 46, 'Ilustrados para os pequenos'),
+  ('OL-OL20637409W', 47, 'Ilustrados para os pequenos'),
+  ('OL-OL1703970W', 48, 'Ilustrados para os pequenos'),
+  ('OL-OL42759W', 49, 'Ilustrados para os pequenos'),
+  ('OL-OL9221272W', 50, 'Ilustrados para os pequenos'),
+  ('OL-OL61084W', 51, 'Ilustrados para os pequenos'),
+  ('OL-OL44162605W', 52, 'Ilustrados para os pequenos'),
+  ('OL-OL46985240W', 53, 'Ilustrados para os pequenos'),
+  ('OL-OL5759972W', 54, 'Ilustrados para os pequenos'),
+  ('OL-OL5759995W', 55, 'Ilustrados para os pequenos'),
+  ('OL-OL5759992W', 56, 'Ilustrados para os pequenos'),
+  ('OL-OL5759979W', 57, 'Ilustrados para os pequenos'),
+  ('OL-OL5759974W', 58, 'Ilustrados para os pequenos'),
+  ('OL-OL16450822W', 59, 'Ilustrados para os pequenos'),
+  ('OL-OL31405253W', 60, 'Ilustrados para os pequenos'),
+  ('OL-OL4649312W', 61, 'Ilustrados para os pequenos'),
+  ('OL-OL45846W', 62, 'Para ler sozinho'),
+  ('OL-OL34748952W', 63, 'Para ler sozinho'),
+  ('OL-OL4250550W', 64, 'Para ler sozinho'),
+  ('OL-OL18234319W', 65, 'Para ler sozinho'),
+  ('OL-OL45361W', 66, 'Para ler sozinho'),
+  ('OL-OL33244044W', 67, 'Para ler sozinho'),
+  ('OL-OL24416347W', 68, 'Para ler sozinho'),
+  ('OL-OL8210406W', 69, 'Para ler sozinho'),
+  ('OL-OL26436318W', 70, 'Para ler sozinho'),
+  ('OL-OL151406W', 71, 'Para ler sozinho'),
+  ('OL-OL15854658W', 72, 'Para ler sozinho'),
+  ('OL-OL1455042W', 73, 'Para ler sozinho'),
+  ('OL-OL19870W', 74, 'Para ler sozinho'),
+  ('OL-OL17604700W', 75, 'Para ler sozinho'),
+  ('OL-OL15706484W', 76, 'Para ler sozinho'),
+  ('OL-OL261368W', 77, 'Para ler sozinho'),
+  ('OL-OL10490647W', 78, 'Para ler sozinho'),
+  ('OL-OL261370W', 79, 'Para ler sozinho'),
+  ('OL-OL45793W', 80, 'Para ler sozinho'),
+  ('OL-OL45866W', 81, 'Para ler sozinho'),
+  ('OL-OL45885W', 82, 'Para ler sozinho'),
+  ('OL-OL464834W', 83, 'Para ler sozinho'),
+  ('OL-OL18500W', 84, 'Para ler sozinho'),
+  ('OL-OL27772W', 85, 'Para ler sozinho'),
+  ('OL-OL8115229W', 86, 'Para ler sozinho'),
+  ('OL-OL14871228W', 87, 'Para ler sozinho'),
+  ('OL-OL19340W', 88, 'Para ler sozinho'),
+  ('OL-OL27422475W', 89, 'Para ler sozinho'),
+  ('OL-OL15104144W', 90, 'Para ler sozinho'),
+  ('OL-OL469098W', 91, 'Para ler sozinho'),
+  ('OL-OL104358W', 92, 'Para ler sozinho'),
+  ('OL-OL15104047W', 93, 'Para ler sozinho'),
+  ('OL-OL17546010W', 94, 'Para ler sozinho'),
+  ('OL-OL14871259W', 95, 'Para ler sozinho'),
+  ('OL-OL8483260W', 96, 'Para ler sozinho'),
+  ('OL-OL679342W', 97, 'Para ler sozinho'),
+  ('OL-OL46862929W', 98, 'Para ler sozinho'),
+  ('OL-OL15739796W', 99, 'Para ler sozinho'),
+  ('OL-OL15176554W', 100, 'Para ler sozinho'),
+  ('OL-OL15505465W', 101, 'Para ler sozinho'),
+  ('OL-OL5682519W', 102, 'Para ler sozinho'),
+  ('OL-OL15440338W', 103, 'Para ler sozinho'),
+  ('OL-OL16224122W', 104, 'Para ler sozinho'),
+  ('OL-OL16797312W', 105, 'Para ler sozinho'),
+  ('OL-OL16142094W', 106, 'Para ler sozinho'),
+  ('OL-OL16465449W', 107, 'Para ler sozinho'),
+  ('OL-OL16814595W', 108, 'Para ler sozinho'),
+  ('OL-OL16814352W', 109, 'Para ler sozinho'),
+  ('OL-OL17834483W', 110, 'Para ler sozinho'),
+  ('OL-OL17332150W', 111, 'Para ler sozinho'),
+  ('OL-OL17267509W', 112, 'Para ler sozinho'),
+  ('OL-OL19799583W', 113, 'Para ler sozinho'),
+  ('OL-OL17351997W', 114, 'Para ler sozinho'),
+  ('OL-OL21208765W', 115, 'Para ler sozinho'),
+  ('OL-OL46186381W', 116, 'Para ler sozinho'),
+  ('OL-OL46186772W', 117, 'Para ler sozinho'),
+  ('OL-OL46186119W', 118, 'Para ler sozinho'),
+  ('OL-OL46569414W', 119, 'Para ler sozinho'),
+  ('OL-OL8119758W', 120, 'Para ler sozinho'),
+  ('OL-OL16810853W', 121, 'Para ler sozinho'),
+  ('OL-OL5714583W', 122, 'Para ler sozinho'),
+  ('OL-OL5714585W', 123, 'Para ler sozinho'),
+  ('OL-OL45878W', 124, 'Para ler sozinho'),
+  ('OL-OL45886W', 125, 'Para ler sozinho')
 ) v(codigo, posicao, secao)
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'infantil') c;
 
--- Aventura (36)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('aventura', 'Aventura', 'Ilhas, tesouros, selva, mar e estrada.', 'generos', 200, true)
+-- Aventura (46)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('aventura', 'Aventura', 'Ilhas, tesouros, selva, mar e estrada.', 'generos', 201, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'aventura');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -3559,32 +3646,42 @@ select c.id, l.id, v.posicao, v.secao from (values
   ('OL-OL15202027W', 13, null),
   ('OL-OL863808W', 14, null),
   ('OL-OL77958W', 15, null),
-  ('OL-OL40962W', 16, null),
-  ('OL-OL1099513W', 17, null),
-  ('ENT-0012', 18, null),
-  ('OL-OL35120170W', 19, null),
-  ('OL-OL25649164W', 20, null),
-  ('OL-OL17453W', 21, null),
-  ('OL-OL102746W', 22, null),
-  ('OL-OL14942956W', 23, null),
-  ('OL-OL144824W', 24, null),
-  ('OL-OL74504W', 25, null),
-  ('OL-OL1064284W', 26, null),
-  ('OL-OL1064277W', 27, null),
-  ('OL-OL5846465W', 28, null),
-  ('OL-OL1948670W', 29, null),
-  ('OL-OL14872925W', 30, null),
-  ('OL-OL2827199W', 31, null),
-  ('OL-OL492645W', 32, null),
-  ('OL-OL20021510W', 33, null),
-  ('OL-OL17634924W', 34, null),
-  ('OL-OL17867102W', 35, null)
+  ('OL-OL699228W', 16, null),
+  ('OL-OL40962W', 17, null),
+  ('OL-OL102748W', 18, null),
+  ('OL-OL20940863W', 19, null),
+  ('OL-OL1099513W', 20, null),
+  ('ENT-0012', 21, null),
+  ('OL-OL35120170W', 22, null),
+  ('OL-OL24203947W', 23, null),
+  ('OL-OL1099995W', 24, null),
+  ('OL-OL25649164W', 25, null),
+  ('OL-OL24166W', 26, null),
+  ('OL-OL1099693W', 27, null),
+  ('OL-OL17453W', 28, null),
+  ('OL-OL1100004W', 29, null),
+  ('OL-OL102746W', 30, null),
+  ('OL-OL14942956W', 31, null),
+  ('OL-OL144824W', 32, null),
+  ('OL-OL74504W', 33, null),
+  ('OL-OL1253285W', 34, null),
+  ('OL-OL1064284W', 35, null),
+  ('OL-OL1064277W', 36, null),
+  ('OL-OL5846465W', 37, null),
+  ('OL-OL2455093W', 38, null),
+  ('OL-OL1948670W', 39, null),
+  ('OL-OL14872925W', 40, null),
+  ('OL-OL2827199W', 41, null),
+  ('OL-OL492645W', 42, null),
+  ('OL-OL20021510W', 43, null),
+  ('OL-OL17634924W', 44, null),
+  ('OL-OL17867102W', 45, null)
 ) v(codigo, posicao, secao)
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'aventura') c;
 
 -- Literatura brasileira moderna e de hoje (91)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('literatura-brasileira-de-hoje', 'Literatura brasileira moderna e de hoje', 'Do romance de 1930 aos premiados dos últimos anos.', 'generos', 201, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('literatura-brasileira-de-hoje', 'Literatura brasileira moderna e de hoje', 'Do romance de 1930 aos premiados dos últimos anos.', 'generos', 202, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'literatura-brasileira-de-hoje');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -3684,8 +3781,8 @@ select c.id, l.id, v.posicao, v.secao from (values
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'literatura-brasileira-de-hoje') c;
 
--- Literatura latino-americana (43)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('literatura-latino-americana', 'Literatura latino-americana', 'Da Macondo de García Márquez às vozes novas da Argentina, do Chile e do México.', 'generos', 202, true)
+-- Literatura latino-americana (44)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('literatura-latino-americana', 'Literatura latino-americana', 'Da Macondo de García Márquez às vozes novas da Argentina, do Chile e do México.', 'generos', 203, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'literatura-latino-americana');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -3732,13 +3829,14 @@ select c.id, l.id, v.posicao, v.secao from (values
   ('OL-OL21896301W', 39, 'De hoje'),
   ('OL-OL22705884W', 40, 'De hoje'),
   ('OL-OL116089W', 41, 'De hoje'),
-  ('OL-OL28769111W', 42, 'De hoje')
+  ('OL-OL28769111W', 42, 'De hoje'),
+  ('OL-OL979517W', 43, 'De hoje')
 ) v(codigo, posicao, secao)
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'literatura-latino-americana') c;
 
 -- Literaturas africanas (19)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('literatura-africana', 'Literaturas africanas', 'Romances e contos da Nigéria, de Moçambique, de Angola, do Senegal e de outros países do continente.', 'generos', 203, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('literatura-africana', 'Literaturas africanas', 'Romances e contos da Nigéria, de Moçambique, de Angola, do Senegal e de outros países do continente.', 'generos', 204, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'literatura-africana');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -3766,8 +3864,8 @@ select c.id, l.id, v.posicao, v.secao from (values
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'literatura-africana') c;
 
--- Histórias da Ásia (36)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('literatura-asiatica', 'Histórias da Ásia', 'Coreia, China, Índia, Japão, Afeganistão, Turquia e Omã em romances para viajar sem sair do lugar.', 'generos', 204, true)
+-- Histórias da Ásia (40)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('literatura-asiatica', 'Histórias da Ásia', 'Coreia, China, Índia, Japão, Afeganistão, Turquia e Omã em romances para viajar sem sair do lugar.', 'generos', 205, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'literatura-asiatica');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -3807,13 +3905,17 @@ select c.id, l.id, v.posicao, v.secao from (values
   ('OL-OL668682W', 32, null),
   ('OL-OL2564006W', 33, null),
   ('OL-OL3593545W', 34, null),
-  ('OL-OL8065661W', 35, null)
+  ('OL-OL8065661W', 35, null),
+  ('OL-OL1174971W', 36, null),
+  ('OL-OL21202214W', 37, null),
+  ('OL-OL808821W', 38, null),
+  ('OL-OL7095112W', 39, null)
 ) v(codigo, posicao, secao)
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'literatura-asiatica') c;
 
 -- Literatura portuguesa (41)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('literatura-portuguesa', 'Literatura portuguesa', 'De Camões e Eça a Saramago e Valter Hugo Mãe.', 'generos', 205, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('literatura-portuguesa', 'Literatura portuguesa', 'De Camões e Eça a Saramago e Valter Hugo Mãe.', 'generos', 206, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'literatura-portuguesa');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -3863,8 +3965,8 @@ select c.id, l.id, v.posicao, v.secao from (values
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'literatura-portuguesa') c;
 
--- Clássicos do mundo (136)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('classicos-do-mundo', 'Clássicos do mundo', 'Romances que atravessaram séculos e fronteiras.', 'generos', 206, true)
+-- Clássicos do mundo (205)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('classicos-do-mundo', 'Clássicos do mundo', 'Romances que atravessaram séculos e fronteiras.', 'generos', 207, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'classicos-do-mundo');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -3918,99 +4020,168 @@ select c.id, l.id, v.posicao, v.secao from (values
   ('OL-OL53908W', 46, 'Século 19 e antes'),
   ('OL-OL20660615W', 47, 'Século 19 e antes'),
   ('OL-OL24347091W', 48, 'Século 19 e antes'),
-  ('OL-OL498556W', 49, 'Século 20'),
-  ('OL-OL1230613W', 50, 'Século 20'),
-  ('OL-OL468431W', 51, 'Século 20'),
-  ('OL-OL1168007W', 52, 'Século 20'),
-  ('OL-OL3140822W', 53, 'Século 20'),
-  ('OL-OL3335245W', 54, 'Século 20'),
-  ('OL-OL23204W', 55, 'Século 20'),
-  ('OL-OL63073W', 56, 'Século 20'),
-  ('OL-OL62979W', 57, 'Século 20'),
-  ('OL-OL86343W', 58, 'Século 20'),
-  ('OL-OL86320W', 59, 'Século 20'),
-  ('OL-OL1330246W', 60, 'Século 20'),
-  ('OL-OL82928W', 61, 'Século 20'),
-  ('OL-OL65906W', 62, 'Século 20'),
-  ('OL-OL3511459W', 63, 'Século 20'),
-  ('OL-OL106837W', 64, 'Século 20'),
-  ('OL-OL1992167W', 65, 'Século 20'),
-  ('OL-OL28429W', 66, 'Século 20'),
-  ('OL-OL873092W', 67, 'Século 20'),
-  ('OL-OL963341W', 68, 'Século 20'),
-  ('OL-OL505740W', 69, 'Século 20'),
-  ('OL-OL85509W', 70, 'Século 20'),
-  ('OL-OL136820W', 71, 'Século 20'),
-  ('OL-OL8996439W', 72, 'Século 20'),
-  ('OL-OL15164672W', 73, 'Século 20'),
-  ('OL-OL627069W', 74, 'Século 20'),
-  ('OL-OL6233414W', 75, 'Século 20'),
-  ('OL-OL46722509W', 76, 'Século 20'),
-  ('OL-OL46797772W', 77, 'Século 20'),
-  ('OL-OL46722086W', 78, 'Século 20'),
-  ('OL-OL30457295W', 79, 'Século 20'),
-  ('OL-OL21009648W', 80, 'Século 20'),
-  ('OL-OL872932W', 81, 'Século 20'),
-  ('OL-OL39349W', 82, 'Século 20'),
-  ('OL-OL46720152W', 83, 'Século 20'),
-  ('OL-OL63072W', 84, 'Século 20'),
-  ('OL-OL63009W', 85, 'Século 20'),
-  ('OL-OL23205W', 86, 'Século 20'),
-  ('OL-OL23166W', 87, 'Século 20'),
-  ('OL-OL82870W', 88, 'Século 20'),
-  ('OL-OL86318W', 89, 'Século 20'),
-  ('OL-C115978', 90, 'Século 20'),
-  ('OL-OL228702W', 91, 'Século 20'),
-  ('OL-OL39360W', 92, 'Século 20'),
-  ('OL-OL39396W', 93, 'Século 20'),
-  ('OL-OL27064817W', 94, 'Século 20'),
-  ('OL-OL39571W', 95, 'Século 20'),
-  ('OL-OL39329W', 96, 'Século 20'),
-  ('OL-OL39316W', 97, 'Século 20'),
-  ('OL-OL39567W', 98, 'Século 20'),
-  ('OL-OL85047W', 99, 'Século 20'),
-  ('OL-OL733640W', 100, 'Século 20'),
-  ('OL-OL81180W', 101, 'Século 20'),
-  ('OL-OL455305W', 102, 'Século 20'),
-  ('OL-OL118986W', 103, 'Século 20'),
-  ('OL-OL8763776W', 104, 'Século 20'),
-  ('OL-OL1157252W', 105, 'Século 20'),
-  ('OL-OL63069W', 106, 'Século 20'),
-  ('OL-OL85243W', 107, 'Século 20'),
-  ('OL-OL81295W', 108, 'Século 20'),
-  ('OL-OL8193387W', 109, 'Século 20'),
-  ('OL-OL14869167W', 110, 'Século 20'),
-  ('OL-OL1095403W', 111, 'Século 20'),
-  ('OL-OL20938W', 112, 'Século 20'),
-  ('OL-OL30053009W', 113, 'Século 20'),
-  ('OL-OL106865W', 114, 'Século 20'),
-  ('OL-OL23200W', 115, 'Século 20'),
-  ('OL-OL23196W', 116, 'Século 20'),
-  ('OL-OL631009W', 117, 'Século 20'),
-  ('OL-OL80356W', 118, 'Século 20'),
-  ('OL-OL152161W', 119, 'Século 20'),
-  ('OL-OL1209288W', 120, 'Século 20'),
-  ('OL-OL38663W', 121, 'Século 20'),
-  ('OL-OL835204W', 122, 'Século 20'),
-  ('OL-OL276798W', 123, 'Século 20'),
-  ('OL-OL14867081W', 124, 'Século 20'),
-  ('OL-OL14866824W', 125, 'Século 20'),
-  ('OL-OL14867072W', 126, 'Século 20'),
-  ('OL-OL20159687W', 127, 'Século 20'),
-  ('OL-OL573193W', 128, 'Século 20'),
-  ('OL-OL44927W', 129, 'Século 20'),
-  ('OL-OL893802W', 130, 'Século 20'),
-  ('OL-OL1865528W', 131, 'Século 20'),
-  ('OL-OL24154963W', 132, 'Século 20'),
-  ('OL-OL2944469W', 133, 'Século 20'),
-  ('OL-OL468485W', 134, 'Século 20'),
-  ('OL-OL733285W', 135, 'Século 20')
+  ('OL-OL20867W', 49, 'Século 19 e antes'),
+  ('OL-OL16313W', 50, 'Século 19 e antes'),
+  ('OL-OL107195W', 51, 'Século 19 e antes'),
+  ('OL-OL45139W', 52, 'Século 19 e antes'),
+  ('OL-OL16040440W', 53, 'Século 19 e antes'),
+  ('OL-OL1244914W', 54, 'Século 19 e antes'),
+  ('OL-OL2156811W', 55, 'Século 19 e antes'),
+  ('OL-OL31582045W', 56, 'Século 19 e antes'),
+  ('OL-OL273392W', 57, 'Século 19 e antes'),
+  ('OL-OL14868510W', 58, 'Século 19 e antes'),
+  ('OL-OL13114895W', 59, 'Século 19 e antes'),
+  ('OL-OL14869215W', 60, 'Século 19 e antes'),
+  ('OL-OL13162727W', 61, 'Século 19 e antes'),
+  ('OL-OL14869242W', 62, 'Século 19 e antes'),
+  ('OL-OL14868861W', 63, 'Século 19 e antes'),
+  ('OL-OL20874W', 64, 'Século 19 e antes'),
+  ('OL-OL44986W', 65, 'Século 19 e antes'),
+  ('OL-OL893958W', 66, 'Século 19 e antes'),
+  ('OL-OL17378010W', 67, 'Século 19 e antes'),
+  ('OL-OL85143W', 68, 'Século 19 e antes'),
+  ('OL-OL7999501W', 69, 'Século 19 e antes'),
+  ('OL-OL7982341W', 70, 'Século 19 e antes'),
+  ('OL-OL118977W', 71, 'Século 19 e antes'),
+  ('OL-OL2239396W', 72, 'Século 19 e antes'),
+  ('OL-OL276328W', 73, 'Século 19 e antes'),
+  ('OL-OL20844W', 74, 'Século 19 e antes'),
+  ('OL-OL38684W', 75, 'Século 19 e antes'),
+  ('OL-OL26668762W', 76, 'Século 19 e antes'),
+  ('OL-OL1099976W', 77, 'Século 19 e antes'),
+  ('OL-OL16444720W', 78, 'Século 19 e antes'),
+  ('OL-OL166968W', 79, 'Século 19 e antes'),
+  ('OL-OL10419085W', 80, 'Século 19 e antes'),
+  ('OL-OL43298W', 81, 'Século 19 e antes'),
+  ('OL-OL166970W', 82, 'Século 19 e antes'),
+  ('OL-OL498556W', 83, 'Século 20'),
+  ('OL-OL1230613W', 84, 'Século 20'),
+  ('OL-OL468431W', 85, 'Século 20'),
+  ('OL-OL1168007W', 86, 'Século 20'),
+  ('OL-OL3140822W', 87, 'Século 20'),
+  ('OL-OL3335245W', 88, 'Século 20'),
+  ('OL-OL23204W', 89, 'Século 20'),
+  ('OL-OL63073W', 90, 'Século 20'),
+  ('OL-OL62979W', 91, 'Século 20'),
+  ('OL-OL86343W', 92, 'Século 20'),
+  ('OL-OL86320W', 93, 'Século 20'),
+  ('OL-OL1330246W', 94, 'Século 20'),
+  ('OL-OL82928W', 95, 'Século 20'),
+  ('OL-OL65906W', 96, 'Século 20'),
+  ('OL-OL3511459W', 97, 'Século 20'),
+  ('OL-OL106837W', 98, 'Século 20'),
+  ('OL-OL1992167W', 99, 'Século 20'),
+  ('OL-OL28429W', 100, 'Século 20'),
+  ('OL-OL873092W', 101, 'Século 20'),
+  ('OL-OL963341W', 102, 'Século 20'),
+  ('OL-OL505740W', 103, 'Século 20'),
+  ('OL-OL85509W', 104, 'Século 20'),
+  ('OL-OL136820W', 105, 'Século 20'),
+  ('OL-OL8996439W', 106, 'Século 20'),
+  ('OL-OL15164672W', 107, 'Século 20'),
+  ('OL-OL627069W', 108, 'Século 20'),
+  ('OL-OL6233414W', 109, 'Século 20'),
+  ('OL-OL46722509W', 110, 'Século 20'),
+  ('OL-OL46797772W', 111, 'Século 20'),
+  ('OL-OL46722086W', 112, 'Século 20'),
+  ('OL-OL30457295W', 113, 'Século 20'),
+  ('OL-OL21009648W', 114, 'Século 20'),
+  ('OL-OL872932W', 115, 'Século 20'),
+  ('OL-OL39349W', 116, 'Século 20'),
+  ('OL-OL46720152W', 117, 'Século 20'),
+  ('OL-OL63072W', 118, 'Século 20'),
+  ('OL-OL63009W', 119, 'Século 20'),
+  ('OL-OL23205W', 120, 'Século 20'),
+  ('OL-OL23166W', 121, 'Século 20'),
+  ('OL-OL82870W', 122, 'Século 20'),
+  ('OL-OL86318W', 123, 'Século 20'),
+  ('OL-C115978', 124, 'Século 20'),
+  ('OL-OL228702W', 125, 'Século 20'),
+  ('OL-OL39360W', 126, 'Século 20'),
+  ('OL-OL39396W', 127, 'Século 20'),
+  ('OL-OL27064817W', 128, 'Século 20'),
+  ('OL-OL39571W', 129, 'Século 20'),
+  ('OL-OL39329W', 130, 'Século 20'),
+  ('OL-OL39316W', 131, 'Século 20'),
+  ('OL-OL39567W', 132, 'Século 20'),
+  ('OL-OL85047W', 133, 'Século 20'),
+  ('OL-OL733640W', 134, 'Século 20'),
+  ('OL-OL81180W', 135, 'Século 20'),
+  ('OL-OL455305W', 136, 'Século 20'),
+  ('OL-OL118986W', 137, 'Século 20'),
+  ('OL-OL8763776W', 138, 'Século 20'),
+  ('OL-OL1157252W', 139, 'Século 20'),
+  ('OL-OL63069W', 140, 'Século 20'),
+  ('OL-OL85243W', 141, 'Século 20'),
+  ('OL-OL81295W', 142, 'Século 20'),
+  ('OL-OL8193387W', 143, 'Século 20'),
+  ('OL-OL14869167W', 144, 'Século 20'),
+  ('OL-OL1095403W', 145, 'Século 20'),
+  ('OL-OL20938W', 146, 'Século 20'),
+  ('OL-OL30053009W', 147, 'Século 20'),
+  ('OL-OL106865W', 148, 'Século 20'),
+  ('OL-OL23200W', 149, 'Século 20'),
+  ('OL-OL23196W', 150, 'Século 20'),
+  ('OL-OL631009W', 151, 'Século 20'),
+  ('OL-OL80356W', 152, 'Século 20'),
+  ('OL-OL152161W', 153, 'Século 20'),
+  ('OL-OL1209288W', 154, 'Século 20'),
+  ('OL-OL38663W', 155, 'Século 20'),
+  ('OL-OL835204W', 156, 'Século 20'),
+  ('OL-OL276798W', 157, 'Século 20'),
+  ('OL-OL14867081W', 158, 'Século 20'),
+  ('OL-OL14866824W', 159, 'Século 20'),
+  ('OL-OL14867072W', 160, 'Século 20'),
+  ('OL-OL20159687W', 161, 'Século 20'),
+  ('OL-OL573193W', 162, 'Século 20'),
+  ('OL-OL44927W', 163, 'Século 20'),
+  ('OL-OL893802W', 164, 'Século 20'),
+  ('OL-OL1865528W', 165, 'Século 20'),
+  ('OL-OL24154963W', 166, 'Século 20'),
+  ('OL-OL2944469W', 167, 'Século 20'),
+  ('OL-OL468485W', 168, 'Século 20'),
+  ('OL-OL733285W', 169, 'Século 20'),
+  ('OL-OL38700W', 170, 'Século 20'),
+  ('OL-OL276470W', 171, 'Século 20'),
+  ('OL-OL16335026W', 172, 'Século 20'),
+  ('OL-OL631007W', 173, 'Século 20'),
+  ('OL-OL88881W', 174, 'Século 20'),
+  ('OL-OL114967W', 175, 'Século 20'),
+  ('OL-OL98491W', 176, 'Século 20'),
+  ('OL-OL51117W', 177, 'Século 20'),
+  ('OL-OL51148W', 178, 'Século 20'),
+  ('OL-OL468362W', 179, 'Século 20'),
+  ('OL-OL88877W', 180, 'Século 20'),
+  ('OL-OL498774W', 181, 'Século 20'),
+  ('OL-OL10340970W', 182, 'Século 20'),
+  ('OL-OL1434640W', 183, 'Século 20'),
+  ('OL-OL82929W', 184, 'Século 20'),
+  ('OL-OL873100W', 185, 'Século 20'),
+  ('OL-OL466942W', 186, 'Século 20'),
+  ('OL-OL23197W', 187, 'Século 20'),
+  ('OL-OL5036952W', 188, 'Século 20'),
+  ('OL-OL1168015W', 189, 'Século 20'),
+  ('OL-OL1168017W', 190, 'Século 20'),
+  ('OL-OL23201W', 191, 'Século 20'),
+  ('OL-OL1168209W', 192, 'Século 20'),
+  ('OL-OL51145W', 193, 'Século 20'),
+  ('OL-OL2269514W', 194, 'Século 20'),
+  ('OL-OL11081469W', 195, 'Século 20'),
+  ('OL-OL804246W', 196, 'Século 20'),
+  ('OL-OL23199W', 197, 'Século 20'),
+  ('OL-OL5721394W', 198, 'Século 20'),
+  ('OL-OL708597W', 199, 'Século 20'),
+  ('OL-OL14867080W', 200, 'Século 20'),
+  ('OL-OL584333W', 201, 'Século 20'),
+  ('OL-OL65897W', 202, 'Século 20'),
+  ('OL-OL2531979W', 203, 'Século 20'),
+  ('OL-OL1174971W', 204, 'Século 20')
 ) v(codigo, posicao, secao)
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'classicos-do-mundo') c;
 
--- Ficção histórica (33)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('ficcao-historica', 'Ficção histórica', 'Guerras, reis, catedrais e gente comum no meio da História.', 'generos', 207, true)
+-- Ficção histórica (41)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('ficcao-historica', 'Ficção histórica', 'Guerras, reis, catedrais e gente comum no meio da História.', 'generos', 208, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'ficcao-historica');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -4047,13 +4218,21 @@ select c.id, l.id, v.posicao, v.secao from (values
   ('OL-OL37769986W', 29, null),
   ('OL-OL24895764W', 30, null),
   ('OL-OL24035935W', 31, null),
-  ('OL-OL8075832W', 32, null)
+  ('OL-OL8075832W', 32, null),
+  ('OL-OL464512W', 33, null),
+  ('OL-OL5036952W', 34, null),
+  ('OL-OL1815447W', 35, null),
+  ('OL-OL86543W', 36, null),
+  ('OL-OL893958W', 37, null),
+  ('OL-OL11999891W', 38, null),
+  ('OL-OL699228W', 39, null),
+  ('OL-OL1253285W', 40, null)
 ) v(codigo, posicao, secao)
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'ficcao-historica') c;
 
--- Contos do mundo (52)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('contos-do-mundo', 'Contos do mundo', 'Histórias curtas de várias línguas, para ler uma por noite.', 'generos', 208, true)
+-- Contos do mundo (59)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('contos-do-mundo', 'Contos do mundo', 'Histórias curtas de várias línguas, para ler uma por noite.', 'generos', 209, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'contos-do-mundo');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -4069,53 +4248,60 @@ select c.id, l.id, v.posicao, v.secao from (values
   ('OL-OL24319566W', 8, null),
   ('OL-OL7180368W', 9, null),
   ('OL-OL531767W', 10, null),
-  ('OL-OL63985W', 11, null),
-  ('OL-OL8791626W', 12, null),
-  ('OL-OL40983W', 13, null),
-  ('DP-0046', 14, null),
-  ('DP-0012', 15, null),
-  ('DP-0008', 16, null),
-  ('DP-0015', 17, null),
-  ('DP-0010', 18, null),
-  ('DP-0014', 19, null),
-  ('DP-0013', 20, null),
-  ('OL-OL267174W', 21, null),
-  ('OL-OL14877871W', 22, null),
-  ('DP-0011', 23, null),
-  ('DP-0009', 24, null),
-  ('OL-OL7973273W', 25, null),
-  ('DP-0016', 26, null),
-  ('OL-OL86320W', 27, null),
-  ('DP-0061', 28, null),
-  ('DP-0062', 29, null),
-  ('DP-0063', 30, null),
-  ('OL-OL110971W', 31, null),
-  ('OL-OL110969W', 32, null),
-  ('OL-OL1731074W', 33, null),
-  ('OL-OL35372942W', 34, null),
-  ('OL-OL1002166W', 35, null),
-  ('OL-OL468808W', 36, null),
-  ('OL-OL104863W', 37, null),
-  ('OL-OL675685W', 38, null),
-  ('OL-OL25072064W', 39, null),
-  ('OL-OL17910857W', 40, null),
-  ('OL-OL23941810W', 41, null),
-  ('OL-OL5866579W', 42, null),
-  ('OL-OL16071235W', 43, null),
-  ('OL-OL18725336W', 44, null),
-  ('OL-OL5731541W', 45, null),
-  ('OL-OL17638650W', 46, null),
-  ('OL-OL15982605W', 47, null),
-  ('OL-OL22617668W', 48, null),
-  ('OL-OL25852295W', 49, null),
-  ('OL-OL29306948W', 50, null),
-  ('OL-OL32129398W', 51, null)
+  ('OL-OL273392W', 11, null),
+  ('OL-OL808821W', 12, null),
+  ('OL-OL63985W', 13, null),
+  ('OL-OL8791626W', 14, null),
+  ('OL-OL40983W', 15, null),
+  ('DP-0046', 16, null),
+  ('OL-OL166885W', 17, null),
+  ('OL-OL166882W', 18, null),
+  ('DP-0012', 19, null),
+  ('DP-0008', 20, null),
+  ('DP-0015', 21, null),
+  ('DP-0010', 22, null),
+  ('DP-0014', 23, null),
+  ('DP-0013', 24, null),
+  ('OL-OL267174W', 25, null),
+  ('OL-OL14877871W', 26, null),
+  ('OL-OL2772007W', 27, null),
+  ('DP-0011', 28, null),
+  ('DP-0009', 29, null),
+  ('OL-OL27792187W', 30, null),
+  ('OL-OL7973273W', 31, null),
+  ('DP-0016', 32, null),
+  ('OL-OL86320W', 33, null),
+  ('DP-0061', 34, null),
+  ('DP-0062', 35, null),
+  ('OL-OL498719W', 36, null),
+  ('DP-0063', 37, null),
+  ('OL-OL110971W', 38, null),
+  ('OL-OL110969W', 39, null),
+  ('OL-OL1731074W', 40, null),
+  ('OL-OL35372942W', 41, null),
+  ('OL-OL1002166W', 42, null),
+  ('OL-OL468808W', 43, null),
+  ('OL-OL104863W', 44, null),
+  ('OL-OL675685W', 45, null),
+  ('OL-OL25072064W', 46, null),
+  ('OL-OL17910857W', 47, null),
+  ('OL-OL23941810W', 48, null),
+  ('OL-OL5866579W', 49, null),
+  ('OL-OL16071235W', 50, null),
+  ('OL-OL18725336W', 51, null),
+  ('OL-OL5731541W', 52, null),
+  ('OL-OL17638650W', 53, null),
+  ('OL-OL15982605W', 54, null),
+  ('OL-OL22617668W', 55, null),
+  ('OL-OL25852295W', 56, null),
+  ('OL-OL29306948W', 57, null),
+  ('OL-OL32129398W', 58, null)
 ) v(codigo, posicao, secao)
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'contos-do-mundo') c;
 
--- Poesia de ontem e de hoje (57)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('poesia-de-ontem-e-de-hoje', 'Poesia de ontem e de hoje', 'De Dante a Leminski, do cordel aos versos que nasceram na internet.', 'generos', 209, true)
+-- Poesia de ontem e de hoje (67)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('poesia-de-ontem-e-de-hoje', 'Poesia de ontem e de hoje', 'De Dante a Leminski, do cordel aos versos que nasceram na internet.', 'generos', 210, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'poesia-de-ontem-e-de-hoje');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -4142,47 +4328,57 @@ select c.id, l.id, v.posicao, v.secao from (values
   ('OL-OL17405200W', 19, 'Mais poesia'),
   ('OL-OL15292640W', 20, 'Mais poesia'),
   ('OL-OL602585W', 21, 'Mais poesia'),
-  ('OL-OL93082W', 22, 'Mais poesia'),
-  ('OL-OL15469822W', 23, 'Mais poesia'),
-  ('DP-0068', 24, 'Mais poesia'),
-  ('OL-OL810991W', 25, 'Mais poesia'),
-  ('DP-0086', 26, 'Mais poesia'),
-  ('OL-OL15742884W', 27, 'Mais poesia'),
-  ('DP-0087', 28, 'Mais poesia'),
-  ('DP-0085', 29, 'Mais poesia'),
-  ('OL-OL623236W', 30, 'Mais poesia'),
-  ('OL-OL41081W', 31, 'Mais poesia'),
-  ('DP-0052', 32, 'Mais poesia'),
-  ('DP-0053', 33, 'Mais poesia'),
-  ('DP-0047', 34, 'Mais poesia'),
-  ('OL-OL1158921W', 35, 'Mais poesia'),
-  ('OL-OL886738W', 36, 'Mais poesia'),
-  ('DP-0050', 37, 'Mais poesia'),
-  ('DP-0049', 38, 'Mais poesia'),
-  ('ENT-0014', 39, 'Mais poesia'),
-  ('DP-0051', 40, 'Mais poesia'),
-  ('DP-0081', 41, 'Mais poesia'),
-  ('DP-0083', 42, 'Mais poesia'),
-  ('DP-0054', 43, 'Mais poesia'),
-  ('DP-0055', 44, 'Mais poesia'),
-  ('DP-0056', 45, 'Mais poesia'),
-  ('OL-OL3800819W', 46, 'Mais poesia'),
-  ('DP-0057', 47, 'Mais poesia'),
-  ('DP-0082', 48, 'Mais poesia'),
-  ('OL-OL3801010W', 49, 'Mais poesia'),
-  ('DP-0080', 50, 'Mais poesia'),
-  ('OL-OL29318192W', 51, 'Mais poesia'),
-  ('ENT-0018', 52, 'Mais poesia'),
-  ('OL-OL45878W', 53, 'Mais poesia'),
-  ('OL-OL7062418W', 54, 'Mais poesia'),
-  ('OL-OL20048204W', 55, 'Mais poesia'),
-  ('OL-OL20158615W', 56, 'Mais poesia')
+  ('OL-OL34828616W', 22, 'Mais poesia'),
+  ('OL-OL93082W', 23, 'Mais poesia'),
+  ('OL-OL15469822W', 24, 'Mais poesia'),
+  ('OL-OL15693876W', 25, 'Mais poesia'),
+  ('DP-0068', 26, 'Mais poesia'),
+  ('OL-OL810991W', 27, 'Mais poesia'),
+  ('DP-0086', 28, 'Mais poesia'),
+  ('OL-OL15742884W', 29, 'Mais poesia'),
+  ('DP-0087', 30, 'Mais poesia'),
+  ('DP-0085', 31, 'Mais poesia'),
+  ('OL-OL575442W', 32, 'Mais poesia'),
+  ('OL-OL623236W', 33, 'Mais poesia'),
+  ('OL-OL41081W', 34, 'Mais poesia'),
+  ('DP-0052', 35, 'Mais poesia'),
+  ('DP-0053', 36, 'Mais poesia'),
+  ('DP-0047', 37, 'Mais poesia'),
+  ('OL-OL1158921W', 38, 'Mais poesia'),
+  ('OL-OL886738W', 39, 'Mais poesia'),
+  ('DP-0050', 40, 'Mais poesia'),
+  ('DP-0049', 41, 'Mais poesia'),
+  ('ENT-0014', 42, 'Mais poesia'),
+  ('OL-OL156814W', 43, 'Mais poesia'),
+  ('OL-OL151447W', 44, 'Mais poesia'),
+  ('DP-0051', 45, 'Mais poesia'),
+  ('DP-0081', 46, 'Mais poesia'),
+  ('DP-0083', 47, 'Mais poesia'),
+  ('DP-0054', 48, 'Mais poesia'),
+  ('DP-0055', 49, 'Mais poesia'),
+  ('DP-0056', 50, 'Mais poesia'),
+  ('OL-OL8271329W', 51, 'Mais poesia'),
+  ('OL-OL3800819W', 52, 'Mais poesia'),
+  ('DP-0057', 53, 'Mais poesia'),
+  ('OL-OL35093658W', 54, 'Mais poesia'),
+  ('DP-0082', 55, 'Mais poesia'),
+  ('OL-OL3801010W', 56, 'Mais poesia'),
+  ('OL-OL318900W', 57, 'Mais poesia'),
+  ('OL-OL979517W', 58, 'Mais poesia'),
+  ('DP-0080', 59, 'Mais poesia'),
+  ('OL-OL27503W', 60, 'Mais poesia'),
+  ('OL-OL29318192W', 61, 'Mais poesia'),
+  ('ENT-0018', 62, 'Mais poesia'),
+  ('OL-OL45878W', 63, 'Mais poesia'),
+  ('OL-OL7062418W', 64, 'Mais poesia'),
+  ('OL-OL20048204W', 65, 'Mais poesia'),
+  ('OL-OL20158615W', 66, 'Mais poesia')
 ) v(codigo, posicao, secao)
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'poesia-de-ontem-e-de-hoje') c;
 
--- Teatro do mundo (20)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('teatro-do-mundo', 'Teatro do mundo', 'Shakespeare, Goethe e Beckett para ler, e livros para quem quer subir no palco.', 'generos', 210, true)
+-- Teatro do mundo (35)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('teatro-do-mundo', 'Teatro do mundo', 'Shakespeare, Goethe e Beckett para ler, e livros para quem quer subir no palco.', 'generos', 211, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'teatro-do-mundo');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -4206,13 +4402,28 @@ select c.id, l.id, v.posicao, v.secao from (values
   ('OL-OL167684W', 16, null),
   ('OL-OL24278210W', 17, null),
   ('OL-OL38690664W', 18, null),
-  ('OL-OL551668W', 19, null)
+  ('OL-OL551668W', 19, null),
+  ('OL-OL30294W', 20, null),
+  ('OL-OL30292W', 21, null),
+  ('OL-OL30293W', 22, null),
+  ('OL-OL66347W', 23, null),
+  ('OL-OL2460221W', 24, null),
+  ('OL-OL10437143W', 25, null),
+  ('OL-OL722545W', 26, null),
+  ('OL-OL3802456W', 27, null),
+  ('OL-OL3802685W', 28, null),
+  ('OL-OL789537W', 29, null),
+  ('OL-OL1230575W', 30, null),
+  ('OL-OL1142217W', 31, null),
+  ('OL-OL15724776W', 32, null),
+  ('OL-OL207633W', 33, null),
+  ('OL-OL45757W', 34, null)
 ) v(codigo, posicao, secao)
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'teatro-do-mundo') c;
 
--- Romances contemporâneos (101)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('romances-contemporaneos', 'Romances contemporâneos', 'Família, casamento, perda e recomeço em romances das últimas décadas.', 'generos', 211, true)
+-- Romances contemporâneos (111)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('romances-contemporaneos', 'Romances contemporâneos', 'Família, casamento, perda e recomeço em romances das últimas décadas.', 'generos', 212, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'romances-contemporaneos');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -4246,84 +4457,94 @@ select c.id, l.id, v.posicao, v.secao from (values
   ('OL-OL46989059W', 26, null),
   ('OL-OL21784995W', 27, null),
   ('OL-OL16805415W', 28, null),
-  ('OL-OL11981W', 29, null),
-  ('OL-OL1338186W', 30, null),
-  ('OL-OL106013W', 31, null),
-  ('OL-OL1863530W', 32, null),
-  ('OL-OL106080W', 33, null),
-  ('OL-OL1449798W', 34, null),
-  ('OL-OL62073W', 35, null),
-  ('OL-OL1815831W', 36, null),
-  ('OL-OL228720W', 37, null),
-  ('OL-OL2457396W', 38, null),
-  ('OL-OL98027W', 39, null),
-  ('OL-OL2737320W', 40, null),
-  ('OL-OL1338306W', 41, null),
-  ('OL-OL106066W', 42, null),
-  ('OL-OL3591989W', 43, null),
-  ('OL-OL61787W', 44, null),
-  ('OL-OL1230596W', 45, null),
-  ('OL-OL2712926W', 46, null),
-  ('OL-OL2068449W', 47, null),
-  ('OL-OL2943602W', 48, null),
-  ('OL-OL33810W', 49, null),
-  ('OL-OL74658W', 50, null),
-  ('OL-OL134852W', 51, null),
-  ('OL-OL457174W', 52, null),
-  ('OL-OL8958583W', 53, null),
-  ('OL-OL15149509W', 54, null),
-  ('OL-OL74664W', 55, null),
-  ('OL-OL48961W', 56, null),
-  ('OL-OL15916948W', 57, null),
-  ('OL-OL5685183W', 58, null),
-  ('OL-OL1855940W', 59, null),
-  ('OL-OL3773902W', 60, null),
-  ('OL-OL5688724W', 61, null),
-  ('OL-OL545415W', 62, null),
-  ('OL-OL3773965W', 63, null),
-  ('OL-OL3773929W', 64, null),
-  ('OL-OL1682214W', 65, null),
-  ('OL-OL3773919W', 66, null),
-  ('OL-OL14933038W', 67, null),
-  ('OL-OL3773972W', 68, null),
-  ('OL-OL16805135W', 69, null),
-  ('OL-OL15369740W', 70, null),
-  ('OL-OL14995536W', 71, null),
-  ('OL-OL14919749W', 72, null),
-  ('OL-OL16099125W', 73, null),
-  ('OL-OL17441636W', 74, null),
-  ('OL-OL16796166W', 75, null),
-  ('OL-OL17541036W', 76, null),
-  ('OL-OL17408479W', 77, null),
-  ('OL-OL17873642W', 78, null),
-  ('OL-OL19352049W', 79, null),
-  ('OL-OL21564699W', 80, null),
-  ('OL-OL19352053W', 81, null),
-  ('OL-OL21564676W', 82, null),
-  ('OL-OL17106654W', 83, null),
-  ('OL-OL21570653W', 84, null),
-  ('OL-OL17639948W', 85, null),
-  ('OL-OL19740451W', 86, null),
-  ('OL-OL25803688W', 87, null),
-  ('OL-OL20645179W', 88, null),
-  ('OL-OL24210931W', 89, null),
-  ('OL-OL24181730W', 90, null),
-  ('OL-OL25920588W', 91, null),
-  ('OL-OL24766943W', 92, null),
-  ('OL-OL25345096W', 93, null),
-  ('OL-OL38128674W', 94, null),
-  ('OL-OL457175W', 95, null),
-  ('OL-OL1921196W', 96, null),
-  ('OL-OL7657493W', 97, null),
-  ('OL-OL23020966W', 98, null),
-  ('OL-OL987501W', 99, null),
-  ('OL-OL14871157W', 100, null)
+  ('OL-OL500451W', 29, null),
+  ('OL-OL16809803W', 30, null),
+  ('OL-OL2934591W', 31, null),
+  ('OL-OL4720160W', 32, null),
+  ('OL-OL11999891W', 33, null),
+  ('OL-OL2636665W', 34, null),
+  ('OL-OL1925470W', 35, null),
+  ('OL-OL1815447W', 36, null),
+  ('OL-OL86543W', 37, null),
+  ('OL-OL24396402W', 38, null),
+  ('OL-OL11981W', 39, null),
+  ('OL-OL1338186W', 40, null),
+  ('OL-OL106013W', 41, null),
+  ('OL-OL1863530W', 42, null),
+  ('OL-OL106080W', 43, null),
+  ('OL-OL1449798W', 44, null),
+  ('OL-OL62073W', 45, null),
+  ('OL-OL1815831W', 46, null),
+  ('OL-OL228720W', 47, null),
+  ('OL-OL2457396W', 48, null),
+  ('OL-OL98027W', 49, null),
+  ('OL-OL2737320W', 50, null),
+  ('OL-OL1338306W', 51, null),
+  ('OL-OL106066W', 52, null),
+  ('OL-OL3591989W', 53, null),
+  ('OL-OL61787W', 54, null),
+  ('OL-OL1230596W', 55, null),
+  ('OL-OL2712926W', 56, null),
+  ('OL-OL2068449W', 57, null),
+  ('OL-OL2943602W', 58, null),
+  ('OL-OL33810W', 59, null),
+  ('OL-OL74658W', 60, null),
+  ('OL-OL134852W', 61, null),
+  ('OL-OL457174W', 62, null),
+  ('OL-OL8958583W', 63, null),
+  ('OL-OL15149509W', 64, null),
+  ('OL-OL74664W', 65, null),
+  ('OL-OL48961W', 66, null),
+  ('OL-OL15916948W', 67, null),
+  ('OL-OL5685183W', 68, null),
+  ('OL-OL1855940W', 69, null),
+  ('OL-OL3773902W', 70, null),
+  ('OL-OL5688724W', 71, null),
+  ('OL-OL545415W', 72, null),
+  ('OL-OL3773965W', 73, null),
+  ('OL-OL3773929W', 74, null),
+  ('OL-OL1682214W', 75, null),
+  ('OL-OL3773919W', 76, null),
+  ('OL-OL14933038W', 77, null),
+  ('OL-OL3773972W', 78, null),
+  ('OL-OL16805135W', 79, null),
+  ('OL-OL15369740W', 80, null),
+  ('OL-OL14995536W', 81, null),
+  ('OL-OL14919749W', 82, null),
+  ('OL-OL16099125W', 83, null),
+  ('OL-OL17441636W', 84, null),
+  ('OL-OL16796166W', 85, null),
+  ('OL-OL17541036W', 86, null),
+  ('OL-OL17408479W', 87, null),
+  ('OL-OL17873642W', 88, null),
+  ('OL-OL19352049W', 89, null),
+  ('OL-OL21564699W', 90, null),
+  ('OL-OL19352053W', 91, null),
+  ('OL-OL21564676W', 92, null),
+  ('OL-OL17106654W', 93, null),
+  ('OL-OL21570653W', 94, null),
+  ('OL-OL17639948W', 95, null),
+  ('OL-OL19740451W', 96, null),
+  ('OL-OL25803688W', 97, null),
+  ('OL-OL20645179W', 98, null),
+  ('OL-OL24210931W', 99, null),
+  ('OL-OL24181730W', 100, null),
+  ('OL-OL25920588W', 101, null),
+  ('OL-OL24766943W', 102, null),
+  ('OL-OL25345096W', 103, null),
+  ('OL-OL38128674W', 104, null),
+  ('OL-OL457175W', 105, null),
+  ('OL-OL1921196W', 106, null),
+  ('OL-OL7657493W', 107, null),
+  ('OL-OL23020966W', 108, null),
+  ('OL-OL987501W', 109, null),
+  ('OL-OL14871157W', 110, null)
 ) v(codigo, posicao, secao)
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'romances-contemporaneos') c;
 
--- Ciência para curiosos (57)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('ciencia', 'Ciência para curiosos', 'Universo, evolução, matemática, corpo e cérebro explicados por quem entende.', 'conhecimento', 212, true)
+-- Ciência para curiosos (59)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('ciencia', 'Ciência para curiosos', 'Universo, evolução, matemática, corpo e cérebro explicados por quem entende.', 'conhecimento', 213, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'ciencia');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -4341,56 +4562,58 @@ select c.id, l.id, v.posicao, v.secao from (values
   ('OL-OL2950945W', 10, 'Universo e física'),
   ('OL-OL4452631W', 11, 'Universo e física'),
   ('OL-OL74128W', 12, 'Universo e física'),
-  ('OL-OL1966480W', 13, 'Vida e evolução'),
-  ('OL-OL1966487W', 14, 'Vida e evolução'),
-  ('OL-OL515065W', 15, 'Vida e evolução'),
-  ('OL-OL2950928W', 16, 'Vida e evolução'),
-  ('OL-OL1884862W', 17, 'Vida e evolução'),
-  ('OL-OL21667536W', 18, 'Vida e evolução'),
-  ('OL-OL24217656W', 19, 'Vida e evolução'),
-  ('OL-OL17078342W', 20, 'Vida e evolução'),
-  ('OL-OL1966488W', 21, 'Vida e evolução'),
-  ('OL-OL21347460W', 22, 'Vida e evolução'),
-  ('OL-OL1811898W', 23, 'Cérebro e medicina'),
-  ('OL-OL477829W', 24, 'Cérebro e medicina'),
-  ('OL-OL1811905W', 25, 'Cérebro e medicina'),
-  ('OL-OL277255W', 26, 'Cérebro e medicina'),
-  ('OL-OL15424083W', 27, 'Cérebro e medicina'),
-  ('OL-OL2950913W', 28, 'Cérebro e medicina'),
-  ('OL-OL2950952W', 29, 'Cérebro e medicina'),
-  ('OL-OL17340176W', 30, 'Cérebro e medicina'),
-  ('OL-OL15540668W', 31, 'Cérebro e medicina'),
-  ('OL-OL13850788W', 32, 'Cérebro e medicina'),
-  ('OL-OL7989229W', 33, 'Cérebro e medicina'),
-  ('OL-OL20177518W', 34, 'Cérebro e medicina'),
-  ('OL-OL17079567W', 35, 'Cérebro e medicina'),
-  ('OL-OL16599242W', 36, 'Cérebro e medicina'),
-  ('OL-OL2950942W', 37, 'Matemática, química e pensamento científico'),
-  ('OL-OL12404493W', 38, 'Matemática, química e pensamento científico'),
-  ('OL-OL17062668W', 39, 'Matemática, química e pensamento científico'),
-  ('OL-OL15530846W', 40, 'Matemática, química e pensamento científico'),
-  ('OL-OL15180063W', 41, 'Matemática, química e pensamento científico'),
-  ('OL-OL4274440W', 42, 'Matemática, química e pensamento científico'),
-  ('OL-OL2975846W', 43, 'Matemática, química e pensamento científico'),
-  ('OL-OL15899W', 44, 'Matemática, química e pensamento científico'),
-  ('OL-OL15586927W', 45, 'Matemática, química e pensamento científico'),
-  ('OL-OL3737036W', 46, 'Matemática, química e pensamento científico'),
-  ('OL-OL15368067W', 47, 'Matemática, química e pensamento científico'),
-  ('OL-OL15175439W', 48, 'Matemática, química e pensamento científico'),
-  ('OL-OL2950946W', 49, 'Matemática, química e pensamento científico'),
-  ('OL-OL3259254W', 50, 'Matemática, química e pensamento científico'),
-  ('OL-OL455919W', 51, 'Matemática, química e pensamento científico'),
-  ('OL-OL528896W', 52, 'Matemática, química e pensamento científico'),
-  ('OL-OL2538490W', 53, 'Livros de estudo'),
-  ('OL-OL8010160W', 54, 'Livros de estudo'),
-  ('OL-OL15130687W', 55, 'Livros de estudo'),
-  ('OL-OL1827302W', 56, 'Livros de estudo')
+  ('OL-OL5458375W', 13, 'Universo e física'),
+  ('OL-OL514629W', 14, 'Universo e física'),
+  ('OL-OL1966480W', 15, 'Vida e evolução'),
+  ('OL-OL1966487W', 16, 'Vida e evolução'),
+  ('OL-OL515065W', 17, 'Vida e evolução'),
+  ('OL-OL2950928W', 18, 'Vida e evolução'),
+  ('OL-OL1884862W', 19, 'Vida e evolução'),
+  ('OL-OL21667536W', 20, 'Vida e evolução'),
+  ('OL-OL24217656W', 21, 'Vida e evolução'),
+  ('OL-OL17078342W', 22, 'Vida e evolução'),
+  ('OL-OL1966488W', 23, 'Vida e evolução'),
+  ('OL-OL21347460W', 24, 'Vida e evolução'),
+  ('OL-OL1811898W', 25, 'Cérebro e medicina'),
+  ('OL-OL477829W', 26, 'Cérebro e medicina'),
+  ('OL-OL1811905W', 27, 'Cérebro e medicina'),
+  ('OL-OL277255W', 28, 'Cérebro e medicina'),
+  ('OL-OL15424083W', 29, 'Cérebro e medicina'),
+  ('OL-OL2950913W', 30, 'Cérebro e medicina'),
+  ('OL-OL2950952W', 31, 'Cérebro e medicina'),
+  ('OL-OL17340176W', 32, 'Cérebro e medicina'),
+  ('OL-OL15540668W', 33, 'Cérebro e medicina'),
+  ('OL-OL13850788W', 34, 'Cérebro e medicina'),
+  ('OL-OL7989229W', 35, 'Cérebro e medicina'),
+  ('OL-OL20177518W', 36, 'Cérebro e medicina'),
+  ('OL-OL17079567W', 37, 'Cérebro e medicina'),
+  ('OL-OL16599242W', 38, 'Cérebro e medicina'),
+  ('OL-OL2950942W', 39, 'Matemática, química e pensamento científico'),
+  ('OL-OL12404493W', 40, 'Matemática, química e pensamento científico'),
+  ('OL-OL17062668W', 41, 'Matemática, química e pensamento científico'),
+  ('OL-OL15530846W', 42, 'Matemática, química e pensamento científico'),
+  ('OL-OL15180063W', 43, 'Matemática, química e pensamento científico'),
+  ('OL-OL4274440W', 44, 'Matemática, química e pensamento científico'),
+  ('OL-OL2975846W', 45, 'Matemática, química e pensamento científico'),
+  ('OL-OL15899W', 46, 'Matemática, química e pensamento científico'),
+  ('OL-OL15586927W', 47, 'Matemática, química e pensamento científico'),
+  ('OL-OL3737036W', 48, 'Matemática, química e pensamento científico'),
+  ('OL-OL15368067W', 49, 'Matemática, química e pensamento científico'),
+  ('OL-OL15175439W', 50, 'Matemática, química e pensamento científico'),
+  ('OL-OL2950946W', 51, 'Matemática, química e pensamento científico'),
+  ('OL-OL3259254W', 52, 'Matemática, química e pensamento científico'),
+  ('OL-OL455919W', 53, 'Matemática, química e pensamento científico'),
+  ('OL-OL528896W', 54, 'Matemática, química e pensamento científico'),
+  ('OL-OL2538490W', 55, 'Livros de estudo'),
+  ('OL-OL8010160W', 56, 'Livros de estudo'),
+  ('OL-OL15130687W', 57, 'Livros de estudo'),
+  ('OL-OL1827302W', 58, 'Livros de estudo')
 ) v(codigo, posicao, secao)
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'ciencia') c;
 
--- História do mundo (27)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('historia-do-mundo', 'História do mundo', 'Impérios, revoluções, guerras e a longa história da humanidade.', 'conhecimento', 213, true)
+-- História do mundo (32)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('historia-do-mundo', 'História do mundo', 'Impérios, revoluções, guerras e a longa história da humanidade.', 'conhecimento', 214, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'historia-do-mundo');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -4421,13 +4644,18 @@ select c.id, l.id, v.posicao, v.secao from (values
   ('OL-OL1831957W', 23, null),
   ('OL-OL17081272W', 24, null),
   ('OL-OL17877260W', 25, null),
-  ('OL-OL3491697W', 26, null)
+  ('OL-OL3491697W', 26, null),
+  ('OL-OL1285005W', 27, null),
+  ('OL-OL47181W', 28, null),
+  ('OL-OL827976W', 29, null),
+  ('OL-OL1168169W', 30, null),
+  ('OL-OL3477595W', 31, null)
 ) v(codigo, posicao, secao)
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'historia-do-mundo') c;
 
 -- Entender o Brasil e a América Latina (22)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('brasil-e-america-latina', 'Entender o Brasil e a América Latina', 'Formação, escravidão, ditadura, cultura e cotidiano do nosso canto do mundo.', 'conhecimento', 214, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('brasil-e-america-latina', 'Entender o Brasil e a América Latina', 'Formação, escravidão, ditadura, cultura e cotidiano do nosso canto do mundo.', 'conhecimento', 215, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'brasil-e-america-latina');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -4458,8 +4686,8 @@ select c.id, l.id, v.posicao, v.secao from (values
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'brasil-e-america-latina') c;
 
--- Sociedade e política (40)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('sociedade-e-politica', 'Sociedade e política', 'Trabalho, poder, mídia, prisão e desigualdade, da direita à esquerda.', 'conhecimento', 215, true)
+-- Sociedade e política (49)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('sociedade-e-politica', 'Sociedade e política', 'Trabalho, poder, mídia, prisão e desigualdade, da direita à esquerda.', 'conhecimento', 216, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'sociedade-e-politica');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -4482,34 +4710,43 @@ select c.id, l.id, v.posicao, v.secao from (values
   ('OL-OL1089297W', 15, 'Clássicos do pensamento social'),
   ('OL-OL45038903W', 16, 'Clássicos do pensamento social'),
   ('OL-OL64448W', 17, 'Clássicos do pensamento social'),
-  ('OL-OL26841W', 18, 'Mundo de hoje'),
-  ('OL-OL3160238W', 19, 'Mundo de hoje'),
-  ('OL-OL15683250W', 20, 'Mundo de hoje'),
-  ('OL-OL26772542W', 21, 'Mundo de hoje'),
-  ('OL-OL6017245W', 22, 'Mundo de hoje'),
-  ('OL-OL71710W', 23, 'Mundo de hoje'),
-  ('OL-OL116534W', 24, 'Mundo de hoje'),
-  ('P107-P029', 25, 'Mundo de hoje'),
-  ('OL-OL15186104W', 26, 'Mundo de hoje'),
-  ('OL-OL15445387W', 27, 'Mundo de hoje'),
-  ('OL-OL8063402W', 28, 'Mundo de hoje'),
-  ('OL-OL93641W', 29, 'Mundo de hoje'),
-  ('OL-OL20345069W', 30, 'Mundo de hoje'),
-  ('OL-OL42340805W', 31, 'Mundo de hoje'),
-  ('OL-OL2674332W', 32, 'Mundo de hoje'),
-  ('OL-OL2693772W', 33, 'Mundo de hoje'),
-  ('OL-OL278022W', 34, 'Mundo de hoje'),
-  ('OL-OL1006795W', 35, 'Mundo de hoje'),
-  ('OL-OL1870556W', 36, 'Mundo de hoje'),
-  ('OL-OL22004806W', 37, 'Mundo de hoje'),
-  ('OL-OL17319838W', 38, 'Mundo de hoje'),
-  ('OL-OL1105382W', 39, 'Mundo de hoje')
+  ('OL-OL60359W', 18, 'Clássicos do pensamento social'),
+  ('OL-OL303509W', 19, 'Clássicos do pensamento social'),
+  ('OL-OL303640W', 20, 'Clássicos do pensamento social'),
+  ('OL-OL606917W', 21, 'Clássicos do pensamento social'),
+  ('OL-OL1165001W', 22, 'Clássicos do pensamento social'),
+  ('OL-OL98205W', 23, 'Clássicos do pensamento social'),
+  ('OL-OL26841W', 24, 'Mundo de hoje'),
+  ('OL-OL3160238W', 25, 'Mundo de hoje'),
+  ('OL-OL15683250W', 26, 'Mundo de hoje'),
+  ('OL-OL26772542W', 27, 'Mundo de hoje'),
+  ('OL-OL6017245W', 28, 'Mundo de hoje'),
+  ('OL-OL71710W', 29, 'Mundo de hoje'),
+  ('OL-OL116534W', 30, 'Mundo de hoje'),
+  ('P107-P029', 31, 'Mundo de hoje'),
+  ('OL-OL15186104W', 32, 'Mundo de hoje'),
+  ('OL-OL15445387W', 33, 'Mundo de hoje'),
+  ('OL-OL8063402W', 34, 'Mundo de hoje'),
+  ('OL-OL93641W', 35, 'Mundo de hoje'),
+  ('OL-OL20345069W', 36, 'Mundo de hoje'),
+  ('OL-OL42340805W', 37, 'Mundo de hoje'),
+  ('OL-OL2674332W', 38, 'Mundo de hoje'),
+  ('OL-OL2693772W', 39, 'Mundo de hoje'),
+  ('OL-OL278022W', 40, 'Mundo de hoje'),
+  ('OL-OL1006795W', 41, 'Mundo de hoje'),
+  ('OL-OL1870556W', 42, 'Mundo de hoje'),
+  ('OL-OL22004806W', 43, 'Mundo de hoje'),
+  ('OL-OL17319838W', 44, 'Mundo de hoje'),
+  ('OL-OL1105382W', 45, 'Mundo de hoje'),
+  ('OL-OL6017238W', 46, 'Mundo de hoje'),
+  ('OL-OL17917961W', 47, 'Mundo de hoje'),
+  ('OL-OL1168030W', 48, 'Mundo de hoje')
 ) v(codigo, posicao, secao)
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'sociedade-e-politica') c;
 
 -- Racismo, colonialismo e resistência (26)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('antirracismo', 'Racismo, colonialismo e resistência', 'Ensaios e memórias sobre raça, colônia e liberdade.', 'conhecimento', 216, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('antirracismo', 'Racismo, colonialismo e resistência', 'Ensaios e memórias sobre raça, colônia e liberdade.', 'conhecimento', 217, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'antirracismo');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -4544,8 +4781,8 @@ select c.id, l.id, v.posicao, v.secao from (values
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'antirracismo') c;
 
--- Mulheres e feminismo (22)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('feminismo-e-mulheres', 'Mulheres e feminismo', 'Ensaios, memórias e romances sobre ser mulher ontem e hoje.', 'conhecimento', 217, true)
+-- Mulheres e feminismo (23)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('feminismo-e-mulheres', 'Mulheres e feminismo', 'Ensaios, memórias e romances sobre ser mulher ontem e hoje.', 'conhecimento', 218, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'feminismo-e-mulheres');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -4571,13 +4808,14 @@ select c.id, l.id, v.posicao, v.secao from (values
   ('OL-OL45038903W', 18, null),
   ('OL-OL2960639W', 19, null),
   ('OL-OL34584015W', 20, null),
-  ('OL-OL2590859W', 21, null)
+  ('OL-OL2590859W', 21, null),
+  ('OL-OL2772007W', 22, null)
 ) v(codigo, posicao, secao)
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'feminismo-e-mulheres') c;
 
--- Filosofia (40)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('filosofia', 'Filosofia', 'Dos diálogos de Platão ao existencialismo, com portas de entrada para quem está começando.', 'conhecimento', 218, true)
+-- Filosofia (52)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('filosofia', 'Filosofia', 'Dos diálogos de Platão ao existencialismo, com portas de entrada para quem está começando.', 'conhecimento', 219, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'filosofia');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -4597,37 +4835,49 @@ select c.id, l.id, v.posicao, v.secao from (values
   ('OL-OL38219431W', 12, 'Os clássicos'),
   ('OL-OL34781469W', 13, 'Os clássicos'),
   ('OL-C13201519', 14, 'Os clássicos'),
-  ('OL-OL21085044W', 15, 'Mais filosofia'),
-  ('OL-OL5877772W', 16, 'Mais filosofia'),
-  ('OL-OL15335450W', 17, 'Mais filosofia'),
-  ('OL-OL8690630W', 18, 'Mais filosofia'),
-  ('OL-OL99844W', 19, 'Mais filosofia'),
-  ('OL-OL1183657W', 20, 'Mais filosofia'),
-  ('OL-OL15692719W', 21, 'Mais filosofia'),
-  ('OL-OL34074460W', 22, 'Mais filosofia'),
-  ('OL-OL1410381W', 23, 'Mais filosofia'),
-  ('OL-OL77609W', 24, 'Mais filosofia'),
-  ('OL-OL1141874W', 25, 'Mais filosofia'),
-  ('OL-OL1230601W', 26, 'Mais filosofia'),
-  ('OL-OL1161325W', 27, 'Mais filosofia'),
-  ('OL-OL542175W', 28, 'Mais filosofia'),
-  ('OL-OL10460638W', 29, 'Mais filosofia'),
-  ('OL-OL528896W', 30, 'Mais filosofia'),
-  ('OL-OL1386584W', 31, 'Mais filosofia'),
-  ('OL-OL16811161W', 32, 'Mais filosofia'),
-  ('OL-OL8063402W', 33, 'Mais filosofia'),
-  ('P107-P029', 34, 'Mais filosofia'),
-  ('OL-OL15445387W', 35, 'Mais filosofia'),
-  ('OL-OL98152W', 36, 'Mais filosofia'),
-  ('OL-OL566230W', 37, 'Mais filosofia'),
-  ('OL-OL93925W', 38, 'Mais filosofia'),
-  ('OL-OL55649W', 39, 'Mais filosofia')
+  ('OL-OL16697439W', 15, 'Os clássicos'),
+  ('OL-OL8523702W', 16, 'Os clássicos'),
+  ('OL-OL16233356W', 17, 'Os clássicos'),
+  ('OL-OL1393130W', 18, 'Os clássicos'),
+  ('OL-OL10726929W', 19, 'Os clássicos'),
+  ('OL-OL21085044W', 20, 'Mais filosofia'),
+  ('OL-OL5877772W', 21, 'Mais filosofia'),
+  ('OL-OL15335450W', 22, 'Mais filosofia'),
+  ('OL-OL260847W', 23, 'Mais filosofia'),
+  ('OL-OL8690630W', 24, 'Mais filosofia'),
+  ('OL-OL69453W', 25, 'Mais filosofia'),
+  ('OL-OL99844W', 26, 'Mais filosofia'),
+  ('OL-OL60359W', 27, 'Mais filosofia'),
+  ('OL-OL1183657W', 28, 'Mais filosofia'),
+  ('OL-OL303509W', 29, 'Mais filosofia'),
+  ('OL-OL15692719W', 30, 'Mais filosofia'),
+  ('OL-OL34074460W', 31, 'Mais filosofia'),
+  ('OL-OL1410381W', 32, 'Mais filosofia'),
+  ('OL-OL1088563W', 33, 'Mais filosofia'),
+  ('OL-OL77609W', 34, 'Mais filosofia'),
+  ('OL-OL1141874W', 35, 'Mais filosofia'),
+  ('OL-OL1230601W', 36, 'Mais filosofia'),
+  ('OL-OL1161325W', 37, 'Mais filosofia'),
+  ('OL-OL542175W', 38, 'Mais filosofia'),
+  ('OL-OL1230600W', 39, 'Mais filosofia'),
+  ('OL-OL10460638W', 40, 'Mais filosofia'),
+  ('OL-OL98205W', 41, 'Mais filosofia'),
+  ('OL-OL528896W', 42, 'Mais filosofia'),
+  ('OL-OL1386584W', 43, 'Mais filosofia'),
+  ('OL-OL16811161W', 44, 'Mais filosofia'),
+  ('OL-OL8063402W', 45, 'Mais filosofia'),
+  ('P107-P029', 46, 'Mais filosofia'),
+  ('OL-OL15445387W', 47, 'Mais filosofia'),
+  ('OL-OL98152W', 48, 'Mais filosofia'),
+  ('OL-OL566230W', 49, 'Mais filosofia'),
+  ('OL-OL93925W', 50, 'Mais filosofia'),
+  ('OL-OL55649W', 51, 'Mais filosofia')
 ) v(codigo, posicao, secao)
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'filosofia') c;
 
--- Mente e comportamento (47)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('mente-e-comportamento', 'Mente e comportamento', 'Hábitos, emoções, relações e saúde mental.', 'conhecimento', 219, true)
+-- Mente e comportamento (48)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('mente-e-comportamento', 'Mente e comportamento', 'Hábitos, emoções, relações e saúde mental.', 'conhecimento', 220, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'mente-e-comportamento');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -4678,13 +4928,14 @@ select c.id, l.id, v.posicao, v.secao from (values
   ('OL-OL13805586W', 43, 'Hábitos e vida prática'),
   ('OL-OL5727686W', 44, 'Hábitos e vida prática'),
   ('OL-OL27203W', 45, 'Hábitos e vida prática'),
-  ('OL-OL19714233W', 46, 'Hábitos e vida prática')
+  ('OL-OL19714233W', 46, 'Hábitos e vida prática'),
+  ('OL-OL64442W', 47, 'Hábitos e vida prática')
 ) v(codigo, posicao, secao)
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'mente-e-comportamento') c;
 
 -- Negócios e dinheiro (30)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('negocios-e-dinheiro', 'Negócios e dinheiro', 'Vendas, liderança, empresas e finanças para a vida real.', 'conhecimento', 220, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('negocios-e-dinheiro', 'Negócios e dinheiro', 'Vendas, liderança, empresas e finanças para a vida real.', 'conhecimento', 221, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'negocios-e-dinheiro');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -4723,8 +4974,8 @@ select c.id, l.id, v.posicao, v.secao from (values
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'negocios-e-dinheiro') c;
 
--- Fé, mitos e espiritualidade (31)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('fe-e-espiritualidade', 'Fé, mitos e espiritualidade', 'Religiões, mitologias e tradições de vários povos, lado a lado.', 'conhecimento', 221, true)
+-- Fé, mitos e espiritualidade (35)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('fe-e-espiritualidade', 'Fé, mitos e espiritualidade', 'Religiões, mitologias e tradições de vários povos, lado a lado.', 'conhecimento', 222, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'fe-e-espiritualidade');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -4759,13 +5010,17 @@ select c.id, l.id, v.posicao, v.secao from (values
   ('OL-OL27203W', 27, 'Outras tradições'),
   ('OL-OL5727686W', 28, 'Outras tradições'),
   ('OL-OL5877772W', 29, 'Outras tradições'),
-  ('OL-OL602585W', 30, 'Outras tradições')
+  ('OL-OL602585W', 30, 'Outras tradições'),
+  ('OL-OL260847W', 31, 'Outras tradições'),
+  ('OL-OL10726929W', 32, 'Outras tradições'),
+  ('OL-OL34828616W', 33, 'Outras tradições'),
+  ('OL-OL1088563W', 34, 'Outras tradições')
 ) v(codigo, posicao, secao)
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'fe-e-espiritualidade') c;
 
--- Artes, escrita e literatura (25)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('artes-e-escrita', 'Artes, escrita e literatura', 'Para escrever melhor, olhar um quadro e entender como as histórias funcionam.', 'conhecimento', 222, true)
+-- Artes, escrita e literatura (26)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('artes-e-escrita', 'Artes, escrita e literatura', 'Para escrever melhor, olhar um quadro e entender como as histórias funcionam.', 'conhecimento', 223, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'artes-e-escrita');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -4783,24 +5038,25 @@ select c.id, l.id, v.posicao, v.secao from (values
   ('OL-OL17314118W', 10, 'Olhar'),
   ('OL-OL17361343W', 11, 'Olhar'),
   ('OL-OL16298233W', 12, 'Olhar'),
-  ('OL-OL90123W', 13, 'Estudar literatura'),
-  ('OL-OL2139804W', 14, 'Estudar literatura'),
-  ('OL-OL3874305W', 15, 'Estudar literatura'),
-  ('OL-OL10301596W', 16, 'Estudar literatura'),
-  ('OL-OL3205923W', 17, 'Estudar literatura'),
-  ('OL-OL4543974W', 18, 'Estudar literatura'),
-  ('OL-OL1757152W', 19, 'Estudar literatura'),
-  ('OL-OL10933750W', 20, 'Estudar literatura'),
-  ('OL-OL16185328W', 21, 'Estudar literatura'),
-  ('OL-OL5767957W', 22, 'Estudar literatura'),
-  ('OL-OL26452951W', 23, 'Estudar literatura'),
-  ('OL-OL42549W', 24, 'Estudar literatura')
+  ('OL-OL7095112W', 13, 'Olhar'),
+  ('OL-OL90123W', 14, 'Estudar literatura'),
+  ('OL-OL2139804W', 15, 'Estudar literatura'),
+  ('OL-OL3874305W', 16, 'Estudar literatura'),
+  ('OL-OL10301596W', 17, 'Estudar literatura'),
+  ('OL-OL3205923W', 18, 'Estudar literatura'),
+  ('OL-OL4543974W', 19, 'Estudar literatura'),
+  ('OL-OL1757152W', 20, 'Estudar literatura'),
+  ('OL-OL10933750W', 21, 'Estudar literatura'),
+  ('OL-OL16185328W', 22, 'Estudar literatura'),
+  ('OL-OL5767957W', 23, 'Estudar literatura'),
+  ('OL-OL26452951W', 24, 'Estudar literatura'),
+  ('OL-OL42549W', 25, 'Estudar literatura')
 ) v(codigo, posicao, secao)
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'artes-e-escrita') c;
 
 -- Computação e programação (9)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('programacao', 'Computação e programação', 'Linguagens, sistemas e segurança, para quem está aprendendo ou já trabalha na área.', 'conhecimento', 223, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('programacao', 'Computação e programação', 'Linguagens, sistemas e segurança, para quem está aprendendo ou já trabalha na área.', 'conhecimento', 224, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'programacao');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -4818,8 +5074,8 @@ select c.id, l.id, v.posicao, v.secao from (values
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'programacao') c;
 
--- Biografias e memórias (66)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('biografias-e-memorias', 'Biografias e memórias', 'Vidas contadas por quem viveu ou por quem investigou a fundo.', 'conhecimento', 224, true)
+-- Biografias e memórias (73)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('biografias-e-memorias', 'Biografias e memórias', 'Vidas contadas por quem viveu ou por quem investigou a fundo.', 'conhecimento', 225, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'biografias-e-memorias');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -4844,58 +5100,65 @@ select c.id, l.id, v.posicao, v.secao from (values
   ('OL-OL24560662W', 17, 'Crimes reais'),
   ('OL-OL77015W', 18, 'Crimes reais'),
   ('OL-OL6054396W', 19, 'Crimes reais'),
-  ('OL-OL1974546W', 20, 'Viagens'),
-  ('OL-OL3583229W', 21, 'Viagens'),
-  ('OL-OL81288W', 22, 'Viagens'),
-  ('OL-OL3348011W', 23, 'Viagens'),
-  ('OL-OL278023W', 24, 'Viagens'),
-  ('OL-OL28623W', 25, 'Mais vidas'),
-  ('OL-OL528094W', 26, 'Mais vidas'),
-  ('OL-OL627083W', 27, 'Mais vidas'),
-  ('OL-OL498787W', 28, 'Mais vidas'),
-  ('OL-OL1810404W', 29, 'Mais vidas'),
-  ('OL-OL80021W', 30, 'Mais vidas'),
-  ('OL-OL1925474W', 31, 'Mais vidas'),
-  ('OL-OL979578W', 32, 'Mais vidas'),
-  ('OL-OL8368141W', 33, 'Mais vidas'),
-  ('OL-OL1002169W', 34, 'Mais vidas'),
-  ('OL-OL15949216W', 35, 'Mais vidas'),
-  ('OL-OL4975846W', 36, 'Mais vidas'),
-  ('OL-OL15845961W', 37, 'Mais vidas'),
-  ('OL-OL1905373W', 38, 'Mais vidas'),
-  ('OL-OL3510672W', 39, 'Mais vidas'),
-  ('OL-OL2178242W', 40, 'Mais vidas'),
-  ('OL-OL1945953W', 41, 'Mais vidas'),
-  ('OL-OL1872814W', 42, 'Mais vidas'),
-  ('OL-OL121492W', 43, 'Mais vidas'),
-  ('OL-OL796581W', 44, 'Mais vidas'),
-  ('OL-OL81601W', 45, 'Mais vidas'),
-  ('OL-OL5962663W', 46, 'Mais vidas'),
-  ('OL-OL24217656W', 47, 'Mais vidas'),
-  ('OL-OL8122695W', 48, 'Mais vidas'),
-  ('OL-OL41815W', 49, 'Mais vidas'),
-  ('OL-OL102389W', 50, 'Mais vidas'),
-  ('OL-OL1905298W', 51, 'Mais vidas'),
-  ('OL-OL2693772W', 52, 'Mais vidas'),
-  ('OL-OL15831918W', 53, 'Mais vidas'),
-  ('OL-OL11883048W', 54, 'Mais vidas'),
-  ('OL-OL15636059W', 55, 'Mais vidas'),
-  ('OL-OL13805586W', 56, 'Mais vidas'),
-  ('OL-OL15484529W', 57, 'Mais vidas'),
-  ('OL-OL16488820W', 58, 'Mais vidas'),
-  ('OL-OL17363624W', 59, 'Mais vidas'),
-  ('OL-OL17196751W', 60, 'Mais vidas'),
-  ('OL-OL20666448W', 61, 'Mais vidas'),
-  ('OL-OL19791590W', 62, 'Mais vidas'),
-  ('OL-OL20084541W', 63, 'Mais vidas'),
-  ('OL-OL26911224W', 64, 'Mais vidas'),
-  ('OL-OL778949W', 65, 'Mais vidas')
+  ('OL-OL1992198W', 20, 'Crimes reais'),
+  ('OL-OL1974546W', 21, 'Viagens'),
+  ('OL-OL3583229W', 22, 'Viagens'),
+  ('OL-OL81288W', 23, 'Viagens'),
+  ('OL-OL3348011W', 24, 'Viagens'),
+  ('OL-OL278023W', 25, 'Viagens'),
+  ('OL-OL86701W', 26, 'Viagens'),
+  ('OL-OL1168030W', 27, 'Viagens'),
+  ('OL-OL796533W', 28, 'Viagens'),
+  ('OL-OL26492W', 29, 'Mais vidas'),
+  ('OL-OL28623W', 30, 'Mais vidas'),
+  ('OL-OL528094W', 31, 'Mais vidas'),
+  ('OL-OL627083W', 32, 'Mais vidas'),
+  ('OL-OL498788W', 33, 'Mais vidas'),
+  ('OL-OL498787W', 34, 'Mais vidas'),
+  ('OL-OL1810404W', 35, 'Mais vidas'),
+  ('OL-OL80021W', 36, 'Mais vidas'),
+  ('OL-OL1925474W', 37, 'Mais vidas'),
+  ('OL-OL979578W', 38, 'Mais vidas'),
+  ('OL-OL8368141W', 39, 'Mais vidas'),
+  ('OL-OL1002169W', 40, 'Mais vidas'),
+  ('OL-OL514629W', 41, 'Mais vidas'),
+  ('OL-OL15949216W', 42, 'Mais vidas'),
+  ('OL-OL4975846W', 43, 'Mais vidas'),
+  ('OL-OL15845961W', 44, 'Mais vidas'),
+  ('OL-OL1905373W', 45, 'Mais vidas'),
+  ('OL-OL3510672W', 46, 'Mais vidas'),
+  ('OL-OL2178242W', 47, 'Mais vidas'),
+  ('OL-OL1945953W', 48, 'Mais vidas'),
+  ('OL-OL1872814W', 49, 'Mais vidas'),
+  ('OL-OL121492W', 50, 'Mais vidas'),
+  ('OL-OL796581W', 51, 'Mais vidas'),
+  ('OL-OL81601W', 52, 'Mais vidas'),
+  ('OL-OL5962663W', 53, 'Mais vidas'),
+  ('OL-OL24217656W', 54, 'Mais vidas'),
+  ('OL-OL8122695W', 55, 'Mais vidas'),
+  ('OL-OL41815W', 56, 'Mais vidas'),
+  ('OL-OL102389W', 57, 'Mais vidas'),
+  ('OL-OL1905298W', 58, 'Mais vidas'),
+  ('OL-OL2693772W', 59, 'Mais vidas'),
+  ('OL-OL15831918W', 60, 'Mais vidas'),
+  ('OL-OL11883048W', 61, 'Mais vidas'),
+  ('OL-OL15636059W', 62, 'Mais vidas'),
+  ('OL-OL13805586W', 63, 'Mais vidas'),
+  ('OL-OL15484529W', 64, 'Mais vidas'),
+  ('OL-OL16488820W', 65, 'Mais vidas'),
+  ('OL-OL17363624W', 66, 'Mais vidas'),
+  ('OL-OL17196751W', 67, 'Mais vidas'),
+  ('OL-OL20666448W', 68, 'Mais vidas'),
+  ('OL-OL19791590W', 69, 'Mais vidas'),
+  ('OL-OL20084541W', 70, 'Mais vidas'),
+  ('OL-OL26911224W', 71, 'Mais vidas'),
+  ('OL-OL778949W', 72, 'Mais vidas')
 ) v(codigo, posicao, secao)
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'biografias-e-memorias') c;
 
--- Histórias LGBTQIA+ (36)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('lgbt', 'Histórias LGBTQIA+', 'Descoberta, amor e família em livros, HQs e mangás.', 'temas', 225, true)
+-- Histórias LGBTQIA+ (37)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('lgbt', 'Histórias LGBTQIA+', 'Descoberta, amor e família em livros, HQs e mangás.', 'temas', 226, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'lgbt');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -4920,28 +5183,29 @@ select c.id, l.id, v.posicao, v.secao from (values
   ('OL-OL5767957W', 17, 'Livros'),
   ('OL-OL228702W', 18, 'Livros'),
   ('OL-OL39349W', 19, 'Livros'),
-  ('OL-H-OL20354498W', 20, 'HQs'),
-  ('OL-H-OL1835957W', 21, 'HQs'),
-  ('OL-H-C12293430', 22, 'HQs'),
-  ('OL-OL20155012W', 23, 'HQs'),
-  ('OL-H-C8765380', 24, 'HQs'),
-  ('OL-H-C9254455', 25, 'HQs'),
-  ('OL-H-OL17274040W', 26, 'HQs'),
-  ('OL-H-C12354379', 27, 'HQs'),
-  ('OL-OL21337755W', 28, 'HQs'),
-  ('OL-H-C10533287', 29, 'HQs'),
-  ('OL-M-C10078866', 30, 'Mangás'),
-  ('OL-M-C8666402', 31, 'Mangás'),
-  ('OL-M-C9330855', 32, 'Mangás'),
-  ('OL-M-C11730757', 33, 'Mangás'),
-  ('OL-M-C10894504', 34, 'Mangás'),
-  ('OL-M-OL34753253W', 35, 'Mangás')
+  ('OL-OL88877W', 20, 'Livros'),
+  ('OL-H-OL20354498W', 21, 'HQs'),
+  ('OL-H-OL1835957W', 22, 'HQs'),
+  ('OL-H-C12293430', 23, 'HQs'),
+  ('OL-OL20155012W', 24, 'HQs'),
+  ('OL-H-C8765380', 25, 'HQs'),
+  ('OL-H-C9254455', 26, 'HQs'),
+  ('OL-H-OL17274040W', 27, 'HQs'),
+  ('OL-H-C12354379', 28, 'HQs'),
+  ('OL-OL21337755W', 29, 'HQs'),
+  ('OL-H-C10533287', 30, 'HQs'),
+  ('OL-M-C10078866', 31, 'Mangás'),
+  ('OL-M-C8666402', 32, 'Mangás'),
+  ('OL-M-C9330855', 33, 'Mangás'),
+  ('OL-M-C11730757', 34, 'Mangás'),
+  ('OL-M-C10894504', 35, 'Mangás'),
+  ('OL-M-OL34753253W', 36, 'Mangás')
 ) v(codigo, posicao, secao)
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'lgbt') c;
 
--- Vencedores do Nobel (57)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('premio-nobel', 'Vencedores do Nobel', 'Livros de quem ganhou o Nobel de Literatura, de Pearl S. Buck a László Krasznahorkai.', 'temas', 226, true)
+-- Vencedores do Nobel (71)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('premio-nobel', 'Vencedores do Nobel', 'Livros de quem ganhou o Nobel de Literatura, de Pearl S. Buck a László Krasznahorkai.', 'temas', 227, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'premio-nobel');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -5002,13 +5266,27 @@ select c.id, l.id, v.posicao, v.secao from (values
   ('OL-OL14866824W', 53, null),
   ('OL-OL14867072W', 54, null),
   ('OL-OL24305476W', 55, null),
-  ('OL-OL573193W', 56, null)
+  ('OL-OL573193W', 56, null),
+  ('OL-OL500451W', 57, null),
+  ('OL-OL82929W', 58, null),
+  ('OL-OL873100W', 59, null),
+  ('OL-OL14867080W', 60, null),
+  ('OL-OL51148W', 61, null),
+  ('OL-OL23201W', 62, null),
+  ('OL-OL23199W', 63, null),
+  ('OL-OL1230575W', 64, null),
+  ('OL-OL1230600W', 65, null),
+  ('OL-OL35093658W', 66, null),
+  ('OL-OL979517W', 67, null),
+  ('OL-OL10340970W', 68, null),
+  ('OL-OL631007W', 69, null),
+  ('OL-OL1142217W', 70, null)
 ) v(codigo, posicao, secao)
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'premio-nobel') c;
 
--- Virou filme ou série (90)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('virou-filme-ou-serie', 'Virou filme ou série', 'Leia antes de assistir, ou depois, para brigar com a adaptação.', 'temas', 227, true)
+-- Virou filme ou série (106)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('virou-filme-ou-serie', 'Virou filme ou série', 'Leia antes de assistir, ou depois, para brigar com a adaptação.', 'temas', 228, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'virou-filme-ou-serie');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -5062,53 +5340,69 @@ select c.id, l.id, v.posicao, v.secao from (values
   ('OL-OL17762217W', 46, 'Livros'),
   ('OL-OL34947113W', 47, 'Livros'),
   ('OL-OL17202418W', 48, 'Livros'),
-  ('OL-H-OL20354498W', 49, 'HQs'),
-  ('OL-H-OL5735175W', 50, 'HQs'),
-  ('OL-H-OL5859250W', 51, 'HQs'),
-  ('OL-H-OL31241309W', 52, 'HQs'),
-  ('OL-H-OL2897798W', 53, 'HQs'),
-  ('OL-H-OL2897797W', 54, 'HQs'),
-  ('OL-H-OL5749615W', 55, 'HQs'),
-  ('OL-H-C11277469', 56, 'HQs'),
-  ('OL-H-OL20982033W', 57, 'HQs'),
-  ('OL-H-OL20026390W', 58, 'HQs'),
-  ('OL-H-OL17274040W', 59, 'HQs'),
-  ('OL-H-C7436711', 60, 'HQs'),
-  ('OL-M-C1020563', 61, 'Mangás'),
-  ('OL-M-OL8756309W', 62, 'Mangás'),
-  ('OL-M-OL8860064W', 63, 'Mangás'),
-  ('OL-M-OL8463012W', 64, 'Mangás'),
-  ('OL-M-C738313', 65, 'Mangás'),
-  ('OL-M-OL8215114W', 66, 'Mangás'),
-  ('OL-M-OL8756154W', 67, 'Mangás'),
-  ('OL-M-OL34753253W', 68, 'Mangás'),
-  ('OL-M-OL37874137W', 69, 'Mangás'),
-  ('OL-M-OL9213483W', 70, 'Mangás'),
-  ('OL-M-OL24564982W', 71, 'Mangás'),
-  ('OL-M-OL19664882W', 72, 'Mangás'),
-  ('OL-M-OL24355041W', 73, 'Mangás'),
-  ('OL-OL1157252W', 74, 'Mangás'),
-  ('OL-OL5846465W', 75, 'Mangás'),
-  ('OL-OL76984W', 76, 'Mangás'),
-  ('OL-OL2446116W', 77, 'Mangás'),
-  ('OL-OL1209288W', 78, 'Mangás'),
-  ('OL-OL258301W', 79, 'Mangás'),
-  ('OL-OL2827199W', 80, 'Mangás'),
-  ('OL-OL85753W', 81, 'Mangás'),
-  ('OL-OL25649164W', 82, 'Mangás'),
-  ('OL-OL36633W', 83, 'Mangás'),
-  ('OL-OL14871157W', 84, 'Mangás'),
-  ('OL-OL2944469W', 85, 'Mangás'),
-  ('OL-OL3261155W', 86, 'Mangás'),
-  ('OL-OL554620W', 87, 'Mangás'),
-  ('OL-OL6027236W', 88, 'Mangás'),
-  ('OL-OL15104144W', 89, 'Mangás')
+  ('OL-OL875437W', 49, 'Livros'),
+  ('OL-OL9264548W', 50, 'Livros'),
+  ('OL-OL20228219W', 51, 'Livros'),
+  ('OL-OL5969057W', 52, 'Livros'),
+  ('OL-OL4720160W', 53, 'Livros'),
+  ('OL-OL2934591W', 54, 'Livros'),
+  ('OL-OL11999891W', 55, 'Livros'),
+  ('OL-OL5826881W', 56, 'Livros'),
+  ('OL-OL3968346W', 57, 'Livros'),
+  ('OL-OL16809803W', 58, 'Livros'),
+  ('OL-OL86543W', 59, 'Livros'),
+  ('OL-OL2718328W', 60, 'Livros'),
+  ('OL-OL98491W', 61, 'Livros'),
+  ('OL-OL1992198W', 62, 'Livros'),
+  ('OL-OL30294W', 63, 'Livros'),
+  ('OL-OL1815447W', 64, 'Livros'),
+  ('OL-H-OL20354498W', 65, 'HQs'),
+  ('OL-H-OL5735175W', 66, 'HQs'),
+  ('OL-H-OL5859250W', 67, 'HQs'),
+  ('OL-H-OL31241309W', 68, 'HQs'),
+  ('OL-H-OL2897798W', 69, 'HQs'),
+  ('OL-H-OL2897797W', 70, 'HQs'),
+  ('OL-H-OL5749615W', 71, 'HQs'),
+  ('OL-H-C11277469', 72, 'HQs'),
+  ('OL-H-OL20982033W', 73, 'HQs'),
+  ('OL-H-OL20026390W', 74, 'HQs'),
+  ('OL-H-OL17274040W', 75, 'HQs'),
+  ('OL-H-C7436711', 76, 'HQs'),
+  ('OL-M-C1020563', 77, 'Mangás'),
+  ('OL-M-OL8756309W', 78, 'Mangás'),
+  ('OL-M-OL8860064W', 79, 'Mangás'),
+  ('OL-M-OL8463012W', 80, 'Mangás'),
+  ('OL-M-C738313', 81, 'Mangás'),
+  ('OL-M-OL8215114W', 82, 'Mangás'),
+  ('OL-M-OL8756154W', 83, 'Mangás'),
+  ('OL-M-OL34753253W', 84, 'Mangás'),
+  ('OL-M-OL37874137W', 85, 'Mangás'),
+  ('OL-M-OL9213483W', 86, 'Mangás'),
+  ('OL-M-OL24564982W', 87, 'Mangás'),
+  ('OL-M-OL19664882W', 88, 'Mangás'),
+  ('OL-M-OL24355041W', 89, 'Mangás'),
+  ('OL-OL1157252W', 90, 'Mangás'),
+  ('OL-OL5846465W', 91, 'Mangás'),
+  ('OL-OL76984W', 92, 'Mangás'),
+  ('OL-OL2446116W', 93, 'Mangás'),
+  ('OL-OL1209288W', 94, 'Mangás'),
+  ('OL-OL258301W', 95, 'Mangás'),
+  ('OL-OL2827199W', 96, 'Mangás'),
+  ('OL-OL85753W', 97, 'Mangás'),
+  ('OL-OL25649164W', 98, 'Mangás'),
+  ('OL-OL36633W', 99, 'Mangás'),
+  ('OL-OL14871157W', 100, 'Mangás'),
+  ('OL-OL2944469W', 101, 'Mangás'),
+  ('OL-OL3261155W', 102, 'Mangás'),
+  ('OL-OL554620W', 103, 'Mangás'),
+  ('OL-OL6027236W', 104, 'Mangás'),
+  ('OL-OL15104144W', 105, 'Mangás')
 ) v(codigo, posicao, secao)
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'virou-filme-ou-serie') c;
 
--- Literatura russa (23)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('literatura-russa', 'Literatura russa', 'Dostoiévski, Tolstói e os russos que vieram depois: culpa, fé, guerra e muito humor escondido.', 'generos', 228, true)
+-- Literatura russa (32)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('literatura-russa', 'Literatura russa', 'Dostoiévski, Tolstói e os russos que vieram depois: culpa, fé, guerra e muito humor escondido.', 'generos', 229, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'literatura-russa');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -5119,29 +5413,38 @@ select c.id, l.id, v.posicao, v.secao from (values
   ('OL-OL26415779W', 3, 'Século 19'),
   ('OL-OL45224198W', 4, 'Século 19'),
   ('OL-OL267171W', 5, 'Século 19'),
-  ('OL-OL15724251W', 6, 'Século 19'),
-  ('OL-OL166884W', 7, 'Século 19'),
-  ('OL-OL166971W', 8, 'Século 19'),
-  ('OL-OL166961W', 9, 'Século 19'),
-  ('OL-OL15698346W', 10, 'Século 19'),
-  ('OL-OL267096W', 11, 'Século 19'),
-  ('OL-OL267174W', 12, 'Século 19'),
-  ('OL-OL457431W', 13, 'Século 19'),
-  ('OL-OL46720152W', 14, 'Século 20'),
-  ('OL-OL29243926W', 15, 'Século 20'),
-  ('OL-OL7967812W', 16, 'Século 20'),
-  ('OL-OL8791626W', 17, 'Século 20'),
-  ('OL-OL623236W', 18, 'Século 20'),
-  ('OL-OL258301W', 19, 'Século 20'),
-  ('OL-OL38690664W', 20, 'Século 20'),
-  ('OL-OL24305476W', 21, 'Século 20'),
-  ('OL-OL8551795W', 22, 'Século 20')
+  ('OL-OL16444720W', 6, 'Século 19'),
+  ('OL-OL15724251W', 7, 'Século 19'),
+  ('OL-OL166951W', 8, 'Século 19'),
+  ('OL-OL166968W', 9, 'Século 19'),
+  ('OL-OL166970W', 10, 'Século 19'),
+  ('OL-OL166884W', 11, 'Século 19'),
+  ('OL-OL166971W', 12, 'Século 19'),
+  ('OL-OL10419085W', 13, 'Século 19'),
+  ('OL-OL166885W', 14, 'Século 19'),
+  ('OL-OL166882W', 15, 'Século 19'),
+  ('OL-OL166961W', 16, 'Século 19'),
+  ('OL-OL15698346W', 17, 'Século 19'),
+  ('OL-OL267096W', 18, 'Século 19'),
+  ('OL-OL267174W', 19, 'Século 19'),
+  ('OL-OL457431W', 20, 'Século 19'),
+  ('OL-OL699228W', 21, 'Século 19'),
+  ('OL-OL43298W', 22, 'Século 19'),
+  ('OL-OL46720152W', 23, 'Século 20'),
+  ('OL-OL29243926W', 24, 'Século 20'),
+  ('OL-OL7967812W', 25, 'Século 20'),
+  ('OL-OL8791626W', 26, 'Século 20'),
+  ('OL-OL623236W', 27, 'Século 20'),
+  ('OL-OL258301W', 28, 'Século 20'),
+  ('OL-OL38690664W', 29, 'Século 20'),
+  ('OL-OL24305476W', 30, 'Século 20'),
+  ('OL-OL8551795W', 31, 'Século 20')
 ) v(codigo, posicao, secao)
 join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'literatura-russa') c;
 
 -- Haruki Murakami (4)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('haruki-murakami', 'Haruki Murakami', 'Gatos que falam, discos antigos e portas para outro mundo no meio de Tóquio.', 'autores', 229, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('haruki-murakami', 'Haruki Murakami', 'Gatos que falam, discos antigos e portas para outro mundo no meio de Tóquio.', 'autores', 230, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'haruki-murakami');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)
@@ -5155,7 +5458,7 @@ join public.livros l on l.codigo_acervo = v.codigo
 cross join (select id from public.colecoes where slug = 'haruki-murakami') c;
 
 -- William Shakespeare (6)
-insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('shakespeare', 'William Shakespeare', 'Tragédias e comédias para começar pelo palco mais famoso do mundo.', 'autores', 230, true)
+insert into public.colecoes (slug, titulo, descricao, categoria, ordem, publica) values ('shakespeare', 'William Shakespeare', 'Tragédias e comédias para começar pelo palco mais famoso do mundo.', 'autores', 231, true)
   on conflict (slug) do update set titulo = excluded.titulo, descricao = excluded.descricao, categoria = excluded.categoria, ordem = excluded.ordem;
 delete from public.colecao_livros where colecao_id = (select id from public.colecoes where slug = 'shakespeare');
 insert into public.colecao_livros (colecao_id, livro_id, posicao, secao)

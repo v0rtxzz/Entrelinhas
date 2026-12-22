@@ -32,3 +32,17 @@ Tipos de bloco: `p` parágrafo · `h` título · `v` verso · `c` centralizado.
 **Importante:** só entram obras em domínio público. Não mude a ordem dos blocos de
 um texto já publicado sem necessidade: o progresso e os grifos das pessoas
 apontam para (capítulo, bloco).
+
+## HQs (uma imagem por página)
+
+HQ em domínio público não tem texto: o JSON lista as páginas, que ficam no
+bucket público **`paginas`**, em `<pasta>/001.webp`, `002.webp`...
+
+```json
+{ "titulo": "Juca e Chico", "fonte": "Biblioteca Nacional, edição de 1911", "capitulos": [],
+  "imagens": { "pasta": "juca-e-chico", "medidas": [[1300, 2010], [1300, 2068]] } }
+```
+
+`medidas` é a largura e a altura de cada página, na ordem. Envie as pastas e os
+JSONs com a CLI do Supabase (`supabase storage cp --experimental -r`) e depois
+rode `database/seeds/hqs_dominio_publico.sql`.

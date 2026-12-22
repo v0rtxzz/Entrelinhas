@@ -66,6 +66,7 @@ export default function LeituraLivro() {
   const [capitulos, setCapitulos] = useState([]);
   const [grifos, setGrifos] = useState([]);
   const [temPaginas, setTemPaginas] = useState(false); // o PDF original está guardado
+  const [imagens, setImagens] = useState(null); // páginas de HQ do acervo
   const posicaoPaginas = useRef(0); // percentual, ao trocar entre texto e páginas
 
   // ---------- posição ----------
@@ -111,7 +112,8 @@ export default function LeituraLivro() {
         const texto = dados.pessoal ? await pessoaisApi.baixar(chave) : await leitorApi.texto(dados.livro.arquivo_texto);
         if (!vivo) return;
         const caps = (texto.capitulos || []).filter((c) => c.blocos?.length);
-        const comPaginas = Boolean(dados.pessoal && texto.paginas > 0);
+        const doAcervo = (!dados.pessoal && texto.imagens?.medidas?.length && texto.imagens) || null; // HQ em domínio público
+        const comPaginas = Boolean(doAcervo || (dados.pessoal && texto.paginas > 0));
         if (!caps.length && !comPaginas) throw new Error('O texto deste livro está vazio.');
 
         // Onde parou: o mais recente entre a conta e este navegador
@@ -129,6 +131,7 @@ export default function LeituraLivro() {
         setBlocoAtual(blocoInicial);
         destino.current = { bloco: blocoInicial };
         setTemPaginas(comPaginas);
+        setImagens(doAcervo);
         posicaoPaginas.current = Number(inicio?.percentual) || 0;
         // Quadrinho só tem páginas; texto lido de imagem (OCR) pode ter erros, então começa nelas
         const modo = caps.length ? lerPreferenciaPaginas(chave).modo || (texto.ocr ? 'paginas' : 'texto') : 'paginas';
@@ -598,6 +601,7 @@ export default function LeituraLivro() {
         key={chave}
         id={id}
         chave={chave}
+        imagens={imagens}
         volume={volume}
         livro={livro}
         percentualInicial={posicaoPaginas.current}

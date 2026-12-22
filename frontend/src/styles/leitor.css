@@ -502,7 +502,8 @@
   box-shadow: 0 2px 12px var(--leitor-sombra-folha);
 }
 .ler-pagina__desenho,
-.ler-pagina__desenho canvas { display: block; width: 100%; height: 100%; }
+.ler-pagina__desenho canvas,
+.ler-pagina__desenho img { display: block; width: 100%; height: 100%; }
 /* página pesada demora um pouco: avisa só se passar de meio segundo */
 .ler-pagina__desenho:empty::before {
   content: 'Carregando a página…';

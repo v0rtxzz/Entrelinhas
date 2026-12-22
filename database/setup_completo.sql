@@ -1591,3 +1591,77 @@ alter table public.progresso_leitura add constraint progresso_leitura_pkey prima
 
 comment on column public.progresso_leitura.volume is 'Volume da série. 0 = obra única.';
 comment on column public.grifos.volume is 'Volume da série. 0 = obra única.';
+
+
+-- =====================================================================
+-- ENTRELINHAS · 17 · CLAREAR OU ESCURECER O FUNDO DO PERFIL
+-- ---------------------------------------------------------------------
+-- fundo_luz vai de -80 (bem escuro) a 80 (bem claro); 0 é o original.
+-- Rode depois da 16. Pode rodar mais de uma vez.
+-- =====================================================================
+alter table public.perfis
+  add column if not exists fundo_luz smallint not null default 0;
+
+alter table public.perfis drop constraint if exists perfis_fundo_luz_valida;
+alter table public.perfis add constraint perfis_fundo_luz_valida check (fundo_luz between -80 and 80);
+
+comment on column public.perfis.fundo_luz is 'Véu sobre o fundo: negativo escurece, positivo clareia, 0 é o original.';
+
+drop function if exists public.perfis_publicos(uuid[]);
+create function public.perfis_publicos(ids uuid[])
+returns table (
+  id uuid, nome varchar, avatar_avela varchar, cargo varchar,
+  foto varchar, fundo varchar, fundo_imagem varchar, fundo_quadro varchar, fundo_altura smallint, fundo_luz smallint,
+  desde smallint
+)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  -- conta desativada volta para a inicial e o fundo padrão
+  select p.id, p.nome, p.avatar_avela, p.cargo,
+         case when p.ativo then p.foto end,
+         case when p.ativo then p.fundo else 'estante' end,
+         case when p.ativo then p.fundo_imagem end,
+         case when p.ativo then p.fundo_quadro end,
+         p.fundo_altura,
+         case when p.ativo then p.fundo_luz else 0::smallint end,
+         extract(year from p.created_at)::smallint
+    from public.perfis p
+   where p.id = any(ids);
+$$;
+
+grant execute on function public.perfis_publicos(uuid[]) to anon, authenticated, service_role;
+
+
+-- =====================================================================
+-- ENTRELINHAS · 18 · PÁGINAS DAS HQs EM DOMÍNIO PÚBLICO
+-- ---------------------------------------------------------------------
+-- Bucket público "paginas": uma imagem por página, em <pasta>/001.webp.
+-- Só obras em domínio público. Todos leem; só a equipe envia.
+-- O JSON da obra (bucket "textos") diz a pasta e o tamanho das páginas.
+-- Rode depois da 17. Pode rodar mais de uma vez.
+-- =====================================================================
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('paginas', 'paginas', true, 3145728, array['image/webp']) -- 3 MB por página
+on conflict (id) do update
+  set public = true, file_size_limit = 3145728, allowed_mime_types = array['image/webp'];
+
+drop policy if exists "paginas: equipe envia" on storage.objects;
+create policy "paginas: equipe envia"
+  on storage.objects for insert to authenticated
+  with check (bucket_id = 'paginas' and public.eh_equipe());
+
+drop policy if exists "paginas: equipe atualiza" on storage.objects;
+create policy "paginas: equipe atualiza"
+  on storage.objects for update to authenticated
+  using (bucket_id = 'paginas' and public.eh_equipe());
+
+drop policy if exists "paginas: equipe apaga" on storage.objects;
+create policy "paginas: equipe apaga"
+  on storage.objects for delete to authenticated
+  using (bucket_id = 'paginas' and public.eh_equipe());
+
+comment on column public.livros.arquivo_texto is
+  'Arquivo JSON no bucket "textos": o texto completo ou, nas HQs, a lista de páginas do bucket "paginas" (só obras em domínio público).';

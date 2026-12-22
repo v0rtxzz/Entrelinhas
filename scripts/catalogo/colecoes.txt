@@ -414,8 +414,22 @@ Astronauta: Magnetar
 Bidu: Caminhos
 Penadinho: Vida
 
+ficha: DP-HQ-0001 | Juca e Chico | Wilhelm Busch | 1865 | HQ
+ficha: DP-HQ-0002 | As Aventuras de Nhô-Quim | Angelo Agostini | 1869 | HQ
+ficha: DP-HQ-0003 | As Aventuras de Zé Caipora | Angelo Agostini | 1883 | HQ
+
+[hqs-para-ler-aqui] HQs para ler aqui | quadrinhos
+Os quadrinhos que abriram caminho para todos os outros. Já são de domínio público e abrem aqui no site, sem pagar nada.
+Juca e Chico
+As Aventuras de Nhô-Quim
+As Aventuras de Zé Caipora
+Little Nemo
+
 [hqs-brasileiras] HQs brasileiras | quadrinhos
 Quadrinhos feitos por brasileiros: da resistência de Palmares ao cotidiano de hoje, passando pelos gibis de infância.
+== As primeiras
+As Aventuras de Nhô-Quim
+As Aventuras de Zé Caipora
 == Graphic novels
 Daytripper
 Angola Janga
@@ -500,6 +514,7 @@ A Balada de Halo Jones
 Ethel e Ernest
 Guarda lunar
 Tank Girl
+Juca e Chico
 
 [hqs-argentinas] HQs argentinas | quadrinhos
 Da Mafalda ao Eternauta: humor e ficção científica dos nossos vizinhos.
@@ -1252,6 +1267,7 @@ O Retorno do Rei
 == Outras edições e textos
 O Senhor dos Anéis
 Árvore e folha
+As Aventuras de Tom Bombadil
 
 [duna] Duna | ordem-livros
 A saga de Arrakis na ordem em que a história acontece. Se for a sua primeira vez, comece por Duna.
@@ -1304,6 +1320,7 @@ Crepúsculo, Diários do Vampiro e outras séries de sangue, presas e lua cheia.
 Crepúsculo
 Lua nova
 Amanhecer
+A Breve Segunda Vida de Bree Tanner
 == Diários do Vampiro
 Diários do Vampiro: O Despertar
 Diários do Vampiro: A Fúria
@@ -1365,6 +1382,8 @@ O Temor do sábio
 == Ciclo A Herança
 Eragon
 Eldest
+Brisingr
+Herança
 == Terramar
 Os Túmulos de Atuan
 Contos de Terramar
@@ -1690,6 +1709,7 @@ autor: William Gibson
 Da Odisseia no Espaço ao fim da infância da humanidade.
 2001: Uma Odisseia no Espaço
 2010: Uma Odisseia no Espaço II
+2061: Uma Odisseia no Espaço III
 3001: A Odisseia Final
 autor: Arthur C. Clarke
 
@@ -1856,6 +1876,12 @@ O Médico e o Monstro
 Carmilla
 O Rei de Amarelo
 Sempre Vivemos no Castelo
+A Queda da Casa de Usher
+O Gato Preto
+A Máscara da Morte Rubra
+Os Mistérios de Udolpho
+O Grande Deus Pã
+O Papel de Parede Amarelo
 == Terror de hoje
 Bird Box
 O Vilarejo
@@ -1865,6 +1891,7 @@ Os perigos de fumar na cama
 O Homem de Giz
 Corpos Secos
 Entrevista com o Vampiro
+Guerra Mundial Z
 == Stephen King
 Carrie
 O Iluminado
@@ -1914,6 +1941,11 @@ Nós
 A Parábola do Semeador
 Estação Onze
 Não Me Abandone Jamais
+Cântico
+Não Vai Acontecer Aqui
+A Peste Escarlate
+O Último Homem
+A Guerra das Salamandras
 == Espaço e outros planetas
 Duna
 Perdido em Marte
@@ -1951,6 +1983,9 @@ Skyward
 Starsight: Veja além das estrelas
 Calamidade
 Fúria Vermelha
+Máquinas Mortais
+O Ouro do Predador
+A Hospedeira
 == Clássicos
 A Máquina do Tempo
 O Homem Invisível
@@ -1964,6 +1999,10 @@ usar: kurt-vonnegut
 usar: ursula-k-le-guin
 usar: mochileiro-das-galaxias
 usar: duna
+Ao Redor da Lua
+O Homem Ilustrado
+Além do Planeta Silencioso
+O Andarilho das Estrelas
 == Mais ficção científica
 genero: Ficção Científica
 fora: Os dragões do Éden
@@ -2003,6 +2042,10 @@ Os Filhos de Anansi
 As Duas Torres
 O Retorno do Rei
 Antes que o Café Esfrie
+As Crônicas de Nárnia: A Viagem do Peregrino da Alvorada
+A Princesa e o Goblin
+A Maravilhosa Terra de Oz
+Ozma de Oz
 == Hogwarts
 usar: harry-potter
 == Terra-média
@@ -2128,6 +2171,10 @@ Meu Pé de Laranja Lima
 Mulherzinhas
 Anne de Green Gables
 O Menino do Pijama Listrado
+As Vantagens de Ser Invisível
+Os 13 Porquês
+Vidas sem Rumo
+Anne da Ilha
 == Aventura e fantasia
 Rangers, Ordem dos Arqueiros: Ruínas de Gorlan
 Halt em Perigo
@@ -2177,6 +2224,17 @@ O Ursinho Pooh
 Anne de Green Gables
 Reinações de Narizinho
 As Crônicas de Nárnia: O Leão, a Feiticeira e o Guarda-Roupa
+Pollyanna
+A Princesinha
+A História do Pedro Coelho
+Os 101 Dálmatas
+O Quebra-Nozes e o Rei dos Camundongos
+Emily de Lua Nova
+As Crônicas de Nárnia: A Viagem do Peregrino da Alvorada
+A Princesa e o Goblin
+A Maravilhosa Terra de Oz
+Ozma de Oz
+Anne da Ilha
 == Ilustrados para os pequenos
 O Monstro das Cores
 Onde Está o Bolinha?
@@ -2196,6 +2254,8 @@ O palhaço de deus
 Onde Vivem os Monstros
 Marcelo, Marmelo, Martelo
 autor: Mo Willems
+O Gatola da Cartola
+Ferdinando, o Touro
 == Para ler sozinho
 Matilda
 A Bolsa Amarela
@@ -2345,6 +2405,7 @@ Poeta Chileno
 A filha única
 No tempo das borboletas
 Quando deixamos de entender o mundo
+Vinte Poemas de Amor e uma Canção Desesperada
 
 [literatura-africana] Literaturas africanas | generos
 Romances e contos da Nigéria, de Moçambique, de Angola, do Senegal e de outros países do continente.
@@ -2406,6 +2467,10 @@ As Irmãs Makioka
 O Conto de Genji
 Jornada ao Oeste
 Romance dos Três Reinos
+Eu Sou um Gato
+O Livro do Travesseiro
+Contos Estranhos do Estúdio do Ócio
+O Livro do Chá
 
 [literatura-portuguesa] Literatura portuguesa | generos
 De Camões e Eça a Saramago e Valter Hugo Mãe.
@@ -2494,6 +2559,40 @@ As Viagens de Gulliver
 As Aventuras de Huckleberry Finn
 A Odisseia
 A Ilíada
+Middlemarch
+A Feira das Vaidades
+O Peregrino
+Moll Flanders
+A Vida e as Opiniões do Cavalheiro Tristram Shandy
+A Princesa de Clèves
+Dáfnis e Cloé
+Cartas Persas
+Novelas Exemplares
+A Casa Soturna
+Nicholas Nickleby
+A Pequena Dorrit
+Nosso Amigo Comum
+Martin Chuzzlewit
+Dombey e Filho
+Silas Marner
+Judas, o Obscuro
+Salammbô
+A Pele de Onagro
+A Mulher de Trinta Anos
+Carmen
+Thérèse Raquin
+O Ventre de Paris
+Às Avessas
+Daisy Miller
+O Emblema Vermelho da Coragem
+Lord Jim
+Os Rapazes de Jo
+O Raio Verde
+Gente Pobre
+Humilhados e Ofendidos
+O Adolescente
+Primeiro Amor
+Recordações da Casa dos Mortos
 == Século 20
 A Metamorfose
 O Estrangeiro
@@ -2576,6 +2675,41 @@ Bel-Ami
 Um Estranho no Ninho
 Suave é a Noite
 A Cartuxa de Parma
+Nostromo
+Os Embaixadores
+O Jovem Törless
+O Imoralista
+Howards End
+A Selva
+A Época da Inocência
+Rua Principal
+Babbitt
+Belos e Malditos
+Maurice
+O Desaparecido ou Amerika
+Thérèse Desqueyroux
+Berlin Alexanderplatz
+Enquanto Agonizo
+Narciso e Goldmund
+A Marcha de Radetzky
+O Pônei Vermelho
+Eu, Cláudio, Imperador
+Dias na Birmânia
+A Filha do Reverendo
+Boêmios Errantes
+Mantenha o Sistema
+Não Vai Acontecer Aqui
+Johnny Vai à Guerra
+O Coração É um Caçador Solitário
+O Zero e o Infinito
+A Rua das Ilusões Perdidas
+Memórias de Brideshead
+A Espuma dos Dias
+Doutor Fausto
+Bom Dia, Tristeza
+Os Vagabundos Iluminados
+A Esmorga
+Eu Sou um Gato
 
 [ficcao-historica] Ficção histórica | generos
 Guerras, reis, catedrais e gente comum no meio da História.
@@ -2612,6 +2746,14 @@ Os Três Mosqueteiros
 O Perfume
 Um Defeito de Cor
 O Egípcio
+Wolf Hall
+Eu, Cláudio, Imperador
+Raízes
+A Escolha de Sofia
+Salammbô
+A Resposta
+Taras Bulba
+Pimpinela Escarlate
 
 [contos-do-mundo] Contos do mundo | generos
 Histórias curtas de várias línguas, para ler uma por noite.
@@ -2673,6 +2815,21 @@ Felizmente Há Luar!
 A Vida É Sonho
 O Inspetor Geral
 Cyrano de Bergerac
+Um Bonde Chamado Desejo
+Gata em Teto de Zinco Quente
+O Zoológico de Vidro
+As Bruxas de Salem
+Quem Tem Medo de Virginia Woolf?
+Bodas de Sangue
+A Casa de Bernarda Alba
+Mãe Coragem e Seus Filhos
+O Círculo de Giz Caucasiano
+Senhorita Júlia
+Calígula
+Assassínio na Catedral
+O Cid
+Os Bandoleiros
+A Trágica História do Doutor Fausto
 
 [romances-contemporaneos] Romances contemporâneos | generos
 Família, casamento, perda e recomeço em romances das últimas décadas.
@@ -2705,6 +2862,16 @@ A Elegância do Ouriço
 A Insustentável Leveza do Ser
 Se um Viajante numa Noite de Inverno
 Americanah
+Desonra
+O Pintassilgo
+As Pontes de Madison
+A Mulher do Viajante no Tempo
+A Resposta
+O Leilão do Lote 49
+A Fogueira das Vaidades
+Raízes
+A Escolha de Sofia
+Onze Minutos
 sobra: Romance
 Os Versos Satânicos
 Ruído Branco
@@ -2730,6 +2897,8 @@ A evolução da física
 Cometa
 A Vida Inteligente no Universo
 Breve História de Quase Tudo
+Diálogo sobre os Dois Máximos Sistemas do Mundo
+O Senhor Está Brincando, Sr. Feynman!
 == Vida e evolução
 A Grande História da Evolução
 O Maior Espetáculo da Terra
@@ -2808,6 +2977,11 @@ Manias, pânicos e crises
 A história secreta da mulher maravilha
 Factfulness
 O Grande Massacre de Gatos
+Declínio e Queda do Império Romano
+Ascensão e Queda do Terceiro Reich
+Dez Dias que Abalaram o Mundo
+Homenagem à Catalunha
+Deuses, Túmulos e Sábios
 
 [brasil-e-america-latina] Entender o Brasil e a América Latina | conhecimento
 Formação, escravidão, ditadura, cultura e cotidiano do nosso canto do mundo.
@@ -2855,6 +3029,12 @@ Esquerdismo, Doença Infantil do Comunismo
 O Príncipe
 O Segundo Sexo
 Retorno ao Admirável Mundo Novo
+Os Direitos do Homem
+Do Socialismo Utópico ao Socialismo Científico
+A Origem da Família, da Propriedade Privada e do Estado
+O Suicídio
+O Caminho da Servidão
+O Homem Unidimensional
 == Mundo de hoje
 Vigiar e Punir
 A Sociedade do Espetáculo
@@ -2878,6 +3058,9 @@ Pedagogia do oprimido
 Ideias para Adiar o Fim do Mundo
 Sejamos Todos Feministas
 A Conquista do Pão
+A Doutrina do Choque
+21 Lições para o Século 21
+Na Pior em Paris e Londres
 
 [antirracismo] Racismo, colonialismo e resistência | conhecimento
 Ensaios e memórias sobre raça, colônia e liberdade.
@@ -2932,6 +3115,7 @@ O Segundo Sexo
 Mulheres que Correm com os Lobos
 Kim Jiyoung, Nascida em 1982
 Novas Cartas Portuguesas
+O Papel de Parede Amarelo
 
 [filosofia] Filosofia | conhecimento
 Dos diálogos de Platão ao existencialismo, com portas de entrada para quem está começando.
@@ -2952,6 +3136,11 @@ Assim Falou Zaratustra
 Além do Bem e do Mal
 Tao Te Ching
 Sobre a Brevidade da Vida
+Ética
+Ensaios
+Manual de Epicteto
+A Consolação da Filosofia
+A Cidade de Deus
 == Mais filosofia
 O Mal-Estar na Civilização
 genero: Filosofia
@@ -3016,6 +3205,7 @@ Nascido para correr
 O Poder do Agora
 Os Quatro Compromissos
 Ikigai
+As Portas da Percepção
 
 [negocios-e-dinheiro] Negócios e dinheiro | conhecimento
 Vendas, liderança, empresas e finanças para a vida real.
@@ -3089,6 +3279,10 @@ Os Quatro Compromissos
 O Poder do Agora
 Bhagavad-Gita
 Teogonia
+Imitação de Cristo
+A Cidade de Deus
+A Conferência dos Pássaros
+Por Que Não Sou Cristão
 
 [artes-e-escrita] Artes, escrita e literatura | conhecimento
 Para escrever melhor, olhar um quadro e entender como as histórias funcionam.
@@ -3107,6 +3301,7 @@ Isso é Arte?
 Pense Como um Artista
 Para Entender uma Fotografia
 A Arte Queer do Fracasso
+O Livro do Chá
 == Estudar literatura
 Teoria da literatura
 Curso de linguística geral
@@ -3157,12 +3352,16 @@ Ted Bundy
 Suzane assassina e manipuladora
 O Inocente
 O nome da morte
+A Sangue Frio
 == Viagens
 Na Natureza Selvagem
 Tempo de Dádivas
 Crepúsculo em Itália
 Cozinha Confidencial
 A Massai Branca
+Terra dos Homens
+Na Pior em Paris e Londres
+As Valkírias
 == Mais vidas
 genero: Biografia
 Eu, Malika Oufkir
@@ -3193,6 +3392,7 @@ A Arte Queer do Fracasso
 As heroínas saem do armário
 O Quarto de Giovanni
 Mrs. Dalloway
+Maurice
 == HQs
 Heartstopper
 Fun Home
@@ -3271,6 +3471,20 @@ A Montanha Mágica
 Morte em Veneza
 Um Dia na Vida de Ivan Deníssovitch
 Fome
+Desonra
+Enquanto Agonizo
+Narciso e Goldmund
+Doutor Fausto
+Babbitt
+Boêmios Errantes
+A Rua das Ilusões Perdidas
+Calígula
+O Homem Revoltado
+Platero e Eu
+Vinte Poemas de Amor e uma Canção Desesperada
+Thérèse Desqueyroux
+O Imoralista
+Assassínio na Catedral
 
 [virou-filme-ou-serie] Virou filme ou série | temas
 Leia antes de assistir, ou depois, para brigar com a adaptação.
@@ -3324,6 +3538,22 @@ Meu Pé de Laranja Lima
 Pachinko
 A Amiga Genial
 Estação Onze
+As Vantagens de Ser Invisível
+Os 13 Porquês
+Os 101 Dálmatas
+Guerra Mundial Z
+A Mulher do Viajante no Tempo
+As Pontes de Madison
+A Resposta
+Máquinas Mortais
+Dexter: A Mão Esquerda de Deus
+O Pintassilgo
+A Escolha de Sofia
+Vidas sem Rumo
+A Época da Inocência
+A Sangue Frio
+Um Bonde Chamado Desejo
+Raízes
 == HQs
 Heartstopper
 Persépolis
@@ -3379,6 +3609,8 @@ Os Irmãos Karamázov
 Guerra e Paz
 autor: Fiódor Dostoiévski
 autor: Liev Tolstói
+Taras Bulba
+Primeiro Amor
 == Século 20
 O Mestre e Margarida
 Nós

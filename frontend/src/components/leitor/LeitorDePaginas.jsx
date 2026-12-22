@@ -2,7 +2,8 @@
 // PÁGINAS ORIGINAIS — mostra o PDF igual ao arquivo que a pessoa enviou
 // ---------------------------------------------------------------------
 // É assim que mangá, HQ e livro escaneado abrem: cada página é desenhada
-// com os desenhos, balões e letras do próprio arquivo. Livro com texto
+// com os desenhos, balões e letras do próprio arquivo. As HQs em domínio
+// público abrem aqui também, com uma imagem por página. Livro com texto
 // também pode ser visto assim, pelo botão "Páginas" do leitor.
 // * Uma página ou duas lado a lado; página larga (dupla) fica sozinha.
 // * Mangá começa no sentido da direita para a esquerda (dá para trocar).
@@ -12,6 +13,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { Link } from 'react-router-dom';
 import AjudaLeitor, { BotaoAjuda } from './AjudaLeitor.jsx';
 import { pessoaisApi } from '../../services/api.js';
+import { abrirImagens } from '../../utils/paginasPublicas.js';
 import { guardarPreferenciaPaginas, lerPreferenciaPaginas } from '../../utils/leitor.js';
 
 const LARGURA_DUAS_PAGINAS = 1000;
@@ -57,6 +59,7 @@ export default function LeitorDePaginas({
   livro,
   id,
   chave,
+  imagens, // só nas HQs do acervo: { pasta, medidas }
   volume,
   percentualInicial,
   ajustes,
@@ -89,9 +92,13 @@ export default function LeitorDePaginas({
     let aberto = null;
     (async () => {
       try {
-        const [bytes, { abrirPdf }] = await Promise.all([pessoaisApi.baixarPaginas(chave), import('../../utils/pdf.js')]);
-        if (!vivo) return;
-        aberto = await abrirPdf(bytes);
+        if (imagens) {
+          aberto = abrirImagens(imagens);
+        } else {
+          const [bytes, { abrirPdf }] = await Promise.all([pessoaisApi.baixarPaginas(chave), import('../../utils/pdf.js')]);
+          if (!vivo) return;
+          aberto = await abrirPdf(bytes);
+        }
         const primeira = (await aberto.getPage(1)).getViewport({ scale: 1 });
         if (!vivo) return void aberto.destroy();
         const n = aberto.numPages;
@@ -120,7 +127,7 @@ export default function LeitorDePaginas({
       guardadas.clear();
       aberto?.destroy().catch(() => {});
     };
-  }, [chave]);
+  }, [chave, imagens]);
 
   // ---------- tamanho da tela ----------
   useLayoutEffect(() => {
@@ -142,16 +149,20 @@ export default function LeitorDePaginas({
   const visiveis = useMemo(() => (formamPar(pagina) ? [pagina, pagina + 1] : [pagina]), [formamPar, pagina]);
   const ultima = visiveis[visiveis.length - 1];
 
+  // HQ com página larga no celular em pé: ocupa a altura toda e anda para o lado
+  const tira = Boolean(imagens) && visiveis.length === 1 && area.l < 700 && area.l < area.a && deitada(pagina);
+
   // Cabe inteira na tela; o zoom aumenta a partir daí
   const escala = useMemo(() => {
     if (!medidas.length || !area.l) return 0;
     const l = visiveis.reduce((t, n) => t + medidas[n - 1].l, 0);
     const a = Math.max(...visiveis.map((n) => medidas[n - 1].a));
     const cabeLargura = (area.l - 16 - VAO) / l;
+    if (tira) return ((area.a - 8) / a) * zoom;
     // tira comprida (webtoon): ajusta pela largura e rola para baixo
     if (visiveis.length === 1 && a > l * 2.5) return Math.min(cabeLargura, 720 / l) * zoom;
     return Math.min(cabeLargura, (area.a - 8) / a) * zoom;
-  }, [medidas, area, visiveis, zoom]);
+  }, [medidas, area, visiveis, zoom, tira]);
 
   // ---------- desenhar, com as vizinhas já prontas ----------
   const desenhar = useCallback(
@@ -161,8 +172,9 @@ export default function LeitorDePaginas({
       let feita = guardadas.get(chave);
       if (!feita) {
         feita = (async () => {
-          const { desenharPagina } = await import('../../utils/pdf.js');
           const p = await pdf.getPage(n);
+          if (p.desenhar) return p.desenhar();
+          const { desenharPagina } = await import('../../utils/pdf.js');
           const v = p.getViewport({ scale: 1 });
           const nitida = (largura / v.width) * Math.min(window.devicePixelRatio || 1, 2.5);
           return desenharPagina(p, Math.min(nitida, Math.sqrt(PONTOS_MAXIMOS / (v.width * v.height))));
@@ -233,6 +245,31 @@ export default function LeitorDePaginas({
   // Toque: desliza para virar. Com zoom, o dedo só passeia pela página.
   const toque = useRef(null);
   const deslizou = useRef(false);
+  // Na tira, a borda anda quase uma tela para o lado; no fim dela, vira a página.
+  const andarNaTira = (sentido) => {
+    const el = mesa.current;
+    const sobra = sentido > 0 ? el.scrollWidth - el.clientWidth - el.scrollLeft : el.scrollLeft;
+    if (sobra <= 4) return false;
+    const calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollBy({ left: sentido * el.clientWidth * 0.85, behavior: calmo ? 'auto' : 'smooth' });
+    return true;
+  };
+  const dedo = useRef(null);
+  const aoEncostar = (e) => {
+    const el = mesa.current;
+    dedo.current =
+      tira && zoom === 1 && e.touches.length === 1
+        ? { x: e.touches[0].clientX, inicio: el.scrollLeft <= 4, fim: el.scrollWidth - el.clientWidth - el.scrollLeft <= 4 }
+        : null;
+  };
+  const aoLevantar = (e) => {
+    const d = dedo.current;
+    dedo.current = null;
+    if (!d) return;
+    const dx = e.changedTouches[0].clientX - d.x;
+    if (dx < -50 && d.fim) paraDireita();
+    else if (dx > 50 && d.inicio) paraEsquerda();
+  };
   const aoTocar = (e) => {
     deslizou.current = false;
     if (e.pointerType !== 'mouse') toque.current = { x: e.clientX, y: e.clientY };
@@ -240,7 +277,7 @@ export default function LeitorDePaginas({
   const aoSoltar = (e) => {
     const ini = toque.current;
     toque.current = null;
-    if (!ini || zoom > 1) return;
+    if (!ini || zoom > 1 || tira) return;
     const dx = e.clientX - ini.x;
     if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(e.clientY - ini.y) * 1.5) return;
     deslizou.current = true;
@@ -250,9 +287,9 @@ export default function LeitorDePaginas({
   const aoClicar = (e) => {
     if (deslizou.current || e.target.closest('button, a')) return;
     const x = e.clientX / window.innerWidth;
-    if (zoom === 1 && x < 0.22) paraEsquerda();
-    else if (zoom === 1 && x > 0.78) paraDireita();
-    else setBarrasVisiveis((v) => !v);
+    if (zoom === 1 && x < 0.22) return void ((tira && andarNaTira(-1)) || paraEsquerda());
+    if (zoom === 1 && x > 0.78) return void ((tira && andarNaTira(1)) || paraDireita());
+    setBarrasVisiveis((v) => !v);
   };
 
   function mudarSentido(valor) {
@@ -331,10 +368,12 @@ export default function LeitorDePaginas({
         {/* tabIndex: com zoom, quem usa teclado rola a página pelas setas para cima e para baixo */}
         <div
           ref={mesa}
-          className={`ler-paginas ${zoom > 1 ? 'ler-paginas--zoom' : ''}`}
+          className={`ler-paginas ${zoom > 1 || tira ? 'ler-paginas--zoom' : ''}`}
           tabIndex={0}
           role="group"
           aria-label="Páginas do arquivo"
+          onTouchStart={aoEncostar}
+          onTouchEnd={aoLevantar}
           onPointerDown={aoTocar}
           onPointerUp={aoSoltar}
           onPointerCancel={() => (toque.current = null)}
