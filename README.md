@@ -1,8 +1,6 @@
 # Entrelinhas - Biblioteca digital
 
-> **Trabalho entregue para avaliação do professor.**
-> Este arquivo reúne os links de planejamento (Kanban no Trello), design (Figma),
-> documentação (Canva), o site publicado e o código-fonte.
+**Site:** <https://leia-entrelinhas.vercel.app>
 
 Entrelinhas é uma biblioteca digital acolhedora e intuitiva, guiada pelo gatinho
 **Avelã**. Ela liga a gestão do acervo feita pela bibliotecária à descoberta de
@@ -17,45 +15,19 @@ O catálogo tem cerca de 2 mil títulos, separados em **Livros**, **Mangás** e 
 
 ---
 
-## 1. Links para a avaliação
-
-| Item avaliado | Link |
-|---|---|
-| **Kanban (quadro no Trello)** | <https://trello.com/invite/b/6afb47949e18ce7fb93d9dd4/ATTIe700af2623ad6bb91613251c66485c8859B2DA17/entrelinhas> |
-| **Design e protótipo (Figma)** | <https://www.figma.com/design/r7u86v71utfhvMSDJTSvku/Entrelinhas?node-id=0-1> |
-| **Documentação (Canva)** - Design Thinking, requisitos e diagramas | <https://canva.link/t5xzjg60qjyep51> |
-| **Site publicado** | <https://leia-entrelinhas.vercel.app> |
-| **API publicada** (teste rápido) | <https://entrelinhas-lovat.vercel.app/api/saude> |
-| **Código-fonte (GitHub)** | <https://github.com/v0rtxzz/Entrelinhas> |
-
-Telas exportadas do Figma e guia de estilo também estão no repositório, na pasta
-[`docs/figma/`](docs/figma/).
-
----
-
-## 2. Equipe
+## 1. Equipe
 
 | Integrante | Papel principal | Foco técnico |
 |---|---|---|
 | Clarice da Silva Manso | Planejamento, Requisitos e Qualidade | Documentação, Casos de Uso e Testes |
-| Mariana Prins | Identidade Visual e Frontend | Design (Figma) e Frontend |
-| Ana Caroline dos Santos de Lima | Prototipação e Frontend | Protótipo (Figma) e Frontend |
+| Mariana Prins | Identidade Visual e Frontend | Design e Frontend |
+| Ana Caroline dos Santos de Lima | Prototipação e Frontend | Protótipo e Frontend |
 | Mirella Buselli Rocco | Desenvolvimento Backend | Lógica de Servidor e Integração |
 | Eduardo Peres | Banco de Dados e Backend | Banco de Dados e Backend |
 
 ---
 
-## 3. Metodologia
-
-- **Design Thinking:** definição do público (bibliotecária e estudantes), das dores
-  (dificuldade de achar livros, insegurança na escolha, idades diferentes,
-  interfaces frias) e da proposta de valor. Detalhes no documento do Canva.
-- **Kanban:** tarefas da equipe organizadas no quadro do Trello (link na seção 1).
-- **Protótipo:** telas desenhadas no Figma antes do código (link na seção 1).
-
----
-
-## 4. Tecnologias
+## 2. Tecnologias
 
 | Camada | Tecnologia | Pasta | Onde roda |
 |---|---|---|---|
@@ -66,7 +38,7 @@ Telas exportadas do Figma e guia de estilo também estão no repositório, na pa
 
 ---
 
-## 5. Como o sistema funciona
+## 3. Como o sistema funciona
 
 ```
  Navegador (React)              API (Express)               Supabase
@@ -85,7 +57,7 @@ Telas exportadas do Figma e guia de estilo também estão no repositório, na pa
 
 ---
 
-## 6. Funcionalidades
+## 4. Funcionalidades
 
 - **Acervo:** vitrine em cards, busca por texto, filtros combinados (autor,
   gênero, temática, idade, ano) e ordenação.
@@ -110,7 +82,7 @@ implementa cada um, está em [`docs/REQUISITOS.md`](docs/REQUISITOS.md).
 
 ---
 
-## 7. Perfis de acesso
+## 5. Perfis de acesso
 
 | Ação | Estudante | Bibliotecária | Admin |
 |---|:-:|:-:|:-:|
@@ -123,7 +95,7 @@ implementa cada um, está em [`docs/REQUISITOS.md`](docs/REQUISITOS.md).
 
 ---
 
-## 8. Estrutura de pastas
+## 6. Estrutura de pastas
 
 ```
 entrelinhas/
@@ -132,7 +104,6 @@ entrelinhas/
 |   |-- REQUISITOS.md    cada requisito e onde ele está no código
 |   |-- API.md           todas as rotas da API com exemplos
 |   |-- DEPLOY.md        passo a passo: GitHub -> Supabase -> Vercel
-|   |-- figma/           telas exportadas e guia de estilo
 |   |-- marca/           símbolo do Entrelinhas
 |   +-- telas/           imagens do site
 |-- database/
@@ -153,7 +124,7 @@ entrelinhas/
 
 ---
 
-## 9. Como rodar no computador
+## 7. Como rodar no computador
 
 Pré-requisitos: **Node.js 20+** e um projeto no **Supabase**
 (veja [`docs/DEPLOY.md`](docs/DEPLOY.md), passos 2 e 3).
@@ -180,7 +151,7 @@ Pré-requisitos: **Node.js 20+** e um projeto no **Supabase**
 
 ---
 
-## 10. Testes e publicação automática
+## 8. Testes e publicação automática
 
 A cada envio para a branch `main`, o GitHub Actions roda os testes da API e o build do
 site. Só se tudo passar o projeto é publicado na Vercel.

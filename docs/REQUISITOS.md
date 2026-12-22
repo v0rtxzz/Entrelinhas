@@ -1,6 +1,6 @@
 # ✅ Requisitos → Onde está no código
 
-Use esta página para achar rápido **onde mexer** em cada funcionalidade do documento.
+Use esta página para achar rápido **onde mexer** em cada funcionalidade.
 Caminhos abreviados: `FE` = `frontend/src`, `BE` = `backend/src`, `DB` = `database/migrations`.
 
 ## Requisitos Funcionais
@@ -71,12 +71,11 @@ Caminhos abreviados: `FE` = `frontend/src`, `BE` = `backend/src`, `DB` = `databa
 | RNF15 | Responsivo | `@media` em `layout.css`, `componentes.css`, `paginas.css`, `painel.css` |
 | RNF17 | ≤ 3 s | índices em `DB/01` · paginação · busca com espera de 400 ms |
 
-## 📝 Diferenças em relação ao DER do documento
+## Detalhes do banco
 
-- `livros.total_avaliacoes` — novo, pedido pelo RF24.
+- `livros.total_avaliacoes` — usado no RF24.
 - `updated_at` em `livros`, `avaliacoes` e `resenhas` — para mostrar "(editada)".
 - `classificacao_etaria` guarda `L, 10, 12, 14, 16, 18`; `status_disponibilidade` guarda `disponivel, emprestado, consulta_local`. Os textos bonitos ficam em `FE/utils/constantes.js`.
-- O documento cita **MySQL** na divisão de papéis, mas os RNF pedem **Supabase (PostgreSQL)** — seguimos o Supabase.
 
 ---
 

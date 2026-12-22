@@ -9,7 +9,7 @@ Cole **`setup_completo.sql`** no **SQL Editor** do Supabase → **Run**. Pronto.
 |---|---|
 | `migrations/01_tabelas.sql` | Cria `perfis`, `livros`, `avaliacoes`, `resenhas`, `favoritos` e índices |
 | `migrations/02_funcoes_e_gatilhos.sql` | Funções de permissão, perfil automático no cadastro, média de estrelas, bloqueio de auto-promoção a admin |
-| `migrations/03_seguranca_rls.sql` | Políticas RLS (a matriz de permissões do documento) |
+| `migrations/03_seguranca_rls.sql` | Políticas RLS (quem pode ver e mudar cada coisa) |
 | `migrations/04_storage_capas.sql` | Bucket público `capas` (só equipe envia; até 2 MB) |
 | `migrations/05_login_google.sql` | Perfil criado com o nome da conta Google |
 | `migrations/06_link_leitura.sql` | Coluna `link_leitura` (botão "Ler grátis") |
