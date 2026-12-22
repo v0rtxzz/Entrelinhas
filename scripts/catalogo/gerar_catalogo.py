@@ -1,7 +1,6 @@
 """Gera database/seeds/catalogo_aberto.sql com livros em português e suas capas.
 
-Fonte: Open Library (openlibrary.org), base aberta de livros. É a mesma ideia
-do Letterboxd, que usa a base aberta de filmes TMDB: aqui entra só a FICHA do
+Fonte: Open Library (openlibrary.org), base aberta de livros. Aqui entra só a FICHA do
 livro (título, autor, ano, gênero e capa), nunca o texto da obra.
 
 Uso:  python scripts/catalogo/gerar_catalogo.py [quantidade]   (padrão: 1500)

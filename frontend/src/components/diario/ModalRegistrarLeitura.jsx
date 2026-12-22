@@ -1,5 +1,5 @@
 // =====================================================================
-// REGISTRAR LEITURA — o "Log" do Letterboxd (RF32)
+// REGISTRAR LEITURA — data, nota e resenha (RF32)
 // Data em que leu (padrão: hoje), "Já li antes" (releitura), estrelas,
 // coração e resenha opcional com "Contém spoiler".
 // Visual igual ao ModalConfirmar (cartão creme, <dialog> nativo).

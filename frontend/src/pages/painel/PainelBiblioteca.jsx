@@ -2,6 +2,7 @@
 // PAINEL DA BIBLIOTECA (bibliotecária e admin) — RF05
 // Aba "Acervo": listagem com busca, editar e excluir (RF09–RF11)
 // Aba "Moderação": todas as resenhas recentes (RF28)
+// Aba "Fotos e fundos": imagens de perfil denunciadas (RF48)
 // =====================================================================
 import Avatar from '../../components/ui/Avatar.jsx';
 import { useCallback, useEffect, useState } from 'react';
@@ -15,6 +16,7 @@ import { Estrelas } from '../../components/livros/Estrelas.jsx';
 import { SeloClassificacao } from '../../components/livros/Selos.jsx';
 import ModalConfirmar from '../../components/ui/ModalConfirmar.jsx';
 import Paginacao from '../../components/ui/Paginacao.jsx';
+import AbaDenuncias from './AbaDenuncias.jsx';
 
 // ---------------------------------------------------------------------
 // Números do topo
@@ -205,7 +207,7 @@ function AbaModeracao() {
 
   if (!dados) return <p className="texto-suave">Carregando…</p>;
   if (dados.resenhas.length === 0) {
-    return <EstadoVazio titulo="Nenhuma resenha ainda" mensagem="Quando os estudantes escreverem, elas aparecem aqui." expressao="feliz" />;
+    return <EstadoVazio titulo="Nenhuma resenha ainda" mensagem="Quando os leitores escreverem, elas aparecem aqui." expressao="feliz" />;
   }
 
   return (
@@ -215,7 +217,7 @@ function AbaModeracao() {
         {dados.resenhas.map((r) => (
           <li key={r.id} className="resenha">
             <div className="resenha__cabeca">
-              <Avatar nome={r.autor?.nome} tamanho={36} />
+              <Avatar nome={r.autor?.nome} foto={r.autor?.foto} tamanho={36} />
               <div>
                 <strong>{r.autor?.nome}</strong> em{' '}
                 <Link to={`/livros/${r.livro_id}`}>{r.livros?.titulo || 'livro'}</Link>
@@ -267,9 +269,14 @@ export default function PainelBiblioteca() {
         <button type="button" role="tab" aria-selected={aba === 'moderacao'} className={`aba ${aba === 'moderacao' ? 'ativa' : ''}`} onClick={() => setAba('moderacao')}>
           Moderação de resenhas
         </button>
+        <button type="button" role="tab" aria-selected={aba === 'denuncias'} className={`aba ${aba === 'denuncias' ? 'ativa' : ''}`} onClick={() => setAba('denuncias')}>
+          Fotos e fundos
+        </button>
       </div>
 
-      {aba === 'acervo' ? <AbaAcervo /> : <AbaModeracao />}
+      {aba === 'acervo' && <AbaAcervo />}
+      {aba === 'moderacao' && <AbaModeracao />}
+      {aba === 'denuncias' && <AbaDenuncias />}
     </div>
   );
 }

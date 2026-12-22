@@ -1,5 +1,5 @@
 -- =====================================================================
--- 07 — AVALIAÇÃO ESTILO LETTERBOXD
+-- 07 — AVALIAÇÃO, DIÁRIO E CURTIDAS
 -- ---------------------------------------------------------------------
 --  1. Meia estrela: avaliacoes.nota passa a ir de 1 a 10 (7 = 3,5★)
 --  2. Diário de leitura (tabela leituras)
@@ -14,7 +14,7 @@
 -- enquanto o check antigo (1 a 5) ainda existir.
 --
 -- Por que "curtir o livro" é uma tabela separada e não uma coluna em
--- avaliacoes? Porque dá para curtir sem dar nota (como no Letterboxd),
+-- avaliacoes? Porque dá para curtir sem dar nota,
 -- e avaliacoes.nota continua obrigatória — a média não muda de lógica.
 -- =====================================================================
 
@@ -68,7 +68,7 @@ comment on column public.avaliacoes.nota is 'De 1 a 10: cada unidade é meia est
 
 
 -- ---------------------------------------------------------------------
--- 2. DIÁRIO DE LEITURA ("log" do Letterboxd)
+-- 2. DIÁRIO DE LEITURA (cada leitura registrada)
 -- Uma pessoa pode registrar o mesmo livro várias vezes (releituras).
 -- ---------------------------------------------------------------------
 create table if not exists public.leituras (

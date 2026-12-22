@@ -13,7 +13,7 @@ Cole **`setup_completo.sql`** no **SQL Editor** do Supabase → **Run**. Pronto.
 | `migrations/04_storage_capas.sql` | Bucket público `capas` (só equipe envia; até 2 MB) |
 | `migrations/05_login_google.sql` | Perfil criado com o nome da conta Google |
 | `migrations/06_link_leitura.sql` | Coluna `link_leitura` (botão "Ler grátis") |
-| `migrations/07_avaliacao_letterboxd.sql` | Meia estrela (nota 1–10), diário `leituras`, `curtidas_livro`, `curtidas_resenha` (+ contador por gatilho), spoiler nas resenhas, `distribuicao_notas()`, top 4 `perfil_favoritos` e RLS de tudo |
+| `migrations/07_diario_e_curtidas.sql` | Meia estrela (nota 1–10), diário `leituras`, `curtidas_livro`, `curtidas_resenha` (+ contador por gatilho), spoiler nas resenhas, `distribuicao_notas()`, top 4 `perfil_favoritos` e RLS de tudo |
 | `migrations/08_leitor.sql` | Leitor no site: `livros.arquivo_texto`, bucket público `textos`, `progresso_leitura` e `grifos` (privados, RLS) |
 | `migrations/09_arquivos_pessoais.sql` | Bucket PRIVADO `pessoais`: o PDF/EPUB que cada pessoa envia, já convertido para o texto do leitor (cada conta só acessa a própria pasta) |
 | `migrations/10_colecoes_e_meus_livros.sql` | Tabelas `colecoes` e `colecao_livros` (coleções oficiais e da pessoa) e `livros.dono_id` para livros particulares da "Minha estante" |
@@ -21,6 +21,7 @@ Cole **`setup_completo.sql`** no **SQL Editor** do Supabase → **Run**. Pronto.
 | `migrations/12_volumes_das_series.sql` | `livros.total_volumes` e `serie_em_andamento`; tabela `volumes_lidos` (privada, RLS): os volumes que cada pessoa marcou dentro da série |
 | `migrations/13_limite_arquivos_pessoais.sql` | Cada conta guarda até 100 arquivos e 50 MB no bucket `pessoais` |
 | `migrations/14_paginas_originais.sql` | O bucket `pessoais` guarda também o PDF, para o leitor mostrar as páginas originais (50 MB por arquivo; 100 MB por conta) |
+| `migrations/15_foto_e_fundo_do_perfil.sql` | Foto e fundo do perfil: colunas em `perfis`, bucket público `perfis` (cada conta só mexe na própria pasta), `denuncias_perfil` e a remoção pela equipe |
 | `setup_completo.sql` | Os arquivos acima juntos, na ordem |
 | `seeds/livros_exemplo.sql` | 12 livros de exemplo + leituras, notas e resenhas de exemplo (uma com spoiler) usando as contas que já existem (opcional) |
 | `seeds/classicos_dominio_publico.sql` | 87 clássicos em domínio público com link de leitura na Wikisource (já inclui a migration 06) |
@@ -50,7 +51,7 @@ auth.users ──1:1── perfis ──1:N── avaliacoes ──────�
 (`7` = 3,5★). A API converte para 0,5–5. `livros.media_estrelas` continua de 0 a 5.
 
 ### Por que "curtir o livro" é uma tabela e não uma coluna em `avaliacoes`?
-Porque dá para curtir sem dar nota (como no Letterboxd). Assim `avaliacoes.nota`
+Porque dá para curtir sem dar nota. Assim `avaliacoes.nota`
 continua obrigatória e a média não muda de lógica.
 
 ### Ordem para rodar num banco que já existe

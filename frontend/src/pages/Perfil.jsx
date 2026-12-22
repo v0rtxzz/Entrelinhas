@@ -1,7 +1,7 @@
 // =====================================================================
 // ÁREA DE PERFIL DO USUÁRIO — RF04, RF29, RF32, RF35
-// Perfil estilo Letterboxd (números, 4 favoritos, Diário, Resenhas,
-// Notas) + abas privadas: Quero Ler e Meus dados (avatar do Avelã).
+// Foto, fundo, números, 4 favoritos, Diário, Resenhas e Notas
+// + abas privadas: Quero Ler e Meus dados.
 // =====================================================================
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -12,6 +12,7 @@ import { favoritosApi, leiturasApi, perfilApi, usuariosApi } from '../services/a
 import EstadoVazio from '../components/avela/EstadoVazio.jsx';
 import TelaCarregamento from '../components/avela/TelaCarregamento.jsx';
 import CardLivro from '../components/livros/CardLivro.jsx';
+import ModalFotoFundo from '../components/perfil/ModalFotoFundo.jsx';
 import PerfilLeitor from '../components/perfil/PerfilLeitor.jsx';
 import Campo from '../components/ui/Campo.jsx';
 
@@ -23,9 +24,10 @@ export default function Perfil() {
   const [dados, setDados] = useState(null);
   const [leituras, setLeituras] = useState(null);
   const [favoritos, setFavoritos] = useState(null);
-  const [form, setForm] = useState({ nome: perfil.nome, avatar_avela: perfil.avatar_avela });
+  const [form, setForm] = useState({ nome: perfil.nome });
   const [erros, setErros] = useState({});
   const [salvando, setSalvando] = useState(false);
+  const [editandoImagens, setEditandoImagens] = useState(false);
 
   const carregar = useCallback(() => {
     usuariosApi
@@ -53,7 +55,7 @@ export default function Perfil() {
     try {
       const r = await perfilApi.atualizar(form);
       setPerfil(r.perfil);
-      setDados((d) => d && { ...d, leitor: { ...d.leitor, nome: r.perfil.nome, avatar_avela: r.perfil.avatar_avela } });
+      setDados((d) => d && { ...d, leitor: { ...d.leitor, nome: r.perfil.nome } });
       avisar(r.mensagem);
     } catch (e) {
       setErros(e.detalhes);
@@ -61,6 +63,14 @@ export default function Perfil() {
     } finally {
       setSalvando(false);
     }
+  }
+
+  function imagensSalvas({ perfil: novo, mensagem }) {
+    const { foto, fundo, fundo_imagem, fundo_quadro, fundo_altura } = novo;
+    setPerfil(novo);
+    setDados((d) => d && { ...d, leitor: { ...d.leitor, foto, fundo, fundo_imagem, fundo_quadro, fundo_altura } });
+    setEditandoImagens(false);
+    avisar(mensagem);
   }
 
   async function removerFavorito(livroId) {
@@ -134,9 +144,17 @@ export default function Perfil() {
       usuarioAtualId={perfil.id}
       aoExcluirLeitura={excluirLeitura}
       acoesCabecalho={
-        <Link to={`/leitores/${perfil.id}`} className="botao-link">
-          Ver como os outros veem
-        </Link>
+        <>
+          <button type="button" className="botao botao--primario" onClick={() => setEditandoImagens(true)}>
+            Editar foto e fundo
+          </button>
+          <Link to={`/leitores/${perfil.id}`} className="botao-link">
+            Ver como os outros veem
+          </Link>
+          {editandoImagens && (
+            <ModalFotoFundo perfil={perfil} aoFechar={() => setEditandoImagens(false)} aoSalvar={imagensSalvas} />
+          )}
+        </>
       }
       abasExtras={[
         { id: 'quero-ler', rotulo: 'Quero Ler', contador: favoritos?.length, conteudo: queroLer },

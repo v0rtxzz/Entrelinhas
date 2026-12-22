@@ -114,7 +114,7 @@ export default function PainelAdmin() {
                   <tr key={u.id} className={u.ativo ? '' : 'tabela__linha--inativa'}>
                     <td>
                       <div className="tabela__usuario">
-                        <Avatar nome={u.nome} tamanho={34} />
+                        <Avatar nome={u.nome} foto={u.foto} tamanho={34} />
                         <div>
                           <strong>
                             {u.nome} {souEu && <span className="etiqueta etiqueta--verde">Você</span>}

@@ -10,6 +10,7 @@
 @import './componentes.css'; /* cards, estrelas, selos, filtros, modal, toasts */
 @import './paginas.css';     /* acervo, detalhe, auth, perfil */
 @import './painel.css';      /* painéis da biblioteca e admin, tabelas */
-@import './letterboxd.css';  /* meia estrela, diário, curtidas, perfil de leitor */
+@import './leituras.css';  /* meia estrela, diário, curtidas, perfil de leitor */
 @import './colecoes.css';    /* coleções, prateleiras e minha estante */
-@import './visual.css';      /* identidade atual: vem por último e manda nas anteriores */
+@import './visual.css';      /* identidade atual: manda nas anteriores */
+@import './perfil.css';      /* foto, fundo e topo do perfil */

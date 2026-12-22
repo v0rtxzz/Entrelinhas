@@ -16,6 +16,7 @@ export default function Privacidade() {
         <li>Nome e e-mail, informados no cadastro ou recebidos do Google quando você usa "Entrar com Google".</li>
         <li>Avaliações, resenhas, coleções e o registro das suas leituras.</li>
         <li>O arquivo PDF ou EPUB que você decidir enviar, a página em que parou e os seus grifos.</li>
+        <li>A foto e a imagem de fundo do perfil, se você quiser colocar.</li>
       </ul>
       <p>Não coletamos senhas do Google nem acessamos seus contatos, arquivos ou outros dados da sua conta Google.</p>
 
@@ -30,6 +31,19 @@ export default function Privacidade() {
         O PDF ou EPUB enviado fica guardado na sua conta e só abre para você, com o seu login. Ele não entra no
         catálogo, não aparece no seu perfil e não é compartilhado com outros leitores. Você pode apagá-lo quando quiser,
         na página do livro.
+      </p>
+
+      <h2>A sua foto e o seu fundo</h2>
+      <p>
+        A foto e o fundo são opcionais e públicos: aparecem no seu perfil, e a foto também fica ao lado das suas resenhas.
+        Antes do envio, o site refaz as fotos e imagens paradas, o que tira delas dados escondidos, como o local em que
+        foram feitas. O GIF é enviado como está. Você pode trocar ou tirar quando quiser, e o arquivo antigo é apagado.
+        Cópias guardadas no navegador de quem já viu podem levar até uma hora para sumir.
+      </p>
+      <p>
+        Use só imagens que você tem o direito de usar. Não é permitido nudez, violência, ofensa, nem a foto de outra
+        pessoa sem autorização. Quem tem conta pode denunciar uma imagem no próprio perfil em que ela aparece, e a equipe
+        pode removê-la.
       </p>
 
       <h2>Onde ficam guardados</h2>

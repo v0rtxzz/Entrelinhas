@@ -1,5 +1,5 @@
 // =====================================================================
-// BARRA DE AÇÕES DO LIVRO — painel lateral estilo Letterboxd
+// BARRA DE AÇÕES DO LIVRO — painel lateral
 // (RF23, RF29, RF31, RF32, RF33)
 // Três botões grandes: Li · Curti · Quero Ler, as estrelas (com meia
 // estrela) e o botão "Registrar leitura / resenha".

@@ -24,6 +24,7 @@ import * as usuarios from '../controllers/usuariosController.js';
 import * as leitor from '../controllers/leitorController.js';
 import * as colecoes from '../controllers/colecoesController.js';
 import * as volumes from '../controllers/volumesController.js';
+import * as denuncias from '../controllers/denunciasController.js';
 import * as meusLivros from '../controllers/meusLivrosController.js';
 
 const rotas = Router();
@@ -92,6 +93,12 @@ rotas.delete('/meus-livros/:id', autenticar, meusLivros.excluir); //     🔑 RF
 // ---------- Perfil público de leitor ----------
 rotas.get('/usuarios/:id/perfil-publico', autenticarOpcional, usuarios.perfilPublico); // 🌐 RF37
 rotas.get('/usuarios/:id/leituras', leituras.doUsuario); //                   🌐 RF37
+
+// ---------- Denúncias de foto e fundo de perfil ----------
+rotas.post('/usuarios/:id/denuncias', autenticar, denuncias.denunciar); //    login RF48
+rotas.get('/denuncias', autenticar, somenteEquipe, denuncias.listar); //      equipe RF48
+rotas.delete('/usuarios/:id/imagens/:alvo', autenticar, somenteEquipe, denuncias.removerImagem); // equipe RF48
+rotas.delete('/usuarios/:id/denuncias/:alvo', autenticar, somenteEquipe, denuncias.encerrar); //    equipe RF48
 
 // ---------- Favoritos ("Quero Ler") ----------
 rotas.get('/favoritos', autenticar, favoritos.listar); //                 🔑 RF29

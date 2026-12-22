@@ -19,18 +19,30 @@ export async function meuPerfil(req, res) {
   res.json({ perfil: req.usuario, resenhas });
 }
 
-// PATCH /api/perfil   { nome?, avatar_avela? }
+// Apaga da pasta da pessoa as imagens que o perfil não usa mais.
+// Se falhar, o perfil já está salvo: só sobra um arquivo sem uso.
+async function limparImagens(db, perfil) {
+  const pasta = db.storage.from('perfis');
+  const { data } = await pasta.list(perfil.id);
+  const emUso = new Set([perfil.foto, perfil.fundo_imagem, perfil.fundo_quadro]);
+  const sobras = (data || []).map((a) => `${perfil.id}/${a.name}`).filter((caminho) => !emUso.has(caminho));
+  if (sobras.length) await pasta.remove(sobras);
+}
+
+// PATCH /api/perfil   { nome?, avatar_avela?, foto?, fundo?, fundo_imagem?, fundo_quadro?, fundo_altura? }
 export async function atualizar(req, res) {
-  const dados = validarPerfil(req.body);
+  const dados = validarPerfil(req.body, req.usuario.id);
 
   const perfil = verificar(
     await req.db
       .from('perfis')
       .update(dados)
       .eq('id', req.usuario.id)
-      .select('id, nome, email, cargo, avatar_avela, ativo, created_at')
+      .select('id, nome, email, cargo, avatar_avela, foto, fundo, fundo_imagem, fundo_quadro, fundo_altura, ativo, created_at')
       .single(),
   );
+
+  if ('foto' in dados || 'fundo' in dados) await limparImagens(req.db, perfil).catch(() => {});
 
   res.json({ perfil, mensagem: 'Perfil atualizado!' });
 }

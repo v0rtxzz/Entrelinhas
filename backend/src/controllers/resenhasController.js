@@ -19,7 +19,7 @@ export async function anexarAutores(resenhas) {
 
   const perfis = verificar(await supabasePublico.rpc('perfis_publicos', { ids }));
   const porId = Object.fromEntries(
-    perfis.map((p) => [p.id, { nome: p.nome, avatar_avela: p.avatar_avela, cargo: p.cargo }]),
+    perfis.map((p) => [p.id, { nome: p.nome, avatar_avela: p.avatar_avela, foto: p.foto, cargo: p.cargo }]),
   );
 
   return resenhas.map((r) => ({
@@ -122,7 +122,7 @@ export async function criar(req, res) {
       ...resenha,
       nota: notaEmEstrelas(nota),
       eu_curti: false,
-      autor: { nome: req.usuario.nome, avatar_avela: req.usuario.avatar_avela },
+      autor: { nome: req.usuario.nome, avatar_avela: req.usuario.avatar_avela, foto: req.usuario.foto },
     },
     mensagem: 'Resenha publicada! Obrigado por ajudar outros leitores.',
   });

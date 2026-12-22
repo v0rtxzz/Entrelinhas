@@ -1,5 +1,5 @@
 // =====================================================================
-// BOTÃO CURTIR (coração do Letterboxd) — RF33, RF34
+// BOTÃO CURTIR (coração) — RF33, RF34
 // <BotaoCurtir ativo={curti} aoClicar={...} total={12} rotulo="Curtir resenha" />
 // Fica vermelho quando ativo e dá um "pulinho" ao curtir.
 // =====================================================================

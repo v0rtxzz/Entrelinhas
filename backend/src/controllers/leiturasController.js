@@ -1,5 +1,5 @@
 // =====================================================================
-// DIÁRIO DE LEITURA — o "log" do Letterboxd (RF32, RF33)
+// DIÁRIO DE LEITURA — cada leitura registrada (RF32, RF33)
 // Cada registro é uma vez que a pessoa leu o livro. Ao registrar com
 // nota, coração ou texto, a avaliação, a curtida e a resenha do livro
 // são atualizadas juntas.

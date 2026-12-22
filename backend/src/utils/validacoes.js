@@ -222,9 +222,19 @@ export function validarTop4(corpo = {}) {
 }
 
 // ---------------------------------------------------------------------
-// PERFIL (RF04) — o próprio usuário só muda nome e avatar
+// PERFIL (RF04, RF47) — o próprio usuário muda nome, foto e fundo
 // ---------------------------------------------------------------------
-export function validarPerfil(corpo = {}) {
+const FUNDOS = ['estante', 'reticula', 'marcador', 'cidade', 'quadros', 'caderno', 'simbolo', 'tinta', 'imagem'];
+
+// A imagem precisa estar na pasta da própria conta: <id>/<tipo>-<código>.<extensão>
+function caminhoDeImagem(valor, usuarioId, tipo, extensoes) {
+  if (valor === null || valor === '') return null;
+  const [pasta, arquivo, ...resto] = String(valor).split('/');
+  const formato = new RegExp(`^${tipo}-[a-z0-9]{1,30}\\.(${extensoes})$`);
+  return pasta === usuarioId && !resto.length && formato.test(arquivo) ? `${pasta}/${arquivo}` : undefined;
+}
+
+export function validarPerfil(corpo = {}, usuarioId = '') {
   const erros = {};
   const dados = {};
 
@@ -236,6 +246,20 @@ export function validarPerfil(corpo = {}) {
   if (corpo.avatar_avela !== undefined) {
     if (!AVATARES.includes(corpo.avatar_avela)) erros.avatar_avela = 'Avatar inválido.';
     dados.avatar_avela = corpo.avatar_avela;
+  }
+  if (corpo.foto !== undefined) {
+    dados.foto = caminhoDeImagem(corpo.foto, usuarioId, 'foto', 'jpg');
+    if (dados.foto === undefined) erros.foto = 'Foto inválida. Envie de novo.';
+  }
+  if (corpo.fundo !== undefined) {
+    if (!FUNDOS.includes(corpo.fundo)) erros.fundo = 'Fundo inválido.';
+    const comImagem = corpo.fundo === 'imagem';
+    dados.fundo = corpo.fundo;
+    dados.fundo_imagem = comImagem ? caminhoDeImagem(corpo.fundo_imagem ?? null, usuarioId, 'fundo', 'jpg|gif') : null;
+    dados.fundo_quadro = comImagem ? caminhoDeImagem(corpo.fundo_quadro ?? null, usuarioId, 'quadro', 'jpg') : null;
+    if ((comImagem && !dados.fundo_imagem) || dados.fundo_quadro === undefined) erros.fundo = 'Imagem de fundo inválida. Envie de novo.';
+    const altura = Number(corpo.fundo_altura ?? 50);
+    dados.fundo_altura = Number.isFinite(altura) ? Math.min(100, Math.max(0, Math.round(altura))) : 50;
   }
 
   if (Object.keys(erros).length) throw dadosInvalidos(erros);

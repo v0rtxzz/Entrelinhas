@@ -1,0 +1,97 @@
+/* =====================================================================
+   PERFIL — fundo, foto, janela de edição e denúncias
+   ===================================================================== */
+.avatar { overflow: hidden; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ---------- Topo do perfil ---------- */
+.topo-perfil { margin-top: 1.5rem; }
+.topo-perfil__fundo { position: relative; height: clamp(150px, 24vw, 270px); border-radius: 4px; overflow: hidden; background: var(--bege); }
+.fundo-perfil { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.topo-perfil__pausa {
+  position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 4px; background: rgba(18, 22, 28, 0.88); color: #fff; cursor: pointer;
+}
+.topo-perfil__pausa:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+.topo-perfil__pausa svg { width: 16px; height: 16px; fill: currentColor; }
+.topo-perfil__dados { display: grid; grid-template-columns: auto 1fr auto; gap: 0 1.5rem; align-items: start; padding: 0 1.5rem; }
+.topo-perfil__dados > .avatar { position: relative; margin-top: -68px; box-shadow: 0 0 0 5px var(--fundo); }
+.topo-perfil__nome { padding-top: 1rem; min-width: 0; }
+.topo-perfil__nome h1 { margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.15; overflow-wrap: anywhere; }
+.topo-perfil__nome p { margin: 0; color: var(--texto-suave); }
+.topo-perfil__numeros { display: flex; gap: 1.75rem; margin: 0; padding-top: 1rem; text-align: right; }
+.topo-perfil__numeros > div { display: flex; flex-direction: column-reverse; }
+.topo-perfil__numeros dd { margin: 0; font-size: 1.5rem; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.topo-perfil__numeros dt { color: var(--texto-suave); font-size: 0.875rem; }
+.topo-perfil__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; padding: 1rem 1.5rem 0; }
+
+/* ---------- Janela "Editar foto e fundo" ---------- */
+.editar-perfil {
+  width: min(860px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); padding: 0; overflow: hidden;
+  border: 1px solid var(--borda); border-radius: 4px; background: var(--fundo); color: var(--texto);
+}
+.editar-perfil::backdrop { background: rgba(10, 14, 20, 0.6); }
+.editar-perfil form { display: flex; flex-direction: column; max-height: calc(100dvh - 26px); }
+.editar-perfil__topo { display: flex; align-items: center; justify-content: space-between; padding: 0.6rem 1.5rem; border-bottom: 1px solid var(--borda); }
+.editar-perfil__topo h2 { margin: 0; font-size: 1.25rem; }
+.editar-perfil__fechar { width: 44px; height: 44px; border: 0; background: none; color: inherit; font-size: 1.1rem; cursor: pointer; }
+.editar-perfil__corpo { overflow: auto; padding: 0 1.5rem 1.5rem; }
+.editar-perfil__corpo h3, .editar-perfil__grupo legend { margin: 1.5rem 0 0; padding: 0; font-size: 1rem; font-weight: 700; }
+.editar-perfil__dica { margin: 0; color: var(--texto-suave); font-size: 0.9rem; }
+.editar-perfil__erro { margin: 0; color: var(--vermelho); font-weight: 600; }
+.editar-perfil__erro:empty { display: none; }
+.editar-perfil__foto { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin-top: 0.75rem; }
+.editar-perfil__lado { display: grid; flex: 1; gap: 0.6rem; justify-items: start; min-width: 220px; }
+.editar-perfil__linha { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; margin-top: 0.6rem; }
+.editar-perfil__regua { display: grid; gap: 0.25rem; width: min(320px, 100%); margin-top: 0.6rem; font-weight: 600; }
+.editar-perfil__regua input { width: 100%; height: 32px; padding: 0; accent-color: var(--caramelo); }
+.recorte-foto { position: relative; flex: none; width: 168px; height: 168px; border-radius: 50%; overflow: hidden; background: var(--bege); touch-action: none; }
+.recorte-foto--ativo { cursor: grab; }
+.recorte-foto--ativo:active { cursor: grabbing; }
+.recorte-foto img { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; user-select: none; -webkit-user-drag: none; }
+.editar-perfil__previa { position: sticky; top: 0; z-index: 2; height: 120px; margin-top: 1.25rem; border-radius: 4px; overflow: hidden; background: var(--bege); box-shadow: 0 0 0 12px var(--fundo); }
+.editar-perfil__grupo { margin: 0; padding: 0.1rem 0 0; border: 0; min-width: 0; }
+.editar-perfil__opcoes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; margin-top: 0.6rem; }
+.opcao-fundo { position: relative; display: block; cursor: pointer; }
+.opcao-fundo input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.opcao-fundo__amostra { position: relative; display: block; aspect-ratio: 2; border: 1px solid var(--borda); border-radius: 4px; overflow: hidden; }
+.opcao-fundo__nome { display: block; padding-top: 0.35rem; font-size: 0.9rem; }
+.opcao-fundo:has(:checked) .opcao-fundo__amostra { outline: 3px solid var(--texto); outline-offset: 2px; }
+.opcao-fundo:has(:checked) .opcao-fundo__nome { font-weight: 800; }
+.opcao-fundo:has(:checked) .opcao-fundo__nome::before { content: '✓ '; }
+.opcao-fundo:has(:focus-visible) .opcao-fundo__amostra { outline: 3px solid var(--foco); outline-offset: 2px; }
+.editar-perfil__rodape { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.75rem; padding: 0.9rem 1.5rem; border-top: 1px solid var(--borda); }
+.editar-perfil__rodape .editar-perfil__erro { flex: 1 1 220px; }
+
+.editar-perfil__grupo legend { margin: 0; padding-top: 1.5rem; }
+.editar-perfil__grupo > .editar-perfil__erro { margin-top: 0.6rem; }
+
+/* ---------- Denúncias ---------- */
+.denuncia { text-align: left; }
+.denuncia form { display: grid; gap: 0.9rem; }
+.denuncia h2, .denuncia p { margin: 0; }
+.denuncia fieldset { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 0; padding: 0; border: 0; }
+.denuncia legend { padding: 0; margin-bottom: 0.4rem; font-weight: 600; }
+.denuncia__motivo { display: grid; gap: 0.35rem; font-weight: 600; }
+.denuncias { list-style: none; margin: 1rem 0 0; padding: 0; }
+.denuncias__item { display: flex; flex-wrap: wrap; gap: 1.25rem; padding: 1.25rem 0; border-top: 1px solid var(--borda); }
+.denuncias__imagem { flex: none; height: 120px; border-radius: 4px; object-fit: cover; background: var(--bege); }
+.denuncias__imagem--foto { width: 120px; }
+.denuncias__imagem--fundo { width: min(320px, 100%); }
+.denuncias__texto { display: grid; flex: 1; gap: 0.35rem; align-content: start; min-width: 220px; overflow-wrap: anywhere; }
+.denuncias__texto ul { margin: 0; padding-left: 1.1rem; }
+.denuncias__acoes { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.4rem; }
+
+@media (max-width: 760px) {
+  .topo-perfil__fundo { margin: 0 calc(50% - 50vw); border-radius: 0; }
+  .topo-perfil__dados { grid-template-columns: 1fr; padding: 0; }
+  .topo-perfil__dados > .avatar { width: 104px !important; height: 104px !important; margin-top: -52px; }
+  .topo-perfil__nome { padding-top: 0.6rem; }
+  .topo-perfil__numeros { text-align: left; }
+  .topo-perfil__acoes { padding: 1rem 0 0; }
+  .editar-perfil__opcoes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .editar-perfil__corpo { padding: 0 1rem 1.25rem; }
+  .editar-perfil__topo { padding: 0.5rem 1rem; }
+  .editar-perfil__rodape { padding: 0.75rem 1rem; }
+  .editar-perfil__rodape .botao { flex: 1; }
+}

@@ -57,7 +57,7 @@ export default function Cabecalho() {
         {logado ? (
           <div className="cabecalho__usuario">
             <NavLink to="/perfil" className="cabecalho__perfil" aria-label="Meu perfil">
-              <Avatar nome={perfil.nome} tamanho={30} />
+              <Avatar nome={perfil.nome} foto={perfil.foto} tamanho={30} />
               <span>{primeiroNome(perfil.nome)}</span>
             </NavLink>
             <button type="button" className="botao botao--fantasma botao--p" onClick={sair}>

@@ -49,6 +49,8 @@ Caminhos abreviados: `FE` = `frontend/src`, `BE` = `backend/src`, `DB` = `databa
 | RF44 | Minha estante: cadastrar um livro que não está no acervo (só o dono vê) e ler o próprio PDF/EPUB dele | ✅ | `pages/MinhaEstante.jsx` · `FormMeuLivro.jsx` · `meusLivrosController.js` · `livros.dono_id` |
 | RF45 | Volumes das séries: marcar os que já leu dentro da página da obra | ✅ | `VolumesDaSerie.jsx` · `volumesController.js` · tabela `volumes_lidos` (`12_volumes_das_series.sql`) |
 | RF46 | Ler as páginas originais do próprio PDF (mangás e HQs) | ✅ | `LeitorDePaginas.jsx` · `utils/pdf.js` · `14_paginas_originais.sql` |
+| RF47 | Foto e fundo do perfil: 8 desenhos prontos ou a própria imagem (também GIF) | ✅ | `ModalFotoFundo.jsx` · `CabecalhoLeitor.jsx` · `fundos.js` · `15_foto_e_fundo_do_perfil.sql` |
+| RF48 | Denunciar imagem de perfil; a equipe vê a lista e remove | ✅ | `DenunciarPerfil.jsx` · `AbaDenuncias.jsx` · `denunciasController.js` |
 
 ## Requisitos Não Funcionais
 

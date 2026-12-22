@@ -1,6 +1,6 @@
 // =====================================================================
 // PERFIL PÚBLICO DE LEITOR — /leitores/:id (RF37)
-// Só leitura: nome, avatar, 4 favoritos, números, Diário, Resenhas e
+// Só leitura: foto, fundo, nome, 4 favoritos, números, Diário, Resenhas e
 // Notas. Nada de e-mail.
 // =====================================================================
 import { useEffect, useState } from 'react';
@@ -9,6 +9,7 @@ import { useAuth } from '../contexts/AuthContext.jsx';
 import { leiturasApi, usuariosApi } from '../services/api.js';
 import EstadoVazio from '../components/avela/EstadoVazio.jsx';
 import TelaCarregamento from '../components/avela/TelaCarregamento.jsx';
+import DenunciarPerfil from '../components/perfil/DenunciarPerfil.jsx';
 import PerfilLeitor from '../components/perfil/PerfilLeitor.jsx';
 
 export default function Leitor() {
@@ -57,6 +58,8 @@ export default function Leitor() {
           <Link to="/perfil" className="botao-link">
             Editar meu perfil
           </Link>
+        ) : perfil ? (
+          <DenunciarPerfil leitor={dados.leitor} />
         ) : null
       }
     />

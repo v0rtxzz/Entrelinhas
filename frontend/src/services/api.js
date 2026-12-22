@@ -247,6 +247,13 @@ export const usuariosApi = {
 // ---------------------------------------------------------------------
 // FAVORITOS ("Quero Ler")
 // ---------------------------------------------------------------------
+export const denunciasApi = {
+  enviar: (usuarioId, dados) => requisicao(`/usuarios/${usuarioId}/denuncias`, { metodo: 'POST', corpo: dados }),
+  listar: () => requisicao('/denuncias'),
+  removerImagem: (usuarioId, alvo) => requisicao(`/usuarios/${usuarioId}/imagens/${alvo}`, { metodo: 'DELETE' }),
+  encerrar: (usuarioId, alvo) => requisicao(`/usuarios/${usuarioId}/denuncias/${alvo}`, { metodo: 'DELETE' }),
+};
+
 export const favoritosApi = {
   listar: () => requisicao('/favoritos'),
   adicionar: (livroId) => requisicao(`/favoritos/${livroId}`, { metodo: 'POST' }),

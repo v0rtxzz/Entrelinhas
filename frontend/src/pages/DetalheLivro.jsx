@@ -1,6 +1,6 @@
 // =====================================================================
 // FICHA COMPLETA DO LIVRO — RF13, RF23, RF29 (+ RF08 atalho da equipe)
-// Estilo Letterboxd: média grande + histograma, barra de ações
+// Média grande + histograma, barra de ações
 // (Li · Curti · Quero Ler · estrelas · Registrar leitura) — RF31–RF36
 // =====================================================================
 import { useCallback, useEffect, useRef, useState } from 'react';

@@ -241,3 +241,71 @@ describe('rota inexistente', () => {
     expect(r.body.erro).toMatch(/não existe/);
   });
 });
+
+describe('Foto e fundo do perfil', () => {
+  const OUTRA = '22222222-2222-2222-2222-222222222222';
+  const logada = (metodo, rota) => request(app)[metodo](rota).set('Authorization', 'Bearer t');
+  beforeEach(() => entrarComo('t', LEITORA));
+
+  it('salva a foto e o fundo e apaga as imagens antigas', async () => {
+    const foto = `${LEITORA.id}/foto-abc1.jpg`;
+    responder('perfis', { data: { ...LEITORA, foto, fundo: 'cidade' }, error: null });
+    responder('storage:perfis', { data: [{ name: 'foto-abc1.jpg' }, { name: 'foto-velha.jpg' }], error: null });
+    const r = await logada('patch', '/api/perfil').send({ foto, fundo: 'cidade', fundo_altura: 900 });
+    expect(r.status).toBe(200);
+    const gravou = consultas('perfis').find((c) => c.usou('update')).usou('update')[0];
+    expect(gravou).toEqual({ foto, fundo: 'cidade', fundo_imagem: null, fundo_quadro: null, fundo_altura: 100 });
+    expect(consultas('storage:perfis').find((c) => c.usou('remove')).usou('remove')).toEqual([[`${LEITORA.id}/foto-velha.jpg`]]);
+  });
+
+  it('recusa imagem da pasta de outra pessoa, caminho estranho e fundo que não existe', async () => {
+    for (const corpo of [
+      { foto: `${OUTRA}/foto-abc.jpg` },
+      { foto: `${LEITORA.id}/../${OUTRA}/foto-abc.jpg` },
+      { foto: 'https://exemplo.com/foto-a.jpg' },
+      { fundo: 'imagem' },
+      { fundo: 'imagem', fundo_imagem: `${LEITORA.id}/fundo-a.svg` },
+      { fundo: 'constructor' },
+    ]) {
+      const r = await logada('patch', '/api/perfil').send(corpo);
+      expect(r.status, JSON.stringify(corpo)).toBe(400);
+    }
+  });
+
+  it('denuncia uma foto; repetir não dá erro; a própria não pode', async () => {
+    responder('rpc:perfis_publicos', { data: [{ id: OUTRA, nome: 'Outra', foto: `${OUTRA}/foto-a.jpg`, fundo: 'tinta' }], error: null });
+    responder('denuncias_perfil', { data: null, error: { code: '23505', message: 'duplicate' } });
+    expect((await logada('post', `/api/usuarios/${OUTRA}/denuncias`).send({ alvo: 'foto' })).status).toBe(201);
+    expect((await logada('post', `/api/usuarios/${OUTRA}/denuncias`).send({ alvo: 'fundo' })).status).toBe(404);
+    expect((await logada('post', `/api/usuarios/${LEITORA.id}/denuncias`).send({ alvo: 'foto' })).status).toBe(400);
+    expect((await request(app).post(`/api/usuarios/${OUTRA}/denuncias`).send({ alvo: 'foto' })).status).toBe(401);
+  });
+
+  it('só a equipe vê as denúncias e remove a imagem', async () => {
+    expect((await logada('get', '/api/denuncias')).status).toBe(403);
+    expect((await logada('delete', `/api/usuarios/${OUTRA}/imagens/foto`)).status).toBe(403);
+
+    entrarComo('equipe', { ...LEITORA, cargo: 'bibliotecaria' });
+    limparPerfil();
+    responder('denuncias_perfil', {
+      data: [
+        { denunciado_id: OUTRA, alvo: 'foto', motivo: 'Ofensiva', created_at: '2026-12-22' },
+        { denunciado_id: OUTRA, alvo: 'foto', motivo: '', created_at: '2026-12-23' },
+      ],
+      error: null,
+    });
+    responder('rpc:perfis_publicos', { data: [{ id: OUTRA, nome: 'Outra' }], error: null });
+    const lista = await request(app).get('/api/denuncias').set('Authorization', 'Bearer equipe');
+    expect(lista.body.denuncias).toMatchObject([{ usuario_id: OUTRA, alvo: 'foto', total: 2, motivos: ['Ofensiva'], perfil: { nome: 'Outra' } }]);
+
+    responder('rpc:remover_imagem_perfil', { data: [`${OUTRA}/foto-a.jpg`], error: null });
+    const r = await request(app).delete(`/api/usuarios/${OUTRA}/imagens/foto`).set('Authorization', 'Bearer equipe');
+    expect(r.status).toBe(200);
+    expect(consultas('storage:perfis')[0].usou('remove')).toEqual([[`${OUTRA}/foto-a.jpg`]]);
+  });
+});
+
+// O perfil de quem entrou fica guardado: outro login precisa ler o seu
+function limparPerfil() {
+  responder('perfis', { data: { ...LEITORA, cargo: 'bibliotecaria' }, error: null });
+}

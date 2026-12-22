@@ -67,7 +67,7 @@ on conflict (codigo_acervo) do nothing;
 
 
 -- =====================================================================
--- LEITURAS, NOTAS E RESENHAS DE EXEMPLO (estilo Letterboxd)
+-- LEITURAS, NOTAS E RESENHAS DE EXEMPLO
 -- ---------------------------------------------------------------------
 -- Precisa da migration 07. Usa as 2 primeiras contas que já existem
 -- (crie pelo menos uma conta no site antes). Se não houver nenhuma,

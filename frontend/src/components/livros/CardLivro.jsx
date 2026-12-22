@@ -1,6 +1,6 @@
 // =====================================================================
 // CARD DA VITRINE (RF12): capa, título, autor, selo etário, status e
-// estrelas. Estilo Letterboxd: ao passar o mouse (ou focar) na capa
+// estrelas. Ao passar o mouse (ou focar) na capa
 // aparecem ações rápidas (♥ · Quero Ler · Li) e, se a pessoa já deu
 // nota, um selinho com a nota dela.
 // =====================================================================

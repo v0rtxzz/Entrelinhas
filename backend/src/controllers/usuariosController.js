@@ -1,6 +1,6 @@
 // =====================================================================
 // PERFIL PÚBLICO DE LEITOR — /leitores/:id no site (RF35, RF37)
-// Só dados públicos: nome, avatar, top 4, números e resenhas.
+// Só dados públicos: nome, foto, fundo, top 4, números e resenhas.
 // Nunca e-mail ou cargo.
 // =====================================================================
 import { supabasePublico } from '../config/supabase.js';
@@ -64,13 +64,23 @@ export async function montarPerfilPublico(usuarioId, visitante = null) {
       ...r,
       usuario_id: usuarioId,
       nota: notaPorLivro[r.livro_id] ?? null,
-      autor: { nome: perfil.nome, avatar_avela: perfil.avatar_avela },
+      autor: { nome: perfil.nome, avatar_avela: perfil.avatar_avela, foto: perfil.foto },
     })),
     visitante,
   );
 
   return {
-    leitor: { id: perfil.id, nome: perfil.nome, avatar_avela: perfil.avatar_avela },
+    leitor: {
+      id: perfil.id,
+      nome: perfil.nome,
+      avatar_avela: perfil.avatar_avela,
+      foto: perfil.foto,
+      fundo: perfil.fundo,
+      fundo_imagem: perfil.fundo_imagem,
+      fundo_quadro: perfil.fundo_quadro,
+      fundo_altura: perfil.fundo_altura,
+      desde: perfil.desde,
+    },
     top4,
     estatisticas: {
       livrosLidos: lidos.size,

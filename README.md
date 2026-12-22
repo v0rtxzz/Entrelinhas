@@ -108,7 +108,7 @@ entrelinhas/
 |   +-- telas/           imagens do site
 |-- database/
 |   |-- setup_completo.sql   cria o banco inteiro de uma vez
-|   |-- migrations/          01 a 14, em ordem
+|   |-- migrations/          01 a 15, em ordem
 |   |-- seeds/               livros e coleções
 |   +-- scripts/             definir o primeiro admin
 |-- scripts/catalogo/    gera o catálogo de livros, mangás e HQs

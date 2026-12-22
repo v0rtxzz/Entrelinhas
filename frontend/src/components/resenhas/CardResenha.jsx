@@ -59,7 +59,7 @@ export default function CardResenha({
         <div className="card-resenha__cabeca">
           {!mostrarLivro && (
             <Link to={`/leitores/${resenha.usuario_id}`} className="avatar-redondo" aria-label={`Perfil de ${resenha.autor?.nome}`}>
-              <Avatar nome={resenha.autor?.nome} tamanho={40} />
+              <Avatar nome={resenha.autor?.nome} foto={resenha.autor?.foto} tamanho={40} />
             </Link>
           )}
           <div className="card-resenha__quem">

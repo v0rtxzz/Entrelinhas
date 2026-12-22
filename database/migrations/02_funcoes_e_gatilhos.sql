@@ -71,7 +71,8 @@ $$;
 
 -- Nome e avatar de uma lista de usuários (para mostrar quem escreveu
 -- cada resenha). Devolve SÓ dados públicos — nunca e-mail ou turma.
-create or replace function public.perfis_publicos(ids uuid[])
+drop function if exists public.perfis_publicos(uuid[]);
+create function public.perfis_publicos(ids uuid[])
 returns table (id uuid, nome varchar, avatar_avela varchar, cargo varchar)
 language sql
 stable

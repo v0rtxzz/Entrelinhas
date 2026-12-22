@@ -1,5 +1,5 @@
 /* =====================================================================
-   AVALIAÇÃO ESTILO LETTERBOXD (RF31–RF37)
+   AVALIAÇÃO, DIÁRIO E CURTIDAS (RF31–RF37)
    Meia estrela, coração, histograma, barra de ações do livro, card de
    resenha com spoiler, modal "Registrar leitura", perfil de leitor
    (números, 4 favoritos, diário) e ações rápidas nos cards.
@@ -236,14 +236,6 @@
 .modal-escolher__capa .capa__titulo { font-size: 0.45rem; }
 
 /* ---------- Perfil de leitor ---------- */
-.leitor__cabeca { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; margin-top: 2rem; }
-.leitor__nome { flex: 1; min-width: 12rem; }
-.leitor__nome h1 { margin-bottom: 0.2rem; }
-.leitor__numeros { display: flex; gap: 0; margin: 0; }
-.leitor__numeros > div { padding: 0 1.25rem; text-align: center; border-left: 1px solid var(--borda); }
-.leitor__numeros > div:first-child { border-left: none; }
-.leitor__numeros dd { margin: 0; font-family: var(--fonte-titulo); font-size: 1.8rem; font-weight: 700; color: var(--marrom-escuro); line-height: 1.1; }
-.leitor__numeros dt { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--texto-suave); }
 
 .favoritos-perfil { margin-top: 1.5rem; }
 .favoritos-perfil .titulo-secao { margin-top: 0; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--texto-suave); border-bottom: 1px solid var(--borda); padding-bottom: 0.4rem; }
@@ -424,7 +416,6 @@
   .barra-acoes__nota .seletor-estrelas__texto { display: none; }
   .barra-acoes__registrar { grid-column: 1 / -1; padding: 0.5rem; font-size: 0.9rem; }
 
-  .leitor__numeros { width: 100%; justify-content: space-around; }
   .favoritos-perfil__vagas { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; }
   .diario__item { grid-template-columns: 2rem 34px minmax(0, 1fr) auto; padding: 0.5rem 0.75rem; }
   .diario__icones { grid-column: 3; }

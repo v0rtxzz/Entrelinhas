@@ -71,6 +71,7 @@ function criarCliente(token = null) {
     token,
     from: (tabela) => consulta(tabela),
     rpc: (nome) => consulta(`rpc:${nome}`),
+    storage: { from: (bucket) => consulta(`storage:${bucket}`) },
     auth: {
       async getUser(tokenRecebido) {
         const perfil = estado.usuarios.get(tokenRecebido);

@@ -196,7 +196,7 @@ h1.titulo-secao { font-size: clamp(2rem, 4vw, 2.75rem); }
 .abas { overflow-y: hidden; }
 input[type='search'], .painel input { border-radius: 4px; }
 .selo-idade { border-radius: 3px; box-shadow: none; }
-.leitor__numeros dt, .leitor__numeros dd, .favoritos-perfil h2 { text-transform: none; letter-spacing: 0; }
+.favoritos-perfil h2 { text-transform: none; letter-spacing: 0; }
 .cabecalho__busca { min-width: 180px; }
 @media (min-width: 1101px) and (max-width: 1180px) {
   .cabecalho__conteudo { gap: 1rem; }

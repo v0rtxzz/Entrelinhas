@@ -144,8 +144,12 @@ Todos os textos passam por `utils/sanitizar.js` (sem HTML/script) antes de ir pa
 | | |
 |---|---|
 | 🔑 `GET /perfil` | `{ perfil, resenhas }` |
-| 🔑 `PATCH /perfil` | `{ nome?, avatar_avela? }` |
+| 🔑 `PATCH /perfil` | `{ nome?, foto?, fundo?, fundo_imagem?, fundo_quadro?, fundo_altura? }`. As imagens já foram enviadas ao bucket `perfis`; aqui vai só o caminho (`<id>/foto-….jpg`). As antigas são apagadas |
 | 🔑 `PUT /perfil/favoritos` | Top 4 do perfil: `{ "livros": [12, null, 7, null] }` (posição 1 a 4; `null` = vaga vazia; sem repetir) → `{ top4 }` |
+| 🔑 `POST /usuarios/:id/denuncias` | denuncia uma imagem do perfil: `{ alvo: "foto"\|"fundo", motivo? }` |
+| 🛡️ `GET /denuncias` | imagens denunciadas, agrupadas por pessoa (equipe) |
+| 🛡️ `DELETE /usuarios/:id/imagens/:alvo` | tira a imagem do perfil e apaga o arquivo (equipe) |
+| 🛡️ `DELETE /usuarios/:id/denuncias/:alvo` | encerra a denúncia e mantém a imagem (equipe) |
 | 🔑 `GET /perfil/marcas` | o que o usuário já fez em cada livro: `{ notas: { "12": 3.5 }, curtidos: [12], lidos: [12, 7], queroLer: [3] }` (selinhos e ações rápidas dos cards) |
 
 ## Perfil público de leitor — RF35, RF37

@@ -9,7 +9,7 @@ import { validarAlteracaoUsuario } from '../utils/validacoes.js';
 export async function listarUsuarios(req, res) {
   let consulta = req.db
     .from('perfis')
-    .select('id, nome, email, cargo, avatar_avela, ativo, created_at')
+    .select('id, nome, email, cargo, avatar_avela, foto, ativo, created_at')
     .order('created_at', { ascending: false })
     .limit(500);
 
@@ -33,7 +33,7 @@ export async function alterarUsuario(req, res) {
       .from('perfis')
       .update(dados)
       .eq('id', req.params.id)
-      .select('id, nome, email, cargo, avatar_avela, ativo, created_at')
+      .select('id, nome, email, cargo, avatar_avela, foto, ativo, created_at')
       .maybeSingle(),
   );
   if (!usuario) throw naoEncontrado('Usuário não encontrado.');

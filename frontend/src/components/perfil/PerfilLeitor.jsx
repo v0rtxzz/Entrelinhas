@@ -1,11 +1,10 @@
 // =====================================================================
-// PERFIL DE LEITOR (estilo Letterboxd) — RF35, RF37
+// PERFIL DE LEITOR — RF35, RF37
 // Usado em /perfil (o próprio, editável) e /leitores/:id (público).
-//   * Cabeçalho: avatar grande + nome + Livros lidos · Este ano · Resenhas
-//   * Faixa "Livros favoritos" com 4 capas (vagas vazias com o Avelã)
+//   * Topo: fundo, foto, nome e números (CabecalhoLeitor.jsx)
+//   * Faixa "Livros favoritos" com 4 capas 
 //   * Abas: Diário · Resenhas · Notas (+ Quero Ler no próprio perfil)
 // =====================================================================
-import Avatar from '../ui/Avatar.jsx';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useToast } from '../../contexts/ToastContext.jsx';
@@ -19,36 +18,9 @@ import CardResenha from '../resenhas/CardResenha.jsx';
 import { useCurtirResenha } from '../resenhas/SecaoResenhas.jsx';
 import { Coracao } from '../ui/BotaoCurtir.jsx';
 import ModalConfirmar from '../ui/ModalConfirmar.jsx';
+import CabecalhoLeitor from './CabecalhoLeitor.jsx';
 
 const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
-
-// ---------------------------------------------------------------------
-// Cabeçalho com os 3 números
-// ---------------------------------------------------------------------
-function CabecalhoLeitor({ leitor, estatisticas, children }) {
-  const numeros = [
-    { valor: estatisticas.livrosLidos, rotulo: 'Livros lidos' },
-    { valor: estatisticas.lidosNoAno, rotulo: `Em ${estatisticas.ano}` },
-    { valor: estatisticas.totalResenhas, rotulo: 'Resenhas' },
-  ];
-  return (
-    <header className="leitor__cabeca cartao">
-      <Avatar nome={leitor.nome} tamanho={96} />
-      <div className="leitor__nome">
-        <h1>{leitor.nome}</h1>
-        {children}
-      </div>
-      <dl className="leitor__numeros">
-        {numeros.map((n) => (
-          <div key={n.rotulo}>
-            <dd>{n.valor}</dd>
-            <dt>{n.rotulo}</dt>
-          </div>
-        ))}
-      </dl>
-    </header>
-  );
-}
 
 // ---------------------------------------------------------------------
 // Escolher um livro para uma vaga do Top 4
@@ -177,7 +149,7 @@ function FaixaFavoritos({ top4, editavel, aoMudar }) {
 }
 
 // ---------------------------------------------------------------------
-// Diário agrupado por mês (como o "diary" do Letterboxd)
+// Diário agrupado por mês
 // ---------------------------------------------------------------------
 function Diario({ leituras, editavel, aoExcluir }) {
   const grupos = useMemo(() => {
