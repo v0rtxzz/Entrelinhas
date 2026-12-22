@@ -6,13 +6,15 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { colecoesApi } from '../../services/api.js';
-import { agruparPorCategoria } from '../../utils/colecoes.js';
+import { agruparPorCategoria, tipoDaCategoria } from '../../utils/colecoes.js';
+import { TIPOS } from '../../utils/constantes.js';
 import CardColecao from './CardColecao.jsx';
 
-// Na página inicial só as mais procuradas; o resto fica em /colecoes
-const NA_INICIAL = ['vestibular', 'estudo', 'momento'];
+// Na aba de livros só as mais procuradas; o resto fica em "Ver todas"
+const NA_INICIAL = ['sagas', 'generos', 'vestibular'];
 
-export default function PrateleirasColecoes() {
+/** `categorias` troca as faixas: as abas de HQs e de mangás mostram só as delas. */
+export default function PrateleirasColecoes({ categorias = NA_INICIAL }) {
   const [grupos, setGrupos] = useState([]);
 
   useEffect(() => {
@@ -26,20 +28,23 @@ export default function PrateleirasColecoes() {
     };
   }, []);
 
-  const mostrar = grupos.filter((g) => NA_INICIAL.includes(g.id) || g.id === 'pessoal');
+  const mostrar = grupos.filter((g) => categorias.includes(g.id) || (categorias === NA_INICIAL && g.id === 'pessoal'));
   if (!mostrar.length) return null;
+  const tipo = tipoDaCategoria(categorias[0]);
 
   return (
     <section className="prateleiras" aria-labelledby="titulo-colecoes">
       <div className="prateleiras__topo">
         <h2 id="titulo-colecoes" className="titulo-secao">
-          Coleções prontas
+          {categorias === NA_INICIAL ? 'Coleções prontas' : 'Escolha por coleção'}
         </h2>
-        <Link to="/colecoes" className="prateleiras__ver-todas">
-          Ver todas as coleções →
+        <Link to={`/colecoes?tipo=${tipo}`} className="prateleiras__ver-todas">
+          Ver todas as coleções de {TIPOS[tipo].rotulo} →
         </Link>
       </div>
-      <p className="prateleiras__dica">Listas de livros já separadas para você: é só escolher uma e começar.</p>
+      {categorias === NA_INICIAL && (
+        <p className="prateleiras__dica">Listas de livros já separadas para você: é só escolher uma e começar.</p>
+      )}
       {mostrar.map((g) => (
         <div key={g.id} className="prateleira">
           <div className="prateleira__cabeca">

@@ -115,22 +115,45 @@ describe('GET /api/livros/:id', () => {
 describe('GET /api/colecoes', () => {
   it('lista as coleções oficiais com total e capas', async () => {
     responder('colecoes', {
-      data: [{ id: 7, slug: 'fuvest-2027', titulo: 'FUVEST 2027', categoria: 'vestibular', dono_id: null }],
-      error: null,
-    });
-    responder('colecao_livros', {
       data: [
-        { colecao_id: 7, livro_id: 1, posicao: 1, livros: { id: 1, titulo: 'Dom Casmurro', autor: 'Machado de Assis' } },
-        { colecao_id: 7, livro_id: 2, posicao: 2, livros: { id: 2, titulo: 'Nebulosas', autor: 'Narcisa Amália' } },
+        {
+          id: 7,
+          slug: 'fuvest-2027',
+          titulo: 'FUVEST 2027',
+          categoria: 'vestibular',
+          dono_id: null,
+          contagem: [{ count: 1200 }],
+          capas: [
+            { posicao: 0, livros: { id: 1, titulo: 'Dom Casmurro', autor: 'Machado de Assis' } },
+            { posicao: 1, livros: null },
+          ],
+        },
       ],
       error: null,
     });
     const r = await request(app).get('/api/colecoes');
     expect(r.status).toBe(200);
     expect(r.body.colecoes).toHaveLength(1);
-    expect(r.body.colecoes[0]).toMatchObject({ slug: 'fuvest-2027', total: 2, lidos: 0 });
+    expect(r.body.colecoes[0]).toMatchObject({ slug: 'fuvest-2027', total: 1200, lidos: 0, minha: false });
+    expect(r.body.colecoes[0].capas).toEqual([{ id: 1, titulo: 'Dom Casmurro', autor: 'Machado de Assis' }]);
+    expect(r.body.colecoes[0]).not.toHaveProperty('contagem');
+    // visitante não tem leituras para contar
+    expect(consultas('colecao_livros')).toHaveLength(0);
     // visitante só vê as oficiais (sem dono)
     expect(consultas('colecoes')[0].usou('is')).toEqual(['dono_id', null]);
+  });
+
+  it('com login conta os lidos mesmo passando de 1000 linhas', async () => {
+    entrarComo('token-bom', LEITORA);
+    responder('colecoes', { data: [{ id: 7, slug: 'marvel', dono_id: null, contagem: [{ count: 1500 }], capas: [] }], error: null });
+    responder('colecao_livros', (c) => {
+      const [inicio] = c.usou('range');
+      return { data: Array.from({ length: inicio ? 3 : 1000 }, (_, i) => ({ colecao_id: 7, livro_id: inicio + i })), error: null };
+    });
+    const r = await request(app).get('/api/colecoes').set('Authorization', 'Bearer token-bom');
+    expect(r.status).toBe(200);
+    expect(r.body.colecoes[0]).toMatchObject({ total: 1500, lidos: 1003 });
+    expect(consultas('colecao_livros')[0].usou('eq')).toEqual(['livros.leituras.usuario_id', LEITORA.id]);
   });
 
   it('devolve lista vazia quando não há coleções', async () => {

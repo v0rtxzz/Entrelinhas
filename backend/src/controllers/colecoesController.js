@@ -21,22 +21,29 @@ async function idsLidos(req) {
   return new Set(linhas.map((l) => l.livro_id));
 }
 
-function resumo(colecao, itens, lidos, meuId) {
-  const livros = itens.filter((i) => i.livros);
-  return {
-    ...colecao,
-    minha: Boolean(meuId && colecao.dono_id === meuId),
-    total: livros.length,
-    lidos: livros.filter((i) => lidos.has(i.livro_id)).length,
-    // até 4 capas para o mosaico do card
-    capas: livros.slice(0, 4).map((i) => ({
-      id: i.livros.id,
-      titulo: i.livros.titulo,
-      autor: i.livros.autor,
-      capa_url: i.livros.capa_url,
-      genero: i.livros.genero,
-    })),
-  };
+// O banco já manda pronto o total e as 4 primeiras capas de cada coleção.
+// Buscar todos os livros aqui não serve: o Supabase corta a resposta em
+// 1000 linhas e, com muitas coleções, os totais sairiam errados.
+const RESUMO_COLECAO = `${COLUNAS_COLECAO}, contagem:colecao_livros ( count ), capas:colecao_livros ( posicao, livros ( id, titulo, autor, capa_url, genero ) )`;
+
+/** Quantos livros a pessoa já leu em cada coleção: Map(colecao_id -> total). */
+async function lidosPorColecao(req) {
+  const totais = new Map();
+  if (!req.usuario) return totais;
+  const BLOCO = 1000;
+  for (let inicio = 0; ; inicio += BLOCO) {
+    const bloco = verificar(
+      await req.db
+        .from('colecao_livros')
+        .select('colecao_id, livro_id, livros!inner ( leituras!inner ( usuario_id ) )')
+        .eq('livros.leituras.usuario_id', req.usuario.id)
+        .order('colecao_id')
+        .order('livro_id')
+        .range(inicio, inicio + BLOCO - 1),
+    );
+    for (const i of bloco) totais.set(i.colecao_id, (totais.get(i.colecao_id) || 0) + 1);
+    if (bloco.length < BLOCO) return totais;
+  }
 }
 
 // ---------------------------------------------------------------------
@@ -44,30 +51,26 @@ function resumo(colecao, itens, lidos, meuId) {
 //   ?categoria=vestibular   → só uma categoria
 // ---------------------------------------------------------------------
 export async function listar(req, res) {
-  let consulta = req.db.from('colecoes').select(COLUNAS_COLECAO).order('ordem').order('titulo');
+  let consulta = req.db
+    .from('colecoes')
+    .select(RESUMO_COLECAO)
+    .order('ordem')
+    .order('titulo')
+    .order('posicao', { referencedTable: 'capas' })
+    .limit(4, { referencedTable: 'capas' });
   if (req.usuario) consulta = consulta.or(`dono_id.is.null,dono_id.eq.${req.usuario.id}`);
   else consulta = consulta.is('dono_id', null);
   const categoria = limparTexto(req.query.categoria, { maximo: 30 });
   if (categoria) consulta = consulta.eq('categoria', categoria);
-  const colecoes = verificar(await consulta);
-  if (!colecoes.length) return res.json({ colecoes: [] });
-
-  const [itens, lidos] = await Promise.all([
-    req.db
-      .from('colecao_livros')
-      .select('colecao_id, livro_id, posicao, livros ( id, titulo, autor, capa_url, genero )')
-      .in('colecao_id', colecoes.map((c) => c.id))
-      .order('posicao')
-      .limit(20000),
-    idsLidos(req),
-  ]);
-  const porColecao = new Map();
-  for (const i of verificar(itens)) {
-    if (!porColecao.has(i.colecao_id)) porColecao.set(i.colecao_id, []);
-    porColecao.get(i.colecao_id).push(i);
-  }
+  const [resposta, lidos] = await Promise.all([consulta, lidosPorColecao(req)]);
   res.json({
-    colecoes: colecoes.map((c) => resumo(c, porColecao.get(c.id) || [], lidos, req.usuario?.id)),
+    colecoes: verificar(resposta).map(({ contagem, capas, ...c }) => ({
+      ...c,
+      minha: Boolean(req.usuario && c.dono_id === req.usuario.id),
+      total: contagem?.[0]?.count || 0,
+      lidos: lidos.get(c.id) || 0,
+      capas: (capas || []).map((i) => i.livros).filter(Boolean),
+    })),
   });
 }
 

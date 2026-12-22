@@ -21,6 +21,9 @@ import Paginacao from '../components/ui/Paginacao.jsx';
 // Filtros que ficam guardados na URL
 const CAMPOS_FILTRO = ['busca', 'autor', 'genero', 'tematica', 'classificacao', 'ano', 'leitura', 'ordem', 'pagina'];
 
+// Nas abas de mangás e de HQs, as coleções daquele tipo vêm antes da lista completa
+const COLECOES_DA_ABA = { manga: ['mangas'], hq: ['herois', 'quadrinhos'] };
+
 export default function Acervo({ tipo = 'livro' }) {
   const aba = TIPOS[tipo];
   const ehLivro = tipo === 'livro';
@@ -159,6 +162,12 @@ export default function Acervo({ tipo = 'livro' }) {
 
         {/* --------- RF42: coleções prontas (ENEM, FUVEST, trilhas...) --------- */}
         {naVitrine && <PrateleirasColecoes />}
+        {!ehLivro && (
+          <h1 id="titulo-acervo" className="titulo-secao">
+            {aba.titulo}
+          </h1>
+        )}
+        {!ehLivro && !temFiltroAtivo && !filtros.pagina && <PrateleirasColecoes categorias={COLECOES_DA_ABA[tipo]} />}
 
         {/* --------- Acervo com filtros --------- */}
         <section aria-labelledby="titulo-acervo">
@@ -167,9 +176,7 @@ export default function Acervo({ tipo = 'livro' }) {
               {aba.titulo}
             </h2>
           ) : (
-            <h1 id="titulo-acervo" className="titulo-secao">
-              {aba.titulo}
-            </h1>
+            !temFiltroAtivo && !filtros.pagina && <h2 className="titulo-secao">Todos os títulos</h2>
           )}
 
           <Filtros

@@ -53,7 +53,7 @@
 .prateleira__cabeca { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 0.6rem; }
 .prateleira__cabeca h3 { margin: 0; font-size: 1.05rem; }
 .prateleira__cabeca a { font-size: 0.85rem; white-space: nowrap; }
-.prateleira__trilho { display: flex; gap: 0.9rem; overflow-x: auto; padding: 0.2rem 0.1rem 0.8rem; scroll-snap-type: x proximity; overscroll-behavior-x: contain; }
+.prateleira__trilho { display: flex; gap: 0.9rem; overflow-x: auto; padding: 0.2rem 0.1rem 0.8rem; scroll-snap-type: x proximity; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--borda) transparent; }
 
 /* ---------- Página de coleções ---------- */
 .colecoes__topo { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
@@ -61,13 +61,26 @@
 .colecoes__subtitulo { margin: 0; color: var(--texto-suave); max-width: 60ch; }
 .colecoes__barra { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; justify-content: space-between; }
 .colecoes__barra .abas { flex: 1 1 520px; min-width: 0; margin-bottom: 0.5rem; }
-.colecoes__busca { flex: 0 1 280px; }
+.colecoes__busca { flex: 0 1 340px; }
+/* No computador as categorias quebram linha: rolar de lado esconderia metade */
+@media (min-width: 760px) {
+  .colecoes__barra .abas { flex-basis: 100%; flex-wrap: wrap; overflow: visible; }
+}
 .colecoes__grupo + .colecoes__grupo { margin-top: 0.5rem; }
+.colecoes__grupo > .sr-only + .grade-colecoes { margin-top: 1.5rem; }
 .colecoes__resumo { margin: -0.4rem 0 1rem; color: var(--texto-suave); font-size: 0.9rem; }
 .abas--rolagem { scrollbar-width: thin; }
 .abas--rolagem .aba { white-space: nowrap; }
 
+.colecoes__mais { margin: 0.9rem 0 0; font-weight: 700; }
+
 /* ---------- Uma coleção ---------- */
+.colecao__indice { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 0; }
+.colecao__indice button { padding: 0.45rem 0.8rem; border: 1px solid var(--borda); border-radius: 8px; background: var(--superficie); color: inherit; font: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
+.colecao__indice button:hover { border-color: var(--bege-escuro); background: var(--bege); }
+.colecao__indice small { margin-left: 0.25rem; color: var(--texto-suave); font-weight: 400; }
+.colecao__secao-titulo { scroll-margin-top: 6rem; }
+.colecao__secao-titulo:focus { outline: none; }
 .colecao__topo { display: flex; gap: 1.25rem; align-items: flex-start; margin: 1rem 0 1.5rem; }
 .colecao__emoji { font-size: 3rem; line-height: 1; padding: 0.9rem; background: var(--bege); border-radius: 20px; }
 .colecao__texto { min-width: 0; flex: 1; }

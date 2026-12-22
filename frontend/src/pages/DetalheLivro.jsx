@@ -219,7 +219,7 @@ export default function DetalheLivro() {
           {livro.descricao && !particular && <p className="detalhe__descricao">{livro.descricao}</p>}
 
           {livro.sinopse && (
-            <section>
+            <section className="sinopse-livro">
               <h2 className="titulo-pequeno">Sinopse</h2>
               <p className="detalhe__sinopse">{livro.sinopse}</p>
             </section>
@@ -228,6 +228,8 @@ export default function DetalheLivro() {
           {livro.total_volumes > 1 && (
             <VolumesDaSerie key={`${livro.id}-${volumesLidos.join()}`} livro={livro} lidosIniciais={volumesLidos} />
           )}
+
+          {!podeLer && <OndeComprar livro={livro} />}
 
           <section className="leitura-livro" aria-label="Ler este livro">
             {livro.arquivo_texto ? (
@@ -301,8 +303,6 @@ export default function DetalheLivro() {
               </div>
             </dl>
           )}
-
-          {!podeLer && <OndeComprar livro={livro} />}
 
           {ehEquipe && !particular && (
             <div className="cartao cartao--equipe">

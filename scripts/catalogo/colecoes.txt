@@ -1,0 +1,3041 @@
+# COLEÇÕES GRANDES: onde cada obra se encaixa
+#
+# Toda vez que entrar livro, mangá ou HQ no catálogo, coloque a obra aqui e rode
+#   python scripts/catalogo/gerar_colecoes.py
+# O programa para com um aviso se alguma obra ficar sem coleção, se um título
+# não existir ou se uma obra da Marvel cair em coleção da DC (e o contrário).
+#
+# Como escrever:
+#   [endereco] Título | categoria      começa uma coleção; a linha seguinte é a descrição
+#   == Nome                            começa uma seção dentro da coleção
+#   Título da obra                     põe uma obra (a ordem daqui é a ordem no site)
+#   autor: Nome                        põe tudo dessa pessoa, do mais antigo ao mais novo
+#   genero: Nome                       põe tudo desse gênero que ainda não está nesta coleção
+#   sobra: Nome                        põe o que é desse gênero e não coube em nenhuma outra
+#   usar: endereco                     repete aqui as obras de outra coleção
+#   fora: Título                       não deixa essa obra entrar por autor, genero ou sobra
+#   ficha: código | título | autor | ano | gênero
+#                                      obra cadastrada pelo painel, que não está nos arquivos do catálogo
+#   capa: Título                       puxa essa obra para a frente, para aparecer no cartão
+# As quatro primeiras obras de cada coleção são as capas que aparecem no cartão.
+
+ficha: ENT-0017 | A Paixão segundo G.H. | Clarice Lispector | 1964 | Romance
+ficha: ENT-0020 | Canção para Ninar Menino Grande | Conceição Evaristo | 2018 | Romance
+ficha: ENT-0021 | A Visão das Plantas | Djaimilia Pereira de Almeida | 2019 | Romance
+ficha: ENT-0015 | Memórias de Martha | Júlia Lopes de Almeida | 1899 | Romance
+ficha: ENT-0014 | Nebulosas | Narcisa Amália | 1872 | Poesia
+ficha: ENT-0013 | Opúsculo Humanitário | Nísia Floresta | 1853 | Não Ficção
+ficha: ENT-0019 | Balada de Amor ao Vento | Paulina Chiziane | 1990 | Romance
+ficha: ENT-0016 | Caminho de Pedras | Rachel de Queiroz | 1937 | Romance
+ficha: ENT-0018 | Geografia | Sophia de Mello Breyner Andresen | 1967 | Poesia
+
+# ======================================================= SUPER-HERÓIS
+[marvel] Marvel | herois
+Homem-Aranha, X-Men, Vingadores, Demolidor, Hulk, Thor e as grandes guerras do universo Marvel, separados por herói.
+capa: Homem-Aranha: A Última Caçada de Kraven
+capa: X-Men: A Saga da Fênix Negra
+capa: Guerra Civil
+capa: Demolidor: O Homem Sem Medo
+== Homem-Aranha
+usar: homem-aranha
+== X-Men e Wolverine
+usar: x-men
+== Vingadores e grandes eventos
+usar: vingadores
+== Demolidor, Elektra e as ruas de Nova York
+Demolidor: O Homem Sem Medo
+Demolidor: Amarelo
+Elektra Assassina
+O Justiceiro
+Alias
+Cavaleiro da Lua: Lunático
+Demolidor: A Queda de Murdock
+== Outros heróis
+Ms. Marvel
+Deadpool
+Pantera Negra: Uma Nação sob Nossos Pés
+Doutor Estranho: O Juramento
+Surfista Prateado: Parábola
+== Outros mundos da Marvel
+Marvels
+1602
+Terra X
+Zumbis Marvel
+
+[dc] DC | herois
+Batman, Superman, Mulher-Maravilha, Liga da Justiça e as crises que mudaram o universo DC, separados por herói.
+capa: Batman: Ano Um
+capa: Superman: Grandes Astros
+capa: Crise nas Infinitas Terras
+capa: Mulher-Maravilha: Sangue
+== Batman e Gotham
+usar: batman
+== Superman
+usar: superman
+== Liga da Justiça e grandes crises
+usar: liga-da-justica
+== Outros heróis
+Mulher-Maravilha: Sangue
+Senhor Milagre
+Homem-Animal
+Monstro do Pântano
+Patrulha do Destino
+Lanterna Verde: Renascimento
+Flash: Renascimento
+Arqueiro Verde: Ano Um
+== Clássicos para adultos
+Watchmen
+V de Vingança
+
+[homem-aranha] Homem-Aranha | herois
+Peter Parker e Miles Morales: os recomeços, os amores e as caçadas do herói de Nova York.
+Ultimate Homem-Aranha
+Homem-Aranha: A Última Caçada de Kraven
+Homem-Aranha: Azul
+Miles Morales
+Homem-Aranha Superior
+Homem-Aranha: De Volta ao Lar
+
+[batman] Batman e Gotham | herois
+Da origem à velhice: as histórias essenciais do Cavaleiro das Trevas e da cidade que ele protege.
+Batman: Ano Um
+Batman: O Longo Dia das Bruxas
+Batman: O Cavaleiro das Trevas
+Batman: A Corte das Corujas
+Batman: Vitória Sombria
+Batman: Silêncio
+Batman: Morte em Família
+Batman: A Piada Mortal
+Asilo Arkham
+Batman e Filho
+Batman: Descanse em Paz
+Batman: Ego
+Batman: Cavaleiro Branco
+Batman: O Cavaleiro das Trevas 2
+Gotham City contra o Crime
+Coringa
+Batman: Terra Um
+Mulher-Gato: Cidade Eterna
+
+[superman] Superman | herois
+O último filho de Krypton em suas melhores fases, da fazenda no Kansas à morte nas mãos de Apocalypse.
+Superman: Grandes Astros
+Superman: As Quatro Estações
+A Morte do Superman
+Superman: Entre a Foice e o Martelo
+Superman: O Legado das Estrelas
+Superman: Terra Um
+Superman: Brainiac
+Superman Esmaga a Klan
+Superman: O Que Aconteceu ao Homem de Aço?
+
+[x-men] X-Men e Wolverine | herois
+Mutantes odiados pelo mundo que defendem: da Fênix Negra à era de Krakoa, com as histórias solo do Wolverine.
+== X-Men
+X-Men: A Saga da Fênix Negra
+X-Men: Dias de um Futuro Esquecido
+X-Men: A Era do Apocalipse
+Novos X-Men
+Surpreendentes X-Men
+Dinastia X / Potências de X
+Dinastia M
+== Wolverine
+Eu, Wolverine
+Wolverine: Arma X
+Wolverine: Origem
+O Velho Logan
+
+[vingadores] Vingadores e as guerras da Marvel | herois
+Capitão América, Homem de Ferro, Thor, Hulk e os eventos que colocaram todos os heróis na mesma briga.
+== Grandes eventos
+Guerra Civil
+Desafio Infinito
+Guerras Secretas
+Invasão Secreta
+Infinito
+Os Supremos
+Dinastia M
+Vingadores: A Queda
+A Ascensão de Thanos
+== Capitão América e Homem de Ferro
+Capitão América: O Soldado Invernal
+Homem de Ferro: O Demônio na Garrafa
+== Thor
+Thor: O Deus do Trovão
+Thor: A Deusa do Trovão
+== Hulk
+Planeta Hulk
+Hulk Contra o Mundo
+Hulk: Cinza
+O Imortal Hulk
+== Gavião Arqueiro e Visão
+Gavião Arqueiro
+Visão
+
+[liga-da-justica] Liga da Justiça e as grandes crises | herois
+Os maiores heróis da DC juntos, e as crises que destruíram e refizeram o universo deles.
+== Liga da Justiça
+Liga da Justiça: Origem
+Liga da Justiça: Torre de Babel
+LJA: Ano Um
+DC: A Nova Fronteira
+O Reino do Amanhã
+Injustiça: Deuses Entre Nós
+== Crises
+Crise nas Infinitas Terras
+Crise de Identidade
+Crise Infinita
+Crise Final
+A Noite Mais Densa
+Ponto de Ignição
+O Relógio do Juízo Final
+
+[outros-herois] Outros super-heróis | herois
+Heróis e vigilantes que vivem fora dos universos principais da Marvel e da DC.
+Hellboy
+Spawn
+The Umbrella Academy
+Black Hammer
+Astro City
+Invencível
+Kick-Ass
+The Boys
+Miracleman
+The Authority
+Planetary
+A Liga Extraordinária
+Promethea
+Tom Strong
+Ex Machina
+The Spirit
+O Corvo
+O Máskara
+
+# ======================================================= QUADRINHOS
+[turma-da-monica] Turma da Mônica | quadrinhos
+Os gibis do bairro do Limoeiro e as versões da turma feitas por outros artistas brasileiros.
+== Gibis
+Turma da Mônica
+Cebolinha
+Cascão
+Magali
+Chico Bento
+Turma da Mônica Jovem
+== Graphic MSP
+Astronauta: Magnetar
+Bidu: Caminhos
+Penadinho: Vida
+
+[hqs-brasileiras] HQs brasileiras | quadrinhos
+Quadrinhos feitos por brasileiros: da resistência de Palmares ao cotidiano de hoje, passando pelos gibis de infância.
+== Graphic novels
+Daytripper
+Angola Janga
+Cumbe
+Escuta, Formosa Márcia
+Tungstênio
+Dois Irmãos
+De:Tales
+Cachalote
+Roseira, Medalha, Engenho
+Copacabana
+== Para todas as idades
+O Menino Maluquinho
+Monstros!
+usar: turma-da-monica
+
+[tirinhas] Tirinhas e humor | quadrinhos
+Calvin, Mafalda, Garfield, Snoopy e outros personagens que nasceram nas páginas dos jornais.
+Calvin e Haroldo
+Mafalda
+Garfield
+Peanuts
+Macanudo
+Hägar, o Horrível
+Recruta Zero
+Popeye
+Mutts
+Zits
+Dilbert
+Krazy Kat
+Little Nemo
+
+[asterix-e-tintim] Astérix, Tintim e os clássicos franco-belgas | quadrinhos
+Gauleses, repórteres, caubóis e viajantes do espaço: a escola de quadrinhos da França e da Bélgica.
+Astérix, o Gaulês
+As Aventuras de Tintim
+Lucky Luke
+Os Smurfs
+As 1001 Horas de Asterix
+O Dia em que o Céu Caiu
+Spirou e Fantásio
+Gaston Lagaffe
+Blueberry
+Valérian
+
+[hqs-europeias] HQs da Europa | quadrinhos
+França, Itália, Espanha e Reino Unido: aventura, ficção científica e histórias de vida.
+capa: Astérix, o Gaulês
+capa: Corto Maltese
+capa: Blacksad
+capa: Judge Dredd
+== França e Bélgica
+usar: asterix-e-tintim
+Arzach
+A Garagem Hermética
+O Incal
+A Casta dos Metabarões
+Barbarella
+O Perfuraneve
+O Gato do Rabino
+Persépolis
+O Árabe do Futuro
+Aya de Yopougon
+Epiléptico
+A Diferença Invisível
+Azul É a Cor Mais Quente
+== Suíça
+Pílulas Azuis
+== Itália
+Corto Maltese
+Tex
+Dylan Dog
+Sharaz-De
+== Espanha
+Blacksad
+Mortadelo e Salaminho
+Paracuellos
+Rugas
+== Reino Unido
+Judge Dredd
+A Balada de Halo Jones
+Ethel e Ernest
+Guarda lunar
+Tank Girl
+
+[hqs-argentinas] HQs argentinas | quadrinhos
+Da Mafalda ao Eternauta: humor e ficção científica dos nossos vizinhos.
+O Eternauta
+Mafalda
+Mort Cinder
+Macanudo
+
+[vertigo] Vertigo e o lado adulto da DC | quadrinhos
+Fábulas, magia, guerra e fim do mundo: séries que saíram pelo selo Vertigo ou abriram caminho para ele.
+Fábulas
+Sweet Tooth
+Os Livros da Magia
+Lúcifer
+Sandman
+Monstro do Pântano
+V de Vingança
+Preacher
+Y: O Último Homem
+Hellblazer: Hábitos Perigosos
+100 Balas
+Escalpo
+Os Invisíveis
+Transmetropolitan
+Vampiro Americano
+WE3
+DMZ
+iZombie
+Daytripper
+Os Leões de Bagdá
+Homem-Animal
+Patrulha do Destino
+
+[alan-moore] Alan Moore | quadrinhos
+O roteirista inglês que mudou o que se esperava de uma história em quadrinhos.
+Watchmen
+V de Vingança
+Superman: O Que Aconteceu ao Homem de Aço?
+autor: Alan Moore
+
+[frank-miller] Frank Miller | quadrinhos
+Sombra, chuva e violência: o autor que redefiniu o Batman e o Demolidor.
+Batman: O Cavaleiro das Trevas
+Batman: Ano Um
+Demolidor: O Homem Sem Medo
+Demolidor: A Queda de Murdock
+autor: Frank Miller
+
+[jeff-lemire] Jeff Lemire | quadrinhos
+Do interior do Canadá ao espaço: famílias quebradas, solidão e ficção científica.
+Sweet Tooth
+Descender
+Black Hammer
+autor: Jeff Lemire
+
+[star-wars] Star Wars | sagas
+Quadrinhos e livros da galáxia muito, muito distante.
+Darth Vader
+Star Wars: Luz dos Jedi
+Star Wars: Império do Mal
+Academia Jedi
+
+[hqs-ficcao-cientifica] Ficção científica em HQ | quadrinhos
+Viagens no tempo, robôs, naves e futuros que deram errado.
+Paper Girls
+Descender
+Saga
+O Eternauta
+Black Science
+Low
+East of West
+On a Sunbeam
+O Perfuraneve
+Valérian
+O Incal
+A Garagem Hermética
+Arzach
+A Balada de Halo Jones
+Judge Dredd
+Guarda lunar
+Sweet Tooth
+DMZ
+Bitch Planet
+
+[hqs-fantasia] Fantasia e aventura em HQ | quadrinhos
+Espadas, deuses, dragões e mundos inventados.
+Bone
+Conan, o Bárbaro
+Amulet: O Guardião da Pedra
+Fábulas
+Monstress
+Nimona
+The Wicked + The Divine
+Usagi Yojimbo
+Red Sonja
+300
+Os Livros da Magia
+Promethea
+Sharaz-De
+Habibi
+Little Nemo
+Lumberjanes
+Corto Maltese
+
+[hqs-terror-e-crime] Terror, crime e mistério em HQ | quadrinhos
+Detetives, cidades malditas, monstros e conspirações.
+== Terror e sobrenatural
+Gideon Falls
+A Bela Casa do Lago
+Minha Coisa Favorita É Monstro
+The Walking Dead
+Locke & Key
+Alguma Coisa Está Matando as Crianças
+Outcast
+Black Hole
+Vampirella
+Dylan Dog
+Mort Cinder
+Coraline (HQ)
+Monstro do Pântano
+iZombie
+== Crime e conspiração
+Blacksad
+O Departamento da Verdade
+Gotham City contra o Crime
+Do Inferno
+Sin City
+Criminal
+Fatale
+The Fade Out
+Kill or Be Killed
+Deadly Class
+Cidade de Vidro
+Meu Amigo Dahmer
+
+[hqs-faroeste] Faroeste em HQ | quadrinhos
+Duelos, poeira e estrada: do faroeste clássico ao fantástico.
+Tex
+Blueberry
+Lucky Luke
+Pretty Deadly
+East of West
+
+[hqs-vida-real] Memórias e reportagens em HQ | quadrinhos
+Histórias reais desenhadas: guerras, prisões, doenças, famílias e viagens.
+== Guerra, política e história
+Maus
+Persépolis
+A Marcha
+Eles nos Chamavam de Inimigo
+Kent State
+Louis Riel
+Grama
+Paracuellos
+== Reportagem e viagem
+Palestina
+Notas sobre Gaza
+Área de Segurança Gorazde
+Pyongyang
+Shenzhen
+Fugir
+== Memórias
+Fun Home
+Retalhos
+Você É Minha Mãe?
+O Árabe do Futuro
+Epiléptico
+Pílulas Azuis
+A Diferença Invisível
+El Deafo
+Spinning
+Gênero Queer
+Ethel e Ernest
+American Splendor
+Smile
+Irmãs
+Coragem
+Meu Amigo Dahmer
+Pagando por Sexo
+
+[hqs-jovens] HQs para jovens leitores | quadrinhos
+Escola, amizade, primeiro amor e aventura, para quem está começando nos quadrinhos.
+== Escola e amizade
+Smile
+New Kid
+Roller Girl
+El Deafo
+Drama
+Irmãs
+Coragem
+O Chinês Americano
+== Aventura e fantasia
+Amulet: O Guardião da Pedra
+Bone
+Nimona
+Lumberjanes
+Homem-Cão
+Fantasmas
+Coraline (HQ)
+Boxers
+O Príncipe e a Costureira
+Hilda e o Troll
+== Primeiro amor e vida adulta
+Heartstopper
+Laura Dean Vive Terminando Comigo
+Bloom
+Aquele Verão
+Scott Pilgrim
+Giant Days
+On a Sunbeam
+
+[graphic-novels] Graphic novels autorais | quadrinhos
+Livros em quadrinhos sobre gente comum, memória, cidades e solidão, de autores com voz própria.
+Aqui
+Asterios Polyp
+A Chegada
+Um Contrato com Deus
+Jimmy Corrigan
+Mundo Fantasma
+Berlim
+Sabrina
+Daytripper
+Condado de Essex
+O Soldador Subaquático
+A Espera
+Seconds
+Snotgirl
+Intrusos
+Shortcomings
+Wilson
+David Boring
+Patience
+Love and Rockets
+Rugas
+Cachalote
+Logicomix
+Cidade de Vidro
+Desvendando os Quadrinhos
+
+# ======================================================= MANGÁS
+[shonen-jump] Sucessos da Shonen Jump | mangas
+Séries que saíram na revista mais famosa do Japão, da era de Dragon Ball à de Jujutsu Kaisen.
+== Fenômenos
+One Piece
+Naruto
+Dragon Ball
+Demon Slayer
+Bleach
+Death Note
+Jujutsu Kaisen
+My Hero Academia
+Hunter x Hunter
+Chainsaw Man
+== Anos 80 e 90
+Os Cavaleiros do Zodíaco
+Yu Yu Hakusho
+JoJo's Bizarre Adventure
+Slam Dunk
+Rurouni Kenshin
+Captain Tsubasa: Super Campeões
+City Hunter
+Dr. Slump
+Hokuto no Ken
+Kimagure Orange Road
+Video Girl Ai
+Yu-Gi-Oh!
+Shaman King
+Hoshin Engi
+Hikaru no Go
+Whistle!
+== Anos 2000
+Gintama
+Reborn!
+D.Gray-man
+Eyeshield 21
+Bakuman
+Toriko
+Beelzebub
+Buso Renkin
+Muhyo & Roji
+Sand Land
+The Prince of Tennis
+== De 2010 em diante
+Haikyu!!
+Black Clover
+The Promised Neverland
+Dr. Stone
+Assassination Classroom
+Mashle
+Sakamoto Days
+Undead Unluck
+Nisekoi
+We Never Learn
+Boruto
+Food Wars! Shokugeki no Soma
+World Trigger
+
+[mangas-de-acao] Ação e batalhas | mangas
+Lutas, poderes e equipes improváveis, de séries que saíram em outras revistas.
+Attack on Titan
+Fullmetal Alchemist
+One-Punch Man
+Tokyo Revengers
+Fairy Tail
+Spy x Family
+Kaiju No. 8
+Dandadan
+Mob Psycho 100
+The Seven Deadly Sins
+Blue Exorcist
+Soul Eater
+Fire Force
+Noragami
+Seraph of the End
+Edens Zero
+Rave Master
+Inuyasha
+Ranma 1/2
+Wind Breaker
+Choujin X
+Pokémon Adventures
+Zatch Bell!
+Flame of Recca
+MÄR
+Negima!
+UQ Holder!
+Air Gear
+Trigun
+Chrono Crusade
+D.N.Angel
+Lupin III
+Ultimate Muscle
+Tower of God
+Hell's Paradise
+Black Lagoon
+Akame ga Kill!
+Claymore
+Hellsing
+Drifters
+Fire Punch
+Crying Freeman
+Banana Fish
+Bungo Stray Dogs
+Blue Lock
+World Trigger
+Hajime no Ippo
+
+[dragon-ball] Dragon Ball e Akira Toriyama | mangas
+Goku, a robô Arale e o deserto de Sand Land: os mundos de Akira Toriyama.
+Dragon Ball
+Dragon Ball Z
+Dr. Slump
+Sand Land
+
+[mangas-de-fantasia] Fantasia e outros mundos | mangas
+Masmorras, magia, deuses e gente comum que acorda em outro mundo.
+== Magia e aventura
+Frieren e a Jornada para o Além
+Dungeon Meshi
+Witch Hat Atelier
+To Your Eternity
+Berserk
+Magi
+Made in Abyss
+Dorohedoro
+Hoshin Engi
+Fushigi Yugi
+Tsubasa: Reservoir Chronicle
+Yona: A Princesa do Alvorecer
+Spice and Wolf
+== Preso em outro mundo
+Sword Art Online: Aincrad
+Tensei Shitara Slime Datta Ken
+The Rising of the Shield Hero
+No Game No Life
+The Beginning After the End
+Is It Wrong to Try to Pick Up Girls in a Dungeon?
+Overlord
+== Espíritos, vampiros e demônios
+Natsume's Book of Friends
+Black Butler
+Kamisama Kiss
+Toilet-Bound Hanako-kun
+xxxHOLiC
+Vampire Knight
+Call of the Night
+Rosario + Vampire
+Inuyasha
+Mermaid Saga
+Kitaro
+Dororo
+Fate/Zero
+Oh My Goddess!
+Ceres: Celestial Legend
+Mushishi
+Pandora Hearts
+
+[mangas-de-ficcao-cientifica] Ficção científica e robôs | mangas
+Do primeiro robô de Tezuka à Neo-Tóquio de Akira: máquinas, espaço e futuro.
+Akira
+Neon Genesis Evangelion
+Ghost in the Shell
+Battle Angel Alita
+Cowboy Bebop
+Nausicaä do Vale do Vento
+Planetes
+Pluto
+Dr. Stone
+Knights of Sidonia
+Girls' Last Tour
+Dead Dead Demon's Dededede Destruction
+Trigun
+Astro Boy
+Metropolis
+Cyborg 009
+Mazinger Z
+Appleseed
+Dominion
+Orion
+Full Metal Panic!
+Chobits
+Gantz
+Blame!
+Biomega
+Psycho-Pass
+Heavenly Delusion
+World Trigger
+
+[junji-ito-e-terror] Junji Ito e o terror japonês | mangas
+Espirais, fantasmas e pesadelos: mangás para ler com a luz acesa.
+== Junji Ito
+Shiver
+Uzumaki
+Tomie
+Gyo
+Lovesickness
+Remina
+Sensor
+Smashed
+== Outros mestres do terror
+O Verão em que Hikaru Morreu
+The Drifting Classroom
+Orochi
+Domu
+Doubt
+Tokyo Ghoul
+Parasyte
+Ajin
+Devilman
+Highschool of the Dead
+Deadman Wonderland
+
+[mangas-de-suspense] Suspense e mistério | mangas
+Assassinos, conspirações e jogos mentais que prendem até o último capítulo.
+Death Note
+Monster
+20th Century Boys
+Erased
+The Promised Neverland
+Billy Bat
+Master Keaton
+Pluto
+Platinum End
+Doubt
+City Hunter
+Homunculus
+Mirai Nikki: Diário do Futuro
+Btooom!
+Battle Royale
+Ichi the Killer
+The Push Man
+Banana Fish
+Bungo Stray Dogs
+
+[mangas-de-romance] Romance | mangas
+Primeiros amores, triângulos e comédias românticas.
+== Primeiro amor e drama
+Fruits Basket
+Kimi ni Todoke
+Nana
+Orange
+Your Lie in April
+A Voz do Silêncio
+Paradise Kiss
+Honey and Clover
+Strobe Edge
+Omoi, Omoware, Furi, Furare
+Perfect World
+Mars
+Marmalade Boy
+Hot Gimmick
+Basara
+Ao Haru Ride: A Primavera de Nossas Vidas
+Boys Over Flowers
+Yona: A Princesa do Alvorecer
+== Comédia romântica
+Kaguya-sama: Love Is War
+Horimiya
+Ouran High School Host Club
+Kaichou wa Maid-sama!
+LoveCom
+Hana-Kimi
+Komi Can't Communicate
+The Quintessential Quintuplets
+Nisekoi
+Rent-A-Girlfriend
+We Never Learn
+Wotakoi
+Princess Jellyfish
+Love Hina
+School Rumble
+Kimagure Orange Road
+Video Girl Ai
+Maison Ikkoku
+Urusei Yatsura
+Skip Beat!
+== Amor entre iguais
+Given
+Sasaki and Miyano
+Citrus
+
+[garotas-magicas] Garotas mágicas | mangas
+Transformações, cartas e amizade: as heroínas que marcaram os anos 90 e as que vieram depois.
+Sailor Moon
+Cardcaptor Sakura
+Magic Knight Rayearth
+Puella Magi Madoka Magica
+A Princesa e o Cavaleiro
+
+[mangas-de-esporte] Esporte e competição | mangas
+Quadra, campo, tatame e tabuleiro: treino, derrota e revanche.
+Haikyu!!
+Slam Dunk
+Captain Tsubasa: Super Campeões
+Real
+Eyeshield 21
+Cross Game
+Major
+Whistle!
+Yawara!
+Welcome to the Ballroom
+Air Gear
+Hikaru no Go
+Hajime no Ippo
+Blue Lock
+The Prince of Tennis
+Initial D
+
+[mangas-do-cotidiano] Cotidiano e comédia | mangas
+Histórias leves sobre escola, comida, trabalho, arte e família.
+Yotsuba&!
+Doraemon
+Silver Spoon
+Azumanga Daioh
+Chi's Sweet Home
+Gokushufudou: Tatsu Imortal
+Sweetness and Lightning
+O Gourmet Solitário
+Bakuman
+Beck
+Oshi no Ko
+Look Back
+Goodbye, Eri
+Genshiken
+Spy x Family
+Gintama
+Dr. Slump
+O Marido do Meu Irmão
+Our Dreams at Dusk
+Barakamon
+Blue Period
+Food Wars! Shokugeki no Soma
+
+[mangas-historicos] Samurais e história | mangas
+Do Japão feudal à Segunda Guerra, com passagens pela China, pela Ásia Central e pela Inglaterra.
+== Samurais e guerreiros
+Rurouni Kenshin
+Kingdom
+Samurai Champloo
+Vagabond
+Vinland Saga
+Lobo Solitário
+Blade: A Lâmina do Imortal
+Afro Samurai
+Golden Kamuy
+Dororo
+== Guerra e século 20
+Gen Pés Descalços
+Adolf
+Showa: Uma História do Japão
+Marcha para a Morte!
+NonNonBa
+== Outros povos e épocas
+A Bride's Story
+Buddha
+Requiem do Rei das Rosas
+
+[clamp] CLAMP | mangas
+O quarteto de autoras de Sakura, Chobits e Tsubasa, com histórias que se cruzam entre si.
+Cardcaptor Sakura
+Chobits
+xxxHOLiC
+Tsubasa: Reservoir Chronicle
+autor: CLAMP
+
+[osamu-tezuka] Osamu Tezuka | mangas
+O autor que deu forma ao mangá moderno, do menino robô às histórias para adultos.
+Astro Boy
+Black Jack
+Buddha
+A Princesa e o Cavaleiro
+autor: Osamu Tezuka
+
+[naoki-urasawa] Naoki Urasawa | mangas
+Suspense de fôlego longo, com personagens que ninguém esquece.
+Monster
+20th Century Boys
+Pluto
+autor: Naoki Urasawa
+
+[rumiko-takahashi] Rumiko Takahashi | mangas
+Comédia, romance e folclore pela autora de Inuyasha e Ranma.
+Inuyasha
+Ranma 1/2
+Maison Ikkoku
+autor: Rumiko Takahashi
+
+[mestres-do-manga] Mestres do mangá | mangas
+Autores com obra própria reconhecível, reunidos por nome.
+== Katsuhiro Otomo
+autor: Katsuhiro Otomo
+== Jiro Taniguchi
+autor: Jiro Taniguchi
+== Shigeru Mizuki
+autor: Shigeru Mizuki
+== Tatsuki Fujimoto
+autor: Tatsuki Fujimoto
+== Masamune Shirow
+autor: Masamune Shirow
+== Takehiko Inoue
+autor: Takehiko Inoue
+== Hiromu Arakawa
+autor: Hiromu Arakawa
+== Ai Yazawa
+autor: Ai Yazawa
+== Hiro Mashima
+autor: Hiro Mashima
+
+# ======================================================= SAGAS
+[harry-potter] Harry Potter e o mundo bruxo | sagas
+Os sete livros na ordem, a peça e os livros da biblioteca de Hogwarts.
+== Os sete livros
+Harry Potter e a Pedra Filosofal
+Harry Potter e a Câmara Secreta
+Harry Potter e o Prisioneiro de Azkaban
+Harry Potter e o Cálice de Fogo
+Harry Potter e a Ordem da Fênix
+Harry Potter e o Enigma do Príncipe
+Harry Potter e as Relíquias da Morte
+== Depois de Hogwarts e outros livros
+Harry Potter e a Criança Amaldiçoada
+Animais Fantásticos e Onde Habitam
+Animais Fantásticos
+Os contos de beedle, o bardo
+
+[percy-jackson] Percy Jackson e os mundos de Rick Riordan | sagas
+Deuses gregos, romanos, egípcios e nórdicos soltos no mundo de hoje, com cada série na ordem.
+== Percy Jackson e os Olimpianos
+O Ladrão de Raios
+O Mar de Monstros
+A Maldição do Titã
+A Batalha do Labirinto
+O Último Olimpiano
+O cálice dos Deuses
+Percy Jackson e os Deuses Gregos
+== Os Heróis do Olimpo
+O Herói Perdido
+O Filho de Netuno
+A Marca de Atena
+A casa de Hades
+O sangue do Olimpo
+== As Provações de Apolo
+O oráculo oculto
+A Profecia das Sombras
+O labirinto de fogo
+A Tumba do Tirano
+A torre de Nero
+== Do mesmo mundo
+O sol e a estrela
+Segredos do Acampamento Meio-Sangue
+== As Crônicas dos Kane
+A pirâmide vermelha
+O trono de fogo
+A sombra da serpente
+== Magnus Chase e os Deuses de Asgard
+A Espada do Verão
+O martelo de Thor
+O navio dos mortos
+9 contos de nove mundos
+== The 39 Clues
+O Labirinto dos Ossos
+
+[terra-media] Tolkien e a Terra-média | sagas
+O Hobbit, O Senhor dos Anéis e as lendas antigas que vieram antes deles.
+O Hobbit
+O Senhor dos Anéis
+O Silmarillion
+O Senhor dos Anéis: A Sociedade do Anel
+Contos Inacabados de Númenor e da Terra-média
+Os Filhos de Húrin
+Beren e Lúthien
+A Queda de Gondolin
+Árvore e folha
+As Duas Torres
+O Retorno do Rei
+
+[duna] Duna | sagas
+A saga de Arrakis na ordem de publicação, mais a história da Irmandade.
+Duna
+Messias de Duna
+Filhos de Duna
+Imperador Deus de Duna
+Hereges de Duna
+Herdeiras de Duna
+Irmandade de Duna
+
+[jogos-vorazes] Jogos Vorazes | sagas
+Panem, a Capital e a revolta que começou numa arena.
+Jogos Vorazes
+Em Chamas
+A Esperança
+A Cantiga dos Pássaros e das Serpentes
+
+[mochileiro-das-galaxias] O Guia do Mochileiro das Galáxias | sagas
+A trilogia de seis livros: cinco de Douglas Adams e o que Eoin Colfer escreveu depois.
+O Guia do Mochileiro das Galáxias
+O Restaurante no Fim do Universo
+A Vida, o Universo e Tudo Mais
+Até Mais, e Obrigado Pelos Peixes!
+Praticamente Inofensiva
+E Tem Outra Coisa
+
+[torre-negra] A Torre Negra | sagas
+O pistoleiro Roland atrás do homem de preto, na saga mais longa de Stephen King.
+A Torre Negra: O Pistoleiro
+A Torre Negra: A Escolha dos Três
+A Torre Negra: As Terras Devastadas
+A Torre Negra: Mago e Vidro
+A Torre Negra: O Vento Pela Fechadura
+A Torre Negra: Lobos de Calla
+A Torre Negra: Canção de Suzannah
+A Torre Negra
+
+[discworld] Terry Pratchett e o Discworld | sagas
+Um mundo em forma de disco, bruxas teimosas e a Morte com senso de humor.
+autor: Terry Pratchett
+
+[vampiros-e-lobisomens] Vampiros e lobisomens | sagas
+Crepúsculo, Diários do Vampiro e outras séries de sangue, presas e lua cheia.
+== Crepúsculo
+Crepúsculo
+Lua nova
+Amanhecer
+== Diários do Vampiro
+Diários do Vampiro: O Despertar
+Diários do Vampiro: A Fúria
+Diários do Vampiro
+Diários do Vampiro: O Retorno
+Diários do Vampiro: Diários de Stefan
+Diários do Vampiro: Caçadores
+== Mercy Thompson
+O Apelo da Lua
+Beijo do Ferro
+Cruz de Ossos
+Segredo de Prata
+O Diabo do Rio
+== Outros vampiros
+Dracul
+Império do Vampiro
+A Fazenda Blackwood
+Comunhão do Sangue
+Salem
+Acheron
+Drácula
+Carmilla
+Entrevista com o Vampiro
+
+[sagas-de-fantasia] Outras sagas de fantasia | sagas
+Séries para quem quer morar num mundo inventado por muitos livros.
+== A Rainha Vermelha
+A Rainha Vermelha
+Espada de vidro
+Trono Destruído
+Destruidor de mundos
+== A Saga do Tigre
+A maldição do tigre
+O resgate do tigre
+A promessa do tigre
+O destino do tigre
+== Grishaverso, de Leigh Bardugo
+Sombra e Ossos
+Six of Crows: Sangue e Mentiras
+King of Scars
+As vidas dos santos
+== Os livros de Brandon Sanderson
+Mistborn: O Império Final
+O caminho dos reis
+Palavras de Radiância
+Ritmo da Guerra
+Sacramentadora
+== A Terra Partida
+A Quinta Estação
+O portão do obelisco
+O Céu de Pedra
+== Fronteiras do Universo
+A bússola de ouro
+A Oxford de Lyra
+La Belle Sauvage
+== A Crônica do Matador do Rei
+O Nome do Vento
+O Temor do sábio
+== Ciclo A Herança
+Eragon
+Eldest
+== Terramar
+Os Túmulos de Atuan
+Contos de Terramar
+O Feiticeiro de Terramar
+== Mago
+Mago: Aprendiz
+O Mago: Mestre
+Espinho de Prata
+== Artemis Fowl
+O Menino Prodígio do Crime
+Uma aventura no Ártico
+Artemis Fowl: A Colônia Perdida
+== As crianças peculiares
+O lar da Srta. Peregrine para crianças peculiares
+Mapa dos Dias
+A convenção das aves
+Contos Peculiares
+== Beautiful Creatures
+Dezesseis Luas
+Dezessete Luas
+Dezoito Luas
+== Crônicas da Quase-Noite
+Nevernight. A Sombra do Corvo
+Godsgrave: O Espetáculo Sangrento
+== As Crônicas de Gelo e Fogo
+A Guerra dos Tronos
+A fúria dos reis
+A tormenta de espadas
+O Festim dos Corvos
+A dança dos dragões
+O cavaleiro dos Sete Reinos
+Fogo & Sangue
+== Trono de Vidro
+Trono de Vidro
+Coroa da Meia-Noite
+Rainha das sombras
+Império de tempestades
+== Corte de Espinhos e Rosas
+Corte de Espinhos e Rosas
+Corte de Névoa e Fúria
+Corte de Gelo e Estrelas
+
+[series-infantis] Séries para rir e dar susto | sagas
+Diário de um Banana, Goosebumps, Capitão Cueca e outras séries que fazem criança pedir o próximo.
+== Diário de um Banana
+autor: Jeff Kinney
+== Goosebumps
+autor: R. L. Stine
+== Capitão Cueca
+autor: Dav Pilkey
+== Paddington
+autor: Michael Bond
+== Elefante e Porquinha
+autor: Mo Willems
+== Diários e escola
+Diário de uma Garota Nada Popular
+Querido Diário Otário: Não É Minha Culpa se Eu Sei de Tudo
+Judy Moody
+Os Últimos Jovens da Terra
+Geronimo Stilton: O Fantasma do Grande Hotel
+== Verade
+Diário dos Mistérios de Verade
+Caderno de Teorias da Pessy
+A Verdade
+Livro de Receitas de Verade
+== Animorphs
+Animorphs
+Animorphs: O Alienígena
+Animorphs: O Esquecido
+
+[jogos-e-telas] Livros de jogos, filmes e séries | sagas
+Histórias que nasceram no videogame, no cinema, na TV ou na mesa de RPG.
+Five Nights at Freddy's: Olhos Prateados
+Resident Evil
+Ordem Paranormal RPG: Livro de Regras
+Ordem Paranormal: O Espreitador e Outras Histórias
+Parasite Eve
+Alien 3: A Desforra
+Star Trek: Portal do Tempo
+Abismo Negro
+O Labirinto do Fauno
+Star Wars: Luz dos Jedi
+
+# ======================================================= AUTORES
+[stephen-king] Stephen King | autores
+Terror, suspense e nostalgia: do primeiro romance, Carrie, aos casos de Holly Gibney.
+== Terror
+Carrie
+O Iluminado
+It: A Coisa
+O Cemitério
+Salem
+Misery
+A Dança da Morte
+A Longa Marcha
+A Zona Morta
+Cujo
+Christine
+A Maldição
+O Talismã
+Trocas macabras
+Rose Madder
+Desespero
+Saco de ossos
+A Casa Negra
+Celular
+Duma Key
+== Suspense e outros mundos
+À Espera de um Milagre
+Novembro de 63
+Sob a redoma
+O Garoto do Colorado
+Outsider
+Billy Summers
+Holly
+== Contos e novelas
+Tudo é eventual
+Ao Cair da Noite
+Com Sangue
+== A Torre Negra
+usar: torre-negra
+== Sobre o ofício
+Sobre a escrita
+
+[agatha-christie] Agatha Christie | autores
+A rainha do crime: venenos, mansões e o detetive Hercule Poirot.
+Um Crime no Expresso do Oriente
+E Não Sobrou Nenhum
+O assassinato de Roger Ackroyd
+Cai o Pano
+autor: Agatha Christie
+O Visitante Inesperado
+
+[sherlock-holmes] Sherlock Holmes | autores
+O detetive da Baker Street nos livros de Arthur Conan Doyle.
+Sherlock Holmes: Um estudo em vermelho
+As Aventuras de Sherlock Holmes
+autor: Arthur Conan Doyle
+
+[isaac-asimov] Isaac Asimov | autores
+Fundação, robôs e império: a história do futuro em ordem de série.
+== Fundação
+Prelúdio à Fundação
+Origens da Fundação
+Fundação
+Fundação e Império
+Segunda Fundação
+Trilogia Fundação
+Fundação II
+Fundação e Terra
+== Robôs
+Eu, Robô
+As Cavernas de Aço
+O Sol Desvelado
+Os Robôs da Alvorada
+Robôs e Império
+Visões de Robô
+O homen positrónico
+== Império e outros livros
+autor: Isaac Asimov
+
+[neil-gaiman] Neil Gaiman | autores
+Deuses, sonhos e portas secretas, em livros e em quadrinhos.
+== Livros
+Deuses Americanos
+Coraline e a Porta Secreta
+O Oceano no Fim do Caminho
+O Livro do Cemitério
+autor: Neil Gaiman
+Good Omens
+== Quadrinhos
+Sandman
+Os Livros da Magia
+Coraline (HQ)
+1602
+
+[clarice-lispector] Clarice Lispector | autores
+Romances e contos sobre o instante em que tudo muda por dentro.
+A Hora da Estrela
+A Paixão segundo G.H.
+Laços de família
+Perto do coração selvagem
+autor: Clarice Lispector
+
+[jorge-amado] Jorge Amado | autores
+A Bahia de pescadores, meninos de rua, cozinheiras e santos.
+Capitães da Areia
+Gabriela, Cravo e Canela
+Dona Flor e Seus Dois Maridos
+autor: Jorge Amado
+
+[paulo-coelho] Paulo Coelho | autores
+Peregrinações, sinais e escolhas, do autor de O Alquimista.
+O Alquimista
+Veronika decide morrer
+Brida
+autor: Paulo Coelho
+
+[gabriel-garcia-marquez] Gabriel García Márquez | autores
+Macondo e outros lugares onde o impossível é contado com naturalidade.
+Cem Anos de Solidão
+O Amor nos Tempos do Cólera
+autor: Gabriel García Márquez
+
+[mario-vargas-llosa] Mario Vargas Llosa | autores
+O Peru, o poder e o desejo nos romances do Nobel de 2010.
+A Festa do Bode
+Conversa na catedral
+Tia Júlia e o Escrevinhador
+A guerra do fim do mundo
+autor: Mario Vargas Llosa
+
+[isabel-allende] Isabel Allende | autores
+Famílias, fantasmas e a história do Chile.
+A casa dos espíritos
+Retrato em Sépia
+autor: Isabel Allende
+
+[jose-saramago] José Saramago | autores
+O Nobel português e as suas perguntas: e se todo mundo ficasse cego?
+Ensaio Sobre a Cegueira
+Memorial do Convento
+autor: José Saramago
+
+[jane-austen] Jane Austen | autores
+Casamento, dinheiro e ironia na Inglaterra de 1800.
+Orgulho e preconceito
+Razão e Sensibilidade
+Emma
+Persuasão
+autor: Jane Austen
+
+[virginia-woolf] Virginia Woolf | autores
+O tempo e a consciência em romances que renovaram a prosa inglesa.
+Orlando
+Ao farol
+autor: Virginia Woolf
+
+[margaret-atwood] Margaret Atwood | autores
+Gilead, mitos revistos e futuros possíveis demais.
+O Conto da Aia
+Os Testamentos
+autor: Margaret Atwood
+
+[dan-brown] Dan Brown | autores
+Códigos, sociedades secretas e um professor que nunca dorme.
+O Código Da Vinci
+Anjos e Demônios
+Inferno
+Origem
+autor: Dan Brown
+
+[freida-mcfadden] Freida McFadden | autores
+Suspense doméstico para ler numa sentada.
+A Criada
+A Professora
+Nunca Minta
+autor: Freida McFadden
+
+[harlan-coben] Harlan Coben | autores
+Gente comum, segredos antigos e uma reviravolta por capítulo.
+Não conte a ninguém
+Desaparecido para sempre
+autor: Harlan Coben
+
+[patricia-cornwell] Patricia Cornwell | autores
+A legista Kay Scarpetta e os casos que só o corpo da vítima explica.
+autor: Patricia Cornwell
+
+[georges-simenon] Comissário Maigret, de Georges Simenon | autores
+O comissário de cachimbo que entende o criminoso antes de prendê-lo.
+autor: Georges Simenon
+
+[john-grisham] John Grisham | autores
+Advogados, júris e dinheiro sujo.
+autor: John Grisham
+
+[nicholas-sparks] Nicholas Sparks | autores
+Cartas, cidades pequenas e finais que pedem lenço.
+Diário de uma Paixão
+Um Amor para Recordar
+Querido John
+A Última Música
+autor: Nicholas Sparks
+
+[nora-roberts] Nora Roberts | autores
+Romance com suspense, família e recomeço.
+autor: Nora Roberts
+
+[john-green] John Green | autores
+Adolescentes que pensam demais, se apaixonam e pegam a estrada.
+A Culpa é das Estrelas
+Cidades de Papel
+autor: John Green
+
+[philip-k-dick] Philip K. Dick | autores
+O que é real? As histórias que inspiraram Blade Runner e O Homem do Castelo Alto.
+Androides Sonham com Ovelhas Elétricas?
+O Homem do Castelo Alto
+Ubik
+autor: Philip K. Dick
+
+[william-gibson] William Gibson | autores
+O inventor do ciberespaço, de Neuromancer aos futuros de Agência.
+Neuromancer
+Count Zero
+Mona Lisa Overdrive
+autor: William Gibson
+
+[arthur-c-clarke] Arthur C. Clarke | autores
+Da Odisseia no Espaço ao fim da infância da humanidade.
+2001: Uma Odisseia no Espaço
+2010: Uma Odisseia no Espaço II
+3001: A Odisseia Final
+autor: Arthur C. Clarke
+
+[ursula-k-le-guin] Ursula K. Le Guin | autores
+Antropologia de outros planetas e a magia de Terramar.
+A Mão Esquerda da Escuridão
+Os Despossuidos
+autor: Ursula K. Le Guin
+
+[brandon-sanderson] Brandon Sanderson | autores
+Sistemas de magia, reviravoltas e naves, separados por série.
+== Mistborn
+Mistborn: O Império Final
+== Os Relatos da Guerra das Tempestades
+O caminho dos reis
+Palavras de Radiância
+Ritmo da Guerra
+== Outros livros
+autor: Brandon Sanderson
+
+[michael-crichton] Michael Crichton | autores
+Ciência de ponta que sai do controle, com ou sem dinossauros.
+Jurassic Park
+O mundo perdido
+autor: Michael Crichton
+
+[julio-verne] Júlio Verne | autores
+Ao fundo do mar, ao centro da Terra e em volta do mundo.
+Vinte Mil Léguas Submarinas
+Viagem ao Centro da Terra
+A Volta ao Mundo em 80 Dias
+autor: Júlio Verne
+
+[kurt-vonnegut] Kurt Vonnegut | autores
+Humor triste contra a guerra e a estupidez.
+Matadouro 5
+autor: Kurt Vonnegut
+
+[roald-dahl] Roald Dahl | autores
+Chocolate, gigantes e bruxas: crianças espertas contra adultos horríveis.
+A Fantástica Fábrica de Chocolate
+As bruxas
+O BGA
+autor: Roald Dahl
+
+[carl-sagan] Carl Sagan | autores
+O astrônomo que ensinou milhões de pessoas a olhar para cima.
+Cosmos
+Pálido Ponto Azul
+O Mundo Assombrado Pelos Demônios
+Contato
+autor: Carl Sagan
+
+[oliver-sacks] Oliver Sacks | autores
+Casos clínicos contados como histórias humanas.
+O Homem que Confundiu Sua Mulher com um Chapéu
+Um antropólogo em marte
+autor: Oliver Sacks
+
+# ======================================================= GÊNEROS
+[suspense-e-policial] Suspense e policial | generos
+Detetives, assassinos, espiões e tribunais, dos clássicos aos lançamentos.
+== Suspense psicológico
+A Paciente Silenciosa
+A Criada
+A Mulher na Janela
+Manual de Assassinato para Boas Garotas
+Entre quatro paredes
+A Rapariga de Antes
+A Viúva
+Um de Nós Está Mentindo
+A lista de convidados
+O Apartamento em Paris
+A Camareira
+Minha Irmã, a Serial Killer
+Dias perfeitos
+Uma família feliz
+Jogos de Herança
+A conspiração da senhora Parrish
+Sra. March
+Ecos da floresta
+Ilha do Medo
+Verity
+Garota Exemplar
+A Garota no Trem
+Lugares Escuros
+O Casal que Mora ao Lado
+autor: Freida McFadden
+autor: Harlan Coben
+== Detetives clássicos
+O Signo dos Quatro
+usar: agatha-christie
+usar: sherlock-holmes
+usar: georges-simenon
+Os crimes da rua morgue
+A Inocência do Padre Brown
+Arsène Lupin e a Agulha Oca
+O Ladrão de Casaca
+Arsène Lupin contra Herlock Sholmes
+O falcão maltês
+A mulher de branco
+== Investigação e crime
+Os Homens que não Amavam as Mulheres
+A Rainha do Castelo de Ar
+A Garota Marcada para Morrer
+Dragão Vermelho
+Hannibal
+A Verdade Sobre o Caso Harry Quebert
+O desaparecimento de Stephanie Mailer
+O Homem que Morreu Duas Vezes
+Branco Letal
+As Sete Mortes de Evelyn Hardcastle
+Bufo & Spallanzani
+O Silêncio dos Inocentes
+Boneco de Neve
+A Menina que Brincava com Fogo
+O Clube do Crime das Quintas-Feiras
+autor: Patricia Cornwell
+autor: P. D. James
+autor: Dennis Lehane
+autor: Tess Gerritsen
+== Espionagem, conspiração e tribunal
+O Espião que Saiu do Frio
+Os Trinta e Nove Degraus
+usar: dan-brown
+O Dia do Chacal
+O Punho de Deus
+Diamantes São Eternos
+Goldfinger
+Alex Rider: Stormbreaker
+A Conexão Casa Branca
+O Testamento
+A Confraria
+O perdão
+O Advogado Mafioso
+== Mais suspense
+genero: Suspense
+fora: Vigiar e Punir
+fora: O jogo da amarelinha
+fora: Cidades de Papel
+fora: Os Pilares da Terra
+fora: Retrato em Sépia
+fora: Páradais
+fora: O Túnel
+fora: A maçã no escuro
+fora: Os virgens suicidas
+fora: A nuvem
+
+[terror] Terror | generos
+Casas assombradas, vampiros, possessões e medo de verdade.
+== Clássicos do medo
+Frankenstein
+O Exorcista
+A Assombração da Casa da Colina
+O filho de Rosemary
+Eu Sou a Lenda
+O Fantasma da Ópera
+Outra Volta do Parafuso
+Contos de Imaginação e Mistério
+Noite na Taverna
+Drácula
+O Médico e o Monstro
+Carmilla
+O Rei de Amarelo
+Sempre Vivemos no Castelo
+== Terror de hoje
+Bird Box
+O Vilarejo
+Nosferatu
+Casa de Folhas
+Os perigos de fumar na cama
+O Homem de Giz
+Corpos Secos
+Entrevista com o Vampiro
+== Stephen King
+Carrie
+O Iluminado
+It: A Coisa
+O Cemitério
+Salem
+Misery
+A Dança da Morte
+A Longa Marcha
+A Zona Morta
+Cujo
+Christine
+A Maldição
+O Talismã
+Trocas macabras
+Rose Madder
+Desespero
+Celular
+Tudo é eventual
+Ao Cair da Noite
+Doutor Sono
+O Instituto
+== Para os mais novos
+Coraline e a Porta Secreta
+autor: R. L. Stine
+== Mais terror
+genero: Terror
+
+[ficcao-cientifica] Ficção científica | generos
+Futuros, máquinas, outros planetas e o que eles dizem sobre nós.
+== Distopias e fim do mundo
+1984
+Fahrenheit 451
+Admirável Mundo Novo
+O Conto da Aia
+Os Testamentos
+Laranja Mecânica
+Oryx e Crake
+Kindred
+A estrada
+Um Cântico para Leibowitz
+O Longo Amanhã
+Eu que nunca conheci os homens
+Gelo
+Filhos da Esperança
+Nós
+A Parábola do Semeador
+Estação Onze
+Não Me Abandone Jamais
+== Espaço e outros planetas
+Duna
+Perdido em Marte
+Devoradores de Estrelas
+O Jogo Final
+Solaris
+Hyperion
+A Queda de Hyperion
+Endymion
+A Longa Viagem a um Pequeno Planeta Hostil
+Justiça Ancilar
+Misericórdia Ancilar
+Guerra sem fim
+Tropas estelares
+O Problema dos Três Corpos
+Encontro com Rama
+As Crônicas Marcianas
+Piquenique na Estrada
+autor: John Scalzi
+autor: Martha Wells
+O Planeta dos Macacos
+== Realidade virtual e ciberespaço
+Neuromancer
+Jogador Nº 1
+Jogador Numero Dois
+Nevasca
+Carbono Alterado
+== Para jovens
+Jogos Vorazes
+Divergente
+A Quinta Onda
+O ceifador
+A nuvem
+Skyward
+Starsight: Veja além das estrelas
+Calamidade
+Fúria Vermelha
+== Clássicos
+A Máquina do Tempo
+O Homem Invisível
+Flores para Algernon
+A Ilha do Doutor Moreau
+O Médico e o Monstro
+usar: isaac-asimov
+usar: arthur-c-clarke
+usar: philip-k-dick
+usar: kurt-vonnegut
+usar: ursula-k-le-guin
+usar: mochileiro-das-galaxias
+usar: duna
+== Mais ficção científica
+genero: Ficção Científica
+fora: Os dragões do Éden
+fora: Última Parada
+
+[fantasia] Fantasia | generos
+Magia, mitos e mundos paralelos, além das grandes sagas.
+== Para entrar em outro mundo
+O Hobbit
+Deuses Americanos
+A História sem fim
+O Nome do Vento
+A Biblioteca da Meia-Noite
+A vida invisível de Addie LaRue
+Circe
+O Circo da Noite
+Jonathan Strange e Mr. Norrell
+Babel
+A guerra da papoula
+O urso e o rouxinol
+Coração de tinta
+Good Omens
+As Crônicas de Nárnia: O Leão, a Feiticeira e o Guarda-Roupa
+O Feiticeiro de Terramar
+O Castelo Animado
+A Princesa Prometida
+Stardust: O Mistério da Estrela
+Piranesi
+O Priorado da Laranjeira
+O Último Desejo
+O Príncipe Cruel
+Cidade dos Ossos
+A Canção do Sangue
+Filho das Sombras
+Morte de Tinta
+Os Filhos de Anansi
+As Duas Torres
+O Retorno do Rei
+Antes que o Café Esfrie
+== Hogwarts
+usar: harry-potter
+== Terra-média
+usar: terra-media
+== Deuses entre nós
+usar: percy-jackson
+== Discworld
+usar: discworld
+== A Torre Negra
+usar: torre-negra
+== Outras sagas
+usar: sagas-de-fantasia
+== Mais fantasia
+genero: Fantasia
+fora: Temporada de Furacões
+fora: Mitologia
+fora: O livro de ouro da mitologia
+fora: Eu que nunca conheci os homens
+fora: História Noturna
+fora: Dicionário de lugares imaginários
+
+[romances-de-amor] Romances de amor | generos
+Casais que se odeiam, reencontros, cartas e finais felizes ou nem tanto.
+== Para suspirar
+Orgulho e preconceito
+Diário de uma Paixão
+A Troca
+Procura-se um namorado
+Minha versão de você
+Última Parada
+Belo mundo, onde você está
+As mil partes do meu coração
+O Som do Amor
+Depois de Você
+Ainda Sou Eu
+Diário de Bridget Jones
+Bridget Jones
+Férias
+Setembro
+Os Sete Maridos de Evelyn Hugo
+Como Água para Chocolate
+E tudo o Vento Levou
+Bandolim do Capitão Corelli
+Uma Vida Pequena
+Como Eu Era Antes de Você
+P.S. Eu Te Amo
+Um Dia
+O Projeto Rosie
+Pessoas Normais
+usar: nicholas-sparks
+A Hipótese do Amor
+É Assim que Acaba
+É Assim que Começa
+O Lado Feio do Amor
+Todas as Suas (Im)perfeições
+Vermelho, Branco e Sangue Azul
+Me Chame pelo Seu Nome
+O Acordo
+O Erro
+A Conquista
+Um Casamento Arranjado
+== De época
+Como Agarrar uma Herdeira
+O beijo encantado
+Duas Irmãs, um Duque
+Jane Eyre
+O Morro dos Ventos Uivantes
+usar: jane-austen
+O Desafio da Noiva
+Cativa
+== Clássicos de banca e séries
+autor: Diana Palmer
+autor: Nora Roberts
+autor: Danielle Steel
+Preço de uma Vida
+Coração Dividido
+Paixão em Veneza
+Feitiço de Carnaval
+Além do Sonho
+Além do Horizonte
+Tempestade de Paixões
+
+[jovens-leitores] Para jovens leitores | generos
+Escola, primeira vez, luto e identidade, em histórias de quem tem a sua idade.
+== Primeiro amor e amizade
+A Culpa é das Estrelas
+Para Todos os Garotos que Já Amei
+O Verão que Mudou Minha Vida
+Simon vs. a Agenda Homo Sapiens
+Aristóteles e Dante descobrem os segredos do Universo
+Por lugares incríveis
+Os Dois Morrem no Final
+O Teorema Katherine
+Cidades de Papel
+Deixe a neve cair
+Blackout: O Amor Também Brilha no Escuro
+Fallen
+As delícias da fofoca Gossip Girl
+Eu mereço! Gossip Girl
+Os Diários de Carrie
+Impecáveis
+Garota em Pedaços
+== Crescer não é fácil
+Extraordinário
+O Ódio que Você Semeia
+Na Hora da Virada
+A Menina que Roubava Livros
+Eu sou o mensageiro
+O Construtor de Pontes
+O Apanhador no Campo de Centeio
+O Estranho Caso do Cachorro Morto
+O mau exemplo de Cameron Post
+Diário Secreto de Adrian Mole
+Miúdas à Beira de um Ataque de Nervos
+A Guerra que Salvou a Minha Vida
+Fique onde está e então corra
+Little brother
+O Mundo de Sofia
+Meu Pé de Laranja Lima
+Mulherzinhas
+Anne de Green Gables
+O Menino do Pijama Listrado
+== Aventura e fantasia
+Rangers, Ordem dos Arqueiros: Ruínas de Gorlan
+Halt em Perigo
+Como treinar o seu dragão
+Renegados
+Bruxos e bruxas
+Bruxos e Bruxas: O Beijo
+A rebelde do deserto
+Powerless
+Fearless
+Corrente de Ouro
+Sombra e Ossos
+Alex Rider: Stormbreaker
+
+[infantil] Para crianças | generos
+Livros ilustrados, contos de fadas e clássicos para ler junto ou começar a ler sozinho.
+== Clássicos da infância
+O Pequeno Príncipe
+A Fantástica Fábrica de Chocolate
+Alice no País das Maravilhas
+Peter Pan
+Mary Poppins
+A Volta de Mary Poppins
+Píppi Meialonga
+A Teia de Carlota
+Contos Completos
+Alice para Crianças
+Uma Casa na Campina
+Os Cinco
+Emil e os Detetives
+Momo e o Senhor do Tempo
+As Crônicas de Spiderwick
+Entregas Expressas da Kiki
+Anne de Windy Poplars
+O meu amigo pintor
+Ou isto ou aquilo
+Pinóquio
+O Mágico de Oz
+O Jardim Secreto
+O Ursinho Pooh
+Anne de Green Gables
+Reinações de Narizinho
+As Crônicas de Nárnia: O Leão, a Feiticeira e o Guarda-Roupa
+== Ilustrados para os pequenos
+O Monstro das Cores
+Onde Está o Bolinha?
+O Filho do Grúfalo
+O caracol e a baleia
+O gigante mais elegante da cidade
+É um Livro
+A Árvore Generosa
+O Incrível Rapaz que Comia Livros
+Aqui Estamos Nós
+Este livro comeu o meu cão!
+Sulwe
+Animais da Fazenda
+Vozes no Parque
+Príncipe Cinderelo
+O palhaço de deus
+Onde Vivem os Monstros
+Marcelo, Marmelo, Martelo
+autor: Mo Willems
+== Para ler sozinho
+Matilda
+A Bolsa Amarela
+Meu Pé de Laranja Lima
+genero: Infantil
+Capitão Cueca e a Invasão das Incrivelmente Malvadas Garotas
+A Coisa Terrível que Aconteceu com Barnaby Brocket
+George e a Caça ao Tesouro Cósmico
+A Chave Secreta para o Universo
+Versos perversos
+As bruxas
+
+[aventura] Aventura | generos
+Ilhas, tesouros, selva, mar e estrada.
+As Aventuras de Tom Sawyer
+Tarzan
+O Conde de Monte Cristo
+A Ilha Misteriosa
+O Velho e o Mar
+Senhor das Moscas
+Dom Quixote
+Moby Dick
+Robinson Crusoé
+As Viagens de Gulliver
+A Ilha do Tesouro
+As Aventuras de Huckleberry Finn
+Os Três Mosqueteiros
+genero: Aventura
+fora: Capitão Cueca e a Invasão das Incrivelmente Malvadas Garotas
+fora: A Coisa Terrível que Aconteceu com Barnaby Brocket
+fora: George e a Caça ao Tesouro Cósmico
+fora: A Chave Secreta para o Universo
+
+[literatura-brasileira-de-hoje] Literatura brasileira moderna e de hoje | generos
+Do romance de 1930 aos premiados dos últimos anos.
+== Contemporâneos
+Torto Arado
+A Cabeça do Santo
+Tudo Pode Ser Roubado
+Copo vazio
+Fim
+Redemoinho em Dia Quente
+Apague a luz se for chorar
+Pssica
+Oeste
+Solução de Dois Estados
+O tribunal da quinta-feira
+A Noite da Espera. O Lugar Mais Sombrio
+Erva brava
+Corpos Secos
+Ladrão de cadáveres
+Dias perfeitos
+Lotte & Zweig
+O Impostor
+Bairro sem saída
+Contos Brasileiros de Futebol
+Questão de pele
+Primos
+Elas
+Elas por Elas
+Histórias do Olhar
+Os Jogadores: Dinheiro, Sexo e Bossa Nova no Coração do Mercado Financeiro
+O Vendedor de Sonhos
+O colecionador de lágrimas
+Não se apega, não
+Eu Me Chamo Antônio
+Coração de andróide
+Alguma prosa
+Nós: Uma Antologia de Literatura Indígena
+Filhos do Éden: Herdeiros de Atlântida
+O Avesso da Pele
+Olhos d'Água
+Ponciá Vicêncio
+Um Defeito de Cor
+A Vida Invisível de Eurídice Gusmão
+O Peso do Pássaro Morto
+== Século 20
+Vidas Secas
+A Hora da Estrela
+Capitães da Areia
+Lavoura Arcaica
+Crônica da casa assassinada
+Avalovara
+Maíra
+Bufo & Spallanzani
+Um gato no triângulo
+Café na cama
+Contos Brasileiros
+Os cem melhores contos brasileiros do século
+Dez contos para ler sentado
+Grande Sertão: Veredas
+Sagarana
+Primeiras Estórias
+São Bernardo
+Angústia
+O Quinze
+Fogo Morto
+O Tempo e o Vento: O Continente
+Olhai os Lírios do Campo
+As Meninas
+Meu Pé de Laranja Lima
+Mar Morto
+O Lustre
+O Auto da Compadecida
+Morte e Vida Severina
+usar: clarice-lispector
+usar: jorge-amado
+
+[literatura-latino-americana] Literatura latino-americana | generos
+Da Macondo de García Márquez às vozes novas da Argentina, do Chile e do México.
+== O boom e os clássicos
+Cem Anos de Solidão
+O jogo da amarelinha
+Ficções
+O Aleph
+O livro de areia
+Histórias de cronópios e de famas
+Chão em chamas
+O Túnel
+Aura
+Paradiso
+Primavera num espelho partido
+A casa dos espíritos
+Como Água para Chocolate
+Pedro Páramo
+usar: gabriel-garcia-marquez
+usar: mario-vargas-llosa
+usar: isabel-allende
+== De hoje
+Distância de resgate
+Pássaros na Boca
+Kentukis
+Os perigos de fumar na cama
+Temporada de Furacões
+Páradais
+Morra, amor
+Poeta Chileno
+A filha única
+No tempo das borboletas
+Quando deixamos de entender o mundo
+
+[literatura-africana] Literaturas africanas | generos
+Romances e contos da Nigéria, de Moçambique, de Angola, do Senegal e de outros países do continente.
+Meio Sol Amarelo
+O Mundo se Despedaça
+Terra sonâmbula
+No Seu Pescoço
+A varanda do frangipani
+Mayombe
+Niketche
+Balada de Amor ao Vento
+Nós matamos o cão tinhoso!
+Teoria geral do esquecimento
+Sobrevidas
+Fique Comigo
+A Garota que Não se Calou
+A morte de Vivek Oji
+Minha Irmã, a Serial Killer
+A greve dos mendigos
+A mais recôndita memória dos homens
+Americanah
+Hibisco Roxo
+
+[literatura-asiatica] Histórias da Ásia | generos
+Coreia, China, Índia, Japão, Afeganistão, Turquia e Omã em romances para viajar sem sair do lugar.
+A vegetariana
+O Caçador de Pipas
+Memórias de uma Gueixa
+A Cidade do Sol
+E as montanhas ecoaram
+Atos humanos
+O livro branco
+O meu nome é vermelho
+Neve
+Damas da lua
+O Palácio de Espelhos
+A filha do curandeiro
+Terra Abençoada
+Peónia
+O Último Suspiro do Mouro
+Haroun e o mar de histórias
+Como ficar podre de rico na Ásia emergente
+A Noite do Tigre
+Cisnes selvagens
+Cinderela chinesa
+Norwegian Wood
+Kafka à Beira-Mar
+1Q84
+O Incolor Tsukuru Tazaki e Seus Anos de Peregrinação
+Declínio de um Homem
+O País das Neves
+Antes que o Café Esfrie
+Meus Dias na Livraria Morisaki
+Pachinko
+Kim Jiyoung, Nascida em 1982
+Bem-vindos à Livraria Hyunam-dong
+O Problema dos Três Corpos
+
+[literatura-portuguesa] Literatura portuguesa | generos
+De Camões e Eça a Saramago e Valter Hugo Mãe.
+== Séculos 20 e 21
+Ensaio Sobre a Cegueira
+O filho de mil homens
+Livro do desassossego
+Livro
+Almoço de Domingo
+O manual dos inquisidores
+Para Onde Vão os Guarda-Chuvas
+O luto de Elias Gro
+Histórias da Terra e do Mar
+Geografia
+Os Pobres
+Mensagem
+Uma mulher não chora
+Foste a maneira mais bonita de errar
+Caderno de memórias coloniais
+usar: jose-saramago
+== Clássicos
+Os Lusíadas
+Amor de Perdição
+A Bruxa de Monte-Córdova
+As Pupilas do Senhor Reitor
+Viagens na Minha Terra
+Cartas portuguesas
+autor: Eça de Queirós
+
+[classicos-do-mundo] Clássicos do mundo | generos
+Romances que atravessaram séculos e fronteiras.
+== Século 19 e antes
+Os miseráveis
+Orgulho e preconceito
+Anna Karenina
+O Retrato de Dorian Gray
+A Morte de Ivan Ilitch
+Infância, adolescência, juventude
+O duplo
+O Eterno Marido
+Pais e Filhos
+Ilusões Perdidas
+Werther
+As Afinidades Eletivas
+Fausto
+A Divina Comédia
+Paraíso perdido
+Utopia
+Agnes Grey
+Os Malavoglia
+Pelos Olhos de Maisie
+Bartleby, o Escrivão
+Billy Budd, Marinheiro
+Zanoni
+A Viagem dos Inocentes
+Os trabalhadores do mar
+Hamlet
+Romeu e Julieta
+A Tempestade
+Crime e Castigo
+Os Irmãos Karamázov
+O Idiota
+Noites Brancas
+Memórias do Subsolo
+Guerra e Paz
+O Morro dos Ventos Uivantes
+Jane Eyre
+Mulherzinhas
+Dom Quixote
+Moby Dick
+Grandes Esperanças
+Um Conto de Duas Cidades
+Oliver Twist
+Um Conto de Natal
+Madame Bovary
+O Corcunda de Notre-Dame
+Os Três Mosqueteiros
+As Viagens de Gulliver
+As Aventuras de Huckleberry Finn
+A Odisseia
+A Ilíada
+== Século 20
+A Metamorfose
+O Estrangeiro
+O Grande Gatsby
+A Revolução dos Bichos
+O Sol é para Todos
+O Apanhador no Campo de Centeio
+Ratos e Homens
+O Velho e o Mar
+O Sol Também se Levanta
+Um Retrato do Artista Quando Jovem
+Dublinenses
+O Homem sem Qualidades
+Absalão, Absalão!
+Pela Estrada Fora
+Stoner
+Memórias de Adriano
+Bonequinha de Luxo
+O livro do xadrez
+Gertrude
+Os meninos diabólicos
+Um gosto e seis vinténs
+Vida e Andanças de Alexis Zorbás
+O jardim dos Finzi Contini
+O nome da rosa
+Esperando Godot
+Verdadeira Vida de Sebastian Knight
+O Processo
+O Castelo
+A Peste
+A Queda
+Demian
+O Lobo da Estepe
+Sidarta
+Mrs. Dalloway
+O Mestre e Margarida
+Adeus às Armas
+Por Quem os Sinos Dobram
+As Vinhas da Ira
+A Leste do Éden
+O Som e a Fúria
+Ulysses
+O Barão nas Árvores
+O Quarto de Giovanni
+usar: virginia-woolf
+
+[ficcao-historica] Ficção histórica | generos
+Guerras, reis, catedrais e gente comum no meio da História.
+Os Pilares da Terra
+A Menina que Roubava Livros
+Toda Luz que Não Podemos Ver
+O nome da rosa
+Baudolino
+Tragam os Corpos
+A Canção de Aquiles
+A Senhora de Avalon
+As Memórias de Cleópatra
+Memórias de Adriano
+Roma o romance da Roma Antiga
+O Arqueiro
+A fortaleza de Sharpe
+A Sombra do Vento
+Marina
+Labirinto
+Os Luminares
+Reparação
+Bandolim do Capitão Corelli
+A Ilha
+E tudo o Vento Levou
+As mulheres do deserto
+No tempo das borboletas
+Seu Projeto Sangrento
+Águas do norte
+O Tatuador de Auschwitz
+O Menino do Pijama Listrado
+Pachinko
+Um Conto de Duas Cidades
+Os Três Mosqueteiros
+O Perfume
+Um Defeito de Cor
+
+[contos-do-mundo] Contos do mundo | generos
+Histórias curtas de várias línguas, para ler uma por noite.
+Felicidade Clandestina
+Histórias de cronópios e de famas
+As Neves do Kilimanjaro
+O estranho caso de Benjamin Button
+Noturnos
+As Cidades Invisíveis
+Um Conto de Natal
+Olhos d'Água
+Sagarana
+genero: Conto
+
+[poesia-de-ontem-e-de-hoje] Poesia de ontem e de hoje | generos
+De Dante a Leminski, do cordel aos versos que nasceram na internet.
+== Brasil
+Toda poesia
+Alguma Poesia
+Sentimento do mundo
+Baú de espantos
+Os Estatutos do Homem
+Poesia Marginal
+Tudo Nela Brilha e Queima
+Colecionador de pedras
+Todas as coisas que eu te escreveria se pudesse
+Se você me entende por favor me explica
+Sonetos de amor e sacanagem
+A poesia do encontro
+50 poemas de revolta
+Antologia do cordel brasileiro
+Minhas rimas de cordel
+== Mais poesia
+A Odisseia
+A Ilíada
+Folhas de Relva
+Outros Jeitos de Usar a Boca
+genero: Poesia
+
+[teatro-do-mundo] Teatro do mundo | generos
+Shakespeare, Goethe e Beckett para ler, e livros para quem quer subir no palco.
+Hamlet
+Romeu e Julieta
+A Tempestade
+Fausto
+Esperando Godot
+Jogos para atores e não-atores
+Manual mínimo do ator
+Macbeth
+Otelo
+Sonho de uma Noite de Verão
+Antígona
+Édipo Rei
+O Auto da Compadecida
+Morte e Vida Severina
+
+[romances-contemporaneos] Romances contemporâneos | generos
+Família, casamento, perda e recomeço em romances das últimas décadas.
+As cinco pessoas que você encontra no céu
+Para Sempre Alice
+Laços
+A Vida Mentirosa dos Adultos
+As Horas
+Middlesex
+Os virgens suicidas
+Meu Ano de Descanso e Relaxamento
+A visita cruel do tempo
+O Pacto
+Para a minha irmã
+Amada
+Não Me Abandone Jamais
+Os Vestígios do Dia
+O Gigante Enterrado
+Pessoas Normais
+Conversas entre Amigos
+A Amiga Genial
+Pachinko
+Daisy Jones & The Six
+Malibu Renasce
+O Projeto Rosie
+Eleanor Oliphant Está Muito Bem
+Um Homem Chamado Ove
+Gente Ansiosa
+A Elegância do Ouriço
+A Insustentável Leveza do Ser
+Se um Viajante numa Noite de Inverno
+Americanah
+sobra: Romance
+
+# ======================================================= NÃO FICÇÃO
+[ciencia] Ciência para curiosos | conhecimento
+Universo, evolução, matemática, corpo e cérebro explicados por quem entende.
+== Universo e física
+Cosmos
+Uma Breve História do Tempo
+Astrofísica para Apressados
+Pálido Ponto Azul
+Respostas de um Astrofísico
+O Universo Numa Casca de Noz
+Breves Respostas para Grandes Questões
+O Futuro da Humanidade
+Teoria da Relatividade Especial e Geral
+A evolução da física
+Cometa
+A Vida Inteligente no Universo
+Breve História de Quase Tudo
+== Vida e evolução
+A Grande História da Evolução
+O Maior Espetáculo da Terra
+A Viagem do Beagle
+Sombras de Antepassados Esquecidos
+Primavera Silenciosa
+Como evitar um desastre climático
+A decodificadora
+A História do Corpo Humano
+O Gene Egoísta
+A Origem das Espécies
+== Cérebro e medicina
+O Homem que Confundiu Sua Mulher com um Chapéu
+Como a Mente Funciona
+Um antropólogo em marte
+Alucinações Musicais
+O Olhar da Mente
+O cérebro de Broca
+Os dragões do Éden
+O Duelo dos Neurocirurgiões
+O imperador de todos os males
+A Vida Imortal de Henrietta Lacks
+A Grande Gripe
+Medicina Macabra
+Ser Mortal
+O polegar do violinista
+== Matemática, química e pensamento científico
+O Mundo Assombrado Pelos Demônios
+O andar do bêbado
+O Poder do Pensamento Matemático
+Alex no País dos Números
+Almanaque das Curiosidades Matemáticas
+Uma Senhora Toma Chá
+Como Mentir com Estatística
+Caos
+A Informação
+Pensando em sistemas
+A Colher que Desaparece
+Os Botões de Napoleão
+Bilhões e Bilhões
+A Estrutura das Revoluções Científicas
+Contra o método
+O que É Ciência, Afinal?
+== Livros de estudo
+Fundamentos de física
+Mecânica Clássica
+Química: A Ciência Central
+Microbiologia
+
+[historia-do-mundo] História do mundo | conhecimento
+Impérios, revoluções, guerras e a longa história da humanidade.
+Sapiens: Uma Breve História da Humanidade
+Armas, Germes e Aço
+SPQR: Uma História da Roma Antiga
+Era dos extremos
+A era das revoluções
+A era do capital
+A era dos impérios
+Homo Deus
+Império Romano
+Babilônia
+Jerusalém
+Dia D
+Eichmann em Jerusalém
+Os Románov: 1613-1918
+Catarina de Médici
+A Sociedade Feudal
+O queijo e os vermes
+História Noturna
+O Processo Civilizador
+O despertar de tudo
+Iluminismo pirata
+Prisioneiros da Geografia
+O Imperador
+Manias, pânicos e crises
+A história secreta da mulher maravilha
+Factfulness
+
+[brasil-e-america-latina] Entender o Brasil e a América Latina | conhecimento
+Formação, escravidão, ditadura, cultura e cotidiano do nosso canto do mundo.
+Raízes do Brasil
+As Veias Abertas da América Latina
+Casa-grande & senzala
+Ainda estou aqui
+Holocausto brasileiro
+Estação Carandiru
+História do Brasil
+História geral do Brasil
+O trato dos viventes
+Introdução ao Brasil
+Dicionário do folclore brasileiro
+História da alimentação no Brasil
+Imigrantes alemães, 1824-1853
+Ordem médica e norma familiar
+A Bucha a Maçonaria e o espírito liberal
+O nome da morte
+A Aventura de Miguel Littín Clandestino no Chile
+Os Sertões
+Ideias para Adiar o Fim do Mundo
+A Queda do Céu
+
+[sociedade-e-politica] Sociedade e política | conhecimento
+Trabalho, poder, mídia, prisão e desigualdade, da direita à esquerda.
+== Clássicos do pensamento social
+Manifesto do Partido Comunista
+O Capital
+A Ideologia Alemã
+Manuscritos econômico-filosóficos
+Ética Protestante e o "Espírito" do Capitalismo
+Da divisão do trabalho social
+A Grande Transformação
+O que é a propriedade?
+Apoio Mútuo
+O Direito à Preguiça
+A Desobediência Civil
+História e consciência de classe
+Imperialismo, estágio superior do capitalismo
+O Estado e a Revolução
+Esquerdismo, Doença Infantil do Comunismo
+O Príncipe
+O Segundo Sexo
+Retorno ao Admirável Mundo Novo
+== Mundo de hoje
+Vigiar e Punir
+A Sociedade do Espetáculo
+Realismo Capitalista
+Infocracia
+Sem Logo
+Mídia
+Desenvolvimento Como Liberdade
+Justiça: O que é Fazer a Coisa Certa
+Os Intelectuais e a Sociedade
+Primeiro como tragédia, depois como farsa
+Em defesa das causas perdidas
+Morte e vida de grandes cidades
+Operação abafa
+Um dia sempre teremos sido todos contra isto
+Outsiders
+Confissões de um Assassino Econômico
+Freakonomics
+O estado atual do biodireito
+Pedagogia do oprimido
+Ideias para Adiar o Fim do Mundo
+Sejamos Todos Feministas
+
+[antirracismo] Racismo, colonialismo e resistência | conhecimento
+Ensaios e memórias sobre raça, colônia e liberdade.
+Racismo estrutural
+Pele Negra, Mascaras Brancas
+Os condenados da terra
+Quarto de Despejo
+A Nova Segregação: Racismo e Encarceramento em Massa
+Estarão as Prisões Obsoletas?
+Mulheres, cultura e política
+Discurso sobre o Colonialismo
+Por uma Revolução Africana
+Orientalismo
+A des-educação do negro
+Não basta não ser racista
+Assata
+A Autobiografia de Martin Luther King
+Incidentes na vida de uma menina escrava
+Eu Sei por que o Pássaro Canta na Gaiola
+Sou um Crime
+Caderno de memórias coloniais
+Literatura negro-brasileira
+África contemporânea em cena
+Pequeno Manual Antirracista
+O Avesso da Pele
+Amada
+Um Defeito de Cor
+Olhos d'Água
+Ponciá Vicêncio
+
+[feminismo-e-mulheres] Mulheres e feminismo | conhecimento
+Ensaios, memórias e romances sobre ser mulher ontem e hoje.
+O feminismo é para todo mundo
+Tudo sobre o amor
+O Conto da Aia
+Eu Sou Malala
+Minha História
+Mulheres, cultura e política
+Flor do Deserto
+Paixão Simples
+Os Anos
+O Olho Mais Azul
+A Cor Púrpura
+A Garota que Não se Calou
+Niketche
+Uma Mulher sem Importância
+Dicionário crítico de escritoras brasileiras
+A história secreta da mulher maravilha
+Opúsculo Humanitário
+Sejamos Todos Feministas
+O Segundo Sexo
+Mulheres que Correm com os Lobos
+Kim Jiyoung, Nascida em 1982
+
+[filosofia] Filosofia | conhecimento
+Dos diálogos de Platão ao existencialismo, com portas de entrada para quem está começando.
+== Para começar
+O Mundo de Sofia
+As consolações da filosofia
+Meditações
+Ética para Meu Filho
+== Os clássicos
+A República
+Banquete
+Fédon
+Ética a Nicômaco
+Metafísica
+Confissões
+O Príncipe
+Assim Falou Zaratustra
+Além do Bem e do Mal
+Tao Te Ching
+Sobre a Brevidade da Vida
+== Mais filosofia
+O Mal-Estar na Civilização
+genero: Filosofia
+O Nascimento da Tragédia
+A Condição Pós-Moderna
+Mil platôs
+fora: Racismo estrutural
+fora: O estado atual do biodireito
+fora: I ching
+fora: Cristianismo Puro e Simples
+fora: Pedagogia do oprimido
+
+[mente-e-comportamento] Mente e comportamento | conhecimento
+Hábitos, emoções, relações e saúde mental.
+== Entender a cabeça
+Rápido e Devagar: Duas Formas de Pensar
+Nação Dopamina
+O homem e seus símbolos
+O Corpo Guarda as Marcas
+Psicologia social
+Os desafios da terapia
+Talvez você deva conversar com alguém
+Longe da Árvore
+Vencendo o TDAH adulto
+Psicologia Integral
+Codependência nunca mais
+Amar ou depender?
+A arte de pensar claramente
+O Corpo Fala
+Fora de Série: Outliers
+A Interpretação dos Sonhos
+O Mal-Estar na Civilização
+A Arte de Amar
+== Hábitos e vida prática
+Hábitos Atômicos
+O Poder do Hábito
+A Sutil Arte de Ligar o F*da-se
+Mindset
+Mais forte do que nunca
+Minimalismo digital
+O Milagre da Manhã
+12 Regras para a Vida
+O Ego é Seu Inimigo
+Atenção Plena: Mindfulness
+Pensa como um Monge
+Arrume a sua cama
+A mágica da arrumação
+Como arrumar a casa quando a vida está caótica
+O Método Bullet Journal
+Criando um segundo cérebro
+O Design da Sua Vida
+Como Ler Livros
+O Poder do Subconsciente
+O método Silva de controle mental
+Poder sem Limites
+Manual do guerreiro da luz
+Talvez a sua jornada agora seja só sobre você
+1 Página de Cada Vez
+Sal, açúcar, gordura
+Nascido para correr
+O Poder do Agora
+Os Quatro Compromissos
+Ikigai
+
+[negocios-e-dinheiro] Negócios e dinheiro | conhecimento
+Vendas, liderança, empresas e finanças para a vida real.
+== Dinheiro e investimentos
+Pai Rico, Pai Pobre
+A Psicologia do Dinheiro
+O Homem Mais Rico da Babilônia
+O Investidor Inteligente
+Os segredos da mente milionária
+Quem Pensa Enriquece
+Mais esperto que o diabo
+Como Organizar Sua Vida Financeira
+Fundamentos de Investimentos
+Fundamentos de Administração Financeira
+Opções, Futuros e Outros Derivativos
+== Empresas e liderança
+A Startup Enxuta
+De Zero a Um
+A regra é não ter regras
+O Coach de um Trilhão de Dólares
+Virando a própria mesa
+Transformando suor em ouro
+Jogo duro
+O Monge e o Executivo
+Endomarketing de A a Z
+A Arte da Guerra
+O Livro dos Cinco Anéis
+Steve Jobs
+== Influência e comunicação
+Como Fazer Amigos e Influenciar Pessoas
+A Arte de Falar em Público
+As 48 Leis do Poder
+As Leis da Natureza Humana
+Dar e Receber
+Como convencer alguém em 90 segundos
+As Armas da Persuasão
+
+[fe-e-espiritualidade] Fé, mitos e espiritualidade | conhecimento
+Religiões, mitologias e tradições de vários povos, lado a lado.
+== Mitologia
+O livro de ouro da mitologia
+Mitologia
+Mitologia Nórdica
+Mitologia dos orixás
+O livro dos mortos do antigo Egito
+A Odisseia
+A Ilíada
+== Cristianismo
+Cristianismo Puro e Simples
+Cartas a Malcolm
+O que Jesus Disse? O que Jesus Não Disse?
+Zelota
+Confissões
+Filho do Hamas
+Este Mundo Tenebroso
+== Outras tradições
+O Livro dos Médiuns
+Autobiografia de um Iogue
+Onde Existe Luz
+Chacras na Umbanda
+Os arquétipos da umbanda
+Ewé
+I ching
+Misticismo
+O Sagrado e o Profano
+História das Crenças e das Ideias Religiosas II
+Astrologia, Psicologia e os Quatro Elementos
+Eram os Deuses Astronautas?
+Tao Te Ching
+Os Quatro Compromissos
+O Poder do Agora
+
+[artes-e-escrita] Artes, escrita e literatura | conhecimento
+Para escrever melhor, olhar um quadro e entender como as histórias funcionam.
+== Escrever e contar
+Sobre a escrita
+Story: Substância, Estrutura, Estilo e os Princípios da Escrita de Roteiro
+Diálogo
+Manual do Roteiro
+Seis passeios pelos bosques da ficção
+Desvendando os Quadrinhos
+Cartas extraordinárias
+Achei que meu pai fosse Deus
+== Olhar
+Modos de Ver
+Isso é Arte?
+Pense Como um Artista
+Para Entender uma Fotografia
+A Arte Queer do Fracasso
+== Estudar literatura
+Teoria da literatura
+Curso de linguística geral
+História Concisa da Literatura Brasileira
+História da Literatura Brasileira
+Presença da literatura brasileira
+Tempos da literatura brasileira
+Modernismo brasileiro e vanguarda
+História da Literatura Portuguesa
+Literatura negro-brasileira
+As heroínas saem do armário
+Cena do crime
+Dicionário de lugares imaginários
+
+[programacao] Computação e programação | conhecimento
+Linguagens, sistemas e segurança, para quem está aprendendo ou já trabalha na área.
+C, a Linguagem de Programação
+JavaScript
+Java: Como Programar
+C++: Como Programar
+CSS: O Manual que Faltava
+Sistemas Operacionais Modernos
+Organização Estruturada de Computadores
+Criptografia e segurança de redes
+Superinteligência
+
+[biografias-e-memorias] Biografias e memórias | conhecimento
+Vidas contadas por quem viveu ou por quem investigou a fundo.
+== Vidas que inspiram
+O Diário de Anne Frank
+Eu Sou Malala
+Minha História
+Sou um Crime
+A menina da montanha
+O último sopro de vida
+A origem dos meus sonhos
+Leonardo da Vinci
+Se isto é um homem
+Ainda estou aqui
+Rita Lee
+Longa Caminhada até a Liberdade
+Steve Jobs
+Só Garotos
+Em Busca de Mim
+A Noite
+== Crimes reais
+Ted Bundy
+Suzane assassina e manipuladora
+O Inocente
+O nome da morte
+== Viagens
+Na Natureza Selvagem
+Tempo de Dádivas
+Crepúsculo em Itália
+Cozinha Confidencial
+A Massai Branca
+== Mais vidas
+genero: Biografia
+Eu, Malika Oufkir
+fora: Dicionário crítico de escritoras brasileiras
+fora: Imigrantes alemães, 1824-1853
+
+# ======================================================= TEMAS
+[lgbt] Histórias LGBTQIA+ | temas
+Descoberta, amor e família em livros, HQs e mangás.
+== Livros
+Simon vs. a Agenda Homo Sapiens
+Aristóteles e Dante descobrem os segredos do Universo
+A Canção de Aquiles
+Os Sete Maridos de Evelyn Hugo
+Os Dois Morrem no Final
+Última Parada
+Procura-se um namorado
+Vermelho, Branco e Sangue Azul
+Me Chame pelo Seu Nome
+O mau exemplo de Cameron Post
+A morte de Vivek Oji
+O fim de Eddy
+O que te pertence
+Orlando
+Bom-Crioulo
+Por que Ser Feliz Quando Se Pode Ser Normal?
+A Arte Queer do Fracasso
+As heroínas saem do armário
+O Quarto de Giovanni
+Mrs. Dalloway
+== HQs
+Heartstopper
+Fun Home
+Laura Dean Vive Terminando Comigo
+Bloom
+O Príncipe e a Costureira
+On a Sunbeam
+Nimona
+Spinning
+Gênero Queer
+Azul É a Cor Mais Quente
+== Mangás
+Given
+O Marido do Meu Irmão
+Our Dreams at Dusk
+Sasaki and Miyano
+Citrus
+Banana Fish
+
+[premio-nobel] Vencedores do Nobel | temas
+Livros de quem ganhou o Nobel de Literatura, de Pearl S. Buck a László Krasznahorkai.
+Cem Anos de Solidão
+Ensaio Sobre a Cegueira
+A vegetariana
+O Estrangeiro
+O Velho e o Mar
+O Olho Mais Azul
+Klara e o Sol
+Noturnos
+Os Anos
+Paixão Simples
+Sobre os Ossos dos Mortos
+Sobrevidas
+Sátántangó
+Atos humanos
+O livro branco
+O meu nome é vermelho
+Neve
+A Festa do Bode
+Conversa na catedral
+O Amor nos Tempos do Cólera
+Memorial do Convento
+Senhor das Moscas
+Ratos e Homens
+Absalão, Absalão!
+O Sol Também se Levanta
+Esperando Godot
+A honra perdida de Katharina Blum
+Gertrude
+Terra Abençoada
+Confesso que vivi
+O mito de Sísifo
+O Ser e o Nada
+A Peste
+A Queda
+Demian
+O Lobo da Estepe
+Sidarta
+Adeus às Armas
+Por Quem os Sinos Dobram
+As Vinhas da Ira
+A Leste do Éden
+O Som e a Fúria
+Amada
+O País das Neves
+Não Me Abandone Jamais
+Os Vestígios do Dia
+O Gigante Enterrado
+
+[virou-filme-ou-serie] Virou filme ou série | temas
+Leia antes de assistir, ou depois, para brigar com a adaptação.
+== Livros
+O Código Da Vinci
+Jogos Vorazes
+A Culpa é das Estrelas
+Crepúsculo
+Harry Potter e a Pedra Filosofal
+O Hobbit
+Duna
+O Iluminado
+Jurassic Park
+Perdido em Marte
+Bird Box
+Extraordinário
+O Caçador de Pipas
+A Menina que Roubava Livros
+Ainda estou aqui
+Na Natureza Selvagem
+Comer, rezar, amar
+Diário de uma Paixão
+O Conto da Aia
+Para Todos os Garotos que Já Amei
+Os Homens que não Amavam as Mulheres
+Ilha do Medo
+O nome da rosa
+Reparação
+Capitães da Areia
+Garota Exemplar
+A Garota no Trem
+O Silêncio dos Inocentes
+Entrevista com o Vampiro
+Doutor Sono
+O Problema dos Três Corpos
+Como Eu Era Antes de Você
+P.S. Eu Te Amo
+Um Dia
+Pessoas Normais
+Daisy Jones & The Six
+Um Homem Chamado Ove
+O Menino do Pijama Listrado
+O Tatuador de Auschwitz
+O Perfume
+O Castelo Animado
+A Princesa Prometida
+O Último Desejo
+Matilda
+O Auto da Compadecida
+Meu Pé de Laranja Lima
+Pachinko
+A Amiga Genial
+Estação Onze
+== HQs
+Heartstopper
+Persépolis
+Scott Pilgrim
+O Eternauta
+Watchmen
+V de Vingança
+Guerra Civil
+Sweet Tooth
+The Umbrella Academy
+Paper Girls
+Nimona
+O Perfuraneve
+== Mangás
+One Piece
+Death Note
+Ghost in the Shell
+Akira
+City Hunter
+Yu Yu Hakusho
+Rurouni Kenshin
+Banana Fish
+Blue Lock
+Mushishi
+Overlord
+Initial D
+Bungo Stray Dogs
+
+
+[literatura-russa] Literatura russa | generos
+Dostoiévski, Tolstói e os russos que vieram depois: culpa, fé, guerra e muito humor escondido.
+== Século 19
+Crime e Castigo
+Noites Brancas
+Memórias do Subsolo
+O Idiota
+Os Irmãos Karamázov
+Guerra e Paz
+autor: Fiódor Dostoiévski
+autor: Liev Tolstói
+== Século 20
+O Mestre e Margarida
+Nós
+Piquenique na Estrada
+
+[haruki-murakami] Haruki Murakami | autores
+Gatos que falam, discos antigos e portas para outro mundo no meio de Tóquio.
+Norwegian Wood
+Kafka à Beira-Mar
+autor: Haruki Murakami
+
+[shakespeare] William Shakespeare | autores
+Tragédias e comédias para começar pelo palco mais famoso do mundo.
+autor: William Shakespeare

@@ -1,9 +1,10 @@
 // Card de uma coleção: mosaico com até 4 capas, nome e progresso.
 import { Link } from 'react-router-dom';
 import CapaLivro from '../livros/CapaLivro.jsx';
+import { contarObras } from '../../utils/colecoes.js';
 
 export default function CardColecao({ colecao, compacto = false }) {
-  const { slug, titulo, total, lidos, capas = [], publica, minha } = colecao;
+  const { slug, titulo, categoria, total, lidos, capas = [], publica, minha } = colecao;
   const pct = total ? Math.round((lidos / total) * 100) : 0;
   return (
     <Link to={`/colecoes/${slug}`} className={`card-colecao ${compacto ? 'card-colecao--compacto' : ''}`}>
@@ -19,7 +20,7 @@ export default function CardColecao({ colecao, compacto = false }) {
           {titulo}
         </strong>
         <small className="card-colecao__meta">
-          {total} {total === 1 ? 'livro' : 'livros'}
+          {contarObras(total, categoria)}
           {minha && (publica ? ' · pública' : ' · privada')}
         </small>
         {lidos > 0 && (

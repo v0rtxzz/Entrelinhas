@@ -190,8 +190,8 @@ h1.titulo-secao { font-size: clamp(2rem, 4vw, 2.75rem); }
   .leitura-livro { margin: 0.5rem 0; max-width: none; }
 }
 @media (max-width: 760px) {
-  .detalhe__info > .leitura-livro { order: 3; }
-  .detalhe__info > .onde-comprar { order: 5; }
+  .detalhe__info > .sinopse-livro, .detalhe__info > .leitura-livro { order: 3; }
+  .detalhe__info > .onde-comprar { order: 3; }
 }
 .abas { overflow-y: hidden; }
 input[type='search'], .painel input { border-radius: 4px; }

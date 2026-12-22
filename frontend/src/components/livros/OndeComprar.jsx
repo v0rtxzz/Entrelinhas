@@ -29,7 +29,16 @@ const LOJAS = [
   },
 ];
 
+// Só aparece em HQs e mangás: a Panini vende direto boa parte deles no Brasil
+const PANINI = {
+  nome: 'Panini',
+  dica: 'loja oficial de HQs e mangás',
+  url: (q) => `https://panini.com.br/catalogsearch/result/?q=${q}`,
+};
+
 export default function OndeComprar({ livro }) {
+  const quadrinho = livro.genero === 'HQ' || livro.genero === 'Mangá';
+  const lojas = quadrinho ? [PANINI, ...LOJAS] : LOJAS;
   const autor = (livro.autor || '').split(/,| e |;/)[0].trim();
   const q = encodeURIComponent(`${livro.titulo} ${autor}`.trim());
   return (
@@ -38,9 +47,9 @@ export default function OndeComprar({ livro }) {
         Onde comprar
       </h2>
       <ul className="onde-comprar__lista">
-        {LOJAS.map((l) => (
+        {lojas.map((l) => (
           <li key={l.nome}>
-            <a href={l.url(q)} target="_blank" rel="noopener noreferrer nofollow" className="onde-comprar__loja">
+            <a href={l.url(l === PANINI ? encodeURIComponent(livro.titulo) : q)} target="_blank" rel="noopener noreferrer nofollow" className="onde-comprar__loja">
               <strong>{l.nome} ↗</strong>
               <span>{l.dica}</span>
             </a>

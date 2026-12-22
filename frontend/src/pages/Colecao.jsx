@@ -9,7 +9,7 @@ import { useAuth } from '../contexts/AuthContext.jsx';
 import { useToast } from '../contexts/ToastContext.jsx';
 import { useMarcas } from '../contexts/MarcasContext.jsx';
 import { colecoesApi } from '../services/api.js';
-import { agruparPorSecao, nomeCategoria } from '../utils/colecoes.js';
+import { agruparPorSecao, contarObras, nomeCategoria } from '../utils/colecoes.js';
 import CardLivro from '../components/livros/CardLivro.jsx';
 import FormColecao from '../components/colecoes/FormColecao.jsx';
 import TelaCarregamento from '../components/avela/TelaCarregamento.jsx';
@@ -20,6 +20,17 @@ const normalizar = (t = '') =>
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '')
     .toLowerCase();
+
+const idDaSecao = (nome) => `parte-${normalizar(nome).replace(/[^a-z0-9]+/g, '-')}`;
+
+/** Leva a tela e o foco do teclado até o título da parte escolhida. */
+function irPara(nome) {
+  const titulo = document.getElementById(idDaSecao(nome));
+  if (!titulo) return;
+  const calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  titulo.scrollIntoView({ behavior: calmo ? 'auto' : 'smooth', block: 'start' });
+  titulo.focus({ preventScroll: true });
+}
 
 export default function Colecao() {
   const { slug } = useParams();
@@ -64,6 +75,7 @@ export default function Colecao() {
     );
   }, [livros, busca, soNaoLidos]);
   const grupos = useMemo(() => agruparPorSecao(visiveis), [visiveis]);
+  const secoes = grupos.filter((g) => g.nome);
 
   if (estado === 'carregando') return <TelaCarregamento mensagem="Abrindo a coleção..." />;
   if (estado !== 'pronto') {
@@ -139,7 +151,7 @@ export default function Colecao() {
 
           <div className="colecao__resumo">
             <span>
-              <strong>{total}</strong> {total === 1 ? 'livro' : 'livros'}
+              <strong>{contarObras(total, colecao.categoria)}</strong>
             </span>
             {logado && total > 0 && (
               <span className="colecao__progresso">
@@ -218,14 +230,24 @@ export default function Colecao() {
           </Link>
         </EstadoVazio>
       )}
-      {total > 0 && !visiveis.length && <p className="colecao__nada">Nenhum livro com esse filtro.</p>}
+      {total > 0 && !visiveis.length && <p className="colecao__nada">Nada com esse filtro.</p>}
+
+      {secoes.length > 2 && (
+        <nav className="colecao__indice" aria-label="Partes desta coleção">
+          {secoes.map((g) => (
+            <button key={g.nome} type="button" onClick={() => irPara(g.nome)}>
+              {g.nome} <small>{g.livros.length}</small>
+            </button>
+          ))}
+        </nav>
+      )}
 
       {grupos.map((g) => {
         const lidosNaSecao = g.livros.filter((l) => l.lido).length;
         return (
           <section key={g.nome || 'livros'} className="colecao__secao">
             {g.nome && (
-              <h2 className="colecao__secao-titulo">
+              <h2 className="colecao__secao-titulo" id={idDaSecao(g.nome)} tabIndex={-1}>
                 {g.nome}
                 {logado && (
                   <small>
