@@ -18,6 +18,7 @@ import { useToast } from '../contexts/ToastContext.jsx';
 import { leitorApi, pessoaisApi } from '../services/api.js';
 import PaginasDoLivro from '../components/leitor/PaginasDoLivro.jsx';
 import BalaoGrifo, { CORES_GRIFO } from '../components/leitor/BalaoGrifo.jsx';
+import AjudaLeitor, { BotaoAjuda } from '../components/leitor/AjudaLeitor.jsx';
 import LeitorDePaginas from '../components/leitor/LeitorDePaginas.jsx';
 import PainelAjustes from '../components/leitor/PainelAjustes.jsx';
 import {
@@ -78,22 +79,6 @@ export default function LeituraLivro() {
   // ---------- tela ----------
   const [ajustes, setAjustes] = useState(lerAjustes);
   const [painel, setPainel] = useState(null); // 'ajustes' | 'sumario' | 'grifos' | null
-  // Dica de uso: aparece só na primeira vez que a pessoa abre o leitor
-  const [mostrarDica, setMostrarDica] = useState(() => {
-    try {
-      return !localStorage.getItem('entrelinhas:dica-leitor');
-    } catch {
-      return false;
-    }
-  });
-  function fecharDica() {
-    setMostrarDica(false);
-    try {
-      localStorage.setItem('entrelinhas:dica-leitor', '1');
-    } catch {
-      /* sem armazenamento: só fecha */
-    }
-  }
   const [balao, setBalao] = useState(null); // { tipo: 'novo'|'existente', trecho?, grifo?, posicao }
   const [barrasVisiveis, setBarrasVisiveis] = useState(true);
   const [medida, setMedida] = useState({ largura: 0, altura: 0 });
@@ -695,22 +680,11 @@ export default function LeituraLivro() {
           >
             Aa<small className="ler__rotulo">Letra</small>
           </button>
+          <BotaoAjuda />
         </div>
       </header>
 
-      {/* ---------- dica da primeira vez ---------- */}
-      {mostrarDica && (
-        <div className="ler__dica" role="status">
-          <p>
-            <strong>Como usar:</strong> toque nas bordas da página ou deslize para virar
-            {duasPaginas ? ' (ou use as setas ← → do teclado)' : ''}. Toque no meio para esconder os botões. Selecione um
-            trecho para grifar.
-          </p>
-          <button type="button" className="botao botao--primario botao--p" onClick={fecharDica}>
-            Entendi
-          </button>
-        </div>
-      )}
+      <AjudaLeitor tipo="texto" temPaginas={temPaginas} />
 
       {/* ---------- o livro ---------- */}
       <main className="ler__mesa" onPointerDown={aoTocar} onPointerUp={aoSoltarToque} onClick={aoClicarNoLivro}>

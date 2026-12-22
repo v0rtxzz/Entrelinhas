@@ -481,17 +481,6 @@
 /* ---------- nomes embaixo dos ícones e dica da primeira vez ---------- */
 .ler__topo .ler__icone { grid-template-rows: auto auto; row-gap: 1px; height: 46px; line-height: 1; }
 .ler__rotulo { display: block; font-family: var(--fonte-texto, inherit); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.01em; color: var(--leitor-suave); }
-.ler__dica {
-  position: fixed; z-index: 40; left: 50%; bottom: 4.5rem; transform: translateX(-50%);
-  width: min(460px, calc(100vw - 32px));
-  display: flex; align-items: center; gap: 0.9rem;
-  padding: 0.85rem 1rem; border-radius: 14px;
-  background: #2f2118; color: #fff8ef;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-  font-size: 0.88rem; line-height: 1.4;
-}
-.ler__dica p { margin: 0; flex: 1; }
-.ler__dica .botao { flex: none; background: #fff8ef; color: #2f2118; }
 @media (max-width: 420px) { .ler__topo .ler__icone { min-width: 36px; padding: 0 0.3rem; } }
 
 /* ---------- páginas originais (PDF, mangá, HQ) ---------- */
@@ -523,3 +512,7 @@
 @keyframes ler-avisar { to { opacity: 1; } }
 .ler-pagina__erro { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 1rem; text-align: center; color: #333; }
 .ler__icone:disabled { opacity: 0.35; cursor: default; }
+
+/* ---------- ajuda da leitura ---------- */
+.ajuda-leitor__item { display: grid; grid-template-columns: 2.75rem 1fr; column-gap: 0.9rem; }
+.ajuda-leitor__sinal { grid-row: span 2; display: grid; place-items: center; align-self: start; height: 2.5rem; border: 1px solid var(--borda); border-radius: 4px; font-weight: 700; white-space: nowrap; }

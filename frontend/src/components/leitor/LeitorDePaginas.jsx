@@ -10,6 +10,7 @@
 // =====================================================================
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import AjudaLeitor, { BotaoAjuda } from './AjudaLeitor.jsx';
 import { pessoaisApi } from '../../services/api.js';
 import { guardarPreferenciaPaginas, lerPreferenciaPaginas } from '../../utils/leitor.js';
 
@@ -317,8 +318,11 @@ export default function LeitorDePaginas({
           >
             ☰<small className="ler__rotulo">Ajustes</small>
           </button>
+          <BotaoAjuda />
         </div>
       </header>
+
+      <AjudaLeitor tipo="paginas" temTexto={Boolean(aoVerTexto)} />
 
       <main className="ler__mesa ler__mesa--paginas">
         <button type="button" className="ler__seta ler__seta--esq" onClick={paraEsquerda} aria-label={invertido ? 'Próxima página' : 'Página anterior'} disabled={invertido ? noFim : pagina === 1}>
